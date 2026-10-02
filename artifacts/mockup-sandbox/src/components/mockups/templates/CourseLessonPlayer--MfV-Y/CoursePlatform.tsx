@@ -1,495 +1,213 @@
-import React, { useState, useMemo } from 'react';
-import { 
-  Play, 
-  CheckCircle, 
-  Circle, 
-  ChevronDown, 
-  ChevronRight, 
-  FileText, 
-  FileQuestion,
-  Search,
-  MessageSquare,
-  BookOpen,
-  MoreVertical,
-  Clock,
-  ArrowLeft,
-  Layout,
-  Settings
+import { useMemo, useState } from 'react';
+import {
+  ArrowLeft, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
+  Circle, Clock3, FileText, Headphones, Menu, MessageCircle, MoreHorizontal,
+  Pause, Play, Search, Settings2, Volume2, X
 } from 'lucide-react';
-import { cn } from './lib/utils';
+import './CoursePlatform.css';
 
-// --- Types ---
-type LessonType = 'video' | 'reading' | 'quiz';
-
-interface Lesson {
+type Lesson = {
   id: string;
   title: string;
   duration: string;
-  type: LessonType;
-  isCompleted: boolean;
-  overview: string;
+  kind: 'video' | 'reading' | 'practice';
+  completed: boolean;
+  description: string;
   transcript: string;
   notes: string;
-}
+};
+type Unit = { id: string; title: string; lessons: Lesson[] };
 
-interface Module {
-  id: string;
-  title: string;
-  lessons: Lesson[];
-}
-
-// --- Seed Data ---
-const INITIAL_MODULES: Module[] = [
+const starterUnits: Unit[] = [
   {
-    id: 'm1',
-    title: '1. Getting Started with Design Systems',
-    lessons: [
-      {
-        id: 'l1',
-        title: 'Introduction to Design Systems',
-        duration: '12:45',
-        type: 'video',
-        isCompleted: true,
-        overview: 'In this lesson, we cover the fundamentals of design systems, why they matter, and how they bridge the gap between design and engineering.',
-        transcript: 'Welcome to the course. Today we are going to talk about design systems. A design system is a collection of reusable components, guided by clear standards, that can be assembled together to build any number of applications...',
-        notes: 'Key takeaways:\n- Consistency is crucial.\n- Shared language between designers and developers.\n- Single source of truth.'
-      },
-      {
-        id: 'l2',
-        title: 'Auditing Your Current UI',
-        duration: '18:20',
-        type: 'video',
-        isCompleted: true,
-        overview: 'Learn how to take inventory of your existing interfaces to identify inconsistencies and areas for consolidation.',
-        transcript: 'Before building a system, you need to know what you have. We call this a UI audit. You will take screenshots of every button, every dropdown, every color used across your application...',
-        notes: 'UI Audit steps:\n1. Collect screenshots.\n2. Categorize by component type.\n3. Identify redundancies.'
-      },
-      {
-        id: 'l3',
-        title: 'Defining the Core Principles',
-        duration: '08:15',
-        type: 'reading',
-        isCompleted: false,
-        overview: 'A reading assignment on establishing design principles that will guide your system\'s evolution.',
-        transcript: 'N/A - Reading Material',
-        notes: 'Principles should be:\n- Actionable\n- Specific to our product\n- Easy to remember'
-      }
+    id: 'welcome', title: '01  ·  Begin here', lessons: [
+      { id: 'welcome-1', title: 'A welcome to the poem', duration: '06:42', kind: 'video', completed: true, description: 'Meet your teacher, understand how to use this guided course, and see how we will move through Tuhfatul Atfaal together.', transcript: 'Assalāmu ʿalaykum wa raḥmatullāh. Welcome to our guided study of Tuhfatul Atfaal. We will take this poem slowly: listening, understanding, and then practising each rule aloud.', notes: 'Listen once without pausing. Notice the rhythm of the poem.' },
+      { id: 'welcome-2', title: 'How to study with this course', duration: '04:18', kind: 'reading', completed: false, description: 'A gentle rhythm for listening, repeating, and revisiting each lesson as you build confidence.', transcript: 'A suggested rhythm: listen first, read the lines, repeat with your teacher, then return to the short practice.', notes: '' },
     ]
   },
   {
-    id: 'm2',
-    title: '2. Foundations & Tokens',
-    lessons: [
-      {
-        id: 'l4',
-        title: 'Color Systems and Accessibility',
-        duration: '22:10',
-        type: 'video',
-        isCompleted: false,
-        overview: 'Deep dive into creating accessible color palettes, contrast ratios, and naming conventions for color tokens.',
-        transcript: 'Let\'s talk about color. Color is often the first thing people notice, but it\'s also where accessibility fails most often. We need to ensure a minimum contrast ratio of 4.5:1 for normal text...',
-        notes: 'Contrast requirements:\n- WCAG AA: 4.5:1 for normal text\n- WCAG AA: 3:1 for large text\nUse semantic naming (e.g., color-primary-500) rather than literal (color-blue).'
-      },
-      {
-        id: 'l5',
-        title: 'Typography Scaling',
-        duration: '15:30',
-        type: 'video',
-        isCompleted: false,
-        overview: 'How to build a responsive typographic scale using modular math.',
-        transcript: 'Typography is the foundation of web design. Setting up a scale using a modular ratio like 1.2 or 1.25 ensures harmonic relationships between your font sizes...',
-        notes: 'Tools to use:\n- Modular scale calculator\n- Base size: 16px\n- Ratio: Major Third (1.25)'
-      },
-      {
-        id: 'l6',
-        title: 'Spacing and Grids',
-        duration: '11:05',
-        type: 'video',
-        isCompleted: false,
-        overview: 'Implementing an 8pt grid system for consistent margins and padding.',
-        transcript: 'The 8pt grid is an industry standard because it scales perfectly across different screen resolutions. By using multiples of 8 (8, 16, 24, 32, etc.), you remove the guesswork from spacing...',
-        notes: 'Always use multiples of 8 or 4 for micro-adjustments. No magic numbers.'
-      },
-      {
-        id: 'l7',
-        title: 'Foundations Quiz',
-        duration: '10:00',
-        type: 'quiz',
-        isCompleted: false,
-        overview: 'Test your knowledge on color, typography, and spacing systems.',
-        transcript: 'N/A - Assessment',
-        notes: ''
-      }
+    id: 'nūn', title: '02  ·  Nūn sākinah & tanwīn', lessons: [
+      { id: 'nun-1', title: 'The four clear openings', duration: '18:36', kind: 'video', completed: false, description: 'Begin the rules of nūn sākinah and tanwīn with iẓhār: the six letters, the point of articulation, and a careful listening practice.', transcript: 'When one of the throat letters follows nūn sākinah or tanwīn, the sound is made clear. Listen for the six letters: hamzah, hā, ʿayn, ḥā, ghayn, and khā.', notes: 'Iẓhār letters: ء هـ ع ح غ خ' },
+      { id: 'nun-2', title: 'Idghām — joining the sound', duration: '21:04', kind: 'video', completed: false, description: 'Explore the letters of idghām and hear the difference between joining with and without ghunnah.', transcript: 'Idghām means to merge. Its letters are gathered in the word يرملون. We will hear where the ghunnah remains and where the sound moves on.', notes: '' },
+      { id: 'nun-3', title: 'Try it: identify the rule', duration: '08:00', kind: 'practice', completed: false, description: 'A short listening check. Take your time, listen to each example, and name the rule before revealing the answer.', transcript: 'Pause after each example and identify the rule you hear. Return to the lesson if you would like to listen again.', notes: '' },
     ]
   },
   {
-    id: 'm3',
-    title: '3. Building Components',
-    lessons: [
-      {
-        id: 'l8',
-        title: 'Buttons and Interactive Elements',
-        duration: '25:45',
-        type: 'video',
-        isCompleted: false,
-        overview: 'Building flexible button components that handle multiple variants and states.',
-        transcript: 'Buttons seem simple, but they are deceptively complex. A single button component might need to handle 4 variants (primary, secondary, outline, ghost), 3 sizes, and 5 states (default, hover, active, focus, disabled)...',
-        notes: 'Button states:\n- Default\n- Hover\n- Active (pressed)\n- Focus (keyboard accessibility)\n- Disabled'
-      },
-      {
-        id: 'l9',
-        title: 'Form Inputs and Validation',
-        duration: '28:15',
-        type: 'video',
-        isCompleted: false,
-        overview: 'Designing accessible forms, clear error states, and helpful placeholder text.',
-        transcript: 'Forms are where users actually interact with your business logic. An inaccessible form means lost revenue. We must ensure every input has a clear label, an associated description, and unambiguous error states...',
-        notes: 'Never rely solely on color to indicate an error. Always include an icon and descriptive text.'
-      }
+    id: 'mīm', title: '03  ·  Mīm sākinah', lessons: [
+      { id: 'mim-1', title: 'Three familiar companions', duration: '16:52', kind: 'video', completed: false, description: 'Study ikhfāʾ shafawī, idghām shafawī, and iẓhār shafawī through simple recitation examples.', transcript: 'For mīm sākinah, there are three cases. We will listen for the meeting with bā, the meeting with another mīm, and the remaining letters.', notes: '' },
+      { id: 'mim-2', title: 'Review & recitation', duration: '12:10', kind: 'video', completed: false, description: 'Bring the rules together in a guided review of the verses studied so far.', transcript: 'Read gently, keep the articulation clear, and let the rule guide the sound rather than interrupting the flow.', notes: '' },
     ]
-  }
+  },
+  {
+    id: 'madd', title: '04  ·  Madd & completion', lessons: [
+      { id: 'madd-1', title: 'The natural extension', duration: '19:26', kind: 'video', completed: false, description: 'Discover the foundation of madd and how a natural extension gives each recitation its measured balance.', transcript: 'Madd is to lengthen. We begin with the natural madd, its letters, and its two-count measure.', notes: '' },
+    ]
+  },
 ];
 
+const unitMark: Record<string, string> = { welcome: 'I', nūn: 'II', mīm: 'III', madd: 'IV' };
+
 export default function CoursePlatform() {
-  const [modules, setModules] = useState<Module[]>(INITIAL_MODULES);
-  const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set(['m1', 'm2']));
-  const [selectedLessonId, setSelectedLessonId] = useState<string>('l4');
-  const [activeTab, setActiveTab] = useState<'overview' | 'transcript' | 'notes'>('overview');
+  const [units, setUnits] = useState(starterUnits);
+  const allLessons = useMemo(() => units.flatMap(unit => unit.lessons), [units]);
+  const [selectedId, setSelectedId] = useState('nun-1');
+  const [openUnits, setOpenUnits] = useState<Set<string>>(new Set(['nūn']));
+  const [tab, setTab] = useState<'lesson' | 'transcript' | 'notes'>('lesson');
+  const [playing, setPlaying] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const [notesEditing, setNotesEditing] = useState(false);
+  const [quizRevealed, setQuizRevealed] = useState(false);
+  const [mobileNav, setMobileNav] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const lesson = allLessons.find(item => item.id === selectedId) ?? allLessons[0];
+  const unit = units.find(item => item.lessons.some(itemLesson => itemLesson.id === selectedId));
+  const done = allLessons.filter(item => item.completed).length;
+  const progress = Math.round(done / allLessons.length * 100);
+  const filteredUnits = units.map(item => ({
+    ...item, lessons: item.lessons.filter(l => l.title.toLowerCase().includes(search.toLowerCase()))
+  })).filter(item => item.lessons.length);
 
-  // Derived state
-  const allLessons = useMemo(() => modules.flatMap(m => m.lessons), [modules]);
-  const selectedLesson = useMemo(() => allLessons.find(l => l.id === selectedLessonId) || allLessons[0], [allLessons, selectedLessonId]);
-  const selectedModule = useMemo(() => modules.find(m => m.lessons.some(l => l.id === selectedLessonId)), [modules, selectedLessonId]);
-  
-  const progress = useMemo(() => {
-    const total = allLessons.length;
-    const completed = allLessons.filter(l => l.isCompleted).length;
-    return { total, completed, percentage: Math.round((completed / total) * 100) };
-  }, [allLessons]);
-
-  // Handlers
-  const toggleModule = (moduleId: string) => {
-    setExpandedModules(prev => {
-      const next = new Set(prev);
-      if (next.has(moduleId)) {
-        next.delete(moduleId);
-      } else {
-        next.add(moduleId);
-      }
-      return next;
-    });
+  const toggleUnit = (id: string) => setOpenUnits(current => {
+    const next = new Set(current);
+    next.has(id) ? next.delete(id) : next.add(id);
+    return next;
+  });
+  const updateLesson = (id: string, patch: Partial<Lesson>) => setUnits(current =>
+    current.map(item => ({ ...item, lessons: item.lessons.map(l => l.id === id ? { ...l, ...patch } : l) }))
+  );
+  const goToLesson = (id: string) => {
+    setSelectedId(id);
+    setPlaying(false);
+    setTab('lesson');
+    setNotesEditing(false);
+    setMobileNav(false);
+    const target = units.find(item => item.lessons.some(l => l.id === id));
+    if (target) setOpenUnits(current => new Set(current).add(target.id));
   };
-
-  const handleSelectLesson = (lessonId: string) => {
-    setSelectedLessonId(lessonId);
-  };
-
-  const toggleLessonCompletion = (lessonId: string, e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    setModules(prev => prev.map(m => ({
-      ...m,
-      lessons: m.lessons.map(l => l.id === lessonId ? { ...l, isCompleted: !l.isCompleted } : l)
-    })));
-  };
-
-  const getLessonIcon = (type: LessonType, isCompleted: boolean) => {
-    if (isCompleted) return <CheckCircle size={16} className="text-indigo-600 fill-indigo-100" />;
-    
-    switch (type) {
-      case 'video': return <Play size={16} className="text-zinc-400" />;
-      case 'reading': return <FileText size={16} className="text-zinc-400" />;
-      case 'quiz': return <FileQuestion size={16} className="text-zinc-400" />;
-    }
-  };
+  const nextLesson = allLessons[(allLessons.findIndex(item => item.id === selectedId) + 1) % allLessons.length];
+  const previousLesson = allLessons[(allLessons.findIndex(item => item.id === selectedId) - 1 + allLessons.length) % allLessons.length];
 
   return (
-    <div className="w-full h-full bg-white text-zinc-900 font-sans flex overflow-hidden">
-      
-      {/* Sidebar */}
-      <div className="w-[340px] flex-shrink-0 border-r border-zinc-200 bg-zinc-50 flex flex-col z-10">
-        
-        {/* Sidebar Header */}
-        <div className="p-6 border-b border-zinc-200 bg-white">
-          <div className="flex items-center gap-2 text-zinc-500 mb-4 cursor-pointer hover:text-zinc-800 transition-colors w-fit">
-            <ArrowLeft size={16} />
-            <span className="text-sm font-medium">Back to Dashboard</span>
-          </div>
-          
-          <h1 className="text-xl font-bold text-zinc-900 mb-4 leading-tight">
-            Design Systems Masterclass
-          </h1>
-          
-          {/* Progress Bar */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-zinc-700">{progress.percentage}% Complete</span>
-              <span className="text-zinc-500">{progress.completed}/{progress.total} Lessons</span>
-            </div>
-            <div className="h-2 w-full bg-zinc-200 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-indigo-600 rounded-full transition-all duration-500 ease-out"
-                style={{ width: `${progress.percentage}%` }}
-              />
-            </div>
-          </div>
+    <main className="course-shell">
+      <aside className={`course-sidebar ${mobileNav ? 'course-sidebar--open' : ''}`}>
+        <div className="sidebar-brand">
+          <div className="brand-seal">ا</div>
+          <div className="brand-wordmark"><span>Al-Raajih Institute</span><small>GUIDED STUDY · TAJWEED</small></div>
+          <button className="icon-button sidebar-close" aria-label="Close course contents" onClick={() => setMobileNav(false)}><X size={17} /></button>
         </div>
-
-        {/* Course Modules List */}
-        <div className="flex-1 overflow-y-auto">
-          {modules.map((module) => {
-            const isExpanded = expandedModules.has(module.id);
-            const completedInModule = module.lessons.filter(l => l.isCompleted).length;
-            const isModuleComplete = completedInModule === module.lessons.length;
-            
-            return (
-              <div key={module.id} className="border-b border-zinc-200 last:border-b-0">
-                {/* Module Header */}
-                <button 
-                  onClick={() => toggleModule(module.id)}
-                  className="w-full flex items-center justify-between p-4 hover:bg-zinc-100/80 transition-colors text-left"
-                >
-                  <div className="flex-1 pr-4">
-                    <h2 className={cn(
-                      "font-semibold text-sm leading-tight transition-colors",
-                      isModuleComplete ? "text-zinc-500" : "text-zinc-900"
-                    )}>
-                      {module.title}
-                    </h2>
-                    <div className="text-xs text-zinc-500 mt-1 flex items-center gap-2">
-                      <span>{completedInModule}/{module.lessons.length}</span>
-                      <span className="w-1 h-1 rounded-full bg-zinc-300" />
-                      <span>{module.lessons.length} lessons</span>
-                    </div>
-                  </div>
-                  <div className="text-zinc-400">
-                    {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-                  </div>
+        <button className="course-back" onClick={() => { setMobileNav(false); setTab('lesson'); }}>
+          <ArrowLeft size={15} /><span>Course home</span>
+        </button>
+        <div className="sidebar-course-title">
+          <span className="eyebrow">YOUR COURSE</span>
+          <h1>Tuhfatul<br /><em>Atfaal.</em></h1>
+          <p>A considered reading of the celebrated poem.</p>
+        </div>
+        <div className="progress-card">
+          <div className="progress-heading"><span>Your progress</span><strong>{progress}%</strong></div>
+          <div className="progress-track"><div style={{ width: `${progress}%` }} /></div>
+          <div className="progress-foot">{done} of {allLessons.length} lessons complete</div>
+        </div>
+        <div className="contents-heading">
+          <span>COURSE CONTENTS</span>
+          <button className="icon-button" aria-label={searchOpen ? 'Close search' : 'Search lessons'} onClick={() => { setSearchOpen(!searchOpen); setSearch(''); }}><Search size={16} /></button>
+        </div>
+        {searchOpen && <div className="lesson-search"><Search size={14} /><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Find a lesson…" /><button aria-label="Clear search" onClick={() => setSearch('')}><X size={13} /></button></div>}
+        <nav className="unit-list" aria-label="Course lessons">
+          {filteredUnits.map(item => {
+            const expanded = openUnits.has(item.id) || !!search;
+            const complete = item.lessons.filter(l => l.completed).length;
+            return <section className="unit" key={item.id}>
+              <button className="unit-toggle" onClick={() => toggleUnit(item.id)} aria-expanded={expanded}>
+                <span className="unit-number">{unitMark[item.id]}</span>
+                <span className="unit-title-wrap"><strong>{item.title}</strong><small>{complete}/{item.lessons.length} lessons</small></span>
+                <ChevronDown size={15} className={`unit-chevron ${expanded ? 'unit-chevron--open' : ''}`} />
+              </button>
+              {expanded && <div className="lesson-list">{item.lessons.map(itemLesson =>
+                <button key={itemLesson.id} className={`lesson-link ${selectedId === itemLesson.id ? 'lesson-link--active' : ''}`} onClick={() => goToLesson(itemLesson.id)}>
+                  <span className="lesson-status">{itemLesson.completed ? <CheckCircle2 size={16} /> : itemLesson.kind === 'video' ? <Play size={13} /> : itemLesson.kind === 'practice' ? <Headphones size={14} /> : <FileText size={14} />}</span>
+                  <span className="lesson-link-copy"><span>{itemLesson.title}</span><small>{itemLesson.duration}</small></span>
                 </button>
-
-                {/* Lessons List */}
-                {isExpanded && (
-                  <div className="bg-white py-1">
-                    {module.lessons.map((lesson) => {
-                      const isSelected = selectedLessonId === lesson.id;
-                      
-                      return (
-                        <button
-                          key={lesson.id}
-                          onClick={() => handleSelectLesson(lesson.id)}
-                          className={cn(
-                            "w-full flex items-start gap-3 p-3 pl-8 text-left transition-colors relative group",
-                            isSelected ? "bg-indigo-50" : "hover:bg-zinc-50"
-                          )}
-                        >
-                          {/* Active Indicator Line */}
-                          {isSelected && (
-                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-indigo-600 rounded-r-md" />
-                          )}
-                          
-                          {/* Completion Toggle Icon */}
-                          <div 
-                            className="mt-0.5 flex-shrink-0 cursor-pointer"
-                            onClick={(e) => toggleLessonCompletion(lesson.id, e)}
-                          >
-                            {lesson.isCompleted ? (
-                              <CheckCircle size={18} className="text-indigo-600 fill-indigo-100" />
-                            ) : (
-                              <Circle size={18} className="text-zinc-300 group-hover:text-indigo-400 transition-colors" />
-                            )}
-                          </div>
-                          
-                          {/* Lesson Info */}
-                          <div className="flex-1 min-w-0">
-                            <h3 className={cn(
-                              "text-sm font-medium truncate",
-                              isSelected ? "text-indigo-900" : lesson.isCompleted ? "text-zinc-600" : "text-zinc-900"
-                            )}>
-                              {lesson.title}
-                            </h3>
-                            <div className="flex items-center gap-2 mt-1 text-xs text-zinc-500">
-                              {lesson.type === 'video' && <Play size={12} />}
-                              {lesson.type === 'reading' && <FileText size={12} />}
-                              {lesson.type === 'quiz' && <FileQuestion size={12} />}
-                              <span>{lesson.duration}</span>
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
+              )}</div>}
+            </section>;
           })}
+          {filteredUnits.length === 0 && <p className="search-empty">No lessons match “{search}”.</p>}
+        </nav>
+        <div className="sidebar-footer">
+          <div className="teacher-mark">I</div><div><span>Your guide</span><strong>Ustadh Ibrahim</strong></div>
+          <span className="teacher-online" title="Course instructor" />
         </div>
-        
-        {/* User / Settings Footer */}
-        <div className="p-4 border-t border-zinc-200 bg-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">
-              AL
-            </div>
-            <div className="text-sm font-medium text-zinc-900">Alex Learner</div>
-          </div>
-          <button className="text-zinc-400 hover:text-zinc-700 transition-colors">
-            <Settings size={18} />
-          </button>
-        </div>
-      </div>
+      </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col bg-white overflow-hidden relative">
-        
-        {/* Top Navbar */}
-        <div className="h-16 border-b border-zinc-200 flex items-center justify-between px-8 flex-shrink-0">
-          <div className="flex items-center gap-2 text-sm text-zinc-500">
-            <Layout size={16} />
-            <span>{selectedModule?.title}</span>
-            <ChevronRight size={14} className="text-zinc-300 mx-1" />
-            <span className="font-medium text-zinc-900">{selectedLesson?.title}</span>
+      {mobileNav && <button className="sidebar-scrim" aria-label="Close course contents" onClick={() => setMobileNav(false)} />}
+      <section className="lesson-main">
+        <header className="course-topbar">
+          <div className="crumbs">
+            <button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open course contents"><Menu size={19} /></button>
+            <span className="crumb-course">Tuhfatul Atfaal</span><ChevronRight size={13} /><span className="crumb-unit">{unit?.title.replace(/^\d+\s·\s/, '')}</span>
           </div>
-          
-          <div className="flex items-center gap-4">
-            <button className="text-zinc-500 hover:text-zinc-900 p-2">
-              <Search size={18} />
-            </button>
-            <button className="text-zinc-500 hover:text-zinc-900 p-2 relative">
-              <MessageSquare size={18} />
-              <span className="absolute top-1.5 right-1 w-2 h-2 bg-red-500 rounded-full border border-white" />
-            </button>
+          <div className="topbar-actions">
+            <span className="study-streak"><span /> STUDY SPACE</span>
+            <button className="icon-button" aria-label="Course settings" onClick={() => setSettingsOpen(!settingsOpen)}><Settings2 size={17} /></button>
+            {settingsOpen && <div className="settings-popover"><span>YOUR STUDY SPACE</span><p>Take your time. Your progress is saved as you learn.</p><button onClick={() => { setSettingsOpen(false); setTab('notes'); }}>Open my notes <ChevronRight size={13} /></button></div>}
           </div>
-        </div>
-
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto">
-          <div className="max-w-4xl mx-auto py-8 px-8">
-            
-            {/* Video Player Placeholder */}
-            {selectedLesson.type === 'video' ? (
-              <div className="w-full aspect-video bg-zinc-900 rounded-xl overflow-hidden relative shadow-lg group mb-8 flex items-center justify-center cursor-pointer">
-                {/* Simulated player UI */}
-                <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:bg-white/20 transition-all group-hover:scale-105">
-                  <Play size={36} className="text-white ml-2" />
-                </div>
-                
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-4">
-                  <Play size={20} className="text-white" />
-                  <div className="flex-1 h-1.5 bg-white/30 rounded-full overflow-hidden">
-                    <div className="w-1/3 h-full bg-indigo-500 rounded-full" />
-                  </div>
-                  <span className="text-xs text-white font-medium">04:15 / {selectedLesson.duration}</span>
-                </div>
-              </div>
-            ) : selectedLesson.type === 'quiz' ? (
-              <div className="w-full h-80 bg-indigo-50 rounded-xl border border-indigo-100 flex flex-col items-center justify-center mb-8">
-                <FileQuestion size={48} className="text-indigo-400 mb-4" />
-                <h3 className="text-xl font-bold text-indigo-950 mb-2">Knowledge Check</h3>
-                <p className="text-indigo-700 mb-6">Test what you've learned in this module.</p>
-                <button className="px-6 py-2.5 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors shadow-sm">
-                  Start Quiz
+        </header>
+        <div className="lesson-scroll">
+          <div className="lesson-content">
+            <div className="lesson-kicker"><span>TAJWEED · GUIDED LESSON</span><span className="kicker-line" /><span>{unitMark[unit?.id ?? 'nūn']} / IV</span></div>
+            {lesson.kind === 'video' ? (
+              <div className="video-stage">
+                <img className="video-still" src="/__mockup/images/course-lesson-still.png" alt="Open Arabic tajweed manuscript on a teacher's reading desk" />
+                <div className="video-wash" />
+                <div className="video-label"><span className="live-dot" /> AL-RAAJIH · LESSON FILM</div>
+                <div className="video-title-overlay"><span>تُحْفَةُ الأَطْفَال</span><small>A guided reading with Ustadh Ibrahim</small></div>
+                <button className={`play-button ${playing ? 'play-button--playing' : ''}`} onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause lesson video' : 'Play lesson video'}>
+                  {playing ? <Pause size={23} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
                 </button>
-              </div>
-            ) : (
-              <div className="w-full h-64 bg-zinc-50 rounded-xl border border-zinc-200 flex flex-col items-center justify-center mb-8">
-                <BookOpen size={48} className="text-zinc-300 mb-4" />
-                <h3 className="text-lg font-bold text-zinc-700">Reading Material</h3>
-                <p className="text-zinc-500">{selectedLesson.duration} read</p>
-              </div>
-            )}
-
-            {/* Lesson Header */}
-            <div className="flex items-start justify-between mb-8">
-              <div>
-                <h1 className="text-3xl font-bold text-zinc-900 mb-3">{selectedLesson.title}</h1>
-                <div className="flex items-center gap-4 text-sm text-zinc-500 font-medium">
-                  <span className="flex items-center gap-1.5">
-                    {selectedLesson.type === 'video' ? <Play size={16} /> : selectedLesson.type === 'reading' ? <FileText size={16} /> : <FileQuestion size={16} />}
-                    {selectedLesson.type.charAt(0).toUpperCase() + selectedLesson.type.slice(1)}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Clock size={16} />
-                    {selectedLesson.duration}
-                  </span>
+                <div className="player-controls">
+                  <button className="player-play" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause video' : 'Play video'}>{playing ? <Pause size={17} /> : <Play size={17} />}</button>
+                  <span className="player-time">{playing ? '04:18' : '00:00'}</span>
+                  <div className="player-track"><span style={{ width: playing ? '24%' : '0%' }} /></div>
+                  <span className="player-duration">{lesson.duration}</span>
+                  <button className="player-volume" aria-label="Volume"><Volume2 size={17} /></button>
+                  <button className="player-more" onClick={() => setSettingsOpen(!settingsOpen)} aria-label="Playback options"><MoreHorizontal size={18} /></button>
                 </div>
               </div>
-              
-              <button 
-                onClick={() => toggleLessonCompletion(selectedLesson.id)}
-                className={cn(
-                  "flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold transition-all duration-200 border",
-                  selectedLesson.isCompleted 
-                    ? "bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100" 
-                    : "bg-white text-zinc-700 border-zinc-300 hover:bg-zinc-50 shadow-sm"
-                )}
-              >
-                {selectedLesson.isCompleted ? (
-                  <>
-                    <CheckCircle size={18} className="text-indigo-600" />
-                    Completed
-                  </>
-                ) : (
-                  <>
-                    <Circle size={18} className="text-zinc-400" />
-                    Mark as complete
-                  </>
-                )}
+            ) : lesson.kind === 'practice' ? (
+              <div className="practice-stage"><div className="practice-icon"><Headphones size={24} /></div><span className="eyebrow">LISTEN · REFLECT · REPEAT</span><h2>A moment to practise.</h2><p>Listen to each recitation, then name the rule you hear.</p><button onClick={() => setQuizRevealed(!quizRevealed)}>{quizRevealed ? 'Hide the answer' : 'Reveal the first answer'} <ChevronRight size={15} /></button>{quizRevealed && <div className="practice-answer"><strong>First example · Iẓhār</strong><span>A clear nūn before one of the throat letters.</span></div>}</div>
+            ) : (
+              <div className="reading-stage"><BookOpen size={24} /><span className="eyebrow">A NOTE BEFORE YOU LISTEN</span><h2>Learn at your own pace.</h2><p>{lesson.description}</p></div>
+            )}
+            <div className="lesson-heading">
+              <div className="lesson-heading-copy">
+                <div className="lesson-meta"><span>{lesson.kind === 'video' ? <Play size={12} /> : lesson.kind === 'practice' ? <Headphones size={13} /> : <BookOpen size={13} />}{lesson.kind === 'video' ? 'VIDEO LESSON' : lesson.kind === 'practice' ? 'LISTENING PRACTICE' : 'READING'}</span><i /> <span><Clock3 size={13} />{lesson.duration}</span></div>
+                <h1>{lesson.title}</h1>
+                <p className="teacher-byline"><span className="byline-rule" /> With Ustadh Ibrahim</p>
+              </div>
+              <button className={`complete-button ${lesson.completed ? 'complete-button--done' : ''}`} onClick={() => updateLesson(lesson.id, { completed: !lesson.completed })}>
+                {lesson.completed ? <Check size={15} /> : <Circle size={15} />}<span>{lesson.completed ? 'Completed' : 'Mark complete'}</span>
               </button>
             </div>
-
-            {/* Tabs */}
-            <div className="border-b border-zinc-200 flex gap-8 mb-6">
-              {[
-                { id: 'overview', label: 'Overview' },
-                { id: 'transcript', label: 'Transcript' },
-                { id: 'notes', label: 'My Notes' }
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={cn(
-                    "pb-4 font-medium text-sm transition-colors relative",
-                    activeTab === tab.id ? "text-indigo-600" : "text-zinc-500 hover:text-zinc-800"
-                  )}
-                >
-                  {tab.label}
-                  {activeTab === tab.id && (
-                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 rounded-t-full" />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Tab Content */}
-            <div className="prose prose-zinc max-w-none pb-20">
-              {activeTab === 'overview' && (
-                <div className="text-zinc-700 leading-relaxed text-lg">
-                  <p>{selectedLesson.overview}</p>
-                </div>
-              )}
-              
-              {activeTab === 'transcript' && (
-                <div className="text-zinc-700 leading-relaxed whitespace-pre-wrap">
-                  {selectedLesson.transcript}
-                </div>
-              )}
-              
-              {activeTab === 'notes' && (
-                <div className="bg-amber-50/50 border border-amber-200/60 rounded-xl p-6">
-                  <div className="flex justify-between items-center mb-4">
-                    <h4 className="font-semibold text-amber-900 m-0">Personal Notes</h4>
-                    <button className="text-sm font-medium text-indigo-600 hover:text-indigo-700">Edit</button>
-                  </div>
-                  <div className="text-amber-900/80 whitespace-pre-wrap">
-                    {selectedLesson.notes || "No notes added for this lesson yet. Click edit to add your thoughts."}
-                  </div>
-                </div>
+            <div className="lesson-tabs" role="tablist" aria-label="Lesson resources">
+              {([{id:'lesson', label:'The lesson'}, {id:'transcript', label:'Transcript'}, {id:'notes', label:'My notes'}] as const).map(item =>
+                <button key={item.id} role="tab" aria-selected={tab === item.id} className={tab === item.id ? 'lesson-tab lesson-tab--active' : 'lesson-tab'} onClick={() => setTab(item.id)}>{item.label}{item.id === 'notes' && <span className="tab-note-dot" />}</button>
               )}
             </div>
-            
+            <div className="resource-panel">
+              {tab === 'lesson' && <><div className="resource-label">IN THIS LESSON</div><p className="lesson-description">{lesson.description}</p><div className="teacher-note"><span className="note-flower">✳</span><p>Go gently. Pause when you need to, and let the sound settle before moving on.</p><span>USTADH IBRAHIM</span></div></>}
+              {tab === 'transcript' && <><div className="resource-label">LESSON TRANSCRIPT <span>Read along</span></div><p className="transcript-copy">{lesson.transcript}</p></>}
+              {tab === 'notes' && <><div className="resource-label">YOUR PRIVATE NOTES <button onClick={() => setNotesEditing(!notesEditing)}>{notesEditing ? 'Done' : 'Edit notes'}</button></div>{notesEditing ? <textarea className="notes-input" aria-label="Your lesson notes" value={lesson.notes} onChange={e => updateLesson(lesson.id, { notes: e.target.value })} placeholder="Write a thought to return to…" /> : <p className="notes-copy">{lesson.notes || 'Nothing written here yet. Add a thought, a question, or a reminder for next time.'}</p>}<span className="notes-saved"><Check size={11} /> Your notes stay with this lesson</span></>}
+            </div>
+            <div className="lesson-pagination">
+              <button onClick={() => goToLesson(previousLesson.id)}><ChevronLeft size={15} /><span><small>PREVIOUS</small>{previousLesson.title}</span></button>
+              <span className="pagination-divider" />
+              <button className="pagination-next" onClick={() => goToLesson(nextLesson.id)}><span><small>NEXT LESSON</small>{nextLesson.title}</span><ChevronRight size={15} /></button>
+            </div>
+            <footer className="lesson-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>A STUDY IN THE FOUNDATIONS OF TAJWEED</span><MessageCircle size={14} /></footer>
           </div>
         </div>
-      </div>
-      
-    </div>
+      </section>
+    </main>
   );
 }
