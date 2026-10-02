@@ -4,48 +4,49 @@ export default function AtelierNorde() {
   return (
     <div className="raajih-hero">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
-        .raajih-hero{--paper:#f3f1e9;--ink:#242a24;--sage:#687868;--line:#d9d7cd;position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;min-height:100vh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
-        .raajih-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;pointer-events:none;background-image:linear-gradient(to right,transparent calc(100% - 1px),#dedcd3 1px),linear-gradient(to bottom,transparent calc(100% - 1px),#dedcd3 1px);background-size:68px 68px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-        .raajih-header{height:92px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,6.2vw,92px);border-bottom:1px solid var(--line)}
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+        .raajih-hero{--paper:#11110f;--ink:#f4f0e5;--sage:#c9bc92;--line:rgba(201,188,146,.25);position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;min-height:100vh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+        .raajih-hero:before{content:"القرآن الكريم";position:absolute;inset:7% -10% auto;z-index:-1;overflow:hidden;white-space:nowrap;text-align:center;color:#d0c39b;font-family:serif;font-size:clamp(150px,28vw,410px);line-height:1;opacity:.035;pointer-events:none}
+        .raajih-hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(196,179,124,.07),transparent 56%)}
+        .raajih-header{height:92px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,6.2vw,92px);border-bottom:1px solid var(--line);background:rgba(17,17,15,.88)}
         .raajih-brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
-        .raajih-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #a7aa9f;border-radius:50%;font-family:'Instrument Serif',serif;font-size:20px;color:var(--sage)}
+        .raajih-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(201,188,146,.65);border-radius:50%;font-family:'Playfair Display',serif;font-size:20px;color:var(--sage)}
         .raajih-brandname{font-size:11px;letter-spacing:.19em;font-weight:700}
         .raajih-nav{display:flex;align-items:center;gap:clamp(18px,3.4vw,50px)}
-        .raajih-nav a{font-size:11px;color:#555d54;text-decoration:none;transition:color .2s}
+        .raajih-nav a{font-size:11px;color:#d0cbbd;text-decoration:none;transition:color .2s}
         .raajih-nav a:hover{color:var(--sage)}
-        .raajih-topcta,.raajih-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--sage);color:#f8f6ef;text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;transition:transform .2s,background .2s}
+        .raajih-topcta,.raajih-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--sage);color:#171612;text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;transition:transform .2s,background .2s}
         .raajih-topcta{padding:14px 20px}
-        .raajih-topcta:hover,.raajih-button:hover{background:#4e5b4e;transform:translateY(-2px)}
+        .raajih-topcta:hover,.raajih-button:hover{background:#dfd3ac;transform:translateY(-2px)}
         .raajih-main{position:relative;flex:1;display:flex;align-items:center;padding:56px clamp(24px,6.2vw,92px) 190px}
-        .raajih-copy{position:relative;z-index:2;width:min(62%,740px)}
-        .raajih-eyebrow{display:flex;align-items:center;gap:13px;margin:0 0 27px;color:#897c6d;font-size:9px;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
-        .raajih-eyebrow:before{content:"";width:32px;height:1px;background:#a78875}
-        .raajih-title{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(58px,8.65vw,116px);line-height:.84;letter-spacing:-.045em}
-        .raajih-title em{color:var(--sage);font-weight:400}
-        .raajih-description{max-width:485px;margin:36px 0 28px;color:#60645d;font-size:14px;line-height:1.85}
+        .raajih-copy{position:relative;z-index:2;width:min(58%,740px)}
+        .raajih-eyebrow{display:flex;align-items:center;gap:13px;margin:0 0 27px;color:#c2b58a;font-size:9px;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
+        .raajih-eyebrow:before{content:"";width:32px;height:1px;background:var(--sage)}
+        .raajih-title{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(58px,7.6vw,100px);line-height:.9;letter-spacing:-.045em}
+        .raajih-title em{color:var(--sage);font-weight:500}
+        .raajih-description{max-width:485px;margin:36px 0 28px;color:#c4c0b5;font-size:14px;line-height:1.85}
         .raajih-actions{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
         .raajih-button{min-height:54px;padding:0 23px}
         .raajih-button span{font-size:17px}
-        .raajih-textlink{display:inline-flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #c9c8bd;color:var(--ink);font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+        .raajih-textlink{display:inline-flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid rgba(201,188,146,.55);color:var(--ink);font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
         .raajih-textlink:hover{border-color:var(--sage);color:var(--sage)}
-        .raajih-art{position:absolute;right:clamp(32px,9vw,142px);top:50%;transform:translateY(-52%);width:min(35vw,430px);aspect-ratio:.8;border:1px solid #d7d4ca;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(248,247,241,.53);box-shadow:13px 13px 0 rgba(248,247,241,.38),-13px -13px 0 rgba(248,247,241,.28)}
-        .raajih-art:before,.raajih-art:after{content:"";position:absolute;inset:9px;border:1px solid rgba(211,208,197,.45);pointer-events:none}
+        .raajih-art{position:absolute;right:clamp(32px,9vw,142px);top:50%;transform:translateY(-52%);width:min(35vw,430px);aspect-ratio:.8;border:1px solid rgba(201,188,146,.56);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,rgba(44,42,35,.92),rgba(23,23,20,.95));box-shadow:0 24px 90px rgba(0,0,0,.38),13px 13px 0 rgba(201,188,146,.07),-13px -13px 0 rgba(201,188,146,.035)}
+        .raajih-art:before,.raajih-art:after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,188,146,.2);pointer-events:none}
         .raajih-art:after{inset:20px}
-        .raajih-art-kicker{position:absolute;top:31px;right:30px;color:#97988d;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
-        .raajih-arabic{position:relative;z-index:1;margin:0;color:var(--sage);font-family:serif;font-size:clamp(46px,6vw,82px);line-height:1.22}
-        .raajih-ornament{display:flex;align-items:center;gap:12px;margin:22px 0;color:#a98d77}
-        .raajih-ornament:before,.raajih-ornament:after{content:"";width:30px;height:1px;background:#d4c9bb}
-        .raajih-art-title{margin:0;color:#30382f;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,2.8vw,34px);font-style:italic}
-        .raajih-art-copy{max-width:230px;margin:11px 20px 0;color:#7b7d74;font-size:11px;line-height:1.7}
-        .raajih-art-foot{position:absolute;bottom:34px;left:15%;right:15%;padding-top:14px;border-top:1px solid #dedbd1;color:#77796f;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+        .raajih-art-kicker{position:absolute;top:31px;right:30px;color:#b8ad8c;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
+        .raajih-arabic{position:relative;z-index:1;margin:0;color:var(--sage);font-family:serif;font-size:clamp(46px,6vw,82px);line-height:1.22;text-shadow:0 3px 26px rgba(201,188,146,.12)}
+        .raajih-ornament{display:flex;align-items:center;gap:12px;margin:22px 0;color:var(--sage)}
+        .raajih-ornament:before,.raajih-ornament:after{content:"";width:30px;height:1px;background:rgba(201,188,146,.55)}
+        .raajih-art-title{margin:0;color:#f1ecdf;font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,2.8vw,34px);font-style:italic}
+        .raajih-art-copy{max-width:230px;margin:11px 20px 0;color:#bbb6a9;font-size:11px;line-height:1.7}
+        .raajih-art-foot{position:absolute;bottom:34px;left:15%;right:15%;padding-top:14px;border-top:1px solid rgba(201,188,146,.25);color:#b8ad8c;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
         .raajih-info{position:absolute;bottom:0;left:clamp(24px,6.2vw,92px);right:clamp(24px,6.2vw,92px);height:128px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.45fr;align-items:center;border-top:1px solid var(--line)}
         .raajih-detail{height:54px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 26px;border-right:1px solid var(--line)}
         .raajih-detail:first-child{padding-left:0}
         .raajih-detail:last-of-type{border:0}
-        .raajih-detail-label{color:#898c82;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
-        .raajih-detail-value{color:#343a33;font-size:11px}
-        .raajih-info-note{justify-self:end;color:#84877d;font-size:8px;letter-spacing:.17em;text-align:right;text-transform:uppercase}
+        .raajih-detail-label{color:#b8ad8c;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+        .raajih-detail-value{color:#eee9dc;font-size:11px}
+        .raajih-info-note{justify-self:end;color:#b8ad8c;font-size:8px;letter-spacing:.17em;text-align:right;text-transform:uppercase}
         @media(max-width:760px){
           .raajih-header{height:72px;padding:0 22px}.raajih-nav{gap:15px}.raajih-nav a{font-size:10px}.raajih-nav a:nth-child(2){display:none}.raajih-topcta{padding:12px 13px;font-size:9px}
           .raajih-main{min-height:calc(100vh - 72px);align-items:flex-start;padding:88px 24px 200px}.raajih-copy{width:100%}.raajih-title{font-size:clamp(62px,12vw,90px)}.raajih-description{max-width:460px;margin-top:24px}
