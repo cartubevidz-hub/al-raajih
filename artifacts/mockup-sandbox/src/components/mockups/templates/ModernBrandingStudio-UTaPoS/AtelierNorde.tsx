@@ -1,127 +1,125 @@
-import './fonts.css';
 import React from "react";
 
 export default function AtelierNorde() {
   return (
-    <div className="w-full h-full bg-[#F5F3EC] text-[#1a1918] font-['Inter'] flex flex-col relative overflow-hidden">
-      {/* Noise overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.04] z-50 mix-blend-overlay">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <filter id="noise">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.75"
-              numOctaves="3"
-              stitchTiles="stitch"
-            />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#noise)" />
-        </svg>
-      </div>
-
-      {/* Decorative vertical lines */}
-      <div className="absolute left-12 top-0 bottom-0 w-px bg-[#e8e4db] pointer-events-none" />
-      <div className="absolute right-12 top-0 bottom-0 w-px bg-[#e8e4db] pointer-events-none" />
-
-      {/* Header */}
-      <header className="relative flex justify-between items-center px-12 py-8 border-b border-[#e8e4db] z-10">
-        <div className="text-xl font-['Playfair_Display'] font-semibold tracking-wide">
-          ATELIER NORDE
-        </div>
-        <nav className="flex space-x-14 text-xs uppercase tracking-[0.15em] text-[#5c564d]">
-          <a href="#" className="hover:text-[#1a1918] transition-colors">
-            Work
-          </a>
-          <a href="#" className="hover:text-[#1a1918] transition-colors">
-            Studio
-          </a>
-          <a href="#" className="hover:text-[#1a1918] transition-colors">
-            Journal
-          </a>
-          <a href="#" className="hover:text-[#1a1918] transition-colors">
-            Contact
-          </a>
+    <div className="raajih-hero">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+        .raajih-hero{--paper:#f3f1e9;--ink:#242a24;--sage:#687868;--line:#d9d7cd;position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;min-height:100vh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+        .raajih-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;pointer-events:none;background-image:linear-gradient(to right,transparent calc(100% - 1px),#dedcd3 1px),linear-gradient(to bottom,transparent calc(100% - 1px),#dedcd3 1px);background-size:68px 68px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+        .raajih-header{height:92px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,6.2vw,92px);border-bottom:1px solid var(--line)}
+        .raajih-brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+        .raajih-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #a7aa9f;border-radius:50%;font-family:'Instrument Serif',serif;font-size:20px;color:var(--sage)}
+        .raajih-brandname{font-size:11px;letter-spacing:.19em;font-weight:700}
+        .raajih-nav{display:flex;align-items:center;gap:clamp(18px,3.4vw,50px)}
+        .raajih-nav a{font-size:11px;color:#555d54;text-decoration:none;transition:color .2s}
+        .raajih-nav a:hover{color:var(--sage)}
+        .raajih-topcta,.raajih-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--sage);color:#f8f6ef;text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;transition:transform .2s,background .2s}
+        .raajih-topcta{padding:14px 20px}
+        .raajih-topcta:hover,.raajih-button:hover{background:#4e5b4e;transform:translateY(-2px)}
+        .raajih-main{position:relative;flex:1;display:flex;align-items:center;padding:56px clamp(24px,6.2vw,92px) 190px}
+        .raajih-copy{position:relative;z-index:2;width:min(62%,740px)}
+        .raajih-eyebrow{display:flex;align-items:center;gap:13px;margin:0 0 27px;color:#897c6d;font-size:9px;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
+        .raajih-eyebrow:before{content:"";width:32px;height:1px;background:#a78875}
+        .raajih-title{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(58px,8.65vw,116px);line-height:.84;letter-spacing:-.045em}
+        .raajih-title em{color:var(--sage);font-weight:400}
+        .raajih-description{max-width:485px;margin:36px 0 28px;color:#60645d;font-size:14px;line-height:1.85}
+        .raajih-actions{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
+        .raajih-button{min-height:54px;padding:0 23px}
+        .raajih-button span{font-size:17px}
+        .raajih-textlink{display:inline-flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #c9c8bd;color:var(--ink);font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+        .raajih-textlink:hover{border-color:var(--sage);color:var(--sage)}
+        .raajih-art{position:absolute;right:clamp(32px,9vw,142px);top:50%;transform:translateY(-52%);width:min(35vw,430px);aspect-ratio:.8;border:1px solid #d7d4ca;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(248,247,241,.53);box-shadow:13px 13px 0 rgba(248,247,241,.38),-13px -13px 0 rgba(248,247,241,.28)}
+        .raajih-art:before,.raajih-art:after{content:"";position:absolute;inset:9px;border:1px solid rgba(211,208,197,.45);pointer-events:none}
+        .raajih-art:after{inset:20px}
+        .raajih-art-kicker{position:absolute;top:31px;right:30px;color:#97988d;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
+        .raajih-arabic{position:relative;z-index:1;margin:0;color:var(--sage);font-family:serif;font-size:clamp(46px,6vw,82px);line-height:1.22}
+        .raajih-ornament{display:flex;align-items:center;gap:12px;margin:22px 0;color:#a98d77}
+        .raajih-ornament:before,.raajih-ornament:after{content:"";width:30px;height:1px;background:#d4c9bb}
+        .raajih-art-title{margin:0;color:#30382f;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,2.8vw,34px);font-style:italic}
+        .raajih-art-copy{max-width:230px;margin:11px 20px 0;color:#7b7d74;font-size:11px;line-height:1.7}
+        .raajih-art-foot{position:absolute;bottom:34px;left:15%;right:15%;padding-top:14px;border-top:1px solid #dedbd1;color:#77796f;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+        .raajih-info{position:absolute;bottom:0;left:clamp(24px,6.2vw,92px);right:clamp(24px,6.2vw,92px);height:128px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.45fr;align-items:center;border-top:1px solid var(--line)}
+        .raajih-detail{height:54px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 26px;border-right:1px solid var(--line)}
+        .raajih-detail:first-child{padding-left:0}
+        .raajih-detail:last-of-type{border:0}
+        .raajih-detail-label{color:#898c82;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+        .raajih-detail-value{color:#343a33;font-size:11px}
+        .raajih-info-note{justify-self:end;color:#84877d;font-size:8px;letter-spacing:.17em;text-align:right;text-transform:uppercase}
+        @media(max-width:760px){
+          .raajih-header{height:72px;padding:0 22px}.raajih-nav{gap:15px}.raajih-nav a{font-size:10px}.raajih-nav a:nth-child(2){display:none}.raajih-topcta{padding:12px 13px;font-size:9px}
+          .raajih-main{min-height:calc(100vh - 72px);align-items:flex-start;padding:88px 24px 200px}.raajih-copy{width:100%}.raajih-title{font-size:clamp(62px,12vw,90px)}.raajih-description{max-width:460px;margin-top:24px}
+          .raajih-art{right:23px;top:auto;bottom:185px;transform:none;width:190px;aspect-ratio:.83;opacity:.28}.raajih-art-kicker,.raajih-art-foot{display:none}.raajih-arabic{font-size:44px}.raajih-art-title{font-size:21px}.raajih-art-copy{font-size:9px}
+          .raajih-info{left:24px;right:24px;height:112px;grid-template-columns:repeat(3,1fr)}.raajih-detail{padding:0 12px}.raajih-detail:first-child{padding-left:0}.raajih-detail-value{font-size:10px}.raajih-info-note{display:none}
+        }
+        @media(max-width:480px){
+          .raajih-brandname{font-size:10px}.raajih-nav{display:none}.raajih-header{height:68px}
+          .raajih-main{padding-top:68px;padding-bottom:178px}.raajih-eyebrow{margin-bottom:22px;font-size:8px}.raajih-title{font-size:clamp(56px,13vw,70px)}.raajih-description{font-size:12px;line-height:1.75;margin:23px 0}.raajih-actions{gap:17px}.raajih-button{min-height:48px;padding:0 15px;font-size:9px}.raajih-textlink{font-size:9px}
+          .raajih-art{right:18px;bottom:163px;width:145px}.raajih-arabic{font-size:34px}.raajih-art-title{font-size:17px}.raajih-art-copy{font-size:8px;margin-top:6px}
+          .raajih-info{left:22px;right:22px;height:100px}.raajih-detail{padding:0 9px;gap:6px}.raajih-detail-label{font-size:7px}.raajih-detail-value{font-size:9px}
+        }
+        @media(max-height:700px) and (min-width:761px){.raajih-main{padding-top:35px;padding-bottom:150px}.raajih-info{height:108px}.raajih-art{width:min(31vw,340px)}}
+      `}</style>
+      <header className="raajih-header">
+        <a className="raajih-brand" href="#course" aria-label="Al-Raajih course home">
+          <span className="raajih-mark" aria-hidden="true">ر</span>
+          <span className="raajih-brandname">AL-RAAJIH</span>
+        </a>
+        <nav className="raajih-nav" aria-label="Course navigation">
+          <a href="#course">The course</a>
+          <a href="#study">What you’ll study</a>
+          <a href="#investment">Course fee</a>
         </nav>
-        <button className="px-7 py-3.5 border border-[#1a1918] text-xs uppercase tracking-[0.15em] hover:bg-[#1a1918] hover:text-[#F5F3EC] transition-all duration-300">
-          Start a project
-        </button>
+        <a className="raajih-topcta" href="https://al-raajih.com" target="_blank" rel="noreferrer">
+          Enquire now <span aria-hidden="true">↗</span>
+        </a>
       </header>
 
-      {/* Main content */}
-      <main className="flex-1 flex flex-col justify-center relative z-10 px-12">
-        <div className="pl-12">
-          <div className="mb-10 uppercase tracking-[0.25em] text-[#7a7367] text-[10px] flex items-center gap-4">
-            <div className="w-8 h-px bg-[#7a7367]" />
-            Strategic Branding & Design
-          </div>
-
-          <h1 className="font-['Playfair_Display'] text-[115px] leading-[1.05] tracking-tight max-w-[1000px] text-[#1a1918]">
-            Brand systems, <br />
-            <span className="text-[#8b7d6b] font-light">
-              crafted
-            </span>{" "}
-            with care.
+      <main className="raajih-main" id="course">
+        <section className="raajih-copy" aria-labelledby="course-title">
+          <p className="raajih-eyebrow">Tajweed studies <span>·</span> Al-Raajih</p>
+          <h1 className="raajih-title" id="course-title">
+            Explanation of<br />
+            <em>Tuhfatul Atfaal.</em>
           </h1>
-        </div>
-
-        {/* Footer / Services */}
-        <div className="absolute bottom-0 left-12 right-12 border-t border-[#e8e4db]">
-          <div className="grid grid-cols-4 h-[200px]">
-            <div className="p-8 border-r border-[#e8e4db] flex flex-col justify-between group hover:bg-[#efece3] transition-colors cursor-pointer">
-              <h3 className="uppercase tracking-[0.2em] text-[10px] text-[#7a7367]">
-                01.
-              </h3>
-              <p className="font-['Playfair_Display'] text-2xl group-hover:italic transition-all">
-                Art Direction
-              </p>
-            </div>
-            <div className="p-8 border-r border-[#e8e4db] flex flex-col justify-between group hover:bg-[#efece3] transition-colors cursor-pointer">
-              <h3 className="uppercase tracking-[0.2em] text-[10px] text-[#7a7367]">
-                02.
-              </h3>
-              <p className="font-['Playfair_Display'] text-2xl group-hover:italic transition-all">
-                Visual Identity
-              </p>
-            </div>
-            <div className="p-8 border-r border-[#e8e4db] flex flex-col justify-between group hover:bg-[#efece3] transition-colors cursor-pointer">
-              <h3 className="uppercase tracking-[0.2em] text-[10px] text-[#7a7367]">
-                03.
-              </h3>
-              <p className="font-['Playfair_Display'] text-2xl group-hover:italic transition-all">
-                Digital Experience
-              </p>
-            </div>
-            <div className="p-8 flex items-center justify-center group cursor-pointer">
-              <div className="w-20 h-20 border border-[#1a1918] rounded-full flex items-center justify-center group-hover:bg-[#1a1918] group-hover:text-[#F5F3EC] transition-all duration-500">
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-500"
-                >
-                  <line x1="5" y1="19" x2="19" y2="5"></line>
-                  <polyline points="9 5 19 5 19 15"></polyline>
-                </svg>
-              </div>
-            </div>
+          <p className="raajih-description">
+            A considered study of the celebrated poem on the foundational rules of tajweed—explained with clarity, so its lessons can live in your recitation.
+          </p>
+          <div className="raajih-actions">
+            <a className="raajih-button" href="https://al-raajih.com" target="_blank" rel="noreferrer">
+              Enquire about the course <span aria-hidden="true">→</span>
+            </a>
+            <a className="raajih-textlink" href="#study">
+              Discover the course <span aria-hidden="true">↓</span>
+            </a>
           </div>
-        </div>
-      </main>
+        </section>
 
-      {/* Decorative monogram */}
-      <div className="absolute top-40 right-24 opacity-10 pointer-events-none">
-        <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="100" r="99" stroke="#1a1918" strokeWidth="1"/>
-          <path d="M70 130L100 70L130 130" stroke="#1a1918" strokeWidth="1"/>
-          <path d="M85 100H115" stroke="#1a1918" strokeWidth="1"/>
-          <path d="M100 70V130" stroke="#1a1918" strokeWidth="1"/>
-        </svg>
-      </div>
+        <aside className="raajih-art" id="study" aria-label="Tuhfatul Atfaal course overview">
+          <span className="raajih-art-kicker">A study in tajweed</span>
+          <p className="raajih-arabic" lang="ar" dir="rtl">تُحْفَةُ<br />الأَطْفَال</p>
+          <div className="raajih-ornament" aria-hidden="true">•</div>
+          <p className="raajih-art-title">A poem, explained</p>
+          <p className="raajih-art-copy">Explore the text and its essential tajweed principles, with a clear path for learning.</p>
+          <div className="raajih-art-foot">Classical knowledge · clearly taught</div>
+        </aside>
+
+        <section className="raajih-info" id="investment" aria-label="Course details">
+          <div className="raajih-detail">
+            <span className="raajih-detail-label">Subject</span>
+            <span className="raajih-detail-value">Qur’anic recitation</span>
+          </div>
+          <div className="raajih-detail">
+            <span className="raajih-detail-label">Classical text</span>
+            <span className="raajih-detail-value">Tuhfatul Atfaal</span>
+          </div>
+          <div className="raajih-detail">
+            <span className="raajih-detail-label">Course fee</span>
+            <span className="raajih-detail-value">£45 · one-off</span>
+          </div>
+          <span className="raajih-info-note">Explanation of Tuhfatul Atfaal · Tajweed course</span>
+        </section>
+      </main>
     </div>
   );
 }
