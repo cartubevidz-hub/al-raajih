@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@400;500&display=swap');
 
 .course-shell {
   --paper: #f3efe4;
@@ -34,8 +34,8 @@
 }
 .sidebar-brand { display: flex; align-items: center; height: 74px; padding: 0 23px; border-bottom: 1px solid var(--line); }
 .brand-wordmark { display: flex; flex-direction: column; gap: 4px; color: var(--ink); line-height: 1; }
-.brand-wordmark span { font-family: 'Instrument Serif', serif; font-size: 21px; font-weight: 500; letter-spacing: -.3px; }
-.brand-wordmark small { color: var(--olive); font-size: 8px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; }
+.brand-wordmark span { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.brand-wordmark small { color: var(--olive); font-size: 7px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
 .course-back { display: flex; align-items: center; gap: 9px; margin: 18px 23px 0; padding: 0; border: 0; color: #77786c; background: transparent; font: 500 11px 'DM Sans', sans-serif; cursor: pointer; transition: color .2s; }
 .course-back:hover { color: var(--ink); }
 .sidebar-course-title { padding: 23px 23px 18px; }
