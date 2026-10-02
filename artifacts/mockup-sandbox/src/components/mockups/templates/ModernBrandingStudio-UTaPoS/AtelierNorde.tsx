@@ -49,18 +49,11 @@ export default function AtelierNorde() {
         .raajih-seal{position:absolute;right:-17px;top:42px;z-index:4;width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(203,189,145,.72);border-radius:50%;background:#171713;color:var(--gold);text-align:center;box-shadow:0 10px 35px rgba(0,0,0,.4)}
         .raajih-seal strong{font-family:'Playfair Display',serif;font-size:24px;font-weight:500;line-height:1}
         .raajih-seal span{margin-top:5px;font-size:7px;letter-spacing:.13em;text-transform:uppercase}
-        .raajih-info{position:absolute;bottom:0;left:clamp(24px,8vw,124px);right:clamp(24px,8vw,124px);height:112px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.15fr;align-items:center;border-top:1px solid var(--rule)}
-        .raajih-detail{height:54px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 25px;border-right:1px solid var(--rule)}
-        .raajih-detail:first-child{padding-left:0}.raajih-detail:last-of-type{border:0}
-        .raajih-detail-label{color:#b8ad8c;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
-        .raajih-detail-value{color:#eee9dc;font-size:11px}
-        .raajih-info-note{justify-self:end;color:#a59e8b;font-size:8px;letter-spacing:.16em;text-align:right;text-transform:uppercase}
         @media(max-width:900px){
           .raajih-header{height:82px;padding:0 30px}.raajih-logo{width:250px}.raajih-nav{gap:20px;margin-right:18px}.raajih-nav a{font-size:10px}
           .raajih-main{padding:60px 38px 145px}.raajih-layout{grid-template-columns:minmax(0,1fr) minmax(270px,.82fr);gap:28px}
           .raajih-title{font-size:clamp(55px,7.4vw,76px)}.raajih-description{font-size:13px}.raajih-art-wrap{min-height:390px}.raajih-art{width:min(100%,365px)}.raajih-art-content{left:28px;bottom:32px}.raajih-arabic{font-size:clamp(38px,5vw,54px)}
           .raajih-seal{right:-15px;top:36px;width:78px;height:78px}.raajih-seal strong{font-size:21px}
-          .raajih-info{left:38px;right:38px;height:105px;grid-template-columns:repeat(3,minmax(0,1fr))}.raajih-info-note{display:none}
         }
         @media(max-width:640px){
           .raajih-header{height:75px;padding:0 21px}.raajih-brand{min-width:0}.raajih-logo{width:220px}.raajih-nav{display:none}.raajih-topcta{min-height:41px;padding:0 12px;font-size:8px}
@@ -71,8 +64,6 @@ export default function AtelierNorde() {
           .raajih-art-wrap{position:relative;right:auto;top:auto;width:100%;min-height:310px;opacity:1;pointer-events:auto}
           .raajih-art{width:100%;max-width:460px;aspect-ratio:1.12}.raajih-art-kicker{top:24px;left:27px}.raajih-art-content{left:28px;right:27px;bottom:29px}.raajih-arabic{font-size:clamp(37px,10vw,56px)}.raajih-art-title{font-size:23px}.raajih-art-copy{font-size:9px;margin-top:5px}
           .raajih-seal{right:9px;top:15px;width:72px;height:72px}.raajih-seal strong{font-size:19px}.raajih-seal span{font-size:6px}
-          .raajih-info{position:relative;left:auto;right:auto;height:auto;min-height:89px;margin-top:29px;grid-template-columns:repeat(3,minmax(0,1fr))}
-          .raajih-detail{height:47px;padding:0 10px;gap:6px}.raajih-detail:first-child{padding-left:0}.raajih-detail-label{font-size:7px;letter-spacing:.12em}.raajih-detail-value{font-size:9px}
         }
         @media(max-width:390px){.raajih-logo{width:158px}.raajih-topcta{padding:0 9px}.raajih-main{padding-left:19px;padding-right:19px}.raajih-title{font-size:52px}.raajih-info{left:19px;right:19px}.raajih-detail{padding:0 7px}.raajih-detail-value{font-size:8px}}
         @media(max-height:700px) and (min-width:901px){.raajih-header{height:76px}.raajih-main{padding-top:32px;padding-bottom:140px}.raajih-art-wrap{min-height:400px}.raajih-art{width:min(100%,335px)}.raajih-info{height:100px}}
@@ -82,9 +73,8 @@ export default function AtelierNorde() {
           <img className="raajih-logo" src="https://al-raajih.com/images/AR_LOGO.png" alt="Al-Raajih Institute — Arabic language and Qur’anic sciences" />
         </a>
         <nav className="raajih-nav" aria-label="Course navigation">
-          <a href="#course">The course</a>
-          <a href="#study">What you’ll study</a>
-          <a href="#investment">Course fee</a>
+          <a href="#course">Course</a>
+          <a href="#investment">Details</a>
         </nav>
         <a className="raajih-cta raajih-topcta" href="https://al-raajih.com/contact.html" target="_blank" rel="noreferrer">
           Enquire now <span aria-hidden="true">↗</span>
@@ -101,7 +91,7 @@ export default function AtelierNorde() {
               <em>Atfaal.</em>
             </h1>
             <p className="raajih-description">
-              The celebrated poem, opened verse by verse. Study its essential tajweed principles with <strong>Ustadh Ibrahim</strong> and bring greater understanding to every recitation.
+              A guided reading of the celebrated poem and the essential rules of tajweed.
             </p>
             <div className="raajih-teacher">
               <span className="raajih-teacher-mark" aria-hidden="true">I</span>
@@ -111,9 +101,6 @@ export default function AtelierNorde() {
               </span>
             </div>
             <div className="raajih-actions">
-              <a className="raajih-cta" href="https://al-raajih.com/contact.html" target="_blank" rel="noreferrer">
-                Enquire about the course <span aria-hidden="true">→</span>
-              </a>
               <a className="raajih-textlink" href="#study">
                 Explore the course <span aria-hidden="true">↓</span>
               </a>
@@ -128,32 +115,15 @@ export default function AtelierNorde() {
               <div className="raajih-art-content">
                 <div className="raajih-art-rule" aria-hidden="true" />
                 <p className="raajih-arabic" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</p>
-                <p className="raajih-art-title">Knowledge passed on.</p>
-                <p className="raajih-art-copy">A guided reading of the text and its essential principles for Qur’anic recitation.</p>
               </div>
             </aside>
-            <div className="raajih-seal" aria-label="One-off course fee, £45">
+            <div className="raajih-seal" id="investment" aria-label="One-off course fee, £45">
               <strong>£45</strong>
               <span>one-off fee</span>
             </div>
           </div>
         </div>
 
-        <section className="raajih-info" id="investment" aria-label="Course details">
-          <div className="raajih-detail">
-            <span className="raajih-detail-label">Subject</span>
-            <span className="raajih-detail-value">Qur’anic recitation</span>
-          </div>
-          <div className="raajih-detail">
-            <span className="raajih-detail-label">Classical text</span>
-            <span className="raajih-detail-value">Tuhfatul Atfaal</span>
-          </div>
-          <div className="raajih-detail">
-            <span className="raajih-detail-label">Course fee</span>
-            <span className="raajih-detail-value">£45 · one-off</span>
-          </div>
-          <span className="raajih-info-note">Taught by Ustadh Ibrahim · Al-Raajih Institute</span>
-        </section>
       </main>
     </div>
   );

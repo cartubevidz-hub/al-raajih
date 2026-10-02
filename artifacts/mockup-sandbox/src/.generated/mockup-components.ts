@@ -4,6 +4,6 @@ export const modules: ModuleMap = {
   "./components/mockups/templates/CourseLessonPlayer--MfV-Y/CoursePlatform.tsx": () => import("../components/mockups/templates/CourseLessonPlayer--MfV-Y/CoursePlatform.tsx"),
   "./components/mockups/templates/DarkAthleticCoachingLandingPage-N9yKKE/Lp03.tsx": () => import("../components/mockups/templates/DarkAthleticCoachingLandingPage-N9yKKE/Lp03.tsx"),
   "./components/mockups/templates/JapandiCohortPricingPoster-J5Y71o/App.tsx": () => import("../components/mockups/templates/JapandiCohortPricingPoster-J5Y71o/App.tsx"),
-  "./components/mockups/templates/ModernBrandingStudio-UTaPoS/AtelierNorde.tsx": () => import("../components/mockups/templates/ModernBrandingStudio-UTaPoS/AtelierNorde.tsx"),
-  "./components/mockups/templates/MinimalKnowledgeAppLandingPage-AyyASa/Lp21.tsx": () => import("../components/mockups/templates/MinimalKnowledgeAppLandingPage-AyyASa/Lp21.tsx")
+  "./components/mockups/templates/MinimalKnowledgeAppLandingPage-AyyASa/Lp21.tsx": () => import("../components/mockups/templates/MinimalKnowledgeAppLandingPage-AyyASa/Lp21.tsx"),
+  "./components/mockups/templates/ModernBrandingStudio-UTaPoS/AtelierNorde.tsx": () => import("../components/mockups/templates/ModernBrandingStudio-UTaPoS/AtelierNorde.tsx")
 };
