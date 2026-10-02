@@ -10,6 +10,8 @@
 .raajih-cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:0 19px;background:var(--ink);color:var(--paper);font-size:9px;font-weight:600;letter-spacing:.13em;text-decoration:none;text-transform:uppercase;transition:transform .2s,background .2s}
 .raajih-cta:hover{background:#45483a;transform:translateY(-2px)}
 .raajih-cta span{font-size:15px;line-height:1}
+.raajih-student-link{color:var(--ink-soft);font-size:9px;font-weight:600;letter-spacing:.11em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.raajih-student-link:hover{color:var(--olive)}
 .raajih-hero{position:relative;display:flex;align-items:center;min-height:min(790px,calc(100dvh - 94px));padding:76px clamp(24px,8vw,124px) 104px}
 .raajih-hero:after{content:"";position:absolute;right:0;top:0;bottom:0;width:34%;z-index:-1;background:var(--paper-deep);clip-path:polygon(23% 0,100% 0,100% 100%,0 100%)}
 .raajih-layout{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,.88fr);align-items:center;gap:clamp(46px,8vw,120px);width:100%;max-width:1440px;margin:0 auto}
@@ -60,7 +62,7 @@
   .raajih-path{padding:58px 38px 62px}.raajih-path-head{align-items:flex-start;flex-direction:column;gap:18px}
 }
 @media(max-width:640px){
-  .raajih-header{height:72px;padding:0 18px;gap:12px}.raajih-brand{min-width:0}.raajih-logo{width:175px}.raajih-nav{display:none}.raajih-topcta{min-height:40px;padding:0 12px;font-size:8px}
+  .raajih-header{height:72px;padding:0 18px;gap:12px}.raajih-brand{min-width:0}.raajih-wordmark b{font-size:18px;white-space:nowrap}.raajih-wordmark small{font-size:6px}.raajih-logo{width:175px}.raajih-nav{display:none}.raajih-topcta{min-height:40px;padding:0 12px;font-size:8px}.raajih-student-link{display:none}
   .raajih-hero{min-height:0;padding:49px 23px 51px}.raajih-hero:after{top:47%;width:58%;clip-path:polygon(27% 0,100% 0,100% 100%,0 100%)}
   .raajih-layout{display:flex;flex-direction:column;align-items:stretch;gap:31px}.raajih-eyebrow{margin-bottom:21px;font-size:8px}
   .raajih-title{font-size:clamp(58px,14vw,82px)}.raajih-description{max-width:420px;margin:24px 0 23px;font-size:13px}

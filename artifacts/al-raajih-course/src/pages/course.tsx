@@ -1,5 +1,6 @@
 import { EnquirySection } from "@/components/enquiry-section";
 import "@/styles/course.css";
+import { Link } from "wouter";
 
 const IMG = `${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`;
 
@@ -21,9 +22,11 @@ export default function CoursePage() {
               <a href="#approach">The approach</a>
               <a href="#investment">Fee</a>
               <a href="#enquire">Enquire</a>
+              <Link href="/sign-in">Student sign in</Link>
             </div>
           </details>
           <a className="raajih-cta raajih-topcta" href="#enquire">Enquire <span aria-hidden="true">↗</span></a>
+          <Link className="raajih-student-link" href="/sign-in">Student sign in</Link>
         </div>
       </header>
 
