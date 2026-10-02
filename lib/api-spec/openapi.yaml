@@ -11,6 +11,27 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /course-enquiries:
+    post:
+      operationId: createCourseEnquiry
+      summary: Save an enquiry about Tuhfatul Atfaal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseEnquiryInput"
+      responses:
+        "201":
+          description: Enquiry saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseEnquiryReceipt"
+        "400":
+          description: Invalid enquiry
+        "429":
+          description: Too many requests
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +47,36 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    CourseEnquiryInput:
+      type: object
+      required: [name, email, message, consent]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+        message:
+          type: string
+          minLength: 10
+          maxLength: 3000
+        consent:
+          type: boolean
+          enum: [true]
+        website:
+          type: string
+          maxLength: 0
+    CourseEnquiryReceipt:
+      type: object
+      required: [reference, message]
+      properties:
+        reference:
+          type: string
+        message:
+          type: string
     HealthStatus:
       type: object
       properties:
