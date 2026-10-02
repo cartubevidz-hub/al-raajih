@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'wouter';
 import {
   ArrowLeft, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
   Circle, Clock3, FileText, Headphones, LogOut, Menu, MessageCircle,
   Play, Search, Settings2, X
 } from 'lucide-react';
 import { useClerk } from '@clerk/react';
+import { INSTITUTE_LOGO_URL } from '@/lib/brand';
 import './CoursePlatform.css';
 
 type Lesson = {
@@ -142,10 +144,9 @@ export default function CoursePlatform({ userId }: { userId: string }) {
     <main className="course-shell">
       <aside className={`course-sidebar ${mobileNav ? 'course-sidebar--open' : ''}`}>
         <div className="sidebar-brand">
-          <div className="brand-wordmark">
-            <span>Al-Raajih Institute</span>
-            <small>Tuhfatul Atfaal</small>
-          </div>
+          <Link className="sidebar-brand-link" href="/" aria-label="Al-Raajih Institute course home">
+            <img className="sidebar-brand-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
+          </Link>
           <button className="icon-button sidebar-close" aria-label="Close course contents" onClick={() => setMobileNav(false)}><X size={17} /></button>
         </div>
         <button className="course-back" onClick={() => { setMobileNav(false); setTab('lesson'); }}>

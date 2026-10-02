@@ -1,4 +1,5 @@
 import { EnquirySection } from "@/components/enquiry-section";
+import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import "@/styles/course.css";
 import { Link } from "wouter";
 
@@ -9,24 +10,10 @@ export default function CoursePage() {
     <div className="raajih-page">
       <header className="raajih-header">
         <a className="raajih-brand" href="#top" aria-label="Al-Raajih Institute, top of page">
-          <span className="raajih-wordmark"><b>Al-Raajih Institute</b><small>Tuhfatul Atfaal</small></span>
+          <img className="raajih-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
         </a>
-        <nav className="raajih-nav" aria-label="Course navigation">
-          <a href="#approach">The approach</a>
-          <a href="#investment">Fee</a>
-        </nav>
         <div className="raajih-header-actions">
-          <details className="raajih-menu">
-            <summary>Menu</summary>
-            <div>
-              <a href="#approach">The approach</a>
-              <a href="#investment">Fee</a>
-              <a href="#enquire">Enquire</a>
-              <Link href="/sign-in">Student sign in</Link>
-            </div>
-          </details>
-          <a className="raajih-cta raajih-topcta" href="#enquire">Enquire <span aria-hidden="true">↗</span></a>
-          <Link className="raajih-student-link" href="/sign-in">Student sign in</Link>
+          <Link className="raajih-cta raajih-topcta" href="/sign-in">Student portal <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
 

@@ -1,17 +1,11 @@
 .raajih-page{--paper:#f1ecdf;--paper-deep:#e7dfcf;--ink:#24271f;--ink-soft:#56584d;--olive:#6a6c53;--gilt:#9b7852;--line:rgba(50,48,38,.2);position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
 .raajih-page:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
 .raajih-header{height:94px;display:flex;align-items:center;justify-content:space-between;gap:26px;padding:0 clamp(24px,6vw,88px);border-bottom:1px solid var(--line)}
-.raajih-brand{display:flex;align-items:center;min-width:180px;text-decoration:none}
+.raajih-brand{display:flex;align-items:center;min-width:0;text-decoration:none}
 .raajih-logo{display:block;width:252px;max-width:100%;height:auto;object-fit:contain;object-position:left center;filter:brightness(.38) sepia(.15)}
-.raajih-nav{display:flex;align-items:center;gap:clamp(22px,4vw,54px);margin-left:auto;margin-right:clamp(12px,2vw,28px)}
-.raajih-nav a{position:relative;color:var(--ink-soft);font-size:10px;letter-spacing:.06em;text-decoration:none}
-.raajih-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--gilt);transition:right .25s}
-.raajih-nav a:hover:after{right:0}
 .raajih-cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:0 19px;background:var(--ink);color:var(--paper);font-size:9px;font-weight:600;letter-spacing:.13em;text-decoration:none;text-transform:uppercase;transition:transform .2s,background .2s}
 .raajih-cta:hover{background:#45483a;transform:translateY(-2px)}
 .raajih-cta span{font-size:15px;line-height:1}
-.raajih-student-link{color:var(--ink-soft);font-size:9px;font-weight:600;letter-spacing:.11em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
-.raajih-student-link:hover{color:var(--olive)}
 .raajih-hero{position:relative;display:flex;align-items:center;min-height:min(790px,calc(100dvh - 94px));padding:76px clamp(24px,8vw,124px) 104px}
 .raajih-hero:after{content:"";position:absolute;right:0;top:0;bottom:0;width:34%;z-index:-1;background:var(--paper-deep);clip-path:polygon(23% 0,100% 0,100% 100%,0 100%)}
 .raajih-layout{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,.88fr);align-items:center;gap:clamp(46px,8vw,120px);width:100%;max-width:1440px;margin:0 auto}
@@ -62,7 +56,7 @@
   .raajih-path{padding:58px 38px 62px}.raajih-path-head{align-items:flex-start;flex-direction:column;gap:18px}
 }
 @media(max-width:640px){
-  .raajih-header{height:72px;padding:0 18px;gap:12px}.raajih-brand{min-width:0}.raajih-wordmark b{font-size:18px;white-space:nowrap}.raajih-wordmark small{font-size:6px}.raajih-logo{width:175px}.raajih-nav{display:none}.raajih-topcta{min-height:40px;padding:0 12px;font-size:8px}.raajih-student-link{display:none}
+  .raajih-header{height:72px;padding:0 18px;gap:12px}.raajih-logo{width:175px}.raajih-topcta{min-height:40px;padding:0 12px;font-size:8px}
   .raajih-hero{min-height:0;padding:49px 23px 51px}.raajih-hero:after{top:47%;width:58%;clip-path:polygon(27% 0,100% 0,100% 100%,0 100%)}
   .raajih-layout{display:flex;flex-direction:column;align-items:stretch;gap:31px}.raajih-eyebrow{margin-bottom:21px;font-size:8px}
   .raajih-title{font-size:clamp(58px,14vw,82px)}.raajih-description{max-width:420px;margin:24px 0 23px;font-size:13px}
@@ -77,19 +71,9 @@
 }
 @media(max-width:375px){.raajih-logo{width:148px}.raajih-topcta{gap:8px;padding:0 9px;font-size:7px}.raajih-header{padding:0 14px}.raajih-hero{padding-left:19px;padding-right:19px}.raajih-path{padding-left:19px;padding-right:19px}}
 @media(prefers-reduced-motion:reduce){.raajih-copy,.raajih-art-wrap{animation:none}.raajih-page *{scroll-behavior:auto!important;transition:none!important}}
-.raajih-wordmark{display:flex;flex-direction:column;gap:3px;color:var(--ink);line-height:1}
-.raajih-wordmark b{font-family:'Playfair Display',Georgia,serif;font-size:25px;font-weight:500;letter-spacing:-.02em}
-.raajih-wordmark small{color:var(--olive);font-size:8px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
 .raajih-page{scroll-behavior:smooth}html{scroll-behavior:smooth;scroll-padding-top:90px}
 .raajih-page a:focus-visible,.raajih-page button:focus-visible,.raajih-page input:focus-visible,.raajih-page textarea:focus-visible,.raajih-page summary:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
-.raajih-menu{display:none;position:relative}
-.raajih-menu summary{list-style:none;cursor:pointer;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--ink);font-size:8px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
-.raajih-menu summary::-webkit-details-marker{display:none}
-.raajih-menu div{position:absolute;right:0;top:48px;z-index:10;display:flex;flex-direction:column;min-width:170px;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 30px rgba(42,38,30,.14)}
-.raajih-menu a{padding:14px 16px;color:var(--ink);font-size:12px;text-decoration:none;border-bottom:1px solid var(--line)}
-.raajih-menu a:last-child{border:0}
 .raajih-header-actions{display:flex;align-items:center;gap:10px}
-@media(max-width:640px){.raajih-menu{display:block}}
 .raajih-enquire{padding:72px clamp(24px,8vw,124px) 88px;background:var(--paper);border-top:1px solid rgba(50,48,38,.15)}
 .raajih-enquire-inner{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,7vw,100px)}
 .raajih-fee{margin-top:26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px}

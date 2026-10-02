@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
+import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 
 const manuscriptImage = `${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`;
 
@@ -16,7 +17,7 @@ export function AuthFrame({
     <main className="auth-page">
       <header className="auth-header">
         <Link className="raajih-brand" href="/" aria-label="Al-Raajih Institute course home">
-          <span className="raajih-wordmark"><b>Al-Raajih Institute</b><small>Tuhfatul Atfaal</small></span>
+          <img className="raajih-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
         </Link>
         <Link className="auth-back-link" href="/">Back to course <span aria-hidden="true">↗</span></Link>
       </header>

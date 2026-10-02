@@ -21,9 +21,7 @@
   border-bottom: 1px solid var(--auth-line);
 }
 .auth-header .raajih-brand { text-decoration: none; }
-.auth-header .raajih-wordmark { display: flex; flex-direction: column; gap: 4px; color: var(--auth-ink); line-height: 1; }
-.auth-header .raajih-wordmark b { font: 500 23px "Playfair Display", Georgia, serif; letter-spacing: -.02em; }
-.auth-header .raajih-wordmark small { color: var(--auth-olive); font: 600 8px "DM Sans", sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+.auth-header .raajih-logo { width: 236px; }
 .auth-back-link { color: var(--auth-muted); font-size: 10px; letter-spacing: .08em; text-decoration: none; }
 .auth-back-link span { margin-left: 6px; color: var(--auth-gilt); }
 .auth-layout {
@@ -60,7 +58,7 @@
 }
 @media (max-width: 480px) {
   .auth-header { height: 72px; padding-inline: 18px; }
-  .auth-header .raajih-wordmark b { font-size: 19px; }
+  .auth-header .raajih-logo { width: 190px; }
   .auth-back-link { font-size: 9px; }
   .auth-layout { width: calc(100% - 32px); padding-top: 35px; }
   .auth-introduction h1 { font-size: 42px; }

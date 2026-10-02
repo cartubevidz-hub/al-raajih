@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { ErrorBoundary } from "@/components/error-boundary";
 import { AuthFrame } from "@/components/auth-frame";
 import CoursePlatform from "@/components/course-platform/CoursePlatform";
+import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import CoursePage from "@/pages/course";
@@ -39,7 +40,7 @@ const clerkAppearance = {
   options: {
     logoPlacement: "inside" as const,
     logoLinkUrl: basePath || "/",
-    logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
+    logoImageUrl: INSTITUTE_LOGO_URL,
   },
   variables: {
     colorPrimary: "#454b3c",
@@ -69,7 +70,7 @@ const clerkAppearance = {
     formFieldSuccessText: "text-[#454b3c]",
     alertText: "text-[#8a3b2c]",
     logoBox: "h-12",
-    logoImage: "max-h-10 w-auto",
+    logoImage: "max-h-10 w-auto brightness-0 opacity-80",
     socialButtonsBlockButton: "border-[#cfc9b8] bg-[#fffdf8] hover:bg-[#f1ecdf]",
     formButtonPrimary: "bg-[#454b3c] text-[#f8f5ed] hover:bg-[#353a2e]",
     formFieldInput: "border-[#cfc9b8] bg-[#fffdf8] text-[#242720]",
