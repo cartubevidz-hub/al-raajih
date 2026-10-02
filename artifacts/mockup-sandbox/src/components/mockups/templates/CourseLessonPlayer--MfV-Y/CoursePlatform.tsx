@@ -92,8 +92,10 @@ export default function CoursePlatform() {
     <main className="course-shell">
       <aside className={`course-sidebar ${mobileNav ? 'course-sidebar--open' : ''}`}>
         <div className="sidebar-brand">
-          <div className="brand-seal">ا</div>
-          <div className="brand-wordmark"><span>Al-Raajih Institute</span><small>GUIDED STUDY · TAJWEED</small></div>
+          <div className="brand-wordmark">
+            <span>Al-Raajih Institute</span>
+            <small>Tuhfatul Atfaal</small>
+          </div>
           <button className="icon-button sidebar-close" aria-label="Close course contents" onClick={() => setMobileNav(false)}><X size={17} /></button>
         </div>
         <button className="course-back" onClick={() => { setMobileNav(false); setTab('lesson'); }}>
