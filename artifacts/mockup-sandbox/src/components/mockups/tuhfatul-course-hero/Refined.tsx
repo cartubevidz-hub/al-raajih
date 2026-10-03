@@ -14,21 +14,23 @@ export function Refined() {
             <p className="raajih-description">
               Study the poem’s core tajwīd rules in a guided sharḥ.
             </p>
-            <div className="raajih-guide">
-              <span className="raajih-guide-mark" aria-hidden="true">I</span>
-              <span className="raajih-guide-copy">
-                <span className="raajih-guide-label">Instructor</span>
-                <span className="raajih-guide-name">Ustadh Ibrahim</span>
-              </span>
-            </div>
-            <div className="raajih-hero-meta" aria-label="Course schedule">
-              <div>
-                <span>Lessons</span>
-                <strong>Every two weeks</strong>
+            <div className="raajih-hero-details">
+              <div className="raajih-guide">
+                <span className="raajih-guide-mark" aria-hidden="true">I</span>
+                <span className="raajih-guide-copy">
+                  <span className="raajih-guide-label">Instructor</span>
+                  <span className="raajih-guide-name">Ustadh Ibrahim</span>
+                </span>
               </div>
-              <div>
-                <span>Begins</span>
-                <strong>15 October</strong>
+              <div className="raajih-hero-meta" aria-label="Course schedule">
+                <div>
+                  <span>Lessons</span>
+                  <strong>Every two weeks</strong>
+                </div>
+                <div>
+                  <span>Begins</span>
+                  <strong>15 October</strong>
+                </div>
               </div>
             </div>
             <a className="raajih-scroll" href="#enquire">Ask about the course <span aria-hidden="true">↓</span></a>
