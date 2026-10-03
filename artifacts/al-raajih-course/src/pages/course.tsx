@@ -38,7 +38,7 @@ export default function CoursePage() {
                 <div className="raajih-hero-meta" aria-label="Course details">
                   <div>
                     <span>Lessons</span>
-                    <strong>Every two weeks</strong>
+                    <strong>Twice weekly</strong>
                   </div>
                   <div>
                     <span>Begins</span>

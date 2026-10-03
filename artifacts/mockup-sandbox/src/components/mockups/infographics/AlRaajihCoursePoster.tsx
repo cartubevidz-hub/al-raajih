@@ -55,7 +55,7 @@ export function AlRaajihCoursePoster() {
             </div>
             <div className="raajih-poster-detail">
               <span>LESSONS</span>
-              <strong>Every two weeks</strong>
+              <strong>Twice weekly</strong>
             </div>
             <div className="raajih-poster-detail">
               <span>BEGINS</span>
