@@ -34,7 +34,7 @@ export default function CoursePage() {
                     <span className="raajih-guide-name">Ustadh Ibrahim</span>
                   </span>
                 </div>
-                <div className="raajih-hero-meta" aria-label="Course schedule">
+                <div className="raajih-hero-meta" aria-label="Course details">
                   <div>
                     <span>Lessons</span>
                     <strong>Every two weeks</strong>
@@ -42,6 +42,10 @@ export default function CoursePage() {
                   <div>
                     <span>Begins</span>
                     <strong>15 October</strong>
+                  </div>
+                  <div>
+                    <span>Course fee</span>
+                    <strong>£45</strong>
                   </div>
                 </div>
               </div>
