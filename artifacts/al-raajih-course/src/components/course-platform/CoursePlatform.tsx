@@ -142,7 +142,45 @@ export default function CoursePlatform({ userId }: { userId: string }) {
 
   if (isLoading) return <div className="course-auth-loading">Loading your course lessons…</div>;
   if (error) return <div className="course-auth-loading"><h1>Your study space</h1><p role="alert">{error.message}</p><button onClick={() => void refetch()}>Try again</button></div>;
-  if (!lesson) return <div className="course-auth-loading"><h1>Your study space is ready.</h1><p>Your teacher has not published any lessons yet. They will appear here once ready.</p><Link href="/teacher">Teacher studio</Link><button onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL })}>Sign out</button></div>;
+  if (!lesson) return (
+    <main className="course-empty-page">
+      <header className="course-empty-topbar">
+        <Link className="course-empty-brand" href="/" aria-label="Al-Raajih Institute course home">
+          <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
+        </Link>
+        <div className="course-empty-topbar-label"><span /> STUDENT LEARNING SPACE</div>
+        <button className="course-empty-signout" onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL })}><LogOut size={14} /> Sign out</button>
+      </header>
+      <section className="course-empty-main" aria-labelledby="course-empty-title">
+        <div className="course-empty-copy">
+          <div className="course-empty-eyebrow"><i /> TUHFATUL ATFAAL</div>
+          <h1 id="course-empty-title">Your study<br /><em>space is ready.</em></h1>
+          <p>There aren’t any published lessons yet. When your teacher adds the first video, it will appear here.</p>
+          <div className="course-empty-ready"><CheckCircle2 size={15} /><span>Your course access is ready</span></div>
+          <Link className="course-empty-home" href="/"><ArrowLeft size={15} /> Back to course home</Link>
+        </div>
+        <div className="course-empty-preview" aria-hidden="true">
+          <div className="course-empty-preview-head">
+            <span>YOUR LESSON SPACE</span>
+            <small><i /> AWAITING LESSONS</small>
+          </div>
+          <div className="course-empty-screen">
+            <div className="course-empty-orbit course-empty-orbit--one" />
+            <div className="course-empty-orbit course-empty-orbit--two" />
+            <div className="course-empty-book"><BookOpen size={24} strokeWidth={1.25} /></div>
+            <span className="course-empty-screen-kicker">VIDEO LESSON</span>
+            <strong>No lesson published yet</strong>
+            <small>New course videos will appear here.</small>
+          </div>
+          <div className="course-empty-preview-foot">
+            <div><i /><i /><i /></div>
+            <span>— : —</span>
+          </div>
+        </div>
+      </section>
+      <footer className="course-empty-footer"><span>AL-RAAJIH INSTITUTE</span><i /> A GUIDED STUDY · TUHFATUL ATFAAL</footer>
+    </main>
+  );
   return (
     <main className="course-shell">
       <aside className={`course-sidebar ${mobileNav ? 'course-sidebar--open' : ''}`}>
