@@ -1,0 +1,326 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+.raajih-poster-preview {
+  min-height: 100vh;
+  padding: 18px 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #28251f;
+}
+
+.raajih-poster,
+.raajih-poster * {
+  box-sizing: border-box;
+}
+
+.raajih-poster {
+  --poster-paper: #f2eddf;
+  --poster-ink: #292d24;
+  --poster-gold: #a9875b;
+  --poster-gold-dark: #715a3a;
+  --poster-night: #171612;
+  position: relative;
+  isolation: isolate;
+  width: 1000px;
+  height: 1414px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 6% 4%, rgba(169, 135, 91, .12), transparent 28%),
+    var(--poster-paper);
+  color: var(--poster-ink);
+  font-family: "DM Sans", sans-serif;
+  box-shadow: 0 28px 75px rgba(0, 0, 0, .35);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.raajih-poster-frame {
+  position: absolute;
+  z-index: 5;
+  inset: 24px;
+  border: 1px solid rgba(169, 135, 91, .6);
+  pointer-events: none;
+}
+
+.raajih-poster-frame::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(169, 135, 91, .22);
+  content: "";
+}
+
+.raajih-poster-header {
+  position: relative;
+  z-index: 1;
+  min-height: 122px;
+  padding: 35px 76px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(65, 60, 47, .19);
+}
+
+.raajih-poster-logo {
+  display: block;
+  width: 275px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(.32) sepia(.22) saturate(.8);
+}
+
+.raajih-poster-edition {
+  color: var(--poster-gold-dark);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .24em;
+}
+
+.raajih-poster-main {
+  position: static;
+  padding: 45px 76px 0;
+  text-align: center;
+}
+
+.raajih-poster-kicker {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #745d3c;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .29em;
+}
+
+.raajih-poster-kicker span {
+  width: 36px;
+  height: 1px;
+  background: var(--poster-gold);
+}
+
+.raajih-poster-title {
+  margin: 0;
+  color: var(--poster-ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 82px;
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.raajih-poster-title span,
+.raajih-poster-title em {
+  display: block;
+}
+
+.raajih-poster-title em {
+  margin-top: 2px;
+  color: var(--poster-gold);
+  font-size: 102px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.06em;
+}
+
+.raajih-poster-description {
+  margin: 18px auto 26px;
+  color: #55564c;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.raajih-poster-art {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(169, 135, 91, .75);
+  background: #28251f;
+  box-shadow: 0 16px 36px rgba(44, 38, 27, .17);
+}
+
+.raajih-poster-art::before {
+  position: absolute;
+  z-index: 2;
+  inset: 13px;
+  border: 1px solid rgba(241, 229, 201, .56);
+  content: "";
+  pointer-events: none;
+}
+
+.raajih-poster-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 51%;
+}
+
+.raajih-poster-art-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 17, 14, .76), rgba(18, 17, 14, .08) 59%, rgba(18, 17, 14, .4));
+}
+
+.raajih-poster-art figcaption {
+  position: absolute;
+  z-index: 1;
+  top: 48px;
+  right: 48px;
+  left: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #f4ead3;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .28);
+}
+
+.raajih-poster-art figcaption span:first-child {
+  font-family: "Amiri", serif;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.raajih-poster-art figcaption span:last-child {
+  font-family: "Amiri", serif;
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.raajih-poster-art-caption {
+  position: absolute;
+  right: 34px;
+  bottom: 31px;
+  left: 34px;
+  color: rgba(250, 244, 231, .9);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .26em;
+}
+
+.raajih-poster-details {
+  min-height: 184px;
+  margin-top: 29px;
+  padding: 25px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 26px;
+  background: var(--poster-night);
+  color: var(--poster-paper);
+  text-align: left;
+}
+
+.raajih-poster-detail {
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid rgba(169, 135, 91, .25);
+}
+
+.raajih-poster-detail:nth-last-child(-n+2) {
+  border-bottom: 0;
+}
+
+.raajih-poster-detail span {
+  margin-bottom: 7px;
+  color: #c6b58f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .21em;
+}
+
+.raajih-poster-detail strong {
+  color: #f2eddf;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.raajih-poster-detail.raajih-poster-fee strong {
+  color: #d0ae77;
+  font-size: 34px;
+}
+
+.raajih-poster-footer {
+  position: absolute;
+  z-index: 3;
+  right: 76px;
+  bottom: 58px;
+  left: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  color: var(--poster-gold-dark);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .24em;
+}
+
+.raajih-poster-footer-rule {
+  width: 42px;
+  height: 1px;
+  background: var(--poster-gold);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: white !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .raajih-poster,
+  .raajih-poster * {
+    visibility: visible !important;
+  }
+
+  .raajih-poster-preview {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
+    background: white !important;
+  }
+
+  .raajih-poster {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 1000px !important;
+    height: 1414px !important;
+    margin: 0 !important;
+    transform: scale(.7937) !important;
+    transform-origin: top left !important;
+    box-shadow: none !important;
+  }
+}

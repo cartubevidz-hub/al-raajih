@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "kKsmyXSaY1LqjLqQ4rSti"
+uri = "file://exports/al-raajih-course-poster.pdf"
+type = "pdf"
+title = "Al-Raajih Course Poster — A4 PDF"
+description = "One-page, print-ready A4 portrait poster for the Tuhfatul Atfaal course."
+logical_id = "b0588c75-bb6c-4115-bf27-e818f9f49476"
+content_hash = "sha256:029b089348398a37c1c8011716ad9bec7628c1fa3724148f1b46cdd55748bb51"
+size = 1331625
+mtime_ms = 1791064314655
+storage_uri = "gcs://replit-rams-assets-archer/rams/assets/repl:451d37ba-9b2e-4a4f-926e-c11a4ef712cc/b0588c75-bb6c-4115-bf27-e818f9f49476/da38ccda-a014-4c3f-8151-3c12081662c9"
+storage_version_token = "1791064401141078"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "GWkVoPfSlUYNpxUy1ia4T"
+uri = "file://exports/al-raajih-course-poster.png"
+type = "image"
+title = "Al-Raajih Course Poster — High-resolution PNG"
+description = "2400 × 3394 px poster image, ready for sharing or high-quality printing."
+logical_id = "14612b67-94bd-46e1-85bf-19af6070007c"
+content_hash = "sha256:b32279ad96b10dcf8e15dee70ba738acc15c0ba3996500433bcd23b5c0b3aca9"
+size = 2618162
+mtime_ms = 1791064320671
+storage_uri = "gcs://replit-rams-assets-archer/rams/assets/repl:451d37ba-9b2e-4a4f-926e-c11a4ef712cc/14612b67-94bd-46e1-85bf-19af6070007c/e28b24d4-db95-4e60-9187-c265f584c25f"
+storage_version_token = "1791064401833861"
+content_type = "image/png"

@@ -1,3 +1,3 @@
 - [Course video home](course-video-home.md) — Tuhfatul Atfaal videos belong in this institute-branded, authenticated learning space.
-- [Course hero style](course-hero-style.md) — preserve the olive italic title accent and instructor medallion when refining the course hero.
+- [Course visual identity](course-hero-style.md) — retain the brass italic title, instructor medallion, and parchment/ink palette in course collateral.
 - [Student dashboard style](student-dashboard-style.md) — use near-black surfaces, the olive/brass palette, and the new editorial type pairing in the learner space.
