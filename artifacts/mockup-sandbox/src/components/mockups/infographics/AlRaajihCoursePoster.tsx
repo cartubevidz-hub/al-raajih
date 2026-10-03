@@ -19,6 +19,14 @@ export function AlRaajihCoursePoster() {
         </header>
 
         <main className="raajih-poster-main">
+          <div className="raajih-poster-seal" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <circle cx="20" cy="20" r="14.5" />
+              <circle cx="20" cy="20" r="9.5" />
+              <path d="M20 3.5 23.2 16.8 36.5 20 23.2 23.2 20 36.5 16.8 23.2 3.5 20 16.8 16.8Z" />
+              <path d="M8.4 8.4 16.6 16.6m15 15-8.2-8.2m0-6.8 8.2-8.2m-15 15-8.2 8.2" />
+            </svg>
+          </div>
           <h1 className="raajih-poster-title">
             <span>Tuhfatul</span>
             <em>Atfaal</em>
@@ -29,12 +37,18 @@ export function AlRaajihCoursePoster() {
             <br />
             core tajwīd rules.
           </p>
+          <div className="raajih-poster-divider" aria-hidden="true">
+            <span />
+            <i />
+            <span />
+          </div>
 
           <figure className="raajih-poster-art">
             <img
               src={`${assetBase}manuscript.png`}
               alt="An illuminated manuscript open on a wooden book stand"
             />
+            <span className="raajih-poster-art-corners" aria-hidden="true" />
           </figure>
 
           <section className="raajih-poster-details" aria-label="Course details">
