@@ -53,31 +53,62 @@ export default function CoursePage() {
           </div>
         </section>
 
-        <section className="raajih-path" id="details" aria-labelledby="details-title">
-          <div className="raajih-path-inner">
-            <div className="raajih-path-head">
-              <div>
-                <p className="raajih-path-kicker">Course details</p>
-                <h2 className="raajih-path-title" id="details-title">Tuhfatul Atfaal</h2>
-              </div>
-              <p className="raajih-path-intro">Sharḥ with Ustadh Ibrahim.</p>
+        <section className="raajih-preview" id="details" aria-labelledby="preview-title">
+          <div className="raajih-preview-inner">
+            <div className="raajih-preview-overline">
+              <span>The course</span>
+              <span className="raajih-preview-overline-mark" aria-hidden="true" />
+              <span>Al-Raajih Institute</span>
             </div>
-            <div className="raajih-steps">
-              <article className="raajih-step">
-                <span className="raajih-step-no">01</span>
-                <h3 className="raajih-step-title">Format</h3>
-                <p className="raajih-step-copy">Live lessons every two weeks.</p>
+
+            <div className="raajih-preview-heading">
+              <div>
+                <p className="raajih-preview-eyebrow">A sharḥ of the poem</p>
+                <h2 id="preview-title">What you’ll<br /><em>study.</em></h2>
+              </div>
+              <div className="raajih-preview-intro">
+                <p className="raajih-preview-arabic" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</p>
+                <p>A guided explanation of Tuhfatul Atfaal and its central tajwīd rulings, taught live with Ustadh Ibrahim.</p>
+              </div>
+            </div>
+
+            <div className="raajih-preview-topics">
+              <article className="raajih-preview-topic">
+                <div className="raajih-preview-topic-meta"><span>01</span><span>The poem</span></div>
+                <h3>Tuhfatul Atfaal</h3>
+                <p>A teacher-led sharḥ of the poem and the rulings it sets out.</p>
+                <span className="raajih-preview-topic-rule" aria-hidden="true" />
               </article>
-              <article className="raajih-step">
-                <span className="raajih-step-no">02</span>
-                <h3 className="raajih-step-title">Begins</h3>
-                <p className="raajih-step-copy">15 October.</p>
+              <article className="raajih-preview-topic">
+                <div className="raajih-preview-topic-meta"><span>02</span><span>Nūn sākinah &amp; tanwīn</span></div>
+                <h3>Four key rulings</h3>
+                <p>Iẓhār, idghām, iqlāb and ikhfāʾ, explained through the text.</p>
+                <span className="raajih-preview-topic-rule" aria-hidden="true" />
               </article>
-              <article className="raajih-step">
-                <span className="raajih-step-no">03</span>
-                <h3 className="raajih-step-title">Fee</h3>
-                <p className="raajih-step-copy">£45.</p>
+              <article className="raajih-preview-topic">
+                <div className="raajih-preview-topic-meta"><span>03</span><span>Mīm sākinah &amp; madd</span></div>
+                <h3>Continue the study</h3>
+                <p>The rulings of mīm sākinah and the letters of madd.</p>
+                <span className="raajih-preview-topic-rule" aria-hidden="true" />
               </article>
+            </div>
+
+            <div className="raajih-preview-facts" aria-label="Course information">
+              <div className="raajih-preview-fact">
+                <span>Live lessons</span>
+                <strong>Every two weeks</strong>
+              </div>
+              <div className="raajih-preview-fact">
+                <span>Begins</span>
+                <strong>15 October</strong>
+              </div>
+              <div className="raajih-preview-fact raajih-preview-fact--fee">
+                <span>Course fee</span>
+                <strong>£45</strong>
+              </div>
+              <a className="raajih-preview-cta" href="#enquire">
+                Enquire about the course <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
