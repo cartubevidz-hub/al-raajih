@@ -9,6 +9,7 @@ import { INSTITUTE_LOGO_URL } from '@/lib/brand';
 import { useCourseLessons } from '@/hooks/use-course-lessons';
 import { useAppAuth } from '@/hooks/auth-context';
 import './CoursePlatform.css';
+import './Premium.css';
 
 type Lesson = {
   id: string;
@@ -69,7 +70,7 @@ function loadStudentUnits(userId: string, source: Unit[]): Unit[] {
   }));
 }
 
-export default function CoursePlatform({ userId }: { userId: string }) {
+function CoursePlatformContent({ userId }: { userId: string }) {
   const { signOut } = useAppAuth();
   const { data, isLoading, error, refetch } = useCourseLessons();
   const [units, setUnits] = useState<Unit[]>([]);
@@ -334,5 +335,13 @@ export default function CoursePlatform({ userId }: { userId: string }) {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function CoursePlatform({ userId }: { userId: string }) {
+  return (
+    <div className="premium-portal">
+      <CoursePlatformContent userId={userId} />
+    </div>
   );
 }
