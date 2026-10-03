@@ -23,6 +23,7 @@ import {
   VerifyEmailPage,
 } from "@/components/auth/AuthPages";
 import "@/styles/auth.css";
+import "@/styles/auth-gold.css";
 
 const queryClient = new QueryClient();
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
