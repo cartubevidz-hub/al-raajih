@@ -3,10 +3,10 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/tuhfatul-artwork/Current.tsx": () => import("../components/mockups/tuhfatul-artwork/Current.tsx"),
   "./components/mockups/tuhfatul-artwork/Refined.tsx": () => import("../components/mockups/tuhfatul-artwork/Refined.tsx"),
-  "./components/mockups/tuhfatul-course-preview/Current.tsx": () => import("../components/mockups/tuhfatul-course-preview/Current.tsx"),
-  "./components/mockups/tuhfatul-course-preview/Preview.tsx": () => import("../components/mockups/tuhfatul-course-preview/Preview.tsx"),
   "./components/mockups/tuhfatul-course-hero/Current.tsx": () => import("../components/mockups/tuhfatul-course-hero/Current.tsx"),
   "./components/mockups/tuhfatul-course-hero/Refined.tsx": () => import("../components/mockups/tuhfatul-course-hero/Refined.tsx"),
+  "./components/mockups/tuhfatul-course-preview/Current.tsx": () => import("../components/mockups/tuhfatul-course-preview/Current.tsx"),
+  "./components/mockups/tuhfatul-course-preview/Preview.tsx": () => import("../components/mockups/tuhfatul-course-preview/Preview.tsx"),
   "./components/mockups/tuhfatul-enquiry/Current.tsx": () => import("../components/mockups/tuhfatul-enquiry/Current.tsx"),
   "./components/mockups/tuhfatul-enquiry/EditorialInvitation.tsx": () => import("../components/mockups/tuhfatul-enquiry/EditorialInvitation.tsx"),
   "./components/mockups/tuhfatul-enquiry/LearnerDesk.tsx": () => import("../components/mockups/tuhfatul-enquiry/LearnerDesk.tsx"),
