@@ -11,6 +11,72 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /lessons:
+    get:
+      operationId: listLessons
+      responses:
+        "200":
+          description: Published course lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CourseLesson"
+  /teacher/lessons:
+    get:
+      operationId: listTeacherLessons
+      responses:
+        "200":
+          description: Teacher lesson library
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CourseLesson"
+    post:
+      operationId: createLesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LessonInput"
+      responses:
+        "201":
+          description: Lesson created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseLesson"
+  /teacher/lessons/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    put:
+      operationId: updateLesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LessonInput"
+      responses:
+        "200":
+          description: Lesson updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseLesson"
+    delete:
+      operationId: deleteLesson
+      responses:
+        "204":
+          description: Lesson deleted
   /course-enquiries:
     post:
       operationId: createCourseEnquiry
@@ -47,6 +113,36 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    LessonInput:
+      type: object
+      required: [title, unit, duration, url, status]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        unit:
+          type: string
+          enum: [Begin here, Nūn sākinah & tanwīn, Mīm sākinah, Madd & completion]
+        duration:
+          type: string
+          maxLength: 20
+        url:
+          type: string
+          maxLength: 2048
+        status:
+          type: string
+          enum: [Published, Draft]
+    CourseLesson:
+      allOf:
+        - $ref: "#/components/schemas/LessonInput"
+        - type: object
+          required: [id, updated]
+          properties:
+            id:
+              type: integer
+            updated:
+              type: string
     CourseEnquiryInput:
       type: object
       required: [name, email, message, consent]

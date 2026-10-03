@@ -8,4 +8,8 @@
 
 export * from './courseEnquiryInput';
 export * from './courseEnquiryReceipt';
+export * from './courseLesson';
 export * from './healthStatus';
+export * from './lessonInput';
+export * from './lessonInputStatus';
+export * from './lessonInputUnit';

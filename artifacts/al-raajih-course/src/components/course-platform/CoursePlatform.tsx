@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useClerk } from '@clerk/react';
 import { INSTITUTE_LOGO_URL } from '@/lib/brand';
+import { useCourseLessons } from '@/hooks/use-course-lessons';
 import './CoursePlatform.css';
 
 type Lesson = {
@@ -23,38 +24,18 @@ type Lesson = {
 type Unit = { id: string; title: string; lessons: Lesson[] };
 type SavedStudy = { completed: string[]; notes: Record<string, string> };
 
-const starterUnits: Unit[] = [
-  {
-    id: 'welcome', title: '01  ·  Begin here', lessons: [
-      { id: 'welcome-1', title: 'A welcome to the poem', duration: '06:42', kind: 'video', completed: true, description: 'Meet your teacher, understand how to use this guided course, and see how we will move through Tuhfatul Atfaal together.', transcript: 'Assalāmu ʿalaykum wa raḥmatullāh. Welcome to our guided study of Tuhfatul Atfaal. We will take this poem slowly: listening, understanding, and then practising each rule aloud.', notes: 'Listen once without pausing. Notice the rhythm of the poem.' },
-      { id: 'welcome-2', title: 'How to study with this course', duration: '04:18', kind: 'reading', completed: false, description: 'A gentle rhythm for listening, repeating, and revisiting each lesson as you build confidence.', transcript: 'A suggested rhythm: listen first, read the lines, repeat with your teacher, then return to the short practice.', notes: '' },
-    ]
-  },
-  {
-    id: 'nūn', title: '02  ·  Nūn sākinah & tanwīn', lessons: [
-      { id: 'nun-1', title: 'The four clear openings', duration: '18:36', kind: 'video', completed: false, description: 'Begin the rules of nūn sākinah and tanwīn with iẓhār: the six letters, the point of articulation, and a careful listening practice.', transcript: 'When one of the throat letters follows nūn sākinah or tanwīn, the sound is made clear. Listen for the six letters: hamzah, hā, ʿayn, ḥā, ghayn, and khā.', notes: 'Iẓhār letters: ء هـ ع ح غ خ' },
-      { id: 'nun-2', title: 'Idghām — joining the sound', duration: '21:04', kind: 'video', completed: false, description: 'Explore the letters of idghām and hear the difference between joining with and without ghunnah.', transcript: 'Idghām means to merge. Its letters are gathered in the word يرملون. We will hear where the ghunnah remains and where the sound moves on.', notes: '' },
-      { id: 'nun-3', title: 'Try it: identify the rule', duration: '08:00', kind: 'practice', completed: false, description: 'A short listening check. Take your time, listen to each example, and name the rule before revealing the answer.', transcript: 'Pause after each example and identify the rule you hear. Return to the lesson if you would like to listen again.', notes: '' },
-    ]
-  },
-  {
-    id: 'mīm', title: '03  ·  Mīm sākinah', lessons: [
-      { id: 'mim-1', title: 'Three familiar companions', duration: '16:52', kind: 'video', completed: false, description: 'Study ikhfāʾ shafawī, idghām shafawī, and iẓhār shafawī through simple recitation examples.', transcript: 'For mīm sākinah, there are three cases. We will listen for the meeting with bā, the meeting with another mīm, and the remaining letters.', notes: '' },
-      { id: 'mim-2', title: 'Review & recitation', duration: '12:10', kind: 'video', completed: false, description: 'Bring the rules together in a guided review of the verses studied so far.', transcript: 'Read gently, keep the articulation clear, and let the rule guide the sound rather than interrupting the flow.', notes: '' },
-    ]
-  },
-  {
-    id: 'madd', title: '04  ·  Madd & completion', lessons: [
-      { id: 'madd-1', title: 'The natural extension', duration: '19:26', kind: 'video', completed: false, description: 'Discover the foundation of madd and how a natural extension gives each recitation its measured balance.', transcript: 'Madd is to lengthen. We begin with the natural madd, its letters, and its two-count measure.', notes: '' },
-    ]
-  },
+const courseUnits = [
+  { id: 'welcome', title: 'Begin here' },
+  { id: 'nūn', title: 'Nūn sākinah & tanwīn' },
+  { id: 'mīm', title: 'Mīm sākinah' },
+  { id: 'madd', title: 'Madd & completion' },
 ];
 
 const unitMark: Record<string, string> = { welcome: 'I', nūn: 'II', mīm: 'III', madd: 'IV' };
 const lessonStill = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
 const studyStorageKey = (userId: string) => `al-raajih:tuhfatul-atfaal:study:v1:${userId}`;
 
-function loadStudentUnits(userId: string): Unit[] {
+function loadStudentUnits(userId: string, source: Unit[]): Unit[] {
   let saved: SavedStudy = { completed: [], notes: {} };
   try {
     const raw = window.localStorage.getItem(studyStorageKey(userId));
@@ -78,7 +59,7 @@ function loadStudentUnits(userId: string): Unit[] {
   }
 
   const completed = new Set(saved.completed);
-  return starterUnits.map(unit => ({
+  return source.map(unit => ({
     ...unit,
     lessons: unit.lessons.map(lesson => ({
       ...lesson,
@@ -90,7 +71,8 @@ function loadStudentUnits(userId: string): Unit[] {
 
 export default function CoursePlatform({ userId }: { userId: string }) {
   const { signOut } = useClerk();
-  const [units, setUnits] = useState(() => loadStudentUnits(userId));
+  const { data, isLoading, error, refetch } = useCourseLessons();
+  const [units, setUnits] = useState<Unit[]>([]);
   const allLessons = useMemo(() => units.flatMap(unit => unit.lessons), [units]);
   const [selectedId, setSelectedId] = useState('nun-1');
   const [openUnits, setOpenUnits] = useState<Set<string>>(new Set(['nūn']));
@@ -110,6 +92,24 @@ export default function CoursePlatform({ userId }: { userId: string }) {
   })).filter(item => item.lessons.length);
 
   useEffect(() => {
+    if (!data) return;
+    setUnits(current => {
+      const previous = new Map(current.flatMap(unit => unit.lessons).map(lesson => [lesson.id, lesson]));
+      const next = courseUnits.map((unit, index) => ({
+        id: unit.id, title: `${String(index + 1).padStart(2, '0')}  ·  ${unit.title}`,
+        lessons: data.filter(item => item.unit === unit.title).map(item => ({
+          id: String(item.id), title: item.title, duration: item.duration || '—',
+          kind: 'video' as const, completed: previous.get(String(item.id))?.completed ?? false,
+          description: `A guided lesson in ${unit.title}.`, transcript: 'No transcript has been added for this lesson.',
+          notes: previous.get(String(item.id))?.notes ?? '', videoUrl: item.url,
+        })),
+      })).filter(unit => unit.lessons.length);
+      return loadStudentUnits(userId, next);
+    });
+  }, [data, userId]);
+
+  useEffect(() => {
+    if (!units.length) return;
     const saved: SavedStudy = {
       completed: allLessons.filter(item => item.completed).map(item => item.id),
       notes: Object.fromEntries(allLessons.map(item => [item.id, item.notes])),
@@ -140,6 +140,9 @@ export default function CoursePlatform({ userId }: { userId: string }) {
   const nextLesson = allLessons[(allLessons.findIndex(item => item.id === selectedId) + 1) % allLessons.length];
   const previousLesson = allLessons[(allLessons.findIndex(item => item.id === selectedId) - 1 + allLessons.length) % allLessons.length];
 
+  if (isLoading) return <div className="course-auth-loading">Loading your course lessons…</div>;
+  if (error) return <div className="course-auth-loading"><h1>Your study space</h1><p role="alert">{error.message}</p><button onClick={() => void refetch()}>Try again</button></div>;
+  if (!lesson) return <div className="course-auth-loading"><h1>Your study space is ready.</h1><p>Your teacher has not published any lessons yet. They will appear here once ready.</p><Link href="/teacher">Teacher studio</Link><button onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL })}>Sign out</button></div>;
   return (
     <main className="course-shell">
       <aside className={`course-sidebar ${mobileNav ? 'course-sidebar--open' : ''}`}>
@@ -212,7 +215,7 @@ export default function CoursePlatform({ userId }: { userId: string }) {
             {lesson.kind === 'video' ? (
               <div className="video-stage">
                 {lesson.videoUrl ? (
-                  <video className="video-still video-native" src={lesson.videoUrl} poster={lessonStill} controls playsInline preload="metadata" aria-label={`Play ${lesson.title}`} />
+                  <iframe key={lesson.id + lesson.videoUrl} className="video-still video-native" style={{ border: 0, width: '100%', aspectRatio: '16 / 9' }} src={`https://www.youtube-nocookie.com/embed/${new URL(lesson.videoUrl).hostname === 'youtu.be' ? new URL(lesson.videoUrl).pathname.split('/')[1] : new URL(lesson.videoUrl).searchParams.get('v') || new URL(lesson.videoUrl).pathname.split('/')[2]}`} title={lesson.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
                 ) : (
                   <>
                     <img className="video-still" src={lessonStill} alt="Open Arabic tajweed manuscript on a teacher's reading desk" />

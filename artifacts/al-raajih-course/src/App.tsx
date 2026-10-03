@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { ErrorBoundary } from "@/components/error-boundary";
 import { AuthFrame } from "@/components/auth-frame";
 import CoursePlatform from "@/components/course-platform/CoursePlatform";
+import TeacherStudio from "@/components/teacher-studio/TeacherStudio";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -104,6 +105,11 @@ function LearningSpace() {
   );
 }
 
+function TeacherSpace() {
+  const { user } = useUser();
+  return <><Show when="signed-in">{user ? <TeacherStudio key={user.id} /> : <div className="course-auth-loading">Opening your teacher studio…</div>}</Show><Show when="signed-out"><Redirect to="/sign-in" /></Show></>;
+}
+
 function SignInPage() {
   return (
     <AuthFrame eyebrow="RETURN TO YOUR STUDY" title="Welcome back.">
@@ -164,6 +170,7 @@ function ClerkRoutes() {
           <Route path="/sign-in/*?" component={SignInPage} />
           <Route path="/sign-up/*?" component={SignUpPage} />
           <Route path="/learn" component={LearningSpace} />
+          <Route path="/teacher" component={TeacherSpace} />
           <Route component={NotFound} />
         </Switch>
       </RoutedErrorBoundary>

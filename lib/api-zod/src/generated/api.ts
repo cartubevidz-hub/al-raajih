@@ -8,6 +8,131 @@
 import * as zod from 'zod';
 
 
+export const listLessonsResponseOneTitleMax = 200;
+
+export const listLessonsResponseOneDurationMax = 20;
+
+export const listLessonsResponseOneUrlMax = 2048;
+
+
+
+export const ListLessonsResponseItem = zod.object({
+  "title": zod.string().min(1).max(listLessonsResponseOneTitleMax),
+  "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
+  "duration": zod.string().max(listLessonsResponseOneDurationMax),
+  "url": zod.string().max(listLessonsResponseOneUrlMax),
+  "status": zod.enum(['Published', 'Draft'])
+}).and(zod.object({
+  "id": zod.number(),
+  "updated": zod.string()
+}))
+export const ListLessonsResponse = zod.array(ListLessonsResponseItem)
+
+
+export const listTeacherLessonsResponseOneTitleMax = 200;
+
+export const listTeacherLessonsResponseOneDurationMax = 20;
+
+export const listTeacherLessonsResponseOneUrlMax = 2048;
+
+
+
+export const ListTeacherLessonsResponseItem = zod.object({
+  "title": zod.string().min(1).max(listTeacherLessonsResponseOneTitleMax),
+  "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
+  "duration": zod.string().max(listTeacherLessonsResponseOneDurationMax),
+  "url": zod.string().max(listTeacherLessonsResponseOneUrlMax),
+  "status": zod.enum(['Published', 'Draft'])
+}).and(zod.object({
+  "id": zod.number(),
+  "updated": zod.string()
+}))
+export const ListTeacherLessonsResponse = zod.array(ListTeacherLessonsResponseItem)
+
+
+export const createLessonBodyTitleMax = 200;
+
+export const createLessonBodyDurationMax = 20;
+
+export const createLessonBodyUrlMax = 2048;
+
+
+
+export const CreateLessonBody = zod.object({
+  "title": zod.string().min(1).max(createLessonBodyTitleMax),
+  "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
+  "duration": zod.string().max(createLessonBodyDurationMax),
+  "url": zod.string().max(createLessonBodyUrlMax),
+  "status": zod.enum(['Published', 'Draft'])
+})
+
+export const createLessonResponseOneTitleMax = 200;
+
+export const createLessonResponseOneDurationMax = 20;
+
+export const createLessonResponseOneUrlMax = 2048;
+
+
+
+export const CreateLessonResponse = zod.object({
+  "title": zod.string().min(1).max(createLessonResponseOneTitleMax),
+  "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
+  "duration": zod.string().max(createLessonResponseOneDurationMax),
+  "url": zod.string().max(createLessonResponseOneUrlMax),
+  "status": zod.enum(['Published', 'Draft'])
+}).and(zod.object({
+  "id": zod.number(),
+  "updated": zod.string()
+}))
+
+
+export const UpdateLessonParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const updateLessonBodyTitleMax = 200;
+
+export const updateLessonBodyDurationMax = 20;
+
+export const updateLessonBodyUrlMax = 2048;
+
+
+
+export const UpdateLessonBody = zod.object({
+  "title": zod.string().min(1).max(updateLessonBodyTitleMax),
+  "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
+  "duration": zod.string().max(updateLessonBodyDurationMax),
+  "url": zod.string().max(updateLessonBodyUrlMax),
+  "status": zod.enum(['Published', 'Draft'])
+})
+
+export const updateLessonResponseOneTitleMax = 200;
+
+export const updateLessonResponseOneDurationMax = 20;
+
+export const updateLessonResponseOneUrlMax = 2048;
+
+
+
+export const UpdateLessonResponse = zod.object({
+  "title": zod.string().min(1).max(updateLessonResponseOneTitleMax),
+  "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
+  "duration": zod.string().max(updateLessonResponseOneDurationMax),
+  "url": zod.string().max(updateLessonResponseOneUrlMax),
+  "status": zod.enum(['Published', 'Draft'])
+}).and(zod.object({
+  "id": zod.number(),
+  "updated": zod.string()
+}))
+
+
+export const DeleteLessonParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeleteLessonResponse = zod.void()
+
+
 /**
  * @summary Save an enquiry about Tuhfatul Atfaal
  */

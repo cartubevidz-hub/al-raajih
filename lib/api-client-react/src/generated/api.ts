@@ -22,7 +22,9 @@ import type {
 import type {
   CourseEnquiryInput,
   CourseEnquiryReceipt,
-  HealthStatus
+  CourseLesson,
+  HealthStatus,
+  LessonInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -51,6 +53,344 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getListLessonsUrl = () => {
+
+
+
+
+  return `/api/lessons`
+}
+
+export const listLessons = async ( options?: RequestInit): Promise<CourseLesson[]> => {
+
+  return customFetch<CourseLesson[]>(getListLessonsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLessonsQueryKey = () => {
+    return [
+    `/api/lessons`
+    ] as const;
+    }
+
+
+export const getListLessonsQueryOptions = <TData = Awaited<ReturnType<typeof listLessons>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLessonsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLessons>>> = ({ signal }) => listLessons({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLessons>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListLessonsQueryResult = NonNullable<Awaited<ReturnType<typeof listLessons>>>
+export type ListLessonsQueryError = ErrorType<unknown>
+
+
+
+export function useListLessons<TData = Awaited<ReturnType<typeof listLessons>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListLessonsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListTeacherLessonsUrl = () => {
+
+
+
+
+  return `/api/teacher/lessons`
+}
+
+export const listTeacherLessons = async ( options?: RequestInit): Promise<CourseLesson[]> => {
+
+  return customFetch<CourseLesson[]>(getListTeacherLessonsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTeacherLessonsQueryKey = () => {
+    return [
+    `/api/teacher/lessons`
+    ] as const;
+    }
+
+
+export const getListTeacherLessonsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherLessons>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTeacherLessonsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherLessons>>> = ({ signal }) => listTeacherLessons({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTeacherLessons>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTeacherLessonsQueryResult = NonNullable<Awaited<ReturnType<typeof listTeacherLessons>>>
+export type ListTeacherLessonsQueryError = ErrorType<unknown>
+
+
+
+export function useListTeacherLessons<TData = Awaited<ReturnType<typeof listTeacherLessons>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTeacherLessonsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateLessonUrl = () => {
+
+
+
+
+  return `/api/teacher/lessons`
+}
+
+export const createLesson = async (lessonInput: LessonInput, options?: RequestInit): Promise<CourseLesson> => {
+
+  return customFetch<CourseLesson>(getCreateLessonUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(lessonInput)
+  }
+);}
+
+
+
+
+
+export const getCreateLessonMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createLesson>>, TError,{data: BodyType<LessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createLesson>>, TError,{data: BodyType<LessonInput>}, TContext> => {
+
+const mutationKey = ['createLesson'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createLesson>>, {data: BodyType<LessonInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createLesson(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateLessonMutationResult = NonNullable<Awaited<ReturnType<typeof createLesson>>>
+    export type CreateLessonMutationBody = BodyType<LessonInput>
+    export type CreateLessonMutationError = ErrorType<unknown>
+
+    export const useCreateLesson = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createLesson>>, TError,{data: BodyType<LessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createLesson>>,
+        TError,
+        {data: BodyType<LessonInput>},
+        TContext
+      > => {
+      return useMutation(getCreateLessonMutationOptions(options));
+    }
+
+export const getUpdateLessonUrl = (id: number,) => {
+
+
+
+
+  return `/api/teacher/lessons/${id}`
+}
+
+export const updateLesson = async (id: number,
+    lessonInput: LessonInput, options?: RequestInit): Promise<CourseLesson> => {
+
+  return customFetch<CourseLesson>(getUpdateLessonUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(lessonInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateLessonMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLesson>>, TError,{id: number;data: BodyType<LessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateLesson>>, TError,{id: number;data: BodyType<LessonInput>}, TContext> => {
+
+const mutationKey = ['updateLesson'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateLesson>>, {id: number;data: BodyType<LessonInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateLesson(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateLessonMutationResult = NonNullable<Awaited<ReturnType<typeof updateLesson>>>
+    export type UpdateLessonMutationBody = BodyType<LessonInput>
+    export type UpdateLessonMutationError = ErrorType<unknown>
+
+    export const useUpdateLesson = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLesson>>, TError,{id: number;data: BodyType<LessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateLesson>>,
+        TError,
+        {id: number;data: BodyType<LessonInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateLessonMutationOptions(options));
+    }
+
+export const getDeleteLessonUrl = (id: number,) => {
+
+
+
+
+  return `/api/teacher/lessons/${id}`
+}
+
+export const deleteLesson = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteLessonUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteLessonMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLesson>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteLesson>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteLesson'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteLesson>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteLesson(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteLessonMutationResult = NonNullable<Awaited<ReturnType<typeof deleteLesson>>>
+
+    export type DeleteLessonMutationError = ErrorType<unknown>
+
+    export const useDeleteLesson = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLesson>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteLesson>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteLessonMutationOptions(options));
+    }
 
 export const getCreateCourseEnquiryUrl = () => {
 

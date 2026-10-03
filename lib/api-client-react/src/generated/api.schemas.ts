@@ -5,6 +5,43 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type LessonInputUnit = typeof LessonInputUnit[keyof typeof LessonInputUnit];
+
+
+export const LessonInputUnit = {
+  Begin_here: 'Begin here',
+  'Nūn_sākinah_&_tanwīn': 'Nūn sākinah & tanwīn',
+  Mīm_sākinah: 'Mīm sākinah',
+  'Madd_&_completion': 'Madd & completion',
+} as const;
+
+export type LessonInputStatus = typeof LessonInputStatus[keyof typeof LessonInputStatus];
+
+
+export const LessonInputStatus = {
+  Published: 'Published',
+  Draft: 'Draft',
+} as const;
+
+export interface LessonInput {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  title: string;
+  unit: LessonInputUnit;
+  /** @maxLength 20 */
+  duration: string;
+  /** @maxLength 2048 */
+  url: string;
+  status: LessonInputStatus;
+}
+
+export type CourseLesson = LessonInput & {
+  id: number;
+  updated: string;
+};
+
 export interface CourseEnquiryInput {
   /**
      * @minLength 2
