@@ -56,9 +56,9 @@ export function EnquirySection() {
       <div className="ei-shell">
         <div className="ei-opening">
           <h2 id="enquire-title">
-            Questions about
+            Enquire about
             <br />
-            <em>the course?</em>
+            <em>enrolment.</em>
           </h2>
         </div>
 
