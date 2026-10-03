@@ -2,8 +2,8 @@
   --library-paper: #f2eddf;
   --library-paper-shadow: #e7dfcf;
   --library-ink: #292d24;
-  --library-olive: #626c4d;
-  --library-olive-deep: #424a39;
+  --library-olive: #a9875b;
+  --library-olive-deep: #665238;
   --library-gilt: #a9875b;
   --library-rule: rgba(59, 58, 45, .2);
   background: var(--library-paper);
@@ -60,7 +60,7 @@
 }
 
 .polished-course .raajih-cta:hover {
-  background: #596349;
+  background: #796345;
 }
 
 .polished-course .raajih-hero {
@@ -88,7 +88,7 @@
 .polished-course .raajih-eyebrow {
   gap: 11px;
   margin-bottom: 31px;
-  color: #656e50;
+  color: #755d3c;
   font-size: 8px;
   letter-spacing: .22em;
 }
@@ -322,7 +322,7 @@
   --ei-paper-light: #f9f5eb;
   --ei-ink: #292d24;
   --ei-ink-soft: #5b5d50;
-  --ei-olive: #626c4d;
+  --ei-olive: var(--library-olive);
   --ei-gilt: #a9875b;
   --ei-line: rgba(59, 58, 45, .2);
   padding-top: clamp(53px, 7vw, 88px);
@@ -367,7 +367,7 @@
 .polished-course .ei-field textarea:focus {
   border-bottom-color: var(--library-olive);
   background: rgba(231, 223, 207, .43);
-  outline-color: rgba(98, 108, 77, .36);
+  outline-color: rgba(169, 135, 91, .36);
 }
 
 .polished-course .ei-consent input {
@@ -380,7 +380,7 @@
 }
 
 .polished-course .ei-submit:hover:not(:disabled) {
-  background: #596349;
+  background: #796345;
 }
 
 .polished-course .ei-submit-arrow {
