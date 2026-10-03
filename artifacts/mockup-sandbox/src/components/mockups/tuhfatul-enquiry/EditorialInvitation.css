@@ -137,23 +137,6 @@
   transform: scale(1.025);
 }
 
-.ei-note {
-  margin: 0;
-  color: var(--ei-ink-soft);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.7;
-}
-
-.ei-note::before {
-  display: inline-block;
-  width: 21px;
-  height: 1px;
-  margin: 0 10px 4px 0;
-  background: var(--ei-gilt);
-  content: "";
-}
-
 .ei-form-panel {
   position: relative;
   padding: clamp(24px, 3.2vw, 40px) clamp(22px, 3.4vw, 42px) 25px;

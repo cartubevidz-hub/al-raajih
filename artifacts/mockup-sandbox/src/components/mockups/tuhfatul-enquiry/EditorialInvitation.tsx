@@ -37,7 +37,6 @@ export function EditorialInvitation() {
                 alt="An open manuscript resting on a traditional wooden stand"
               />
             </figure>
-            <p className="ei-note">Enquiry only. No payment is taken.</p>
           </aside>
 
           <section className="ei-form-panel" aria-labelledby="ei-form-title">
