@@ -1,9 +1,11 @@
 import { Router, type IRouter } from "express";
-import { clerkClient, getAuth } from "@clerk/express";
 import { CreateTeacherInvitationBody, CreateTeacherInvitationResponse } from "@workspace/api-zod";
-import { db, lessonsTable } from "@workspace/db";
-import { asc, eq } from "drizzle-orm";
+import { authUsersTable, db, lessonsTable, teacherInvitationsTable } from "@workspace/db";
+import { and, asc, eq, gt } from "drizzle-orm";
 import { youtubeId } from "../lib/youtube";
+import { getAuthenticatedUser, hashOpaqueToken, makeOpaqueToken, normalizeEmail } from "../lib/auth";
+import { authRateLimit } from "../middlewares/authRateLimit";
+import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
 
 const router: IRouter = Router();
 const units = ["Begin here", "Nūn sākinah & tanwīn", "Mīm sākinah", "Madd & completion"];
@@ -12,33 +14,25 @@ const output = (row: typeof lessonsTable.$inferSelect) => ({
   url: row.url, status: row.status, updated: row.updatedAt.toISOString(),
 });
 
-function isTeacher(user: Awaited<ReturnType<typeof clerkClient.users.getUser>>): boolean {
-  const allowed = (process.env.TEACHER_EMAILS ?? "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
-  return user.publicMetadata.role === "teacher" || user.emailAddresses.some(
-    email => email.verification?.status === "verified" && allowed.includes(email.emailAddress.toLowerCase()),
-  );
-}
-
 router.get("/portal", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
-  const { userId } = getAuth(req);
-  if (!userId) { res.status(401).json({ error: "Sign in to access the course." }); return; }
-  const user = await clerkClient.users.getUser(userId);
-  res.json({ destination: isTeacher(user) ? "/teacher" : "/learn" });
+  const user = await getAuthenticatedUser(req);
+  if (!user) { res.status(401).json({ error: "Sign in to access the course." }); return; }
+  res.json({ destination: user.role === "teacher" ? "/teacher" : "/learn" });
 });
 
 router.use(["/lessons", "/teacher"], async (req, res, next): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
-  const { userId } = getAuth(req);
-  if (!userId) { res.status(401).json({ error: "Sign in to access the course." }); return; }
-  if (req.path.startsWith("/teacher")) {
-    const user = await clerkClient.users.getUser(userId);
-    if (!isTeacher(user)) { res.status(403).json({ error: "This studio is available to course teachers only." }); return; }
+  const user = await getAuthenticatedUser(req);
+  if (!user) { res.status(401).json({ error: "Sign in to access the course." }); return; }
+  if (req.path.startsWith("/teacher") && user.role !== "teacher") {
+    res.status(403).json({ error: "This studio is available to course teachers only." });
+    return;
   }
   next();
 });
-router.post("/teacher/invitations", async (req, res): Promise<void> => {
-  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : undefined;
+router.post("/teacher/invitations", authRateLimit, async (req, res): Promise<void> => {
+  const email = typeof req.body?.email === "string" ? normalizeEmail(req.body.email) : undefined;
   const parsed = CreateTeacherInvitationBody.safeParse({ email });
   if (!parsed.success) {
     req.log.warn("Invalid teacher invitation request");
@@ -46,31 +40,56 @@ router.post("/teacher/invitations", async (req, res): Promise<void> => {
     return;
   }
 
+  const inviter = await getAuthenticatedUser(req);
+  if (!inviter || inviter.role !== "teacher") {
+    res.status(inviter ? 403 : 401).json({
+      error: inviter ? "Teacher access is required to invite another teacher." : "Sign in to access the course.",
+    });
+    return;
+  }
+
+  const [existingUser] = await db
+    .select({ id: authUsersTable.id })
+    .from(authUsersTable)
+    .where(eq(authUsersTable.email, parsed.data.email))
+    .limit(1);
+  const now = new Date();
+  if (existingUser) {
+    res.status(400).json({ error: "An account already uses this email address." });
+    return;
+  }
+
+  const rawToken = makeOpaqueToken();
+  const tokenHash = hashOpaqueToken(rawToken);
+  await db.delete(teacherInvitationsTable).where(eq(teacherInvitationsTable.email, parsed.data.email));
+  await db.insert(teacherInvitationsTable).values({
+    email: parsed.data.email,
+    tokenHash,
+    invitedBy: inviter.id,
+    expiresAt: new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000),
+  });
+
   try {
-    const invitation = await clerkClient.invitations.createInvitation({
-      emailAddress: parsed.data.email,
-      notify: true,
-      redirectUrl: "/sign-up",
-      publicMetadata: { role: "teacher" },
+    const signupUrl = new URL("/sign-up", getAppOrigin(req));
+    signupUrl.searchParams.set("token", rawToken);
+    const safeUrl = escapeHtml(signupUrl.toString());
+    await sendCourseEmail({
+      to: parsed.data.email,
+      subject: "You’re invited to teach with Al-Raajih Institute",
+      text: `A teacher has invited you to join the Tuhfatul Atfaal course as a teacher.\n\nAccept your invitation within 7 days:\n${signupUrl.toString()}\n`,
+      html: `<p>A teacher has invited you to join the Tuhfatul Atfaal course as a teacher.</p><p><a href="${safeUrl}">Accept your teacher invitation</a></p><p>This invitation expires in 7 days.</p>`,
     });
     res.status(201).json(CreateTeacherInvitationResponse.parse({
-      email: invitation.emailAddress,
+      email: parsed.data.email,
       message: "Invitation sent.",
     }));
   } catch (error) {
-    const status = typeof error === "object" && error !== null && "status" in error
-      ? Number((error as { status?: unknown }).status)
-      : undefined;
-    if (status && status >= 400 && status < 500) {
-      req.log.warn({ status }, "Clerk rejected a teacher invitation");
-      if (status === 429) {
-        res.status(429).json({ error: "Too many invitations were sent. Please try again later." });
-        return;
-      }
-      res.status(400).json({ error: "An account or pending invitation may already use this email address." });
-      return;
-    }
-    throw error;
+    await db.delete(teacherInvitationsTable).where(and(
+      eq(teacherInvitationsTable.tokenHash, tokenHash),
+      gt(teacherInvitationsTable.expiresAt, new Date()),
+    ));
+    req.log.warn({ err: error }, "Could not send a teacher invitation");
+    res.status(503).json({ error: "The invitation email could not be sent. Please try again." });
   }
 });
 router.get("/lessons", async (_req, res): Promise<void> => {

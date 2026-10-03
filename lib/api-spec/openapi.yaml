@@ -11,6 +11,183 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      summary: Return the signed-in course user
+      responses:
+        "200":
+          description: Signed-in user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseUser"
+        "401":
+          description: Sign in to access the course
+  /auth/invitation:
+    get:
+      operationId: getTeacherInvitation
+      summary: Check a teacher invitation link
+      parameters:
+        - name: token
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 32
+            maxLength: 256
+      responses:
+        "200":
+          description: Invitation address
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherInvitationPreview"
+        "404":
+          description: Invitation is invalid or expired
+  /auth/sign-up:
+    post:
+      operationId: signUp
+      summary: Create a student account or accept a teacher invitation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignUpInput"
+      responses:
+        "201":
+          description: Account created or verification email requested
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthNotice"
+        "400":
+          description: Invalid invitation or account details
+        "429":
+          description: Too many account creation requests
+        "503":
+          description: Email delivery is temporarily unavailable
+  /auth/sign-in:
+    post:
+      operationId: signIn
+      summary: Sign in to a course account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CredentialsInput"
+      responses:
+        "200":
+          description: Signed-in user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseUser"
+        "401":
+          description: Invalid email or password
+        "400":
+          description: Invalid sign-in request
+        "403":
+          description: Email address must be verified
+        "429":
+          description: Too many sign-in attempts
+  /auth/sign-out:
+    post:
+      operationId: signOut
+      summary: End the current session
+      responses:
+        "204":
+          description: Session ended
+  /auth/verify-email:
+    post:
+      operationId: verifyEmail
+      summary: Verify an email address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OneTimeTokenInput"
+      responses:
+        "200":
+          description: Email address verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseUser"
+        "400":
+          description: Verification link is invalid or expired
+        "429":
+          description: Too many verification attempts
+  /auth/resend-verification:
+    post:
+      operationId: resendVerification
+      summary: Send a new email verification link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmailInput"
+      responses:
+        "202":
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthNotice"
+        "400":
+          description: Invalid email address
+        "429":
+          description: Too many requests
+        "503":
+          description: Email delivery is temporarily unavailable
+  /auth/forgot-password:
+    post:
+      operationId: requestPasswordReset
+      summary: Request a password reset link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmailInput"
+      responses:
+        "202":
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthNotice"
+        "400":
+          description: Invalid email address
+        "429":
+          description: Too many requests
+        "503":
+          description: Email delivery is temporarily unavailable
+  /auth/reset-password:
+    post:
+      operationId: resetPassword
+      summary: Set a new password using a password reset link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PasswordResetInput"
+      responses:
+        "200":
+          description: Password changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthNotice"
+        "400":
+          description: Reset link is invalid or expired
+        "429":
+          description: Too many reset attempts
   /portal:
     get:
       operationId: getPortalAccess
@@ -88,6 +265,8 @@ paths:
           description: Teacher access required
         "429":
           description: Too many invitations were sent
+        "503":
+          description: Invitation email delivery is temporarily unavailable
   /teacher/lessons/{id}:
     parameters:
       - name: id
@@ -151,6 +330,96 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    CourseUser:
+      type: object
+      required: [id, email, fullName, role]
+      properties:
+        id:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+        fullName:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher]
+    AuthNotice:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+    TeacherInvitationPreview:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+    SignUpInput:
+      type: object
+      required: [email, fullName, password]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+        fullName:
+          type: string
+          minLength: 2
+          maxLength: 100
+        password:
+          type: string
+          minLength: 10
+          maxLength: 128
+        invitationToken:
+          type: string
+          minLength: 32
+          maxLength: 256
+    CredentialsInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+    EmailInput:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+    OneTimeTokenInput:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+          minLength: 32
+          maxLength: 256
+    PasswordResetInput:
+      type: object
+      required: [token, password]
+      properties:
+        token:
+          type: string
+          minLength: 32
+          maxLength: 256
+        password:
+          type: string
+          minLength: 10
+          maxLength: 128
     PortalAccess:
       type: object
       required: [destination]

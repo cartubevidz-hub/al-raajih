@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { useClerk, useUser } from '@clerk/react';
 import { useCourseLessons, type SavedLesson } from '@/hooks/use-course-lessons';
+import { useAppAuth } from '@/hooks/auth-context';
 import type { TeacherInvitationReceipt } from '@workspace/api-client-react';
 import {
   ArrowLeft, ArrowUpRight, BookOpen, Check, CheckCircle2,
@@ -16,8 +16,7 @@ const units = ['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd &
 
 export default function CoursePlatform() {
   const { data: lessons = [], isLoading, error, request, refetch } = useCourseLessons(true);
-  const { user } = useUser();
-  const { signOut } = useClerk();
+  const { user, signOut } = useAppAuth();
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [reverse, setReverse] = useState(false);
@@ -133,18 +132,18 @@ export default function CoursePlatform() {
           <button className={active === 'lessons' ? 'teacher-nav-item is-active' : 'teacher-nav-item'} onClick={() => { setActive('lessons'); setMobileMenu(false); }}><FileVideo2 size={16} /> Lessons <span className="teacher-nav-count">{lessons.length}</span></button>
           <span className="teacher-nav-label teacher-nav-label--second">COURSE LINKS</span>
           <button className="teacher-nav-item" onClick={studentPreview}><Eye size={16} /> Student preview <ExternalLink size={13} className="teacher-nav-end" /></button>
-          <button className="teacher-nav-item" onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL })}><Settings2 size={16} /> Sign out</button>
+          <button className="teacher-nav-item" onClick={() => void signOut()}><Settings2 size={16} /> Sign out</button>
         </nav>
         <div className="teacher-sidebar-bottom">
           <div className="teacher-help"><CircleHelp size={15} /><span><strong>Adding videos</strong><small>Use public or unlisted YouTube links</small></span></div>
-          <div className="teacher-profile"><div className="teacher-avatar">{user?.firstName?.slice(0, 1) || 'T'}</div><span><strong>{user?.fullName || 'Course teacher'}</strong><small>Course instructor</small></span><MoreHorizontal size={17} /></div>
+          <div className="teacher-profile"><div className="teacher-avatar">{user?.fullName.slice(0, 1) || 'T'}</div><span><strong>{user?.fullName || 'Course teacher'}</strong><small>Course instructor</small></span><MoreHorizontal size={17} /></div>
         </div>
       </aside>
       {mobileMenu && <button className="teacher-scrim" onClick={() => setMobileMenu(false)} aria-label="Close menu" />}
       <section className="teacher-main">
         <header className="teacher-topbar">
           <div className="teacher-crumb"><button className="teacher-icon teacher-menu-button" onClick={() => setMobileMenu(true)} aria-label="Open menu"><Menu size={18} /></button><span>My courses</span><ChevronRight size={13} /><strong>Tuhfatul Atfaal</strong></div>
-          <div className="teacher-top-actions"><span className="teacher-save-state"><span /> {busy ? 'Saving…' : saveError ? 'Changes not saved' : 'All changes saved'}</span><div className="teacher-avatar teacher-avatar--small">{user?.firstName?.slice(0, 1) || 'T'}</div></div>
+          <div className="teacher-top-actions"><span className="teacher-save-state"><span /> {busy ? 'Saving…' : saveError ? 'Changes not saved' : 'All changes saved'}</span><div className="teacher-avatar teacher-avatar--small">{user?.fullName.slice(0, 1) || 'T'}</div></div>
         </header>
         <div className="teacher-scroll">
           <div className="teacher-content">

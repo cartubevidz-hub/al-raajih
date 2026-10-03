@@ -1,14 +1,15 @@
-import { useAuth } from "@clerk/react";
 import { useQuery } from "@tanstack/react-query";
 import type { CourseLesson } from "@workspace/api-client-react";
+import { useAppAuth } from "@/hooks/auth-context";
 
 export type SavedLesson = CourseLesson;
 export function useCourseLessons(teacher = false) {
-  const { getToken, userId } = useAuth();
+  const { user } = useAppAuth();
   async function request<T = unknown>(path: string, method = "GET", body?: unknown): Promise<T> {
-    const token = await getToken();
     const response = await fetch(`${import.meta.env.BASE_URL}api/${path}`, {
-      method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      method,
+      credentials: "same-origin",
+      headers: body ? { "Content-Type": "application/json" } : undefined,
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
     if (!response.ok) {
@@ -18,9 +19,9 @@ export function useCourseLessons(teacher = false) {
     return response.status === 204 ? null as T : response.json() as Promise<T>;
   }
   const query = useQuery<SavedLesson[]>({
-    queryKey: ["course-lessons", userId, teacher],
+    queryKey: ["course-lessons", user?.id, teacher],
     queryFn: () => request<SavedLesson[]>(teacher ? "teacher/lessons" : "lessons"),
-    enabled: !!userId, refetchInterval: 30000, staleTime: 0,
+    enabled: !!user, refetchInterval: 30000, staleTime: 0,
   });
   return { ...query, request };
 }

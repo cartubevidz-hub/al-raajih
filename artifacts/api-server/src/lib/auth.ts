@@ -1,0 +1,133 @@
+import {
+  createHash,
+  randomBytes,
+  scrypt as scryptCallback,
+  timingSafeEqual,
+} from "node:crypto";
+import type { Request, Response } from "express";
+import { and, eq, gt } from "drizzle-orm";
+import { authSessionsTable, authUsersTable, db } from "@workspace/db";
+
+export const AUTH_SESSION_COOKIE = "alraajih_session";
+const SESSION_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
+const SCRYPT_OPTIONS = { N: 16_384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+const SCRYPT_KEY_LENGTH = 64;
+
+export type CourseUser = {
+  id: string;
+  email: string;
+  fullName: string;
+  role: "student" | "teacher";
+};
+
+type SessionUser = CourseUser;
+
+function derivePasswordKey(password: string, salt: string): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    scryptCallback(password, salt, SCRYPT_KEY_LENGTH, SCRYPT_OPTIONS, (error, key) => {
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(key);
+    });
+  });
+}
+
+export function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export function isTeacherEmail(email: string): boolean {
+  const allowedEmails = (process.env.TEACHER_EMAILS ?? "")
+    .split(",")
+    .map(normalizeEmail)
+    .filter(Boolean);
+  return allowedEmails.includes(normalizeEmail(email));
+}
+
+export function hashOpaqueToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+export function makeOpaqueToken(): string {
+  return randomBytes(32).toString("base64url");
+}
+
+export async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16).toString("hex");
+  const key = await derivePasswordKey(password, salt);
+  return `${salt}:${key.toString("hex")}`;
+}
+
+export async function verifyPassword(password: string, storedHash: string | undefined): Promise<boolean> {
+  if (!storedHash) {
+    await derivePasswordKey(password, "account-does-not-exist");
+    return false;
+  }
+
+  const [salt, encodedKey] = storedHash.split(":");
+  if (!salt || !encodedKey || !/^[a-f0-9]{32}$/.test(salt) || !/^[a-f0-9]{128}$/.test(encodedKey)) {
+    return false;
+  }
+
+  const actualKey = await derivePasswordKey(password, salt);
+  const expectedKey = Buffer.from(encodedKey, "hex");
+  return timingSafeEqual(actualKey, expectedKey);
+}
+
+export async function getAuthenticatedUser(request: Request): Promise<SessionUser | null> {
+  const token = request.cookies?.[AUTH_SESSION_COOKIE];
+  if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token)) {
+    return null;
+  }
+
+  const [user] = await db
+    .select({
+      id: authUsersTable.id,
+      email: authUsersTable.email,
+      fullName: authUsersTable.fullName,
+      role: authUsersTable.role,
+    })
+    .from(authSessionsTable)
+    .innerJoin(authUsersTable, eq(authSessionsTable.userId, authUsersTable.id))
+    .where(and(
+      eq(authSessionsTable.tokenHash, hashOpaqueToken(token)),
+      gt(authSessionsTable.expiresAt, new Date()),
+    ))
+    .limit(1);
+
+  return user ?? null;
+}
+
+export async function createSession(userId: string, response: Response): Promise<void> {
+  const rawToken = makeOpaqueToken();
+  const expiresAt = new Date(Date.now() + SESSION_LIFETIME_MS);
+  await db.insert(authSessionsTable).values({
+    tokenHash: hashOpaqueToken(rawToken),
+    userId,
+    expiresAt,
+  });
+
+  response.cookie(AUTH_SESSION_COOKIE, rawToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_LIFETIME_MS,
+  });
+}
+
+export async function revokeSession(request: Request, response: Response): Promise<void> {
+  const token = request.cookies?.[AUTH_SESSION_COOKIE];
+  if (typeof token === "string" && /^[A-Za-z0-9_-]{43}$/.test(token)) {
+    await db.delete(authSessionsTable).where(eq(authSessionsTable.tokenHash, hashOpaqueToken(token)));
+  }
+
+  response.clearCookie(AUTH_SESSION_COOKIE, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+  });
+}

@@ -5,6 +5,103 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type CourseUserRole = typeof CourseUserRole[keyof typeof CourseUserRole];
+
+
+export const CourseUserRole = {
+  student: 'student',
+  teacher: 'teacher',
+} as const;
+
+export interface CourseUser {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  id: string;
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+  fullName: string;
+  role: CourseUserRole;
+}
+
+export interface AuthNotice {
+  message: string;
+}
+
+export interface TeacherInvitationPreview {
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+}
+
+export interface SignUpInput {
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+  /**
+     * @minLength 2
+     * @maxLength 100
+     */
+  fullName: string;
+  /**
+     * @minLength 10
+     * @maxLength 128
+     */
+  password: string;
+  /**
+     * @minLength 32
+     * @maxLength 256
+     */
+  invitationToken?: string;
+}
+
+export interface CredentialsInput {
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  password: string;
+}
+
+export interface EmailInput {
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+}
+
+export interface OneTimeTokenInput {
+  /**
+     * @minLength 32
+     * @maxLength 256
+     */
+  token: string;
+}
+
+export interface PasswordResetInput {
+  /**
+     * @minLength 32
+     * @maxLength 256
+     */
+  token: string;
+  /**
+     * @minLength 10
+     * @maxLength 128
+     */
+  password: string;
+}
+
 export type PortalAccessDestination = typeof PortalAccessDestination[keyof typeof PortalAccessDestination];
 
 
@@ -97,4 +194,12 @@ export interface CourseEnquiryReceipt {
 export interface HealthStatus {
   status: string;
 }
+
+export type GetTeacherInvitationParams = {
+/**
+ * @minLength 32
+ * @maxLength 256
+ */
+token: string;
+};
 

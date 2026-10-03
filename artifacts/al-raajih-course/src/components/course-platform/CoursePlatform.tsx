@@ -5,9 +5,9 @@ import {
   Circle, Clock3, FileText, Headphones, LogOut, Menu, MessageCircle,
   Play, Search, Settings2, X
 } from 'lucide-react';
-import { useClerk } from '@clerk/react';
 import { INSTITUTE_LOGO_URL } from '@/lib/brand';
 import { useCourseLessons } from '@/hooks/use-course-lessons';
+import { useAppAuth } from '@/hooks/auth-context';
 import './CoursePlatform.css';
 
 type Lesson = {
@@ -70,7 +70,7 @@ function loadStudentUnits(userId: string, source: Unit[]): Unit[] {
 }
 
 export default function CoursePlatform({ userId }: { userId: string }) {
-  const { signOut } = useClerk();
+  const { signOut } = useAppAuth();
   const { data, isLoading, error, refetch } = useCourseLessons();
   const [units, setUnits] = useState<Unit[]>([]);
   const allLessons = useMemo(() => units.flatMap(unit => unit.lessons), [units]);
@@ -186,7 +186,7 @@ export default function CoursePlatform({ userId }: { userId: string }) {
           <div className="topbar-actions">
             <span className="study-streak"><span /> STUDY SPACE</span>
             <button className="icon-button" aria-label="Course settings" onClick={() => setSettingsOpen(!settingsOpen)}><Settings2 size={17} /></button>
-            {settingsOpen && <div className="settings-popover"><span>YOUR STUDY SPACE</span><p>Your lesson progress and notes will be available when lessons are published.</p><button className="settings-signout" onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL || '/' })}><LogOut size={13} /> Sign out</button></div>}
+            {settingsOpen && <div className="settings-popover"><span>YOUR STUDY SPACE</span><p>Your lesson progress and notes will be available when lessons are published.</p><button className="settings-signout" onClick={() => void signOut()}><LogOut size={13} /> Sign out</button></div>}
           </div>
         </header>
         <div className="lesson-scroll">
@@ -279,7 +279,7 @@ export default function CoursePlatform({ userId }: { userId: string }) {
           <div className="topbar-actions">
             <span className="study-streak"><span /> STUDY SPACE</span>
             <button className="icon-button" aria-label="Course settings" onClick={() => setSettingsOpen(!settingsOpen)}><Settings2 size={17} /></button>
-            {settingsOpen && <div className="settings-popover"><span>YOUR STUDY SPACE</span><p>Your progress and notes are saved in this browser on this device.</p><button onClick={() => { setSettingsOpen(false); setTab('notes'); }}>Open my notes <ChevronRight size={13} /></button><button className="settings-signout" onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL || '/' })}><LogOut size={13} /> Sign out</button></div>}
+            {settingsOpen && <div className="settings-popover"><span>YOUR STUDY SPACE</span><p>Your progress and notes are saved in this browser on this device.</p><button onClick={() => { setSettingsOpen(false); setTab('notes'); }}>Open my notes <ChevronRight size={13} /></button><button className="settings-signout" onClick={() => void signOut()}><LogOut size={13} /> Sign out</button></div>}
           </div>
         </header>
         <div className="lesson-scroll">

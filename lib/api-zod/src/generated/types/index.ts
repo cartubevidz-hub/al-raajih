@@ -6,14 +6,24 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './authNotice';
 export * from './courseEnquiryInput';
 export * from './courseEnquiryReceipt';
 export * from './courseLesson';
+export * from './courseUser';
+export * from './courseUserRole';
+export * from './credentialsInput';
+export * from './emailInput';
+export * from './getTeacherInvitationParams';
 export * from './healthStatus';
 export * from './lessonInput';
 export * from './lessonInputStatus';
 export * from './lessonInputUnit';
+export * from './oneTimeTokenInput';
+export * from './passwordResetInput';
 export * from './portalAccess';
 export * from './portalAccessDestination';
+export * from './signUpInput';
 export * from './teacherInvitationInput';
+export * from './teacherInvitationPreview';
 export * from './teacherInvitationReceipt';

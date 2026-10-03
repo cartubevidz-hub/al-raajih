@@ -9,6 +9,198 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Return the signed-in course user
+ */
+export const getCurrentUserResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const getCurrentUserResponseEmailMax = 254;
+
+
+export const getCurrentUserResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const GetCurrentUserResponse = zod.object({
+  "id": zod.string().regex(getCurrentUserResponseIdRegExp),
+  "email": zod.string().max(getCurrentUserResponseEmailMax).regex(getCurrentUserResponseEmailRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher'])
+})
+
+
+/**
+ * @summary Check a teacher invitation link
+ */
+export const getTeacherInvitationQueryTokenMin = 32;
+export const getTeacherInvitationQueryTokenMax = 256;
+
+
+
+export const GetTeacherInvitationQueryParams = zod.object({
+  "token": zod.coerce.string().min(getTeacherInvitationQueryTokenMin).max(getTeacherInvitationQueryTokenMax)
+})
+
+export const getTeacherInvitationResponseEmailMax = 254;
+
+
+export const getTeacherInvitationResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const GetTeacherInvitationResponse = zod.object({
+  "email": zod.string().max(getTeacherInvitationResponseEmailMax).regex(getTeacherInvitationResponseEmailRegExp)
+})
+
+
+/**
+ * @summary Create a student account or accept a teacher invitation
+ */
+export const signUpBodyEmailMax = 254;
+
+
+export const signUpBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const signUpBodyFullNameMin = 2;
+export const signUpBodyFullNameMax = 100;
+
+export const signUpBodyPasswordMin = 10;
+export const signUpBodyPasswordMax = 128;
+
+export const signUpBodyInvitationTokenMin = 32;
+export const signUpBodyInvitationTokenMax = 256;
+
+
+
+export const SignUpBody = zod.object({
+  "email": zod.string().max(signUpBodyEmailMax).regex(signUpBodyEmailRegExp),
+  "fullName": zod.string().min(signUpBodyFullNameMin).max(signUpBodyFullNameMax),
+  "password": zod.string().min(signUpBodyPasswordMin).max(signUpBodyPasswordMax),
+  "invitationToken": zod.string().min(signUpBodyInvitationTokenMin).max(signUpBodyInvitationTokenMax).optional()
+})
+
+export const SignUpResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
+ * @summary Sign in to a course account
+ */
+export const signInBodyEmailMax = 254;
+
+
+export const signInBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const signInBodyPasswordMax = 128;
+
+
+
+export const SignInBody = zod.object({
+  "email": zod.string().max(signInBodyEmailMax).regex(signInBodyEmailRegExp),
+  "password": zod.string().min(1).max(signInBodyPasswordMax)
+})
+
+export const signInResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const signInResponseEmailMax = 254;
+
+
+export const signInResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const SignInResponse = zod.object({
+  "id": zod.string().regex(signInResponseIdRegExp),
+  "email": zod.string().max(signInResponseEmailMax).regex(signInResponseEmailRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher'])
+})
+
+
+/**
+ * @summary End the current session
+ */
+export const SignOutResponse = zod.void()
+
+
+/**
+ * @summary Verify an email address
+ */
+export const verifyEmailBodyTokenMin = 32;
+export const verifyEmailBodyTokenMax = 256;
+
+
+
+export const VerifyEmailBody = zod.object({
+  "token": zod.string().min(verifyEmailBodyTokenMin).max(verifyEmailBodyTokenMax)
+})
+
+export const verifyEmailResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const verifyEmailResponseEmailMax = 254;
+
+
+export const verifyEmailResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const VerifyEmailResponse = zod.object({
+  "id": zod.string().regex(verifyEmailResponseIdRegExp),
+  "email": zod.string().max(verifyEmailResponseEmailMax).regex(verifyEmailResponseEmailRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher'])
+})
+
+
+/**
+ * @summary Send a new email verification link
+ */
+export const resendVerificationBodyEmailMax = 254;
+
+
+export const resendVerificationBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const ResendVerificationBody = zod.object({
+  "email": zod.string().max(resendVerificationBodyEmailMax).regex(resendVerificationBodyEmailRegExp)
+})
+
+export const ResendVerificationResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
+ * @summary Request a password reset link
+ */
+export const requestPasswordResetBodyEmailMax = 254;
+
+
+export const requestPasswordResetBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const RequestPasswordResetBody = zod.object({
+  "email": zod.string().max(requestPasswordResetBodyEmailMax).regex(requestPasswordResetBodyEmailRegExp)
+})
+
+export const RequestPasswordResetResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
+ * @summary Set a new password using a password reset link
+ */
+export const resetPasswordBodyTokenMin = 32;
+export const resetPasswordBodyTokenMax = 256;
+
+export const resetPasswordBodyPasswordMin = 10;
+export const resetPasswordBodyPasswordMax = 128;
+
+
+
+export const ResetPasswordBody = zod.object({
+  "token": zod.string().min(resetPasswordBodyTokenMin).max(resetPasswordBodyTokenMax),
+  "password": zod.string().min(resetPasswordBodyPasswordMin).max(resetPasswordBodyPasswordMax)
+})
+
+export const ResetPasswordResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
  * @summary Resolve the signed-in user's course destination
  */
 export const GetPortalAccessResponse = zod.object({
