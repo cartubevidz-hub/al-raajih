@@ -56,6 +56,7 @@ export default function CoursePage() {
                     <span>تُحْفَةُ</span>{" "}
                     <span>الأَطْفَال</span>
                   </p>
+                  <p className="raajih-arabic-subtitle" lang="ar" dir="rtl">شَرْح</p>
                 </div>
               </div>
             </figure>
