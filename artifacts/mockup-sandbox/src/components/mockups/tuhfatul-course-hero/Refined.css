@@ -1,0 +1,98 @@
+.raajih-hero--refined .raajih-description {
+  margin-bottom: 25px;
+}
+
+.raajih-hero-meta {
+  display: flex;
+  align-items: stretch;
+  gap: 26px;
+  margin-top: 5px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(50, 48, 38, 0.18);
+}
+
+.raajih-hero-meta > div {
+  display: flex;
+  min-width: 136px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.raajih-hero-meta > div + div {
+  padding-left: 24px;
+  border-left: 1px solid rgba(50, 48, 38, 0.18);
+}
+
+.raajih-hero-meta span {
+  color: #737163;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.raajih-hero-meta strong {
+  color: #33352c;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.raajih-hero--refined .raajih-scroll {
+  margin-top: 28px;
+}
+
+.raajih-hero--refined .raajih-art {
+  aspect-ratio: 0.96;
+}
+
+.raajih-hero--refined .raajih-art-content {
+  bottom: 34px;
+}
+
+@media (max-width: 900px) {
+  .raajih-hero--refined .raajih-hero-meta {
+    gap: 17px;
+  }
+
+  .raajih-hero-meta > div {
+    min-width: 125px;
+  }
+
+  .raajih-hero-meta > div + div {
+    padding-left: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .raajih-hero--refined .raajih-description {
+    margin-bottom: 22px;
+  }
+
+  .raajih-hero--refined .raajih-hero-meta {
+    gap: 13px;
+    margin-top: 0;
+    padding-top: 13px;
+  }
+
+  .raajih-hero-meta > div {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .raajih-hero-meta > div + div {
+    padding-left: 13px;
+  }
+
+  .raajih-hero-meta strong {
+    font-size: 14px;
+  }
+
+  .raajih-hero--refined .raajih-scroll {
+    margin-top: 26px;
+  }
+
+  .raajih-hero--refined .raajih-art {
+    aspect-ratio: 1.02;
+  }
+}

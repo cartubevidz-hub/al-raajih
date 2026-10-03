@@ -21,34 +21,31 @@ export default function CoursePage() {
         <section className="raajih-hero" aria-labelledby="course-title">
           <div className="raajih-layout">
             <div className="raajih-copy">
-              <p className="raajih-eyebrow">Sharḥ of <span>·</span> Al-Raajih Institute</p>
-              <h1 className="raajih-title" id="course-title">Tuhfatul<em>Atfaal.</em></h1>
+              <p className="raajih-eyebrow">Live tajwīd study <span>·</span> Al-Raajih Institute</p>
+              <h1 className="raajih-title" id="course-title">Tuhfatul <em>Atfaal</em></h1>
               <p className="raajih-description">
-                Live lessons every two weeks, beginning 15 October.
+                Study the poem’s core tajwīd rules in a guided sharḥ with Ustadh Ibrahim.
               </p>
-              <div className="raajih-guide">
-                <span className="raajih-guide-mark" aria-hidden="true">I</span>
-                <span className="raajih-guide-copy">
-                  <span className="raajih-guide-label">Instructor</span>
-                  <span className="raajih-guide-name">Ustadh Ibrahim</span>
-                </span>
+              <div className="raajih-hero-meta" aria-label="Course schedule">
+                <div>
+                  <span>Lessons</span>
+                  <strong>Every two weeks</strong>
+                </div>
+                <div>
+                  <span>Begins</span>
+                  <strong>15 October</strong>
+                </div>
               </div>
-              <a className="raajih-scroll" href="#enquire">Enquire about the course <span aria-hidden="true">↓</span></a>
+              <a className="raajih-scroll" href="#enquire">Ask about the course <span aria-hidden="true">↓</span></a>
             </div>
             <figure className="raajih-art-wrap">
               <div className="raajih-art">
                 <img className="raajih-art-image" src={IMG} alt="An illuminated Arabic manuscript open on a wooden book stand" />
-                <span className="raajih-art-kicker">Live lessons · Begins 15 October</span>
                 <div className="raajih-art-content">
                   <div className="raajih-art-rule" aria-hidden="true" />
                   <p className="raajih-arabic" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</p>
                 </div>
               </div>
-              <div className="raajih-seal" id="investment" role="group" aria-label="Course fee, £45">
-                <strong>£45</strong>
-                <span>course fee</span>
-              </div>
-              <figcaption className="raajih-figure-note">Every two weeks</figcaption>
             </figure>
           </div>
         </section>
