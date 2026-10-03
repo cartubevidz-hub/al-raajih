@@ -224,22 +224,24 @@
 
 .polished-course .raajih-preview {
   --preview-paper: #f2eddf;
-  --preview-gilt: #c5aa7e;
-  border-top-color: rgba(201, 177, 132, .34);
+  --preview-gilt: #b58c5d;
+  --preview-gilt-light: #d0b17f;
+  border-top-color: rgba(181, 140, 93, .4);
   background:
-    radial-gradient(ellipse at 14% 2%, rgba(160, 145, 103, .16), transparent 36%),
-    linear-gradient(115deg, #42493a 0%, #373e32 55%, #30372d 100%);
+    radial-gradient(ellipse at 13% 0%, rgba(181, 140, 93, .12), transparent 38%),
+    radial-gradient(ellipse at 90% 100%, rgba(110, 77, 43, .11), transparent 35%),
+    linear-gradient(125deg, #080807 0%, #0d0b09 52%, #080807 100%);
   color: var(--preview-paper);
 }
 
 .polished-course .raajih-preview:before {
   background:
-    repeating-linear-gradient(135deg, transparent 0, transparent 53px, rgba(244, 234, 211, .025) 54px, transparent 55px),
-    radial-gradient(ellipse at 88% 95%, rgba(196, 167, 118, .08), transparent 38%);
+    repeating-linear-gradient(135deg, transparent 0, transparent 57px, rgba(244, 234, 211, .018) 58px, transparent 59px),
+    radial-gradient(ellipse at 88% 95%, rgba(181, 140, 93, .07), transparent 38%);
 }
 
 .polished-course .raajih-preview-eyebrow {
-  color: #c5aa7e;
+  color: var(--preview-gilt-light);
 }
 
 .polished-course .raajih-preview-heading h2 {
@@ -248,25 +250,46 @@
 }
 
 .polished-course .raajih-preview-heading h2 em {
-  color: #c8b995;
+  color: var(--preview-gilt-light);
   font-style: italic;
 }
 
 .polished-course .raajih-preview-intro {
-  border-left-color: rgba(197, 170, 126, .55);
+  border-left-color: rgba(181, 140, 93, .62);
 }
 
 .polished-course .raajih-preview-arabic {
-  color: #ded0ae;
+  color: #d6b98d;
 }
 
 .polished-course .raajih-preview-topics {
-  border-top-color: rgba(222, 208, 174, .36);
-  border-bottom-color: rgba(222, 208, 174, .36);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(181, 140, 93, .3);
+  background: rgba(181, 140, 93, .3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .22);
+}
+
+.polished-course .raajih-preview-topic {
+  min-height: 218px;
+  padding: 25px 28px 32px;
+  background: linear-gradient(145deg, rgba(20, 17, 13, .98), rgba(11, 10, 8, .98));
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.polished-course .raajih-preview-topic:hover {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(145deg, #1d1811, #100e0b);
 }
 
 .polished-course .raajih-preview-topic+.raajih-preview-topic {
-  border-left-color: rgba(222, 208, 174, .24);
+  padding-left: 28px;
+  border-left: 0;
+}
+
+.polished-course .raajih-preview-topic-meta {
+  color: var(--preview-gilt-light);
 }
 
 .polished-course .raajih-preview-topic h3 {
@@ -274,8 +297,14 @@
   font-size: clamp(24px, 2.3vw, 30px);
 }
 
+.polished-course .raajih-preview-topic p {
+  color: rgba(242, 237, 223, .72);
+}
+
 .polished-course .raajih-preview-topic-rule {
-  background: #c5aa7e;
+  right: 28px;
+  left: 28px;
+  background: linear-gradient(90deg, var(--preview-gilt), rgba(181, 140, 93, .12));
 }
 
 .polished-course .raajih-enquire {
@@ -489,16 +518,24 @@
   }
 
   .polished-course .raajih-preview-topic {
-    padding: 20px 0 22px;
+    min-height: 0;
+    padding: 21px 20px 23px;
   }
 
   .polished-course .raajih-preview-topic+.raajih-preview-topic {
-    border-top-color: rgba(222, 208, 174, .24);
+    padding-left: 20px;
+    border-top: 1px solid rgba(181, 140, 93, .24);
+    border-left: 0;
   }
 
   .polished-course .raajih-preview-topic h3 {
     margin-top: 17px;
     font-size: 25px;
+  }
+
+  .polished-course .raajih-preview-topic-rule {
+    right: 20px;
+    left: 20px;
   }
 
   .polished-course .raajih-enquire {
