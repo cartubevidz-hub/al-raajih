@@ -15,24 +15,18 @@ export function EditorialInvitation() {
       <div className="ei-shell">
         <header className="ei-masthead" aria-label="Al-Raajih Institute">
           <span className="ei-brand">Al-Raajih Institute</span>
-          <span className="ei-masthead-note">Course enquiries</span>
         </header>
 
         <section className="ei-opening" aria-labelledby="ei-title">
           <div className="ei-opening-meta">
             <span className="ei-rule" aria-hidden="true" />
             <p>Tuhfatul Atfaal</p>
-            <span className="ei-index">01 <span>/</span> ENQUIRE</span>
           </div>
           <h1 id="ei-title">
             A thoughtful
             <br />
             place to <em>begin.</em>
           </h1>
-          <p className="ei-deck">
-            If you would like to know more about Tuhfatul Atfaal, write to
-            Al-Raajih Institute.
-          </p>
         </section>
 
         <div className="ei-content">
@@ -42,25 +36,13 @@ export function EditorialInvitation() {
                 src="/__mockup/images/atelier-ustadh-ibrahim-manuscript.png"
                 alt="An open manuscript resting on a traditional wooden stand"
               />
-              <figcaption>
-                <span>Al-Raajih Institute</span>
-                <span>Begin with a question</span>
-              </figcaption>
             </figure>
-            <p className="ei-note">
-              <span className="ei-note-mark" aria-hidden="true">—</span>
-              A note before you write
-              <span className="ei-note-copy">
-                Enquiry only. No payment is taken.
-              </span>
-            </p>
+            <p className="ei-note">Enquiry only. No payment is taken.</p>
           </aside>
 
           <section className="ei-form-panel" aria-labelledby="ei-form-title">
             <div className="ei-form-heading">
-              <p className="ei-overline">Your enquiry</p>
-              <h2 id="ei-form-title">What would you like to ask?</h2>
-              <p>Share a little about what you would like to know.</p>
+              <h2 id="ei-form-title">Enquire about the course.</h2>
             </div>
 
             <form className="ei-form" onSubmit={onSubmit}>
@@ -110,10 +92,9 @@ export function EditorialInvitation() {
                   <span>Send enquiry</span>
                   <span aria-hidden="true" className="ei-submit-arrow">↗</span>
                 </button>
-                <span className="ei-preview-label">Visual preview only</span>
               </div>
               <p className="ei-prototype-copy">
-                This prototype does not send or store enquiry details.
+                Preview only. Nothing will be sent or stored.
               </p>
               <p className="ei-status" aria-live="polite">
                 {previewNotice ? "This visual prototype does not send enquiries." : ""}
@@ -121,11 +102,6 @@ export function EditorialInvitation() {
             </form>
           </section>
         </div>
-
-        <footer className="ei-footer">
-          <span>Al-Raajih Institute</span>
-          <span>Tuhfatul Atfaal · Enquiry</span>
-        </footer>
       </div>
     </main>
   );
