@@ -69,12 +69,6 @@ export default function CoursePage() {
 
         <section className="raajih-preview" id="details" aria-labelledby="preview-title">
           <div className="raajih-preview-inner">
-            <div className="raajih-preview-overline">
-              <span>The course</span>
-              <span className="raajih-preview-overline-mark" aria-hidden="true" />
-              <span>Al-Raajih Institute</span>
-            </div>
-
             <div className="raajih-preview-heading">
               <div>
                 <p className="raajih-preview-eyebrow">A sharḥ of the poem</p>
