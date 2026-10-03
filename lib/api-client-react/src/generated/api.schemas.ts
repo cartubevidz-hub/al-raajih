@@ -17,6 +17,20 @@ export interface PortalAccess {
   destination: PortalAccessDestination;
 }
 
+export interface TeacherInvitationInput {
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+}
+
+export interface TeacherInvitationReceipt {
+  /** @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$ */
+  email: string;
+  message: string;
+}
+
 export type LessonInputUnit = typeof LessonInputUnit[keyof typeof LessonInputUnit];
 
 

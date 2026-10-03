@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { useClerk, useUser } from '@clerk/react';
 import { useCourseLessons, type SavedLesson } from '@/hooks/use-course-lessons';
+import type { TeacherInvitationReceipt } from '@workspace/api-client-react';
 import {
   ArrowLeft, ArrowUpRight, BookOpen, Check, CheckCircle2,
   ChevronDown, ChevronRight, CircleHelp, Clock3, Edit3, ExternalLink, Eye,
   FileVideo2, Link2, Menu, MoreHorizontal, Play, Plus, Search, Settings2,
-  ShieldCheck, Sparkles, Trash2, UploadCloud, X, Youtube
+  ShieldCheck, Sparkles, Trash2, UploadCloud, UserPlus, X, Youtube
 } from 'lucide-react';
 import './CoursePlatform.css';
 
@@ -25,6 +26,10 @@ export default function CoursePlatform() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'All lessons' | 'Published' | 'Draft'>('All lessons');
   const [dialog, setDialog] = useState(false);
+  const [inviteDialog, setInviteDialog] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteBusy, setInviteBusy] = useState(false);
+  const [inviteError, setInviteError] = useState('');
   const [editing, setEditing] = useState<Lesson | null>(null);
   const [notice, setNotice] = useState('');
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -72,6 +77,26 @@ export default function CoursePlatform() {
     setDialog(false);
     setActive('lessons');
     flash(publish ? 'Lesson published to your students.' : 'Draft saved. Pick up where you left off.');
+  };
+  const inviteTeacher = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (inviteBusy) return;
+    setInviteBusy(true);
+    setInviteError('');
+    try {
+      const receipt = await request<TeacherInvitationReceipt>(
+        'teacher/invitations',
+        'POST',
+        { email: inviteEmail.trim() },
+      );
+      setInviteDialog(false);
+      setInviteEmail('');
+      flash(`Invitation sent to ${receipt.email}.`);
+    } catch (error) {
+      setInviteError(error instanceof Error ? error.message : 'Could not send the invitation. Please try again.');
+    } finally {
+      setInviteBusy(false);
+    }
   };
   const removeLesson = async (lesson: Lesson) => {
     if (window.confirm(`Remove “${lesson.title}” from this course?`)) {
@@ -126,7 +151,10 @@ export default function CoursePlatform() {
             {saveError && <p role="alert" className="teacher-error">{saveError}</p>}
             <div className="teacher-page-head">
               <div><div className="teacher-overline"><span>COURSE MANAGEMENT</span><i /> INSTRUCTOR VIEW</div><h2>{active === 'overview' ? 'As-salāmu ʿalaykum, Ustadh.' : 'Your course lessons.'}</h2><p>{active === 'overview' ? 'A thoughtful course begins with a clear next step.' : 'Shape each lesson, then share it with your students.'}</p></div>
-              <button className="teacher-primary" onClick={openCreate}><Plus size={16} /> Add a lesson</button>
+              <div className="teacher-page-actions">
+                <button className="teacher-secondary" onClick={() => { setInviteError(''); setInviteEmail(''); setInviteDialog(true); }}><UserPlus size={14} /> Invite a teacher</button>
+                <button className="teacher-primary" onClick={openCreate}><Plus size={16} /> Add a lesson</button>
+              </div>
             </div>
             <div className="teacher-course-banner">
               <div className="teacher-banner-art"><div className="banner-orbit banner-orbit-one" /><div className="banner-orbit banner-orbit-two" /><span>تُحْفَةُ الأَطْفَال</span><small>A GUIDED STUDY IN TAJWEED</small></div>
@@ -165,6 +193,16 @@ export default function CoursePlatform() {
         {saveError && <p role="alert" className="teacher-error">{saveError}</p>}
         <div className="teacher-modal-foot"><button className="teacher-cancel" onClick={() => setDialog(false)}>Cancel</button><button className="teacher-save-draft" onClick={() => saveLesson(false)}>Save draft</button><button className="teacher-primary" onClick={() => saveLesson(true)} disabled={!form.title.trim()}><Check size={15} /> Publish lesson</button></div>
         </fieldset>
+      </section></div>}
+      {inviteDialog && <div className="teacher-modal-backdrop" onMouseDown={event => { if (!inviteBusy && event.target === event.currentTarget) setInviteDialog(false); }}><section className="teacher-modal teacher-invite-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-invite-title" onKeyDown={event => { if (event.key === 'Escape' && !inviteBusy) setInviteDialog(false); }}>
+        <form onSubmit={inviteTeacher}>
+          <fieldset disabled={inviteBusy} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+            <div className="teacher-modal-head"><div><span className="teacher-eyebrow">GROW THE TEACHING TEAM</span><h2 id="teacher-invite-title">Invite a teacher.</h2><p>We’ll email them a secure link to join this course as a teacher.</p></div><button type="button" className="teacher-icon" onClick={() => setInviteDialog(false)} aria-label="Close dialog"><X size={18} /></button></div>
+            <label className="teacher-field" htmlFor="teacher-invite-email">Teacher’s email<input id="teacher-invite-email" type="email" autoComplete="email" autoFocus required maxLength={254} placeholder="name@example.com" value={inviteEmail} onChange={event => setInviteEmail(event.target.value)} /></label>
+            {inviteError && <p role="alert" className="teacher-error">{inviteError}</p>}
+            <div className="teacher-modal-foot"><button type="button" className="teacher-cancel" onClick={() => setInviteDialog(false)}>Cancel</button><button className="teacher-primary" type="submit" disabled={inviteBusy || !inviteEmail.trim()}><UserPlus size={14} /> {inviteBusy ? 'Sending invitation…' : 'Send invitation'}</button></div>
+          </fieldset>
+        </form>
       </section></div>}
       {notice && <div className="teacher-toast"><CheckCircle2 size={16} />{notice}</div>}
     </main>

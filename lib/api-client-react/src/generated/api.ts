@@ -25,7 +25,9 @@ import type {
   CourseLesson,
   HealthStatus,
   LessonInput,
-  PortalAccess
+  PortalAccess,
+  TeacherInvitationInput,
+  TeacherInvitationReceipt
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -337,6 +339,77 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getCreateLessonMutationOptions(options));
+    }
+
+export const getCreateTeacherInvitationUrl = () => {
+
+
+
+
+  return `/api/teacher/invitations`
+}
+
+/**
+ * @summary Invite a teacher to the course
+ */
+export const createTeacherInvitation = async (teacherInvitationInput: TeacherInvitationInput, options?: RequestInit): Promise<TeacherInvitationReceipt> => {
+
+  return customFetch<TeacherInvitationReceipt>(getCreateTeacherInvitationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(teacherInvitationInput)
+  }
+);}
+
+
+
+
+
+export const getCreateTeacherInvitationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacherInvitation>>, TError,{data: BodyType<TeacherInvitationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createTeacherInvitation>>, TError,{data: BodyType<TeacherInvitationInput>}, TContext> => {
+
+const mutationKey = ['createTeacherInvitation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTeacherInvitation>>, {data: BodyType<TeacherInvitationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createTeacherInvitation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateTeacherInvitationMutationResult = NonNullable<Awaited<ReturnType<typeof createTeacherInvitation>>>
+    export type CreateTeacherInvitationMutationBody = BodyType<TeacherInvitationInput>
+    export type CreateTeacherInvitationMutationError = ErrorType<void>
+
+    /**
+ * @summary Invite a teacher to the course
+ */
+export const useCreateTeacherInvitation = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacherInvitation>>, TError,{data: BodyType<TeacherInvitationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createTeacherInvitation>>,
+        TError,
+        {data: BodyType<TeacherInvitationInput>},
+        TContext
+      > => {
+      return useMutation(getCreateTeacherInvitationMutationOptions(options));
     }
 
 export const getUpdateLessonUrl = (id: number,) => {

@@ -154,12 +154,15 @@ function SignInPage() {
 function SignUpPage() {
   return (
     <AuthFrame eyebrow="BEGIN YOUR STUDY" title="Create your account.">
-      <SignUp
-        routing="path"
-        path={`${basePath}/sign-up`}
-        signInUrl={`${basePath}/sign-in`}
-        forceRedirectUrl={`${basePath}/portal`}
-      />
+      <div className="auth-signup-stack">
+        <SignUp
+          routing="path"
+          path={`${basePath}/sign-up`}
+          signInUrl={`${basePath}/sign-in`}
+          forceRedirectUrl={`${basePath}/portal`}
+        />
+        <p className="auth-signup-note">Students can sign up here. Teachers need an invitation from an existing teacher.</p>
+      </div>
     </AuthFrame>
   );
 }

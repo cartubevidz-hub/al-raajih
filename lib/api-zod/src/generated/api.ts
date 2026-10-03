@@ -94,6 +94,28 @@ export const CreateLessonResponse = zod.object({
 }))
 
 
+/**
+ * @summary Invite a teacher to the course
+ */
+export const createTeacherInvitationBodyEmailMax = 254;
+
+
+export const createTeacherInvitationBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const CreateTeacherInvitationBody = zod.object({
+  "email": zod.string().max(createTeacherInvitationBodyEmailMax).regex(createTeacherInvitationBodyEmailRegExp)
+})
+
+export const createTeacherInvitationResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const CreateTeacherInvitationResponse = zod.object({
+  "email": zod.string().regex(createTeacherInvitationResponseEmailRegExp),
+  "message": zod.string()
+})
+
+
 export const UpdateLessonParams = zod.object({
   "id": zod.coerce.number()
 })

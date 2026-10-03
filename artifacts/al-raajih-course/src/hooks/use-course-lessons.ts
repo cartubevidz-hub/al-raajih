@@ -5,7 +5,7 @@ import type { CourseLesson } from "@workspace/api-client-react";
 export type SavedLesson = CourseLesson;
 export function useCourseLessons(teacher = false) {
   const { getToken, userId } = useAuth();
-  async function request(path: string, method = "GET", body?: unknown) {
+  async function request<T = unknown>(path: string, method = "GET", body?: unknown): Promise<T> {
     const token = await getToken();
     const response = await fetch(`${import.meta.env.BASE_URL}api/${path}`, {
       method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -15,11 +15,11 @@ export function useCourseLessons(teacher = false) {
       const error = await response.json().catch(() => null);
       throw new Error(error?.error || "Unable to save course changes. Please try again.");
     }
-    return response.status === 204 ? null : response.json();
+    return response.status === 204 ? null as T : response.json() as Promise<T>;
   }
   const query = useQuery<SavedLesson[]>({
     queryKey: ["course-lessons", userId, teacher],
-    queryFn: () => request(teacher ? "teacher/lessons" : "lessons"),
+    queryFn: () => request<SavedLesson[]>(teacher ? "teacher/lessons" : "lessons"),
     enabled: !!userId, refetchInterval: 30000, staleTime: 0,
   });
   return { ...query, request };

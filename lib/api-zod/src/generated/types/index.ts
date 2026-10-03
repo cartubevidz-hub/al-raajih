@@ -15,3 +15,5 @@ export * from './lessonInputStatus';
 export * from './lessonInputUnit';
 export * from './portalAccess';
 export * from './portalAccessDestination';
+export * from './teacherInvitationInput';
+export * from './teacherInvitationReceipt';

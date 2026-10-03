@@ -63,6 +63,31 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CourseLesson"
+  /teacher/invitations:
+    post:
+      operationId: createTeacherInvitation
+      summary: Invite a teacher to the course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TeacherInvitationInput"
+      responses:
+        "201":
+          description: Teacher invitation sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherInvitationReceipt"
+        "400":
+          description: Invalid email or an existing account or invitation
+        "401":
+          description: Sign in to access the course
+        "403":
+          description: Teacher access required
+        "429":
+          description: Too many invitations were sent
   /teacher/lessons/{id}:
     parameters:
       - name: id
@@ -133,6 +158,23 @@ components:
         destination:
           type: string
           enum: [/learn, /teacher]
+    TeacherInvitationInput:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+    TeacherInvitationReceipt:
+      type: object
+      required: [email, message]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+        message:
+          type: string
     LessonInput:
       type: object
       required: [title, unit, duration, url, status]

@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { clerkClient, getAuth } from "@clerk/express";
+import { CreateTeacherInvitationBody, CreateTeacherInvitationResponse } from "@workspace/api-zod";
 import { db, lessonsTable } from "@workspace/db";
 import { asc, eq } from "drizzle-orm";
 import { youtubeId } from "../lib/youtube";
@@ -35,6 +36,42 @@ router.use(["/lessons", "/teacher"], async (req, res, next): Promise<void> => {
     if (!isTeacher(user)) { res.status(403).json({ error: "This studio is available to course teachers only." }); return; }
   }
   next();
+});
+router.post("/teacher/invitations", async (req, res): Promise<void> => {
+  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : undefined;
+  const parsed = CreateTeacherInvitationBody.safeParse({ email });
+  if (!parsed.success) {
+    req.log.warn("Invalid teacher invitation request");
+    res.status(400).json({ error: "Enter a valid email address." });
+    return;
+  }
+
+  try {
+    const invitation = await clerkClient.invitations.createInvitation({
+      emailAddress: parsed.data.email,
+      notify: true,
+      redirectUrl: "/sign-up",
+      publicMetadata: { role: "teacher" },
+    });
+    res.status(201).json(CreateTeacherInvitationResponse.parse({
+      email: invitation.emailAddress,
+      message: "Invitation sent.",
+    }));
+  } catch (error) {
+    const status = typeof error === "object" && error !== null && "status" in error
+      ? Number((error as { status?: unknown }).status)
+      : undefined;
+    if (status && status >= 400 && status < 500) {
+      req.log.warn({ status }, "Clerk rejected a teacher invitation");
+      if (status === 429) {
+        res.status(429).json({ error: "Too many invitations were sent. Please try again later." });
+        return;
+      }
+      res.status(400).json({ error: "An account or pending invitation may already use this email address." });
+      return;
+    }
+    throw error;
+  }
 });
 router.get("/lessons", async (_req, res): Promise<void> => {
   res.json((await db.select().from(lessonsTable).where(eq(lessonsTable.status, "Published")).orderBy(asc(lessonsTable.id))).map(output));
