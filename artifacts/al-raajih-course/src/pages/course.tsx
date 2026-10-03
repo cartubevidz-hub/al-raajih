@@ -1,13 +1,15 @@
 import { EnquirySection } from "@/components/enquiry-section";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import "@/styles/course.css";
+import "@/styles/course-home-polished.css";
 import { Link } from "wouter";
 
 const IMG = `${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`;
 
 export default function CoursePage() {
   return (
-    <div className="raajih-page">
+    <div className="polished-course">
+      <div className="raajih-page">
       <header className="raajih-header">
         <a className="raajih-brand" href="#top" aria-label="Al-Raajih Institute, top of page">
           <img className="raajih-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
@@ -105,6 +107,7 @@ export default function CoursePage() {
 
         <EnquirySection />
       </main>
+      </div>
     </div>
   );
 }
