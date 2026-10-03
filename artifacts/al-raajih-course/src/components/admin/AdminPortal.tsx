@@ -128,6 +128,10 @@ export default function AdminPortal() {
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteError, setInviteError] = useState("");
   const [inviteReceipt, setInviteReceipt] = useState("");
+  const invitationUrl = inviteReceipt.match(/https?:\/\/\S+/)?.[0];
+  const inviteReceiptMessage = invitationUrl
+    ? inviteReceipt.replace(invitationUrl, "").trim()
+    : inviteReceipt;
   const [mutationError, setMutationError] = useState("");
   const [pendingDeactivate, setPendingDeactivate] = useState<AdminUser | null>(null);
   const users = usersQuery.data ?? [];
@@ -163,7 +167,7 @@ export default function AdminPortal() {
     event.preventDefault();
     const email = inviteEmail.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setInviteError("Enter a valid email address to send an invitation.");
+      setInviteError("Enter a valid email address to create an invitation.");
       setInviteReceipt("");
       return;
     }
@@ -327,7 +331,7 @@ export default function AdminPortal() {
                 <div className="invite-icon"><Mail size={18} /></div>
                 <p className="panel-kicker">GROW THE TEACHING CIRCLE</p>
                 <h2 id="invite-title">Invite a teacher</h2>
-                <p className="invite-description">Send a private invitation to someone who will guide the next lesson.</p>
+                <p className="invite-description">Create a private invitation for someone who will guide the next lesson.</p>
                 <form onSubmit={inviteTeacher} noValidate>
                   <label htmlFor="teacher-invite-email">Email address</label>
                   <div className="invite-input-wrap"><input
@@ -342,9 +346,15 @@ export default function AdminPortal() {
                     data-testid="input-teacher-invite-email"
                   /></div>
                   {inviteError && <p className="invite-feedback invite-error" id="invite-error" role="alert" data-testid="status-invite-error">{inviteError}</p>}
-                  {inviteReceipt && <p className="invite-feedback invite-success" role="status" data-testid="status-invite-success"><Check size={15} />{inviteReceipt}</p>}
+                  {inviteReceipt && (
+                    <p className="invite-feedback invite-success" role="status" data-testid="status-invite-success">
+                      <Check size={15} />
+                      <span>{inviteReceiptMessage}</span>
+                      {invitationUrl && <a className="invite-link" href={invitationUrl} target="_blank" rel="noreferrer">Open invitation link</a>}
+                    </p>
+                  )}
                   <button className="admin-button invite-submit" type="submit" disabled={createInvitation.isPending} data-testid="button-send-invitation">
-                    {createInvitation.isPending ? <><span className="button-loader" />Sending invitation…</> : <>Send invitation <ArrowUpRight size={15} /> </>}
+                    {createInvitation.isPending ? <><span className="button-loader" />Creating invitation…</> : <>Create invitation <ArrowUpRight size={15} /> </>}
                   </button>
                 </form>
                 <div className="invite-note"><ShieldCheck size={14} /><span>Teacher access is granted through this invitation only.</span></div>

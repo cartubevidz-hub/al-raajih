@@ -3,7 +3,7 @@ import { CreateTeacherInvitationBody, CreateTeacherInvitationResponse } from "@w
 import { authUsersTable, db, lessonsTable, teacherInvitationsTable } from "@workspace/db";
 import { and, asc, eq, gt } from "drizzle-orm";
 import { youtubeId } from "../lib/youtube";
-import { getAuthenticatedUser, hashOpaqueToken, makeOpaqueToken, normalizeEmail } from "../lib/auth";
+import { getAuthenticatedUser, hashOpaqueToken, isEmailVerificationBypassed, makeOpaqueToken, normalizeEmail } from "../lib/auth";
 import { authRateLimit } from "../middlewares/authRateLimit";
 import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
 
@@ -72,6 +72,13 @@ router.post("/teacher/invitations", authRateLimit, async (req, res): Promise<voi
   try {
     const signupUrl = new URL("/sign-up", getAppOrigin(req));
     signupUrl.searchParams.set("token", rawToken);
+  if (isEmailVerificationBypassed()) {
+    res.status(201).json(CreateTeacherInvitationResponse.parse({
+      email: parsed.data.email,
+      message: `No email was sent in development. Share this teacher invitation link (valid for 7 days): ${signupUrl.toString()}`,
+    }));
+    return;
+  }
     const safeUrl = escapeHtml(signupUrl.toString());
     await sendCourseEmail({
       to: parsed.data.email,

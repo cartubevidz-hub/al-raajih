@@ -31,6 +31,7 @@ import {
   hashOpaqueToken,
   hashPassword,
   isAdminEmail,
+  isEmailVerificationBypassed,
   isTeacherEmail,
   makeOpaqueToken,
   normalizeEmail,
@@ -53,6 +54,12 @@ function publicUser(user: typeof authUsersTable.$inferSelect) {
     fullName: user.fullName,
     role: user.role,
   };
+}
+
+function roleForAccount(email: string, invited = false, currentRole?: "student" | "teacher" | "admin") {
+  if (isAdminEmail(email)) return "admin";
+  if (invited || isTeacherEmail(email) || currentRole === "teacher") return "teacher";
+  return "student";
 }
 
 function emailLink(origin: string, path: string, token: string): string {
@@ -173,6 +180,7 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
   const invitationToken = parsed.data.invitationToken;
   const now = new Date();
   const invited = Boolean(invitationToken);
+  const emailBypass = isEmailVerificationBypassed();
   const passwordHash = await hashPassword(parsed.data.password);
 
   try {
@@ -184,11 +192,28 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
         .limit(1);
 
       if (existingUser) {
-        if (
-          !existingUser.deactivatedAt
-          && !existingUser.emailVerifiedAt
-          && await verifyPassword(parsed.data.password, existingUser.passwordHash)
-        ) {
+        const passwordMatches = await verifyPassword(parsed.data.password, existingUser.passwordHash);
+        if (emailBypass && !existingUser.deactivatedAt && passwordMatches) {
+          const [verifiedUser] = await db
+            .update(authUsersTable)
+            .set({
+              emailVerifiedAt: existingUser.emailVerifiedAt ?? now,
+              role: roleForAccount(existingUser.email, false, existingUser.role),
+            })
+            .where(eq(authUsersTable.id, existingUser.id))
+            .returning();
+          if (verifiedUser) {
+            await db.delete(authTokensTable).where(and(
+              eq(authTokensTable.userId, existingUser.id),
+              eq(authTokensTable.purpose, "verify_email"),
+            ));
+            response.status(201).json(SignUpResponse.parse({
+              message: "Your account is ready. You can sign in now.",
+            }));
+            return;
+          }
+        }
+        if (!emailBypass && !existingUser.deactivatedAt && !existingUser.emailVerifiedAt && passwordMatches) {
           await sendVerificationLink(request, existingUser);
         }
         response.status(201).json(SignUpResponse.parse({ message: GENERIC_SIGNUP_NOTICE }));
@@ -215,8 +240,8 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
           email,
           fullName,
           passwordHash,
-          role: isAdminEmail(email) ? "admin" : invited ? "teacher" : "student",
-          emailVerifiedAt: invited ? now : null,
+          role: roleForAccount(email, invited),
+          emailVerifiedAt: invited || emailBypass ? now : null,
         })
         .onConflictDoNothing({ target: authUsersTable.email })
         .returning();
@@ -227,6 +252,13 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
     if (invited) {
       response.status(201).json(SignUpResponse.parse({
         message: "Your teacher account is ready. Sign in with this email and your new password.",
+      }));
+      return;
+    }
+
+    if (emailBypass) {
+      response.status(201).json(SignUpResponse.parse({
+        message: "Your account is ready. You can sign in now.",
       }));
       return;
     }
@@ -262,7 +294,25 @@ router.post("/auth/sign-in", authRateLimit, async (request, response): Promise<v
     response.status(401).json({ error: "Email or password is incorrect." });
     return;
   }
-  if (!user.emailVerifiedAt) {
+  if (!user.emailVerifiedAt && isEmailVerificationBypassed()) {
+    const [verifiedUser] = await db
+      .update(authUsersTable)
+      .set({
+        emailVerifiedAt: new Date(),
+        role: roleForAccount(user.email, false, user.role),
+      })
+      .where(eq(authUsersTable.id, user.id))
+      .returning();
+    if (!verifiedUser) {
+      response.status(503).json({ error: "This account could not be activated. Please try again." });
+      return;
+    }
+    await db.delete(authTokensTable).where(and(
+      eq(authTokensTable.userId, user.id),
+      eq(authTokensTable.purpose, "verify_email"),
+    ));
+    user = verifiedUser;
+  } else if (!user.emailVerifiedAt) {
     response.status(403).json({ error: "Please verify your email before signing in. You can request a new link below." });
     return;
   }
@@ -355,6 +405,26 @@ router.post("/auth/resend-verification", authRateLimit, async (request, response
     .limit(1);
 
   if (user && !user.deactivatedAt && !user.emailVerifiedAt) {
+    if (isEmailVerificationBypassed()) {
+      const [verifiedUser] = await db
+        .update(authUsersTable)
+        .set({
+          emailVerifiedAt: new Date(),
+          role: roleForAccount(user.email, false, user.role),
+        })
+        .where(eq(authUsersTable.id, user.id))
+        .returning();
+      if (verifiedUser) {
+        await db.delete(authTokensTable).where(and(
+          eq(authTokensTable.userId, user.id),
+          eq(authTokensTable.purpose, "verify_email"),
+        ));
+      }
+      response.status(202).json(ResendVerificationResponse.parse({
+        message: "Email verification is disabled in development. You can sign in now.",
+      }));
+      return;
+    }
     try {
       await sendVerificationLink(request, user);
     } catch (error) {

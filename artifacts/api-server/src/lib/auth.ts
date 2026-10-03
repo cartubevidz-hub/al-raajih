@@ -22,6 +22,10 @@ export type CourseUser = {
 
 type SessionUser = CourseUser;
 
+export function isEmailVerificationBypassed(): boolean {
+  return process.env.NODE_ENV === "development" && process.env.AUTH_EMAIL_BYPASS === "true";
+}
+
 function derivePasswordKey(password: string, salt: string): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     scryptCallback(password, salt, SCRYPT_KEY_LENGTH, SCRYPT_OPTIONS, (error, key) => {
