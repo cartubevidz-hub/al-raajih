@@ -11,4 +11,4 @@ Keep this course destination focused on the course rather than repeating the mai
 
 **Why:** this is the intended student video destination, not just a marketing page or generic video host. The user chose invite-only teacher access while retaining Clerk.
 
-**How to apply:** keep lesson playback under the authenticated student area and visually consistent with the landing page; route teachers to their studio and students to their lessons. Use Clerk invitations with teacher-role metadata; regular signups remain students.
+**How to apply:** keep lesson playback under the authenticated student area and visually consistent with the landing page; route teachers to their studio and students to their lessons. If there are no published lessons, preserve the student dashboard shell and video-stage layout with a non-playable placeholder, not a separate landing page or invented lesson content. Use Clerk invitations with teacher-role metadata; regular signups remain students.

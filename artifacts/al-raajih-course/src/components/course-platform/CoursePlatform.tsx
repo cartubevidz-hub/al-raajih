@@ -143,42 +143,77 @@ export default function CoursePlatform({ userId }: { userId: string }) {
   if (isLoading) return <div className="course-auth-loading">Loading your course lessons…</div>;
   if (error) return <div className="course-auth-loading"><h1>Your study space</h1><p role="alert">{error.message}</p><button onClick={() => void refetch()}>Try again</button></div>;
   if (!lesson) return (
-    <main className="course-empty-page">
-      <header className="course-empty-topbar">
-        <Link className="course-empty-brand" href="/" aria-label="Al-Raajih Institute course home">
-          <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
-        </Link>
-        <div className="course-empty-topbar-label"><span /> STUDENT LEARNING SPACE</div>
-        <button className="course-empty-signout" onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL })}><LogOut size={14} /> Sign out</button>
-      </header>
-      <section className="course-empty-main" aria-labelledby="course-empty-title">
-        <div className="course-empty-copy">
-          <div className="course-empty-eyebrow"><i /> TUHFATUL ATFAAL</div>
-          <h1 id="course-empty-title">Your study<br /><em>space is ready.</em></h1>
-          <p>There aren’t any published lessons yet. When your teacher adds the first video, it will appear here.</p>
-          <div className="course-empty-ready"><CheckCircle2 size={15} /><span>Your course access is ready</span></div>
-          <Link className="course-empty-home" href="/"><ArrowLeft size={15} /> Back to course home</Link>
+    <main className="course-shell">
+      <aside className={`course-sidebar ${mobileNav ? 'course-sidebar--open' : ''}`}>
+        <div className="sidebar-brand">
+          <Link className="sidebar-brand-link" href="/" aria-label="Al-Raajih Institute course home">
+            <img className="sidebar-brand-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
+          </Link>
+          <button className="icon-button sidebar-close" aria-label="Close course contents" onClick={() => setMobileNav(false)}><X size={17} /></button>
         </div>
-        <div className="course-empty-preview" aria-hidden="true">
-          <div className="course-empty-preview-head">
-            <span>YOUR LESSON SPACE</span>
-            <small><i /> AWAITING LESSONS</small>
+        <Link className="course-back course-empty-back" href="/"><ArrowLeft size={15} /><span>Course home</span></Link>
+        <div className="sidebar-course-title">
+          <span className="eyebrow">YOUR COURSE</span>
+          <h1>Tuhfatul<br /><em>Atfaal.</em></h1>
+          <p>A considered reading of the celebrated poem.</p>
+        </div>
+        <div className="progress-card">
+          <div className="progress-heading"><span>Your progress</span><strong>0%</strong></div>
+          <div className="progress-track"><div style={{ width: '0%' }} /></div>
+          <div className="progress-foot">No lessons published yet</div>
+        </div>
+        <div className="contents-heading"><span>COURSE CONTENTS</span></div>
+        <nav className="unit-list course-empty-unit-list" aria-label="Course lessons">
+          <div className="course-empty-unit-note">
+            <BookOpen size={17} />
+            <span>Your lesson list is ready.</span>
+            <small>Published lessons will appear here.</small>
           </div>
-          <div className="course-empty-screen">
-            <div className="course-empty-orbit course-empty-orbit--one" />
-            <div className="course-empty-orbit course-empty-orbit--two" />
-            <div className="course-empty-book"><BookOpen size={24} strokeWidth={1.25} /></div>
-            <span className="course-empty-screen-kicker">VIDEO LESSON</span>
-            <strong>No lesson published yet</strong>
-            <small>New course videos will appear here.</small>
+        </nav>
+        <div className="sidebar-footer">
+          <div className="teacher-mark">I</div><div><span>Your guide</span><strong>Ustadh Ibrahim</strong></div>
+          <span className="teacher-online" title="Course instructor" />
+        </div>
+      </aside>
+
+      {mobileNav && <button className="sidebar-scrim" aria-label="Close course contents" onClick={() => setMobileNav(false)} />}
+      <section className="lesson-main">
+        <header className="course-topbar">
+          <div className="crumbs">
+            <button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open course contents"><Menu size={19} /></button>
+            <span className="crumb-course">Tuhfatul Atfaal</span><ChevronRight size={13} /><span className="crumb-unit">Course overview</span>
           </div>
-          <div className="course-empty-preview-foot">
-            <div><i /><i /><i /></div>
-            <span>— : —</span>
+          <div className="topbar-actions">
+            <span className="study-streak"><span /> STUDY SPACE</span>
+            <button className="icon-button" aria-label="Course settings" onClick={() => setSettingsOpen(!settingsOpen)}><Settings2 size={17} /></button>
+            {settingsOpen && <div className="settings-popover"><span>YOUR STUDY SPACE</span><p>Your lesson progress and notes will be available when lessons are published.</p><button className="settings-signout" onClick={() => void signOut({ redirectUrl: import.meta.env.BASE_URL || '/' })}><LogOut size={13} /> Sign out</button></div>}
+          </div>
+        </header>
+        <div className="lesson-scroll">
+          <div className="lesson-content">
+            <div className="lesson-kicker"><span>TAJWEED · GUIDED LESSON</span><span className="kicker-line" /><span>— / IV</span></div>
+            <div className="video-stage course-empty-video-stage">
+              <div className="video-label"><BookOpen size={12} /> AL-RAAJIH · VIDEO LESSONS</div>
+              <div className="video-pending course-empty-video-pending" role="status">
+                <span><BookOpen size={19} strokeWidth={1.25} /></span>
+                <strong>Your first lesson is on its way</strong>
+                <small>Your teacher hasn’t published a video yet.</small>
+              </div>
+            </div>
+            <div className="lesson-heading course-empty-heading">
+              <div>
+                <div className="lesson-meta"><span><Circle size={8} /> COURSE UPDATE</span><i /><span>LESSONS PENDING</span></div>
+                <h1>Your course space is ready.</h1>
+                <p>Once lessons are published, your videos and study materials will appear here.</p>
+              </div>
+            </div>
+            <section className="course-empty-materials" aria-label="Lesson materials placeholder">
+              <div className="course-empty-materials-head"><span>LESSON MATERIALS</span><small>AVAILABLE WITH YOUR FIRST LESSON</small></div>
+              <div className="course-empty-material-lines" aria-hidden="true"><i /><i /><i /></div>
+            </section>
           </div>
         </div>
       </section>
-      <footer className="course-empty-footer"><span>AL-RAAJIH INSTITUTE</span><i /> A GUIDED STUDY · TUHFATUL ATFAAL</footer>
     </main>
   );
   return (
