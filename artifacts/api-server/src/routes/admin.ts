@@ -23,7 +23,7 @@ function adminUserOutput(user: typeof authUsersTable.$inferSelect) {
   };
 }
 
-router.use(async (request, response, next): Promise<void> => {
+router.use("/admin", async (request, response, next): Promise<void> => {
   response.setHeader("Cache-Control", "no-store");
   const user = await getAuthenticatedUser(request);
   if (!user) {

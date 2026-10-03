@@ -98,8 +98,10 @@ function AuthenticatedSignIn() {
     if (!sessionUser) {
       throw new Error("Your sign-in succeeded, but we could not confirm the session. Please try again.");
     }
-    setLocation(sessionUser.role === "admin" ? "/admin" : sessionUser.role === "teacher" ? "/teacher" : "/learn");
+    setLocation("/portal");
   };
+  if (auth.isLoading) return <div className="course-auth-loading">Checking your account…</div>;
+  if (auth.user) return <Redirect to="/portal" />;
   return <SignInPage onAuthenticated={onAuthenticated} />;
 }
 

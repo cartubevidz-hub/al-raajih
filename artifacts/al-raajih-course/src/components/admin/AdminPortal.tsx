@@ -8,6 +8,7 @@ import {
   CircleAlert,
   Clock3,
   GraduationCap,
+  LogOut,
   Mail,
   Search,
   ShieldCheck,
@@ -23,6 +24,7 @@ import {
   type AdminUser,
 } from "@workspace/api-client-react";
 import "./AdminPortal.css";
+import { useAppAuth } from "@/hooks/auth-context";
 
 type AccountFilter = "all" | "student" | "teacher" | "inactive";
 
@@ -119,6 +121,7 @@ function AccountRow({
 }
 
 export default function AdminPortal() {
+  const { signOut } = useAppAuth();
   const queryClient = useQueryClient();
   const usersQuery = useListAdminUsers();
   const updateUser = useUpdateAdminUser();
@@ -197,6 +200,9 @@ export default function AdminPortal() {
           <a className="admin-studio-link" href="/teacher" data-testid="link-teacher-studio">
             Teacher studio <ArrowUpRight size={15} />
           </a>
+          <button className="admin-signout" type="button" onClick={() => void signOut()} data-testid="button-admin-signout">
+            <LogOut size={14} /> Sign out
+          </button>
         </div>
       </header>
 

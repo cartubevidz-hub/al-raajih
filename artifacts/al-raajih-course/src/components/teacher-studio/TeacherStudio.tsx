@@ -5,7 +5,7 @@ import type { TeacherInvitationReceipt } from '@workspace/api-client-react';
 import {
   ArrowLeft, ArrowUpRight, BookOpen, Check, CheckCircle2,
   ChevronDown, ChevronRight, CircleHelp, Clock3, Edit3, ExternalLink, Eye,
-  FileVideo2, Link2, Menu, MoreHorizontal, Play, Plus, Search, Settings2,
+  FileVideo2, Link2, LogOut, Menu, MoreHorizontal, Play, Plus, Search,
   ShieldCheck, Sparkles, Trash2, UploadCloud, UserPlus, X, Youtube
 } from 'lucide-react';
 import './CoursePlatform.css';
@@ -132,7 +132,7 @@ export default function CoursePlatform() {
           <button className={active === 'lessons' ? 'teacher-nav-item is-active' : 'teacher-nav-item'} onClick={() => { setActive('lessons'); setMobileMenu(false); }}><FileVideo2 size={16} /> Lessons <span className="teacher-nav-count">{lessons.length}</span></button>
           <span className="teacher-nav-label teacher-nav-label--second">COURSE LINKS</span>
           <button className="teacher-nav-item" onClick={studentPreview}><Eye size={16} /> Student preview <ExternalLink size={13} className="teacher-nav-end" /></button>
-          <button className="teacher-nav-item" onClick={() => void signOut()}><Settings2 size={16} /> Sign out</button>
+          <button className="teacher-nav-item" onClick={() => void signOut()}><LogOut size={16} /> Sign out</button>
         </nav>
         <div className="teacher-sidebar-bottom">
           <div className="teacher-help"><CircleHelp size={15} /><span><strong>Adding videos</strong><small>Use public or unlisted YouTube links</small></span></div>

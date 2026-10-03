@@ -67,6 +67,9 @@
 .admin-live-dot { width: 7px; height: 7px; background: #829e87; border-radius: 50%; box-shadow: 0 0 0 3px #eff3eb; }
 .admin-studio-link { display: inline-flex; align-items: center; gap: 7px; color: var(--admin-sage-dark); text-decoration: none; font-size: 12px; font-weight: 600; transition: color .18s ease; }
 .admin-studio-link:hover { color: var(--admin-gold); }
+.admin-signout { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid var(--admin-line); color: #64726a; background: transparent; font: 600 11px var(--app-font-sans, sans-serif); cursor: pointer; transition: background .18s ease, color .18s ease; }
+.admin-signout:hover { color: #39473f; background: #f0f3ee; }
+.admin-signout:focus-visible { outline: 2px solid #91a895; outline-offset: 3px; }
 
 .admin-layout { display: grid; grid-template-columns: 225px minmax(0, 1fr); max-width: 1600px; margin: 0 auto; min-height: calc(100dvh - 74px); }
 .admin-rail { padding: 34px 20px 23px 32px; border-right: 1px solid var(--admin-line); display: flex; flex-direction: column; }
@@ -271,6 +274,7 @@
   .admin-topbar-right { gap: 12px; }
   .admin-course-label { display: none; }
   .admin-studio-link { font-size: 11px; }
+  .admin-signout { gap: 4px; padding: 7px 8px; font-size: 10px; }
   .admin-layout { min-height: calc(100dvh - 64px); }
   .admin-main { padding: 31px 16px 14px; }
   .admin-heading-row { margin-bottom: 24px; align-items: flex-start; }
