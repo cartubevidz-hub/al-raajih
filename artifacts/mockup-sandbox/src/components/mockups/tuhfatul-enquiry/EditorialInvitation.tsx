@@ -30,15 +30,6 @@ export function EditorialInvitation() {
         </section>
 
         <div className="ei-content">
-          <aside className="ei-context" aria-label="Course invitation">
-            <figure className="ei-manuscript">
-              <img
-                src="/__mockup/images/atelier-ustadh-ibrahim-manuscript.png"
-                alt="An open manuscript resting on a traditional wooden stand"
-              />
-            </figure>
-          </aside>
-
           <section className="ei-form-panel" aria-labelledby="ei-form-title">
             <div className="ei-form-heading">
               <h2 id="ei-form-title">Enquire about the course.</h2>
