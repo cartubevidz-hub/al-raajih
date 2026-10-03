@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
 
 .raajih-poster-preview {
   min-height: 100vh;
@@ -6,7 +6,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background: #28251f;
+  background: #25221c;
 }
 
 .raajih-poster,
@@ -15,98 +15,106 @@
 }
 
 .raajih-poster {
-  --poster-paper: #f2eddf;
-  --poster-ink: #292d24;
-  --poster-gold: #a9875b;
-  --poster-gold-dark: #715a3a;
-  --poster-night: #171612;
+  --poster-black: #080807;
+  --poster-ink: #eee8d9;
+  --poster-brass: #b29a70;
+  --poster-brass-bright: #cfb581;
   position: relative;
   isolation: isolate;
-  width: 1000px;
-  height: 1414px;
+  container-type: inline-size;
+  width: min(1000px, calc(100vw - 36px));
+  height: auto;
+  aspect-ratio: 1000 / 1414;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 6% 4%, rgba(169, 135, 91, .12), transparent 28%),
-    var(--poster-paper);
+    radial-gradient(ellipse at 49% 40%, rgba(178, 154, 112, .055), transparent 39%),
+    var(--poster-black);
   color: var(--poster-ink);
   font-family: "DM Sans", sans-serif;
-  box-shadow: 0 28px 75px rgba(0, 0, 0, .35);
+  box-shadow: 0 28px 75px rgba(0, 0, 0, .42);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+}
+
+.raajih-poster::before {
+  position: absolute;
+  z-index: 0;
+  top: 14.3cqw;
+  right: 7.6cqw;
+  left: 7.6cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(178, 154, 112, .48) 18%, rgba(178, 154, 112, .48) 82%, transparent);
+  content: "";
 }
 
 .raajih-poster-frame {
   position: absolute;
   z-index: 5;
-  inset: 24px;
-  border: 1px solid rgba(169, 135, 91, .6);
+  inset: 2.4cqw;
+  border: 1px solid rgba(178, 154, 112, .45);
   pointer-events: none;
 }
 
 .raajih-poster-frame::before {
   position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(169, 135, 91, .22);
+  inset: .9cqw;
+  border: 1px solid rgba(178, 154, 112, .15);
   content: "";
 }
 
 .raajih-poster-header {
   position: relative;
   z-index: 1;
-  min-height: 122px;
-  padding: 35px 76px 22px;
+  height: 15cqw;
+  padding: 3.8cqw 7.6cqw 2.7cqw;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(65, 60, 47, .19);
 }
 
 .raajih-poster-logo {
   display: block;
-  width: 275px;
+  width: 28cqw;
   height: auto;
   object-fit: contain;
-  filter: brightness(.32) sepia(.22) saturate(.8);
 }
 
-.raajih-poster-edition {
-  color: var(--poster-gold-dark);
-  font-size: 12px;
+.raajih-poster-mode {
+  min-height: 4.4cqw;
+  padding: 0 1.7cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  border: 1px solid rgba(207, 181, 129, .82);
+  color: var(--poster-brass-bright);
+  font-size: 1.27cqw;
   font-weight: 600;
-  letter-spacing: .24em;
+  letter-spacing: .22em;
+  white-space: nowrap;
+}
+
+.raajih-poster-mode-mark {
+  width: .62cqw;
+  height: .62cqw;
+  border-radius: 50%;
+  background: var(--poster-brass-bright);
 }
 
 .raajih-poster-main {
-  position: static;
-  padding: 45px 76px 0;
+  position: relative;
+  z-index: 1;
+  padding: 5.1cqw 7.6cqw 0;
   text-align: center;
-}
-
-.raajih-poster-kicker {
-  margin: 0 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  color: #745d3c;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .29em;
-}
-
-.raajih-poster-kicker span {
-  width: 36px;
-  height: 1px;
-  background: var(--poster-gold);
 }
 
 .raajih-poster-title {
   margin: 0;
   color: var(--poster-ink);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 82px;
-  font-weight: 500;
-  line-height: .95;
+  font-size: 10.3cqw;
+  font-weight: 400;
+  line-height: .91;
   letter-spacing: -.055em;
 }
 
@@ -116,160 +124,92 @@
 }
 
 .raajih-poster-title em {
-  margin-top: 2px;
-  color: var(--poster-gold);
-  font-size: 102px;
+  margin-top: .05em;
+  color: var(--poster-brass-bright);
+  font-size: 11.8cqw;
   font-weight: 400;
   font-style: italic;
   letter-spacing: -.06em;
 }
 
 .raajih-poster-description {
-  margin: 18px auto 26px;
-  color: #55564c;
-  font-size: 19px;
+  margin: 2.2cqw auto 0;
+  color: rgba(238, 232, 217, .78);
+  font-size: 2.05cqw;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.45;
+  letter-spacing: .005em;
 }
 
 .raajih-poster-art {
   position: relative;
   width: 100%;
-  height: 420px;
-  margin: 0;
+  height: 43cqw;
+  margin: 3.6cqw 0 0;
   overflow: hidden;
-  border: 1px solid rgba(169, 135, 91, .75);
-  background: #28251f;
-  box-shadow: 0 16px 36px rgba(44, 38, 27, .17);
+  border: 1px solid rgba(178, 154, 112, .72);
+  background: #191714;
 }
 
-.raajih-poster-art::before {
+.raajih-poster-art::after {
   position: absolute;
-  z-index: 2;
-  inset: 13px;
-  border: 1px solid rgba(241, 229, 201, .56);
+  inset: 1.25cqw;
+  border: 1px solid rgba(239, 226, 198, .32);
   content: "";
   pointer-events: none;
 }
 
 .raajih-poster-art img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 51%;
-}
-
-.raajih-poster-art-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(18, 17, 14, .76), rgba(18, 17, 14, .08) 59%, rgba(18, 17, 14, .4));
-}
-
-.raajih-poster-art figcaption {
-  position: absolute;
-  z-index: 1;
-  top: 48px;
-  right: 48px;
-  left: 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  color: #f4ead3;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .28);
-}
-
-.raajih-poster-art figcaption span:first-child {
-  font-family: "Amiri", serif;
-  font-size: 27px;
-  line-height: 1;
-}
-
-.raajih-poster-art figcaption span:last-child {
-  font-family: "Amiri", serif;
-  font-size: 49px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.raajih-poster-art-caption {
-  position: absolute;
-  right: 34px;
-  bottom: 31px;
-  left: 34px;
-  color: rgba(250, 244, 231, .9);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .26em;
+  object-position: center 54%;
 }
 
 .raajih-poster-details {
-  min-height: 184px;
-  margin-top: 29px;
-  padding: 25px 32px;
+  min-height: 18.2cqw;
+  margin-top: 4.1cqw;
+  padding: .4cqw 2.3cqw;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 26px;
-  background: var(--poster-night);
-  color: var(--poster-paper);
+  gap: 0 4.2cqw;
+  border-top: 1px solid rgba(178, 154, 112, .62);
+  border-bottom: 1px solid rgba(178, 154, 112, .34);
   text-align: left;
 }
 
 .raajih-poster-detail {
-  min-height: 62px;
+  min-height: 8.8cqw;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-bottom: 1px solid rgba(169, 135, 91, .25);
+  border-bottom: 1px solid rgba(178, 154, 112, .2);
 }
 
-.raajih-poster-detail:nth-last-child(-n+2) {
+.raajih-poster-detail:nth-last-child(-n + 2) {
   border-bottom: 0;
 }
 
 .raajih-poster-detail span {
-  margin-bottom: 7px;
-  color: #c6b58f;
-  font-size: 10px;
+  margin-bottom: .72cqw;
+  color: var(--poster-brass);
+  font-size: 1.15cqw;
   font-weight: 600;
-  letter-spacing: .21em;
+  letter-spacing: .2em;
 }
 
 .raajih-poster-detail strong {
-  color: #f2eddf;
+  color: var(--poster-ink);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 21px;
-  font-weight: 500;
+  font-size: 2.2cqw;
+  font-weight: 400;
   line-height: 1.1;
 }
 
 .raajih-poster-detail.raajih-poster-fee strong {
-  color: #d0ae77;
-  font-size: 34px;
-}
-
-.raajih-poster-footer {
-  position: absolute;
-  z-index: 3;
-  right: 76px;
-  bottom: 58px;
-  left: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-  color: var(--poster-gold-dark);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .24em;
-}
-
-.raajih-poster-footer-rule {
-  width: 42px;
-  height: 1px;
-  background: var(--poster-gold);
+  color: var(--poster-brass-bright);
+  font-size: 3.25cqw;
 }
 
 @page {

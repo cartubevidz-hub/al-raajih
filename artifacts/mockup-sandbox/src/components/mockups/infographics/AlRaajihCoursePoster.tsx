@@ -6,33 +6,28 @@ export function AlRaajihCoursePoster() {
   return (
     <div className="raajih-poster-preview">
       <article className="raajih-poster" aria-label="Al-Raajih Institute Tuhfatul Atfaal course poster">
-        <div className="raajih-poster-frame" aria-hidden="true" />
-
         <header className="raajih-poster-header">
           <img
             className="raajih-poster-logo"
             src={`${assetBase}al-raajih-logo.png`}
             alt="Al-Raajih Institute"
           />
-          <span className="raajih-poster-edition">LIVE STUDY · TAJWĪD</span>
+          <div className="raajih-poster-mode" aria-label="Live online study">
+            <span className="raajih-poster-mode-mark" aria-hidden="true" />
+            <span>LIVE ONLINE STUDY</span>
+          </div>
         </header>
 
         <main className="raajih-poster-main">
-          <p className="raajih-poster-kicker">
-            <span aria-hidden="true" />
-            AL-RAAJIH INSTITUTE
-            <span aria-hidden="true" />
-          </p>
-
           <h1 className="raajih-poster-title">
             <span>Tuhfatul</span>
             <em>Atfaal</em>
           </h1>
 
           <p className="raajih-poster-description">
-            Study the poem’s core tajwīd rules
+            Guided sharḥ of the poem’s
             <br />
-            in a guided sharḥ.
+            core tajwīd rules.
           </p>
 
           <figure className="raajih-poster-art">
@@ -40,12 +35,6 @@ export function AlRaajihCoursePoster() {
               src={`${assetBase}manuscript.png`}
               alt="An illuminated manuscript open on a wooden book stand"
             />
-            <div className="raajih-poster-art-shade" aria-hidden="true" />
-            <figcaption>
-              <span lang="ar" dir="rtl">شَرْح</span>
-              <span lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</span>
-            </figcaption>
-            <div className="raajih-poster-art-caption">A GUIDED STUDY OF THE POEM</div>
           </figure>
 
           <section className="raajih-poster-details" aria-label="Course details">
@@ -66,13 +55,8 @@ export function AlRaajihCoursePoster() {
               <strong>£45</strong>
             </div>
           </section>
-
-          <footer className="raajih-poster-footer">
-            <span className="raajih-poster-footer-rule" aria-hidden="true" />
-            <strong>ASK ABOUT THE COURSE</strong>
-            <span className="raajih-poster-footer-rule" aria-hidden="true" />
-          </footer>
         </main>
+        <div className="raajih-poster-frame" aria-hidden="true" />
       </article>
     </div>
   );
