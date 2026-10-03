@@ -66,7 +66,7 @@ export default function CoursePage() {
           </div>
         </section>
 
-        <section className="raajih-preview bg-[#000000]" id="details" aria-labelledby="preview-title">
+        <section className="raajih-preview" id="details" aria-labelledby="preview-title">
           <div className="raajih-preview-inner">
             <div className="raajih-preview-heading">
               <div>
