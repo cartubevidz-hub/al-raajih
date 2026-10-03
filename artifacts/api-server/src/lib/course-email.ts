@@ -29,7 +29,22 @@ export async function sendCourseEmail(message: CourseEmail): Promise<void> {
   });
 
   if (!response.ok) {
-    logger.warn({ statusCode: response.status }, "Course account email delivery failed");
+    const payload: unknown = await response.clone().json().catch(() => null);
+    const details = typeof payload === "object" && payload !== null
+      ? payload as Record<string, unknown>
+      : {};
+    const safeDetail = (value: unknown): string | undefined => {
+      if (typeof value !== "string") return undefined;
+      return value
+        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted email]")
+        .slice(0, 300);
+    };
+    logger.warn({
+      statusCode: response.status,
+      providerErrorName: safeDetail(details.name),
+      providerErrorCode: safeDetail(details.code),
+      providerMessage: safeDetail(details.message),
+    }, "Course account email delivery failed");
     throw new Error("Email delivery failed.");
   }
 }

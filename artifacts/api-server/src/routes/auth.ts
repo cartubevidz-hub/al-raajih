@@ -1,5 +1,5 @@
-import { Router, type IRouter } from "express";
-import { and, eq, gt } from "drizzle-orm";
+import { Router, type IRouter, type Request } from "express";
+import { and, eq, gt, ne } from "drizzle-orm";
 import {
   GetTeacherInvitationQueryParams,
   GetTeacherInvitationResponse,
@@ -82,6 +82,46 @@ function passwordResetEmail(to: string, url: string) {
   };
 }
 
+async function sendVerificationLink(
+  request: Request,
+  user: typeof authUsersTable.$inferSelect,
+): Promise<void> {
+  const rawToken = makeOpaqueToken();
+  const tokenHash = hashOpaqueToken(rawToken);
+  await db.insert(authTokensTable).values({
+    tokenHash,
+    userId: user.id,
+    purpose: "verify_email",
+    expiresAt: new Date(Date.now() + VERIFY_TOKEN_LIFETIME_MS),
+  });
+
+  try {
+    const link = emailLink(getAppOrigin(request), "/verify-email", rawToken);
+    await sendCourseEmail(verificationEmail(user.email, user.fullName, link));
+  } catch (error) {
+    try {
+      await db.delete(authTokensTable).where(and(
+        eq(authTokensTable.tokenHash, tokenHash),
+        eq(authTokensTable.userId, user.id),
+        eq(authTokensTable.purpose, "verify_email"),
+      ));
+    } catch (cleanupError) {
+      request.log.warn({ err: cleanupError }, "Could not discard an unsent verification token");
+    }
+    throw error;
+  }
+
+  try {
+    await db.delete(authTokensTable).where(and(
+      eq(authTokensTable.userId, user.id),
+      eq(authTokensTable.purpose, "verify_email"),
+      ne(authTokensTable.tokenHash, tokenHash),
+    ));
+  } catch (error) {
+    request.log.warn({ err: error }, "Could not expire previous verification links");
+  }
+}
+
 class AuthFlowError extends Error {
   constructor(readonly code: "invalid_invitation" | "account_exists") {
     super(code);
@@ -133,11 +173,29 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
   const invitationToken = parsed.data.invitationToken;
   const now = new Date();
   const invited = Boolean(invitationToken);
-  const rawToken = invited ? null : makeOpaqueToken();
-  const tokenExpiry = invited ? null : new Date(now.getTime() + VERIFY_TOKEN_LIFETIME_MS);
   const passwordHash = await hashPassword(parsed.data.password);
 
   try {
+    if (!invited) {
+      const [existingUser] = await db
+        .select()
+        .from(authUsersTable)
+        .where(eq(authUsersTable.email, email))
+        .limit(1);
+
+      if (existingUser) {
+        if (
+          !existingUser.deactivatedAt
+          && !existingUser.emailVerifiedAt
+          && await verifyPassword(parsed.data.password, existingUser.passwordHash)
+        ) {
+          await sendVerificationLink(request, existingUser);
+        }
+        response.status(201).json(SignUpResponse.parse({ message: GENERIC_SIGNUP_NOTICE }));
+        return;
+      }
+    }
+
     const createdUser = await db.transaction(async (transaction) => {
       if (invitationToken) {
         const [claimedInvitation] = await transaction
@@ -163,15 +221,6 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
         .onConflictDoNothing({ target: authUsersTable.email })
         .returning();
       if (!user) throw new AuthFlowError("account_exists");
-
-      if (rawToken && tokenExpiry) {
-        await transaction.insert(authTokensTable).values({
-          tokenHash: hashOpaqueToken(rawToken),
-          userId: user.id,
-          purpose: "verify_email",
-          expiresAt: tokenExpiry,
-        });
-      }
       return user;
     });
 
@@ -182,13 +231,7 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
       return;
     }
 
-    if (!rawToken) {
-      response.status(500).json({ error: "Could not prepare the verification email." });
-      return;
-    }
-    const origin = getAppOrigin(request);
-    const link = emailLink(origin, "/verify-email", rawToken);
-    await sendCourseEmail(verificationEmail(email, fullName, link));
+    await sendVerificationLink(request, createdUser);
     response.status(201).json(SignUpResponse.parse({ message: GENERIC_SIGNUP_NOTICE }));
   } catch (error) {
     if (error instanceof AuthFlowError) {
@@ -312,23 +355,8 @@ router.post("/auth/resend-verification", authRateLimit, async (request, response
     .limit(1);
 
   if (user && !user.deactivatedAt && !user.emailVerifiedAt) {
-    const rawToken = makeOpaqueToken();
-    const now = new Date();
-    await db.transaction(async (transaction) => {
-      await transaction.delete(authTokensTable).where(and(
-        eq(authTokensTable.userId, user.id),
-        eq(authTokensTable.purpose, "verify_email"),
-      ));
-      await transaction.insert(authTokensTable).values({
-        tokenHash: hashOpaqueToken(rawToken),
-        userId: user.id,
-        purpose: "verify_email",
-        expiresAt: new Date(now.getTime() + VERIFY_TOKEN_LIFETIME_MS),
-      });
-    });
     try {
-      const link = emailLink(getAppOrigin(request), "/verify-email", rawToken);
-      await sendCourseEmail(verificationEmail(email, user.fullName, link));
+      await sendVerificationLink(request, user);
     } catch (error) {
       request.log.warn({ err: error }, "Could not resend course email verification");
       response.status(503).json({ error: "Email could not be sent right now. Please try again." });
