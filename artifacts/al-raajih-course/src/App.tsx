@@ -93,9 +93,12 @@ function AdminSpace() {
 function AuthenticatedSignIn() {
   const auth = useAppAuth();
   const [, setLocation] = useLocation();
-  const onAuthenticated = (user: CourseUser) => {
-    void auth.refresh();
-    setLocation(user.role === "admin" ? "/admin" : user.role === "teacher" ? "/teacher" : "/learn");
+  const onAuthenticated = async (_user: CourseUser) => {
+    const sessionUser = await auth.refresh();
+    if (!sessionUser) {
+      throw new Error("Your sign-in succeeded, but we could not confirm the session. Please try again.");
+    }
+    setLocation(sessionUser.role === "admin" ? "/admin" : sessionUser.role === "teacher" ? "/teacher" : "/learn");
   };
   return <SignInPage onAuthenticated={onAuthenticated} />;
 }
@@ -103,9 +106,12 @@ function AuthenticatedSignIn() {
 function AuthenticatedEmailVerification() {
   const auth = useAppAuth();
   const [, setLocation] = useLocation();
-  const onAuthenticated = (user: CourseUser) => {
-    void auth.refresh();
-    setLocation(user.role === "admin" ? "/admin" : user.role === "teacher" ? "/teacher" : "/learn");
+  const onAuthenticated = async (_user: CourseUser) => {
+    const sessionUser = await auth.refresh();
+    if (!sessionUser) {
+      throw new Error("Your email is verified, but we could not confirm the signed-in session. Please sign in.");
+    }
+    setLocation(sessionUser.role === "admin" ? "/admin" : sessionUser.role === "teacher" ? "/teacher" : "/learn");
   };
   return <VerifyEmailPage onAuthenticated={onAuthenticated} />;
 }

@@ -16,7 +16,6 @@ export default function CoursePage() {
           <Link className="raajih-cta raajih-topcta" href="/sign-in">Portal</Link>
         </div>
       </header>
-
       <main id="top">
         <section className="raajih-hero" aria-labelledby="course-title">
           <div className="raajih-layout">
@@ -67,7 +66,7 @@ export default function CoursePage() {
           </div>
         </section>
 
-        <section className="raajih-preview" id="details" aria-labelledby="preview-title">
+        <section className="raajih-preview bg-[#000000]" id="details" aria-labelledby="preview-title">
           <div className="raajih-preview-inner">
             <div className="raajih-preview-heading">
               <div>

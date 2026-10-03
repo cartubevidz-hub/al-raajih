@@ -14,7 +14,7 @@ import {
 import { AuthFrame } from "@/components/auth-frame";
 import "./auth-pages.css";
 
-type AuthPageProps = { onAuthenticated?: (user: CourseUser) => void };
+type AuthPageProps = { onAuthenticated?: (user: CourseUser) => void | Promise<void> };
 
 function queryToken(...keys: string[]) {
   const query = new URLSearchParams(window.location.search);
@@ -91,7 +91,13 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
     setSubmitError("");
     if (Object.keys(errors).length) return;
     signIn.mutate({ data: { email: email.trim(), password } }, {
-      onSuccess: (user) => onAuthenticated?.(user),
+      onSuccess: async (user) => {
+        try {
+          await onAuthenticated?.(user);
+        } catch (error) {
+          setSubmitError(errorMessage(error, "We could not confirm your signed-in session. Please try again."));
+        }
+      },
       onError: (error) => setSubmitError(errorMessage(error, "We could not sign you in. Check your details and try again.")),
     });
   }
@@ -216,9 +222,13 @@ export function VerifyEmailPage({ onAuthenticated }: AuthPageProps) {
       return;
     }
     verify.mutate({ data: { token } }, {
-      onSuccess: (user) => {
-        setVerifyNotice("Your email is verified. Your study space is ready.");
-        onAuthenticated?.(user);
+      onSuccess: async (user) => {
+        try {
+          await onAuthenticated?.(user);
+          setVerifyNotice("Your email is verified. Your study space is ready.");
+        } catch (error) {
+          setVerifyError(errorMessage(error, "Your email is verified, but we could not confirm your signed-in session. Please sign in."));
+        }
       },
       onError: (error) => setVerifyError(errorMessage(error, "This verification link could not be used. Request a new one below.")),
     });
