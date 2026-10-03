@@ -10,10 +10,17 @@ export function Refined() {
         <div className="raajih-layout">
           <div className="raajih-copy">
             <p className="raajih-eyebrow">Live tajwīd study <span>·</span> Al-Raajih Institute</p>
-            <h1 className="raajih-title" id="refined-course-title">Tuhfatul <em>Atfaal</em></h1>
+            <h1 className="raajih-title raajih-title--balanced" id="refined-course-title">Tuhfatul <em>Atfaal</em></h1>
             <p className="raajih-description">
-              Study the poem’s core tajwīd rules in a guided sharḥ with Ustadh Ibrahim.
+              Study the poem’s core tajwīd rules in a guided sharḥ.
             </p>
+            <div className="raajih-guide">
+              <span className="raajih-guide-mark" aria-hidden="true">I</span>
+              <span className="raajih-guide-copy">
+                <span className="raajih-guide-label">Instructor</span>
+                <span className="raajih-guide-name">Ustadh Ibrahim</span>
+              </span>
+            </div>
             <div className="raajih-hero-meta" aria-label="Course schedule">
               <div>
                 <span>Lessons</span>

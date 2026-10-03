@@ -1,1 +1,2 @@
 - [Course video home](course-video-home.md) — Tuhfatul Atfaal videos belong in this institute-branded, authenticated learning space.
+- [Course hero style](course-hero-style.md) — preserve the olive italic title accent and instructor medallion when refining the course hero.

@@ -2,6 +2,50 @@
   margin-bottom: 25px;
 }
 
+.raajih-title--balanced {
+  line-height: 0.93;
+  letter-spacing: -0.052em;
+}
+
+.raajih-title--balanced em {
+  margin: 0.04em 0 0 0.18em;
+}
+
+.raajih-hero--refined .raajih-guide {
+  margin: 17px 0 0;
+}
+
+.raajih-hero--refined .raajih-guide-mark {
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(155, 120, 82, 0.6);
+  border-radius: 50%;
+  color: var(--gilt);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.raajih-hero--refined .raajih-guide-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.raajih-hero--refined .raajih-guide-label {
+  color: #737163;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.raajih-hero--refined .raajih-guide-name {
+  color: var(--ink);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+}
+
 .raajih-hero-meta {
   display: flex;
   align-items: stretch;
