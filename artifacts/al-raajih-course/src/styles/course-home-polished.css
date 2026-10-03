@@ -99,15 +99,17 @@
 }
 
 .polished-course .raajih-title {
-  font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(72px, 8vw, 112px);
-  line-height: .86;
+  font-weight: 500;
+  line-height: .9;
   letter-spacing: -.045em;
 }
 
 .polished-course .raajih-title em {
   margin: .1em 0 0 .17em;
   color: var(--library-olive);
+  font-weight: 500;
   font-style: italic;
 }
 
@@ -148,8 +150,9 @@
 }
 
 .polished-course .raajih-guide-name {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 19px;
+  font-weight: 500;
 }
 
 .polished-course .raajih-hero-meta {
@@ -163,8 +166,9 @@
 
 .polished-course .raajih-hero-meta strong {
   color: #36392e;
-  font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 17px;
+  font-weight: 500;
 }
 
 .polished-course .raajih-hero-meta>div:last-child strong {
@@ -245,12 +249,14 @@
 }
 
 .polished-course .raajih-preview-heading h2 {
-  font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(58px, 6.4vw, 82px);
+  font-weight: 500;
 }
 
 .polished-course .raajih-preview-heading h2 em {
   color: var(--preview-gilt-light);
+  font-weight: 500;
   font-style: italic;
 }
 
@@ -259,7 +265,10 @@
 }
 
 .polished-course .raajih-preview-arabic {
+  font-family: "Amiri", Georgia, serif;
   color: #d6b98d;
+  font-size: 32px;
+  font-weight: 700;
 }
 
 .polished-course .raajih-preview-topics {
@@ -293,8 +302,9 @@
 }
 
 .polished-course .raajih-preview-topic h3 {
-  font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(24px, 2.3vw, 30px);
+  font-weight: 500;
 }
 
 .polished-course .raajih-preview-topic p {
@@ -322,12 +332,14 @@
 }
 
 .polished-course .ei-opening h2 {
-  font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(60px, 6.5vw, 84px);
+  font-weight: 500;
 }
 
 .polished-course .ei-opening h2 em {
   color: var(--library-olive);
+  font-weight: 500;
   font-style: italic;
 }
 
