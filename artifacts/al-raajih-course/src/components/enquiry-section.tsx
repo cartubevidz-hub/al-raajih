@@ -49,59 +49,121 @@ export function EnquirySection() {
 
   const pending = mutation.isPending;
   const err = (k: keyof Errors) => (errors[k] ? { "aria-invalid": true as const, "aria-describedby": `enquiry-${k}-error` } : {});
-  const msg = (k: keyof Errors) => errors[k] && <p className="raajih-error" id={`enquiry-${k}-error`}>{errors[k]}</p>;
+  const msg = (k: keyof Errors) => errors[k] && <p className="ei-error" id={`enquiry-${k}-error`}>{errors[k]}</p>;
 
   return (
     <section className="raajih-enquire" id="enquire" aria-labelledby="enquire-title">
-      <div className="raajih-enquire-inner">
-        <div>
-          <p className="raajih-path-kicker">Tuhfatul Atfaal</p>
-          <h2 className="raajih-path-title" id="enquire-title">Enquire about the course.</h2>
-          <p className="raajih-note">
-            Enquiry only. No payment is taken.
-          </p>
+      <div className="ei-shell">
+        <header className="ei-masthead" aria-label="Al-Raajih Institute">
+          <span className="ei-brand">Al-Raajih Institute</span>
+        </header>
+
+        <div className="ei-opening">
+          <div className="ei-opening-meta">
+            <span className="ei-rule" aria-hidden="true" />
+            <p>Tuhfatul Atfaal</p>
+          </div>
+          <h2 id="enquire-title">
+            A thoughtful
+            <br />
+            place to <em>begin.</em>
+          </h2>
         </div>
-        <form className="raajih-form" onSubmit={onSubmit} noValidate>
-          <div className="raajih-field">
-            <label htmlFor="enquiry-name">Name</label>
-            <input id="enquiry-name" name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} {...err("name")} />
-            {msg("name")}
-          </div>
-          <div className="raajih-field">
-            <label htmlFor="enquiry-email">Email</label>
-            <input id="enquiry-email" name="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} {...err("email")} />
-            {msg("email")}
-          </div>
-          <div className="raajih-field">
-            <label htmlFor="enquiry-message">Message</label>
-            <textarea id="enquiry-message" name="message" value={message} onChange={(e) => setMessage(e.target.value)} {...err("message")} />
-            {msg("message")}
-          </div>
-          <div className="raajih-hp" aria-hidden="true">
-            <label htmlFor="enquiry-website">Website</label>
-            <input id="enquiry-website" tabIndex={-1} autoComplete="off" defaultValue="" />
-          </div>
-          <div className="raajih-field">
-            <label className="raajih-consent" style={{ textTransform: "none", letterSpacing: 0, fontWeight: 400, fontSize: 12 }}>
-              <input id="enquiry-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} {...err("consent")} />
-              <span>I agree to Al-Raajih Institute storing my details so they can respond to this course enquiry.</span>
-            </label>
-            {msg("consent")}
-          </div>
-          <button className="raajih-cta raajih-submit" type="submit" disabled={pending} aria-busy={pending}>
-            {pending ? "Saving enquiry…" : "Send enquiry"} <span aria-hidden="true">↗</span>
-          </button>
-          <div aria-live="polite">
-            {serverError && <p className="raajih-alert" role="alert">{serverError}</p>}
-            {receipt && (
-              <div className="raajih-success" role="status">
-                <strong>Enquiry saved.</strong><br />
-                {receipt.message}<br />
-                Reference: <b>{receipt.reference}</b>
+
+        <div className="ei-content">
+          <section className="ei-form-panel" aria-labelledby="ei-form-title">
+            <div className="ei-form-heading">
+              <h3 id="ei-form-title">Enquire about the course.</h3>
+            </div>
+
+            <form className="ei-form" onSubmit={onSubmit} noValidate>
+              <div className="ei-short-fields">
+                <div className="ei-field">
+                  <label htmlFor="enquiry-name">Full name</label>
+                  <input
+                    id="enquiry-name"
+                    name="name"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    {...err("name")}
+                  />
+                  {msg("name")}
+                </div>
+                <div className="ei-field">
+                  <label htmlFor="enquiry-email">Email address</label>
+                  <input
+                    id="enquiry-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    {...err("email")}
+                  />
+                  {msg("email")}
+                </div>
               </div>
-            )}
-          </div>
-        </form>
+
+              <div className="ei-field ei-message-field">
+                <label htmlFor="enquiry-message">Your message</label>
+                <textarea
+                  id="enquiry-message"
+                  name="message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  {...err("message")}
+                />
+                {msg("message")}
+              </div>
+
+              <div className="ei-honeypot" aria-hidden="true">
+                <label htmlFor="enquiry-website">Website</label>
+                <input id="enquiry-website" tabIndex={-1} autoComplete="off" defaultValue="" />
+              </div>
+
+              <div className="ei-field">
+                <label className="ei-consent" htmlFor="enquiry-consent">
+                  <input
+                    id="enquiry-consent"
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    {...err("consent")}
+                  />
+                  <span>
+                    I agree to Al-Raajih Institute storing my details so they can
+                    respond to this course enquiry.
+                  </span>
+                </label>
+                {msg("consent")}
+              </div>
+
+              <div className="ei-submit-row">
+                <button
+                  type="submit"
+                  className="ei-submit"
+                  disabled={pending}
+                  aria-busy={pending}
+                >
+                  <span>{pending ? "Saving enquiry…" : "Send enquiry"}</span>
+                  <span aria-hidden="true" className="ei-submit-arrow">↗</span>
+                </button>
+              </div>
+
+              <div className="ei-status-area" aria-live="polite">
+                {serverError && <p className="ei-alert" role="alert">{serverError}</p>}
+                {receipt && (
+                  <div className="ei-success" role="status">
+                    <strong>Enquiry saved.</strong><br />
+                    {receipt.message}<br />
+                    Reference: <b>{receipt.reference}</b>
+                  </div>
+                )}
+              </div>
+            </form>
+          </section>
+        </div>
       </div>
     </section>
   );
