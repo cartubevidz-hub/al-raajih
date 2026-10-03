@@ -103,23 +103,6 @@ export default function CoursePage() {
               </article>
             </div>
 
-            <div className="raajih-preview-facts" aria-label="Course information">
-              <div className="raajih-preview-fact">
-                <span>Live lessons</span>
-                <strong>Every two weeks</strong>
-              </div>
-              <div className="raajih-preview-fact">
-                <span>Begins</span>
-                <strong>15 October</strong>
-              </div>
-              <div className="raajih-preview-fact raajih-preview-fact--fee">
-                <span>Course fee</span>
-                <strong>£45</strong>
-              </div>
-              <a className="raajih-preview-cta" href="#enquire">
-                Enquire about the course <span aria-hidden="true">↗</span>
-              </a>
-            </div>
           </div>
         </section>
 
