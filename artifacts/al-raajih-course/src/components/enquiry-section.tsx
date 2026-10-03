@@ -54,28 +54,16 @@ export function EnquirySection() {
   return (
     <section className="raajih-enquire" id="enquire" aria-labelledby="enquire-title">
       <div className="ei-shell">
-        <header className="ei-masthead" aria-label="Al-Raajih Institute">
-          <span className="ei-brand">Al-Raajih Institute</span>
-        </header>
-
         <div className="ei-opening">
-          <div className="ei-opening-meta">
-            <span className="ei-rule" aria-hidden="true" />
-            <p>Tuhfatul Atfaal</p>
-          </div>
           <h2 id="enquire-title">
-            A thoughtful
+            Questions about
             <br />
-            place to <em>begin.</em>
+            <em>the course?</em>
           </h2>
         </div>
 
         <div className="ei-content">
-          <section className="ei-form-panel" aria-labelledby="ei-form-title">
-            <div className="ei-form-heading">
-              <h3 id="ei-form-title">Enquire about the course.</h3>
-            </div>
-
+          <div className="ei-form-panel">
             <form className="ei-form" onSubmit={onSubmit} noValidate>
               <div className="ei-short-fields">
                 <div className="ei-field">
@@ -162,7 +150,7 @@ export function EnquirySection() {
                 )}
               </div>
             </form>
-          </section>
+          </div>
         </div>
       </div>
     </section>
