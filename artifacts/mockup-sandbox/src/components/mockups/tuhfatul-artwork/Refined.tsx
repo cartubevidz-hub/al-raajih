@@ -14,13 +14,13 @@ export function Refined() {
           alt="An illuminated Arabic manuscript open on a wooden book stand"
         />
         <div className="artwork-content artwork-content--refined">
+          <p className="artwork-subtitle artwork-subtitle--refined" lang="ar" dir="rtl">
+            شَرْح
+          </p>
+          <div className="artwork-rule artwork-rule--refined" aria-hidden="true" />
           <p className="artwork-arabic artwork-arabic--refined" lang="ar" dir="rtl">
             <span>تُحْفَةُ</span>{" "}
             <span>الأَطْفَال</span>
-          </p>
-          <div className="artwork-rule artwork-rule--refined" aria-hidden="true" />
-          <p className="artwork-subtitle artwork-subtitle--refined" lang="ar" dir="rtl">
-            شَرْح
           </p>
         </div>
       </div>

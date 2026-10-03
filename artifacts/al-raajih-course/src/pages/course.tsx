@@ -55,12 +55,12 @@ export default function CoursePage() {
               <div className="raajih-art">
                 <img className="raajih-art-image" src={IMG} alt="An illuminated Arabic manuscript open on a wooden book stand" />
                 <div className="raajih-art-content">
+                  <p className="raajih-arabic-subtitle" lang="ar" dir="rtl">شَرْح</p>
                   <div className="raajih-art-rule" aria-hidden="true" />
                   <p className="raajih-arabic" lang="ar" dir="rtl">
                     <span>تُحْفَةُ</span>{" "}
                     <span>الأَطْفَال</span>
                   </p>
-                  <p className="raajih-arabic-subtitle" lang="ar" dir="rtl">شَرْح</p>
                 </div>
               </div>
             </figure>
