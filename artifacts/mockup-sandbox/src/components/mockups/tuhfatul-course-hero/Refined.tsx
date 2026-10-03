@@ -40,7 +40,10 @@ export function Refined() {
               <img className="raajih-art-image" src={image} alt="An illuminated Arabic manuscript open on a wooden book stand" />
               <div className="raajih-art-content">
                 <div className="raajih-art-rule" aria-hidden="true" />
-                <p className="raajih-arabic" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</p>
+                  <p className="raajih-arabic" lang="ar" dir="rtl">
+                    <span>تُحْفَةُ</span>{" "}
+                    <span>الأَطْفَال</span>
+                  </p>
               </div>
             </div>
           </figure>
