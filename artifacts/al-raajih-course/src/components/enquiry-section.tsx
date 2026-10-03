@@ -55,13 +55,10 @@ export function EnquirySection() {
     <section className="raajih-enquire" id="enquire" aria-labelledby="enquire-title">
       <div className="raajih-enquire-inner">
         <div>
-          <p className="raajih-path-kicker">Enquire</p>
-          <h2 className="raajih-path-title" id="enquire-title">Ask about the study.</h2>
-          <div className="raajih-fee" aria-label="One-off course fee, 45 pounds">
-            <strong>£45</strong><span>one-off fee</span>
-          </div>
+          <p className="raajih-path-kicker">Tuhfatul Atfaal</p>
+          <h2 className="raajih-path-title" id="enquire-title">Enquire about the course.</h2>
           <p className="raajih-note">
-            This form saves an enquiry only. It is not an enrolment and takes no payment, and no automatic email is sent.
+            Enquiry only. No payment is taken.
           </p>
         </div>
         <form className="raajih-form" onSubmit={onSubmit} noValidate>
