@@ -11,6 +11,7 @@ export type CourseUserRole = typeof CourseUserRole[keyof typeof CourseUserRole];
 export const CourseUserRole = {
   student: 'student',
   teacher: 'teacher',
+  admin: 'admin',
 } as const;
 
 export interface CourseUser {
@@ -23,6 +24,45 @@ export interface CourseUser {
   email: string;
   fullName: string;
   role: CourseUserRole;
+}
+
+export type AdminUserRole = typeof AdminUserRole[keyof typeof AdminUserRole];
+
+
+export const AdminUserRole = {
+  student: 'student',
+  teacher: 'teacher',
+  admin: 'admin',
+} as const;
+
+export interface AdminUser {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  id: string;
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+  fullName: string;
+  role: AdminUserRole;
+  /** @nullable */
+  emailVerifiedAt: string | null;
+  /** @nullable */
+  deactivatedAt: string | null;
+  createdAt: string;
+}
+
+export type AdminUserUpdateRole = typeof AdminUserUpdateRole[keyof typeof AdminUserUpdateRole];
+
+
+export const AdminUserUpdateRole = {
+  student: 'student',
+  teacher: 'teacher',
+} as const;
+
+export interface AdminUserUpdate {
+  role?: AdminUserUpdateRole;
+  isActive?: boolean;
 }
 
 export interface AuthNotice {
@@ -108,6 +148,7 @@ export type PortalAccessDestination = typeof PortalAccessDestination[keyof typeo
 export const PortalAccessDestination = {
   '/learn': '/learn',
   '/teacher': '/teacher',
+  '/admin': '/admin',
 } as const;
 
 export interface PortalAccess {

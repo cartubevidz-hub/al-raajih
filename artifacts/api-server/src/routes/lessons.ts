@@ -18,14 +18,14 @@ router.get("/portal", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
   const user = await getAuthenticatedUser(req);
   if (!user) { res.status(401).json({ error: "Sign in to access the course." }); return; }
-  res.json({ destination: user.role === "teacher" ? "/teacher" : "/learn" });
+  res.json({ destination: user.role === "admin" ? "/admin" : user.role === "teacher" ? "/teacher" : "/learn" });
 });
 
 router.use(["/lessons", "/teacher"], async (req, res, next): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
   const user = await getAuthenticatedUser(req);
   if (!user) { res.status(401).json({ error: "Sign in to access the course." }); return; }
-  if (req.path.startsWith("/teacher") && user.role !== "teacher") {
+  if (req.path.startsWith("/teacher") && user.role !== "teacher" && user.role !== "admin") {
     res.status(403).json({ error: "This studio is available to course teachers only." });
     return;
   }
@@ -41,9 +41,9 @@ router.post("/teacher/invitations", authRateLimit, async (req, res): Promise<voi
   }
 
   const inviter = await getAuthenticatedUser(req);
-  if (!inviter || inviter.role !== "teacher") {
+  if (!inviter || (inviter.role !== "teacher" && inviter.role !== "admin")) {
     res.status(inviter ? 403 : 401).json({
-      error: inviter ? "Teacher access is required to invite another teacher." : "Sign in to access the course.",
+      error: inviter ? "Teacher or administrator access is required to invite another teacher." : "Sign in to access the course.",
     });
     return;
   }

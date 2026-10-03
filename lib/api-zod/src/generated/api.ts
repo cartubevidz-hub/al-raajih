@@ -22,7 +22,7 @@ export const GetCurrentUserResponse = zod.object({
   "id": zod.string().regex(getCurrentUserResponseIdRegExp),
   "email": zod.string().max(getCurrentUserResponseEmailMax).regex(getCurrentUserResponseEmailRegExp),
   "fullName": zod.string(),
-  "role": zod.enum(['student', 'teacher'])
+  "role": zod.enum(['student', 'teacher', 'admin'])
 })
 
 
@@ -106,7 +106,7 @@ export const SignInResponse = zod.object({
   "id": zod.string().regex(signInResponseIdRegExp),
   "email": zod.string().max(signInResponseEmailMax).regex(signInResponseEmailRegExp),
   "fullName": zod.string(),
-  "role": zod.enum(['student', 'teacher'])
+  "role": zod.enum(['student', 'teacher', 'admin'])
 })
 
 
@@ -139,7 +139,7 @@ export const VerifyEmailResponse = zod.object({
   "id": zod.string().regex(verifyEmailResponseIdRegExp),
   "email": zod.string().max(verifyEmailResponseEmailMax).regex(verifyEmailResponseEmailRegExp),
   "fullName": zod.string(),
-  "role": zod.enum(['student', 'teacher'])
+  "role": zod.enum(['student', 'teacher', 'admin'])
 })
 
 
@@ -204,7 +204,62 @@ export const ResetPasswordResponse = zod.object({
  * @summary Resolve the signed-in user's course destination
  */
 export const GetPortalAccessResponse = zod.object({
-  "destination": zod.enum(['/learn', '/teacher'])
+  "destination": zod.enum(['/learn', '/teacher', '/admin'])
+})
+
+
+/**
+ * @summary List course accounts for administrators
+ */
+export const listAdminUsersResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listAdminUsersResponseEmailMax = 254;
+
+
+export const listAdminUsersResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const ListAdminUsersResponseItem = zod.object({
+  "id": zod.string().regex(listAdminUsersResponseIdRegExp),
+  "email": zod.string().max(listAdminUsersResponseEmailMax).regex(listAdminUsersResponseEmailRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin']),
+  "emailVerifiedAt": zod.coerce.date().nullable(),
+  "deactivatedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date()
+})
+export const ListAdminUsersResponse = zod.array(ListAdminUsersResponseItem)
+
+
+/**
+ * @summary Change a student or teacher role or account status
+ */
+export const updateAdminUserPathIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const UpdateAdminUserParams = zod.object({
+  "id": zod.coerce.string().regex(updateAdminUserPathIdRegExp)
+})
+
+export const UpdateAdminUserBody = zod.object({
+  "role": zod.enum(['student', 'teacher']).optional(),
+  "isActive": zod.boolean().optional()
+})
+
+export const updateAdminUserResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const updateAdminUserResponseEmailMax = 254;
+
+
+export const updateAdminUserResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const UpdateAdminUserResponse = zod.object({
+  "id": zod.string().regex(updateAdminUserResponseIdRegExp),
+  "email": zod.string().max(updateAdminUserResponseEmailMax).regex(updateAdminUserResponseEmailRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin']),
+  "emailVerifiedAt": zod.coerce.date().nullable(),
+  "deactivatedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date()
 })
 
 

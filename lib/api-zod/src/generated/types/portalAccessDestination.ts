@@ -12,4 +12,5 @@ export type PortalAccessDestination = typeof PortalAccessDestination[keyof typeo
 export const PortalAccessDestination = {
   '/learn': '/learn',
   '/teacher': '/teacher',
+  '/admin': '/admin',
 } as const;

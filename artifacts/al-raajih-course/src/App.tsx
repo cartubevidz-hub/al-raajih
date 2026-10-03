@@ -4,6 +4,7 @@ import { ErrorBoundary } from "@/components/error-boundary";
 import { AuthProvider, useAppAuth } from "@/hooks/auth-context";
 import CoursePlatform from "@/components/course-platform/CoursePlatform";
 import TeacherStudio from "@/components/teacher-studio/TeacherStudio";
+import AdminPortal from "@/components/admin/AdminPortal";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import {
@@ -33,7 +34,7 @@ function HomeRedirect() {
   return <CoursePage />;
 }
 
-function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" | "/teacher" }) {
+function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" | "/teacher" | "/admin" }) {
   const { user, isLoading: isAuthLoading } = useAppAuth();
   const { data, isLoading, error, refetch } = useGetPortalAccess({
     query: {
@@ -56,10 +57,17 @@ function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" |
     );
   }
   if (!data) return <div className="course-auth-loading">Your portal is not available right now.</div>;
-  if (!expectedDestination || expectedDestination !== data.destination) {
+  const adminOpeningTeacherStudio = expectedDestination === "/teacher" && user.role === "admin";
+  if (!expectedDestination || (expectedDestination !== data.destination && !adminOpeningTeacherStudio)) {
     return <Redirect to={data.destination} />;
   }
 
+  if (adminOpeningTeacherStudio) {
+    return <TeacherStudio key={user.id} />;
+  }
+  if (data.destination === "/admin") {
+    return <AdminPortal key={user.id} />;
+  }
   if (data.destination === "/teacher") {
     return <TeacherStudio key={user.id} />;
   }
@@ -78,12 +86,16 @@ function TeacherSpace() {
   return <PortalSpace expectedDestination="/teacher" />;
 }
 
+function AdminSpace() {
+  return <PortalSpace expectedDestination="/admin" />;
+}
+
 function AuthenticatedSignIn() {
   const auth = useAppAuth();
   const [, setLocation] = useLocation();
   const onAuthenticated = (user: CourseUser) => {
     void auth.refresh();
-    setLocation(user.role === "teacher" ? "/teacher" : "/learn");
+    setLocation(user.role === "admin" ? "/admin" : user.role === "teacher" ? "/teacher" : "/learn");
   };
   return <SignInPage onAuthenticated={onAuthenticated} />;
 }
@@ -93,7 +105,7 @@ function AuthenticatedEmailVerification() {
   const [, setLocation] = useLocation();
   const onAuthenticated = (user: CourseUser) => {
     void auth.refresh();
-    setLocation(user.role === "teacher" ? "/teacher" : "/learn");
+    setLocation(user.role === "admin" ? "/admin" : user.role === "teacher" ? "/teacher" : "/learn");
   };
   return <VerifyEmailPage onAuthenticated={onAuthenticated} />;
 }
@@ -116,6 +128,7 @@ function AppRoutes() {
         <Route path="/reset-password" component={ResetPasswordPage} />
         <Route path="/learn" component={LearningSpace} />
         <Route path="/teacher" component={TeacherSpace} />
+        <Route path="/admin" component={AdminSpace} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

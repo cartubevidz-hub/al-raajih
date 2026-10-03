@@ -8,7 +8,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-export const courseUserRole = pgEnum("course_user_role", ["student", "teacher"]);
+export const courseUserRole = pgEnum("course_user_role", ["student", "teacher", "admin"]);
 export const authTokenPurpose = pgEnum("auth_token_purpose", ["verify_email", "reset_password"]);
 
 export const authUsersTable = pgTable("auth_users", {
@@ -18,6 +18,7 @@ export const authUsersTable = pgTable("auth_users", {
   passwordHash: text("password_hash").notNull(),
   role: courseUserRole("role").notNull().default("student"),
   emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
+  deactivatedAt: timestamp("deactivated_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

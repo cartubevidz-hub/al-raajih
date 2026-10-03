@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: admin
+    description: Administration operations
 paths:
   /auth/me:
     get:
@@ -201,6 +203,59 @@ paths:
                 $ref: "#/components/schemas/PortalAccess"
         "401":
           description: Sign in to access the course
+  /admin/users:
+    get:
+      operationId: listAdminUsers
+      tags: [admin]
+      summary: List course accounts for administrators
+      responses:
+        "200":
+          description: Course accounts, including deactivated accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdminUser"
+        "401":
+          description: Sign in to access the course
+        "403":
+          description: Administrator access required
+  /admin/users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    patch:
+      operationId: updateAdminUser
+      tags: [admin]
+      summary: Change a student or teacher role or account status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminUserUpdate"
+      responses:
+        "200":
+          description: Updated course account
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUser"
+        "400":
+          description: Invalid account update
+        "401":
+          description: Sign in to access the course
+        "403":
+          description: Administrator access required
+        "404":
+          description: Account not found
+        "409":
+          description: The requested change is not allowed
   /lessons:
     get:
       operationId: listLessons
@@ -262,7 +317,7 @@ paths:
         "401":
           description: Sign in to access the course
         "403":
-          description: Teacher access required
+          description: Teacher or administrator access required
         "429":
           description: Too many invitations were sent
         "503":
@@ -345,7 +400,41 @@ components:
           type: string
         role:
           type: string
+          enum: [student, teacher, admin]
+    AdminUser:
+      type: object
+      required: [id, email, fullName, role, emailVerifiedAt, deactivatedAt, createdAt]
+      properties:
+        id:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+        fullName:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher, admin]
+        emailVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        deactivatedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+    AdminUserUpdate:
+      type: object
+      properties:
+        role:
+          type: string
           enum: [student, teacher]
+        isActive:
+          type: boolean
+      additionalProperties: false
     AuthNotice:
       type: object
       required: [message]
@@ -426,7 +515,7 @@ components:
       properties:
         destination:
           type: string
-          enum: [/learn, /teacher]
+          enum: [/learn, /teacher, /admin]
     TeacherInvitationInput:
       type: object
       required: [email]

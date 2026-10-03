@@ -5,7 +5,7 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import type { Request, Response } from "express";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, isNull } from "drizzle-orm";
 import { authSessionsTable, authUsersTable, db } from "@workspace/db";
 
 export const AUTH_SESSION_COOKIE = "alraajih_session";
@@ -17,7 +17,7 @@ export type CourseUser = {
   id: string;
   email: string;
   fullName: string;
-  role: "student" | "teacher";
+  role: "student" | "teacher" | "admin";
 };
 
 type SessionUser = CourseUser;
@@ -40,6 +40,14 @@ export function normalizeEmail(email: string): string {
 
 export function isTeacherEmail(email: string): boolean {
   const allowedEmails = (process.env.TEACHER_EMAILS ?? "")
+    .split(",")
+    .map(normalizeEmail)
+    .filter(Boolean);
+  return allowedEmails.includes(normalizeEmail(email));
+}
+
+export function isAdminEmail(email: string): boolean {
+  const allowedEmails = (process.env.ADMIN_EMAILS ?? "")
     .split(",")
     .map(normalizeEmail)
     .filter(Boolean);
@@ -94,6 +102,7 @@ export async function getAuthenticatedUser(request: Request): Promise<SessionUse
     .where(and(
       eq(authSessionsTable.tokenHash, hashOpaqueToken(token)),
       gt(authSessionsTable.expiresAt, new Date()),
+      isNull(authUsersTable.deactivatedAt),
     ))
     .limit(1);
 

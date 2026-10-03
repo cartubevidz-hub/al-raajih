@@ -12,4 +12,5 @@ export type CourseUserRole = typeof CourseUserRole[keyof typeof CourseUserRole];
 export const CourseUserRole = {
   student: 'student',
   teacher: 'teacher',
+  admin: 'admin',
 } as const;

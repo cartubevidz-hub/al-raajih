@@ -6,6 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './adminUser';
+export * from './adminUserRole';
+export * from './adminUserUpdate';
+export * from './adminUserUpdateRole';
 export * from './authNotice';
 export * from './courseEnquiryInput';
 export * from './courseEnquiryReceipt';

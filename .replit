@@ -26,3 +26,4 @@ channel = "stable-25_05"
 
 [userenv.shared]
 RESEND_FROM_EMAIL = "ibrahimqm@protonmail.com"
+ADMIN_EMAILS = "admin@alraajih.com"

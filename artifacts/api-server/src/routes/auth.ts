@@ -30,6 +30,7 @@ import {
   getAuthenticatedUser,
   hashOpaqueToken,
   hashPassword,
+  isAdminEmail,
   isTeacherEmail,
   makeOpaqueToken,
   normalizeEmail,
@@ -156,7 +157,7 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
           email,
           fullName,
           passwordHash,
-          role: invited ? "teacher" : "student",
+          role: isAdminEmail(email) ? "admin" : invited ? "teacher" : "student",
           emailVerifiedAt: invited ? now : null,
         })
         .onConflictDoNothing({ target: authUsersTable.email })
@@ -211,7 +212,8 @@ router.post("/auth/sign-in", authRateLimit, async (request, response): Promise<v
   }
 
   const email = normalizeEmail(parsed.data.email);
-  const [user] = await db.select().from(authUsersTable).where(eq(authUsersTable.email, email)).limit(1);
+  const [candidate] = await db.select().from(authUsersTable).where(eq(authUsersTable.email, email)).limit(1);
+  let user = candidate;
   const passwordMatches = await verifyPassword(parsed.data.password, user?.passwordHash);
   if (!user || !passwordMatches) {
     response.status(401).json({ error: "Email or password is incorrect." });
@@ -220,6 +222,19 @@ router.post("/auth/sign-in", authRateLimit, async (request, response): Promise<v
   if (!user.emailVerifiedAt) {
     response.status(403).json({ error: "Please verify your email before signing in. You can request a new link below." });
     return;
+  }
+  if (user.deactivatedAt) {
+    response.status(403).json({ error: "This account is inactive. Contact the course administrator." });
+    return;
+  }
+
+  if (isAdminEmail(user.email) && user.role !== "admin") {
+    const [promotedUser] = await db
+      .update(authUsersTable)
+      .set({ role: "admin" })
+      .where(eq(authUsersTable.id, user.id))
+      .returning();
+    user = promotedUser ?? user;
   }
 
   await createSession(user.id, response);
@@ -261,7 +276,11 @@ router.post("/auth/verify-email", authRateLimit, async (request, response): Prom
       .update(authUsersTable)
       .set({
         emailVerifiedAt: now,
-        role: candidate && isTeacherEmail(candidate.email) ? "teacher" : "student",
+        role: candidate && isAdminEmail(candidate.email)
+          ? "admin"
+          : candidate && isTeacherEmail(candidate.email)
+            ? "teacher"
+            : "student",
       })
       .where(eq(authUsersTable.id, token.userId))
       .returning();
@@ -292,7 +311,7 @@ router.post("/auth/resend-verification", authRateLimit, async (request, response
     .where(eq(authUsersTable.email, email))
     .limit(1);
 
-  if (user && !user.emailVerifiedAt) {
+  if (user && !user.deactivatedAt && !user.emailVerifiedAt) {
     const rawToken = makeOpaqueToken();
     const now = new Date();
     await db.transaction(async (transaction) => {
@@ -334,7 +353,7 @@ router.post("/auth/forgot-password", authRateLimit, async (request, response): P
     .where(eq(authUsersTable.email, email))
     .limit(1);
 
-  if (user?.emailVerifiedAt) {
+  if (user?.emailVerifiedAt && !user.deactivatedAt) {
     const rawToken = makeOpaqueToken();
     const now = new Date();
     await db.transaction(async (transaction) => {
