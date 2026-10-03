@@ -8,6 +8,14 @@
 import * as zod from 'zod';
 
 
+/**
+ * @summary Resolve the signed-in user's course destination
+ */
+export const GetPortalAccessResponse = zod.object({
+  "destination": zod.enum(['/learn', '/teacher'])
+})
+
+
 export const listLessonsResponseOneTitleMax = 200;
 
 export const listLessonsResponseOneDurationMax = 20;

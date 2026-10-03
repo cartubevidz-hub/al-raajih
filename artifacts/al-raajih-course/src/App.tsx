@@ -10,6 +10,7 @@ import TeacherStudio from "@/components/teacher-studio/TeacherStudio";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { getGetPortalAccessQueryKey, useGetPortalAccess } from "@workspace/api-client-react";
 import CoursePage from "@/pages/course";
 import NotFound from "@/pages/not-found";
 import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from "wouter";
@@ -87,33 +88,65 @@ const clerkAppearance = {
 function HomeRedirect() {
   return (
     <>
-      <Show when="signed-in"><Redirect to="/learn" /></Show>
+      <Show when="signed-in"><Redirect to="/portal" /></Show>
       <Show when="signed-out"><CoursePage /></Show>
     </>
   );
 }
 
+function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" | "/teacher" }) {
+  const { user, isLoaded } = useUser();
+  const { data, isLoading, error, refetch } = useGetPortalAccess({
+    query: { queryKey: getGetPortalAccessQueryKey(), enabled: isLoaded && !!user, retry: 1 },
+  });
+
+  if (!isLoaded) return <div className="course-auth-loading">Checking your account…</div>;
+  if (!user) return <Redirect to="/sign-in" />;
+  if (isLoading) return <div className="course-auth-loading">Opening your portal…</div>;
+  if (error) {
+    return (
+      <div className="course-auth-loading">
+        <h1>Your portal</h1>
+        <p role="alert">{error.message}</p>
+        <button onClick={() => void refetch()}>Try again</button>
+      </div>
+    );
+  }
+  if (!data) return <div className="course-auth-loading">Your portal is not available right now.</div>;
+  if (!expectedDestination || expectedDestination !== data.destination) {
+    return <Redirect to={data.destination} />;
+  }
+
+  if (data.destination === "/teacher") {
+    return <TeacherStudio key={user.id} />;
+  }
+
+  return <CoursePlatform key={user.id} userId={user.id} />;
+}
+
+function PortalRedirect() {
+  return <PortalSpace />;
+}
+
 function LearningSpace() {
-  const { user } = useUser();
   return (
-    <>
-      <Show when="signed-in">
-        {user ? <CoursePlatform key={user.id} userId={user.id} /> : <div className="course-auth-loading">Opening your study space…</div>}
-      </Show>
-      <Show when="signed-out"><Redirect to="/sign-in" /></Show>
-    </>
+    <PortalSpace expectedDestination="/learn" />
   );
 }
 
 function TeacherSpace() {
-  const { user } = useUser();
-  return <><Show when="signed-in">{user ? <TeacherStudio key={user.id} /> : <div className="course-auth-loading">Opening your teacher studio…</div>}</Show><Show when="signed-out"><Redirect to="/sign-in" /></Show></>;
+  return <PortalSpace expectedDestination="/teacher" />;
 }
 
 function SignInPage() {
   return (
     <AuthFrame eyebrow="RETURN TO YOUR STUDY" title="Welcome back.">
-      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
+      <SignIn
+        routing="path"
+        path={`${basePath}/sign-in`}
+        signUpUrl={`${basePath}/sign-up`}
+        forceRedirectUrl={`${basePath}/portal`}
+      />
     </AuthFrame>
   );
 }
@@ -121,7 +154,12 @@ function SignInPage() {
 function SignUpPage() {
   return (
     <AuthFrame eyebrow="BEGIN YOUR STUDY" title="Create your account.">
-      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
+      <SignUp
+        routing="path"
+        path={`${basePath}/sign-up`}
+        signInUrl={`${basePath}/sign-in`}
+        forceRedirectUrl={`${basePath}/portal`}
+      />
     </AuthFrame>
   );
 }
@@ -167,6 +205,7 @@ function ClerkRoutes() {
       <RoutedErrorBoundary>
         <Switch>
           <Route path="/" component={HomeRedirect} />
+          <Route path="/portal" component={PortalRedirect} />
           <Route path="/sign-in/*?" component={SignInPage} />
           <Route path="/sign-up/*?" component={SignUpPage} />
           <Route path="/learn" component={LearningSpace} />

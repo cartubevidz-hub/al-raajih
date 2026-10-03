@@ -13,3 +13,5 @@ export * from './healthStatus';
 export * from './lessonInput';
 export * from './lessonInputStatus';
 export * from './lessonInputUnit';
+export * from './portalAccess';
+export * from './portalAccessDestination';

@@ -11,6 +11,19 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /portal:
+    get:
+      operationId: getPortalAccess
+      summary: Resolve the signed-in user's course destination
+      responses:
+        "200":
+          description: Destination for the signed-in user's course role
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortalAccess"
+        "401":
+          description: Sign in to access the course
   /lessons:
     get:
       operationId: listLessons
@@ -113,6 +126,13 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    PortalAccess:
+      type: object
+      required: [destination]
+      properties:
+        destination:
+          type: string
+          enum: [/learn, /teacher]
     LessonInput:
       type: object
       required: [title, unit, duration, url, status]

@@ -11,17 +11,28 @@ const output = (row: typeof lessonsTable.$inferSelect) => ({
   url: row.url, status: row.status, updated: row.updatedAt.toISOString(),
 });
 
+function isTeacher(user: Awaited<ReturnType<typeof clerkClient.users.getUser>>): boolean {
+  const allowed = (process.env.TEACHER_EMAILS ?? "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+  return user.publicMetadata.role === "teacher" || user.emailAddresses.some(
+    email => email.verification?.status === "verified" && allowed.includes(email.emailAddress.toLowerCase()),
+  );
+}
+
+router.get("/portal", async (req, res): Promise<void> => {
+  res.setHeader("Cache-Control", "no-store");
+  const { userId } = getAuth(req);
+  if (!userId) { res.status(401).json({ error: "Sign in to access the course." }); return; }
+  const user = await clerkClient.users.getUser(userId);
+  res.json({ destination: isTeacher(user) ? "/teacher" : "/learn" });
+});
+
 router.use(["/lessons", "/teacher"], async (req, res, next): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
   const { userId } = getAuth(req);
   if (!userId) { res.status(401).json({ error: "Sign in to access the course." }); return; }
   if (req.path.startsWith("/teacher")) {
     const user = await clerkClient.users.getUser(userId);
-    const allowed = (process.env.TEACHER_EMAILS ?? "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
-    const authorized = user.publicMetadata.role === "teacher" || user.emailAddresses.some(
-      email => email.verification?.status === "verified" && allowed.includes(email.emailAddress.toLowerCase()),
-    );
-    if (!authorized) { res.status(403).json({ error: "This studio is available to course teachers only." }); return; }
+    if (!isTeacher(user)) { res.status(403).json({ error: "This studio is available to course teachers only." }); return; }
   }
   next();
 });

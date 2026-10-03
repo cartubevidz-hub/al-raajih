@@ -13,7 +13,7 @@ export default function CoursePage() {
           <img className="raajih-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
         </a>
         <div className="raajih-header-actions">
-          <Link className="raajih-cta raajih-topcta" href="/sign-in">Student portal <span aria-hidden="true">↗</span></Link>
+          <Link className="raajih-cta raajih-topcta" href="/sign-in">Portal</Link>
         </div>
       </header>
 

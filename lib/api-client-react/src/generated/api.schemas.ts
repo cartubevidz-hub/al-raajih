@@ -5,6 +5,18 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type PortalAccessDestination = typeof PortalAccessDestination[keyof typeof PortalAccessDestination];
+
+
+export const PortalAccessDestination = {
+  '/learn': '/learn',
+  '/teacher': '/teacher',
+} as const;
+
+export interface PortalAccess {
+  destination: PortalAccessDestination;
+}
+
 export type LessonInputUnit = typeof LessonInputUnit[keyof typeof LessonInputUnit];
 
 
