@@ -42,20 +42,23 @@ export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
+function isEmailInAllowlist(email: string, variableNames: string[]): boolean {
+  const normalizedEmail = normalizeEmail(email);
+  return variableNames.some((variableName) =>
+    (process.env[variableName] ?? "")
+      .split(",")
+      .map(normalizeEmail)
+      .filter(Boolean)
+      .includes(normalizedEmail),
+  );
+}
+
 export function isTeacherEmail(email: string): boolean {
-  const allowedEmails = (process.env.TEACHER_EMAILS ?? "")
-    .split(",")
-    .map(normalizeEmail)
-    .filter(Boolean);
-  return allowedEmails.includes(normalizeEmail(email));
+  return isEmailInAllowlist(email, ["TEACHER_EMAILS", "ADDITIONAL_TEACHER_EMAILS"]);
 }
 
 export function isAdminEmail(email: string): boolean {
-  const allowedEmails = (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map(normalizeEmail)
-    .filter(Boolean);
-  return allowedEmails.includes(normalizeEmail(email));
+  return isEmailInAllowlist(email, ["ADMIN_EMAILS", "ADDITIONAL_ADMIN_EMAILS"]);
 }
 
 export function hashOpaqueToken(token: string): string {
