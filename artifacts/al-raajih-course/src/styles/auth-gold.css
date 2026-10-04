@@ -162,3 +162,26 @@
   .auth-page .auth-card { padding: 23px 20px; }
   .auth-footer { flex-wrap: wrap; gap: 8px; font-size: 6px; }
 }
+@media (min-width: 821px) {
+  .auth-page .auth-layout { align-items: stretch; }
+  .auth-page .auth-layout > .auth-hadith,
+  .auth-page .auth-layout > .auth-signin-layout { align-self: stretch; }
+  .auth-signin-layout {
+    box-sizing: border-box;
+    padding: clamp(24px, 3vw, 34px);
+    border: 1px solid rgba(196, 164, 107, .22);
+    border-radius: 3px;
+    background: var(--auth-paper);
+    color: #27241e;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+  }
+  .auth-eyebrow { color: #806637; }
+  .auth-introduction h1 { color: var(--auth-ink); }
+  .auth-copy { color: #5e5a50; }
+  .auth-signin-layout .auth-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
