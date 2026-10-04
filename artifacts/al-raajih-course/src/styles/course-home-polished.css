@@ -643,7 +643,7 @@
 }
 
 .polished-course .raajih-logo {
-  filter: brightness(0) saturate(100%) invert(82%) sepia(39%) saturate(568%) hue-rotate(7deg) brightness(103%) contrast(96%);
+  filter: brightness(0) invert(1) sepia(.18) saturate(.65);
 }
 
 .polished-course .raajih-hero:after {
