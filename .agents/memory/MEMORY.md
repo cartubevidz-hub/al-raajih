@@ -2,3 +2,4 @@
 - [Course palette direction](course-hero-style.md) — use warm paper, forest ink, olive, and restrained brass; berry/burgundy was rejected for Quran and tajwīd study.
 - [Student, teacher, and auth style](student-dashboard-style.md) — course screens share the warm study palette; keep separate admin spaces dark and auth minimal.
 - [Manual bank-transfer enrolment](manual-bank-transfer-enrolment.md) — learners request bank details in WhatsApp; confirm enrolment only after staff verifies the transfer.
+- [Password reset email provider](password-reset-email-provider.md) — send reset messages through connected Gmail; keep other course emails on their existing sender unless requested.
