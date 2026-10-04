@@ -14,6 +14,7 @@ export const modules: ModuleMap = {
   "./components/mockups/tuhfatul-artwork/Refined.tsx": () => import("../components/mockups/tuhfatul-artwork/Refined.tsx"),
   "./components/mockups/tuhfatul-course-hero/Current.tsx": () => import("../components/mockups/tuhfatul-course-hero/Current.tsx"),
   "./components/mockups/tuhfatul-course-hero/Refined.tsx": () => import("../components/mockups/tuhfatul-course-hero/Refined.tsx"),
+  "./components/mockups/tuhfatul-course-landing/BerryPalette.tsx": () => import("../components/mockups/tuhfatul-course-landing/BerryPalette.tsx"),
   "./components/mockups/tuhfatul-course-landing/Current.tsx": () => import("../components/mockups/tuhfatul-course-landing/Current.tsx"),
   "./components/mockups/tuhfatul-course-landing/EnquirySection.tsx": () => import("../components/mockups/tuhfatul-course-landing/EnquirySection.tsx"),
   "./components/mockups/tuhfatul-course-landing/LightEditorial.tsx": () => import("../components/mockups/tuhfatul-course-landing/LightEditorial.tsx"),
