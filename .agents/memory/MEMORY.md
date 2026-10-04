@@ -1,4 +1,4 @@
 - [Course video home](course-video-home.md) — Tuhfatul Atfaal videos belong in this institute-branded, authenticated learning space.
 - [Course palette direction](course-hero-style.md) — use warm paper, forest ink, olive, and restrained brass; berry/burgundy was rejected for Quran and tajwīd study.
-- [Student and auth style](student-dashboard-style.md) — keep learner surfaces dark; use the landing page’s warm palette for authentication screens.
+- [Student and auth style](student-dashboard-style.md) — student and auth screens use the course palette; keep teacher/admin dark and simplify learner pages.
 - [Manual bank-transfer enrolment](manual-bank-transfer-enrolment.md) — learners request bank details in WhatsApp; confirm enrolment only after staff verifies the transfer.
