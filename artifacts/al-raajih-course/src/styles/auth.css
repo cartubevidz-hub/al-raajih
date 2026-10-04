@@ -85,6 +85,7 @@
 .auth-hadith-citation > span { display: none; }
 .auth-hadith-citation a { color: #e8c991; font-size: 10px; font-weight: 600; letter-spacing: .035em; text-decoration-color: rgba(232, 201, 145, .56); text-underline-offset: 4px; }
 .auth-hadith-citation a:hover { color: #fff2d2; }
+.auth-citation-external-icon { display: inline-block; width: .9em; height: .9em; margin-left: .28em; vertical-align: -.08em; }
 .auth-signin-layout {
   display: grid;
   width: min(100%, 664px);

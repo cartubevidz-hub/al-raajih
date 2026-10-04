@@ -42,7 +42,16 @@ export function AuthFrame({
             <div className="auth-hadith-citation">
               <span>{hadith.topic}</span>
               <a href={hadith.href} target="_blank" rel="noreferrer noopener">
-                {hadith.citation}<span aria-hidden="true"> ↗</span>
+                {hadith.citation}
+                <svg
+                  className="auth-citation-external-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M5 3H13V11M13 3L3 13" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
               </a>
             </div>
           </div>
