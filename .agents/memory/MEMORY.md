@@ -3,3 +3,4 @@
 - [Student, teacher, and auth style](student-dashboard-style.md) — course screens share the warm study palette; keep separate admin spaces dark and auth minimal.
 - [Manual bank-transfer enrolment](manual-bank-transfer-enrolment.md) — learners request bank details in WhatsApp; confirm enrolment only after staff verifies the transfer.
 - [Course email provider](course-email-provider.md) — send all course email through the connected Gmail mailbox; don't use Resend.
+- [Verified role onboarding](verified-role-onboarding.md) — new staff choose their own passwords; add role addresses without replacing existing allowlists.
