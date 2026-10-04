@@ -66,42 +66,44 @@ export function AuthFrame({
           <div className="auth-hadith-entry" key={hadith.id}>
             <p className="auth-hadith-arabic" lang="ar" dir="rtl">{hadith.arabic}</p>
             <blockquote className="auth-hadith-translation">“{hadith.translation}”</blockquote>
-            <div className="auth-hadith-citation">
-              <span>{hadith.topic}</span>
-              <a href={hadith.href} target="_blank" rel="noreferrer noopener">
-                {hadith.citation}<span aria-hidden="true"> ↗</span>
-              </a>
+            <div className="auth-hadith-meta">
+              <div className="auth-hadith-citation">
+                <span>{hadith.topic}</span>
+                <a href={hadith.href} target="_blank" rel="noreferrer noopener">
+                  {hadith.citation}<span aria-hidden="true"> ↗</span>
+                </a>
+              </div>
+              <div className="auth-hadith-controls" role="group" aria-label="Hadith controls">
+                <button
+                  className="auth-hadith-arrow"
+                  type="button"
+                  aria-label="Previous hadith"
+                  onClick={() => selectHadith(activeHadithIndex - 1)}
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <span className="auth-hadith-count" aria-live="off">
+                  {String(activeHadithIndex + 1).padStart(2, "0")} <i aria-hidden="true">/</i> {String(AUTH_HADITHS.length).padStart(2, "0")}
+                </span>
+                <button
+                  className="auth-hadith-arrow"
+                  type="button"
+                  aria-label="Next hadith"
+                  onClick={() => selectHadith(activeHadithIndex + 1)}
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button
+                  className="auth-hadith-toggle"
+                  type="button"
+                  aria-label={rotationPaused ? "Resume hadith rotation" : "Pause hadith rotation"}
+                  aria-pressed={rotationPaused}
+                  onClick={() => setRotationPaused((paused) => !paused)}
+                >
+                  {rotationPaused ? "Resume" : "Pause"}
+                </button>
+              </div>
             </div>
-          </div>
-          <div className="auth-hadith-controls" role="group" aria-label="Hadith controls">
-            <button
-              className="auth-hadith-arrow"
-              type="button"
-              aria-label="Previous hadith"
-              onClick={() => selectHadith(activeHadithIndex - 1)}
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <span className="auth-hadith-count" aria-live="off">
-              {String(activeHadithIndex + 1).padStart(2, "0")} <i aria-hidden="true">/</i> {String(AUTH_HADITHS.length).padStart(2, "0")}
-            </span>
-            <button
-              className="auth-hadith-arrow"
-              type="button"
-              aria-label="Next hadith"
-              onClick={() => selectHadith(activeHadithIndex + 1)}
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-            <button
-              className="auth-hadith-toggle"
-              type="button"
-              aria-label={rotationPaused ? "Resume hadith rotation" : "Pause hadith rotation"}
-              aria-pressed={rotationPaused}
-              onClick={() => setRotationPaused((paused) => !paused)}
-            >
-              {rotationPaused ? "Resume" : "Pause"}
-            </button>
           </div>
           <span className="auth-sr-only" aria-live="polite" aria-atomic="true">{announcement}</span>
         </aside>
