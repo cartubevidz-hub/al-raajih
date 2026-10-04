@@ -28,3 +28,45 @@ mtime_ms = 1791065005699
 storage_uri = "gcs://replit-rams-assets-archer/rams/assets/repl:451d37ba-9b2e-4a4f-926e-c11a4ef712cc/14612b67-94bd-46e1-85bf-19af6070007c/e4a0c6b2-8f5b-47b0-acdf-6b5ccd8f7b1b"
 storage_version_token = "1791065022316610"
 content_type = "image/png"
+
+[[outputs]]
+id = "QK1FbI8GM2pXa5w4Fd-0N"
+uri = "file://exports/al-raajih-course-poster-editorial.pdf"
+type = "pdf"
+title = "Tuhfatul Atfaal — A4 Poster (PDF)"
+description = "Print-ready A4 course poster with the verified course details and study topics."
+logical_id = "973daf63-7fe8-4cdc-b17a-8ce1a84ddd15"
+content_hash = "sha256:b3f0de72ec60b3382cc215fdb48b1584d83d90d38f6f08bbd4a359681da4ce95"
+size = 1885029
+mtime_ms = 1791112425177
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cf15f81f-af35-44b6-9ac0-c4981ff99520/973daf63-7fe8-4cdc-b17a-8ce1a84ddd15/e4db94cb-edbd-4e26-8e62-49e80be74729"
+storage_version_token = "1791112453180231"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "0SeS57Um2dS9Eaxct_ERZ"
+uri = "file://exports/al-raajih-course-poster-editorial.png"
+type = "image"
+title = "Tuhfatul Atfaal — Poster (PNG)"
+description = "High-resolution 2380 × 3368 poster image."
+logical_id = "2176810f-31a9-4283-977b-1374e4fcc241"
+content_hash = "sha256:5cad037827561a2fe3ed0e1e32aa271b549c00cfc7116324dd60fc46f369f4fd"
+size = 1251899
+mtime_ms = 1791112433045
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cf15f81f-af35-44b6-9ac0-c4981ff99520/2176810f-31a9-4283-977b-1374e4fcc241/e1952c3c-12e2-43fb-bd13-a0ec93d788f1"
+storage_version_token = "1791112454047673"
+content_type = "image/png"
+
+[[outputs]]
+id = "XMB_UO5CaubWsx_sTomSx"
+uri = "file://exports/al-raajih-course-poster-editorial.jpg"
+type = "image"
+title = "Tuhfatul Atfaal — Poster (JPG)"
+description = "High-resolution JPEG version for easy sharing."
+logical_id = "e4a7326d-eabc-4ee8-aea6-e40c29283865"
+content_hash = "sha256:1aac5d34db49c6b0f572f5d1ff6ff6183640b4374f8cb63a2cfd856696452b8d"
+size = 1012697
+mtime_ms = 1791112433541
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cf15f81f-af35-44b6-9ac0-c4981ff99520/e4a7326d-eabc-4ee8-aea6-e40c29283865/2e5058e3-2679-4c69-aea4-548f4458ce4b"
+storage_version_token = "1791112454853872"
+content_type = "image/jpeg"

@@ -65,10 +65,38 @@ export function AlRaajihCoursePoster() {
               <strong>15 October</strong>
             </div>
             <div className="raajih-poster-detail raajih-poster-fee">
-              <span>COURSE FEE</span>
+              <span>ONE-TIME FEE</span>
               <strong>£45</strong>
             </div>
           </section>
+
+          <section className="raajih-poster-topics" aria-labelledby="raajih-poster-topics-title">
+            <div className="raajih-poster-topics-heading">
+              <span>IN THE SHARḤ</span>
+              <h2 id="raajih-poster-topics-title">Topics of study</h2>
+            </div>
+            <div className="raajih-poster-topic-grid">
+              <article className="raajih-poster-topic raajih-poster-topic-primary">
+                <span className="raajih-poster-topic-number">01</span>
+                <h3>Nūn sākinah &amp; tanwīn</h3>
+                <p>Iẓhār · idghām · iqlāb · ikhfāʾ</p>
+              </article>
+              <article className="raajih-poster-topic">
+                <span className="raajih-poster-topic-number">02</span>
+                <h3>Mīm sākinah</h3>
+              </article>
+              <article className="raajih-poster-topic">
+                <span className="raajih-poster-topic-number">03</span>
+                <h3>The letters of madd</h3>
+              </article>
+            </div>
+          </section>
+
+          <footer className="raajih-poster-enrol">
+            <span>ENROLMENT</span>
+            <strong>By bank transfer</strong>
+            <span className="raajih-poster-enrol-mark" aria-hidden="true">↗</span>
+          </footer>
         </main>
         <div className="raajih-poster-frame" aria-hidden="true" />
       </article>
