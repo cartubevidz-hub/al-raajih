@@ -7,11 +7,11 @@ import {
 } from "@workspace/api-client-react";
 import { useAppAuth } from "@/hooks/auth-context";
 import {
-  ArrowUpRight, BookOpen, Check, ChevronDown, CircleHelp, Clock3, Edit3, ExternalLink,
-  Eye, FileText, FileVideo2, Link2, LogOut, Menu, Plus, Search, ShieldCheck, Trash2,
-  UserPlus, X, Youtube,
+  ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, Clock3,
+  Edit3, Eye, FileText, FileVideo2, Home, Link2, LogOut, Menu, Plus, Search, ShieldCheck,
+  Trash2, UserPlus, X, Youtube,
 } from "lucide-react";
-import "./TeacherMaterials.css";
+import "./TeacherDashboard.css";
 
 const unitNames: LessonInput["unit"][] = ["Begin here", "Nūn sākinah & tanwīn", "Mīm sākinah", "Madd & completion"];
 const lessonTypes: { value: LessonType; label: string }[] = [
@@ -37,6 +37,7 @@ const formFromLesson = (lesson: TeacherLesson): EditForm => ({
   })),
 });
 const typeIcon = (type: LessonType) => type === "video" ? <FileVideo2 size={16} /> : type === "quiz" ? <CircleHelp size={16} /> : type === "resource" ? <Link2 size={16} /> : <FileText size={16} />;
+const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
 
 export default function TeacherMaterials() {
   const queryClient = useQueryClient();
@@ -108,64 +109,225 @@ export default function TeacherMaterials() {
     catch (error) { setErrorMessage(error instanceof Error ? error.message : "Could not send the invitation."); }
   };
   const updateQuestion = (index: number, patch: Partial<DraftQuestion>) => setForm(current => ({ ...current, questions: current.questions.map((question, itemIndex) => itemIndex === index ? { ...question, ...patch } : question) }));
+  const publishedCount = lessons.filter(lesson => lesson.status === "Published").length;
+  const draftCount = lessons.filter(lesson => lesson.status === "Draft").length;
+  const recentLessons = [...lessons].sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated)).slice(0, 3);
+  const openStudentPreview = () => window.open(`${import.meta.env.BASE_URL}learn`, "_blank", "noopener,noreferrer");
 
   if (list.isLoading) return <main className="tm-state"><div><span className="tm-kicker">AL-RAAJIH · INSTRUCTOR SPACE</span><h1>Opening your studio</h1><p>Loading your lesson library.</p><i /><i /><i /></div></main>;
-  if (list.error) return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>The library is resting.</h1><p>{list.error.message}</p><button className="tm-primary" onClick={() => void list.refetch()}>Try again</button></div></main>;
+  if (list.error) return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>The library is resting.</h1><p>{list.error.message}</p><button type="button" className="si-primary-button" onClick={() => void list.refetch()} data-testid="button-retry-lessons">Try again</button></div></main>;
 
-  return <main className="teacher-materials">
-    <aside className={`tm-sidebar ${mobileMenu ? "is-open" : ""}`}>
-      <div className="tm-brand"><span className="tm-seal">A</span><span><strong>Al-Raajih Institute</strong><small>TEACHER STUDIO</small></span><button className="tm-icon tm-mobile-close" aria-label="Close menu" onClick={() => setMobileMenu(false)}><X size={18} /></button></div>
-      <div className="tm-course-intro"><small>YOUR COURSE</small><h1>Tuhfatul<br /><em>Atfaal.</em></h1><p>A focused study in the foundations of tajweed.</p><span>{lessons.length} authored lessons</span></div>
-      <nav aria-label="Teacher workspace" className="tm-nav"><small>WORKSPACE</small>
-        <button className={page === "overview" ? "active" : ""} onClick={() => { setPage("overview"); setMobileMenu(false); }}><BookOpen size={16} /> Course overview</button>
-        <button className={page === "library" ? "active" : ""} onClick={() => { setPage("library"); setMobileMenu(false); }}><FileVideo2 size={16} /> Lesson library <span>{lessons.length}</span></button>
-        <small className="tm-nav-extra">COURSE LINKS</small>
-        <button onClick={() => window.open(`${import.meta.env.BASE_URL}learn`, "_blank", "noopener,noreferrer")}><Eye size={16} /> Student preview <ExternalLink size={13} className="end" /></button>
-        <button onClick={() => void signOut()}><LogOut size={16} /> Sign out</button>
-      </nav>
-      <div className="tm-sidebar-foot"><div className="tm-help"><CircleHelp size={16} /><span><strong>Build a clear lesson</strong><small>Video, reading, resource, practice or quiz</small></span></div><div className="tm-profile"><span>{user?.fullName?.slice(0, 1) || "T"}</span><div><strong>{user?.fullName || "Course teacher"}</strong><small>Course instructor</small></div></div></div>
-    </aside>
-    {mobileMenu && <button className="tm-scrim" aria-label="Close menu" onClick={() => setMobileMenu(false)} />}
-    <section className="tm-main">
-      <header className="tm-topbar"><div><button className="tm-icon tm-menu" aria-label="Open menu" onClick={() => setMobileMenu(true)}><Menu size={19} /></button><span>My courses</span><b>/</b><strong>Tuhfatul Atfaal</strong></div><span className="tm-save"><i />{busy ? "Saving changes…" : "Studio ready"}</span></header>
-      <div className="tm-scroll"><div className="tm-content">
-        {errorMessage && <p role="alert" className="tm-error">{errorMessage}</p>}
-        <div className="tm-heading"><div><span className="tm-kicker">COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</span><h2>{page === "overview" ? "As-salāmu ʿalaykum, Ustadh." : "Your course lessons."}</h2><p>{page === "overview" ? "Shape the next clear step in your students’ study." : "Author, refine, and publish the materials in your course."}</p></div><div className="tm-actions"><button className="tm-secondary" onClick={() => { setErrorMessage(""); setInvitation(true); }}><UserPlus size={15} /> Invite a teacher</button><button className="tm-primary" onClick={openCreate}><Plus size={16} /> Add a lesson</button></div></div>
-        <div className="tm-banner"><div><span lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</span><small>A GUIDED STUDY IN TAJWEED</small></div><section><small>YOUR FEATURED COURSE</small><h3>Tuhfatul Atfaal</h3><p>Give students a thoughtful path through tajweed, one lesson at a time.</p><button onClick={() => window.open(`${import.meta.env.BASE_URL}learn`, "_blank", "noopener,noreferrer")}>Preview the student space <ArrowUpRight size={14} /></button></section></div>
-        {page === "overview" ? <><div className="tm-overview-stats"><article><small>AUTHORED LESSONS</small><strong>{String(lessons.length).padStart(2, "0")}</strong><span>Across {unitNames.length} course units</span></article><article><small>LIVE FOR STUDENTS</small><strong>{String(lessons.filter(x => x.status === "Published").length).padStart(2, "0")}</strong><span>Visible in the learning space</span></article><article><small>STILL IN DRAFTS</small><strong>{String(lessons.filter(x => x.status === "Draft").length).padStart(2, "0")}</strong><span>Ready when you are</span></article></div><div className="tm-section-title"><div><small>RECENTLY TOUCHED</small><h3>Lessons in progress</h3></div><button onClick={() => setPage("library")}>Open lesson library <ArrowUpRight size={14} /></button></div><LessonRows lessons={[...lessons].slice(0, 4)} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} /></> :
-          <><div className="tm-library-tools"><div><small>COURSE CONTENT</small><h3>Lesson library <sup>{lessons.length}</sup></h3></div><label><Search size={15} /><input aria-label="Search lessons" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a lesson" /></label></div><div className="tm-filters">{(["All lessons", "Published", "Draft"] as const).map(item => <button key={item} className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>{item} <span>{item === "All lessons" ? lessons.length : lessons.filter(lesson => lesson.status === item).length}</span></button>)}<button className="tm-sort" onClick={() => setSortOldest(value => !value)}>{sortOldest ? "Oldest edited" : "Recently edited"} <ChevronDown size={14} /></button></div><LessonRows lessons={filtered} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} emptyText={query ? `No lesson matches “${query}”.` : "Your lesson library is ready when you are."} /><div className="tm-student-note"><ShieldCheck size={16} /><span><strong>Only published lessons are visible to students.</strong> Drafts remain here while you refine them.</span></div></>}
-        <footer className="tm-footer">AL-RAAJIH INSTITUTE <i /> TEACHING WITH CARE, LEARNING WITH PURPOSE</footer>
-      </div></div>
-    </section>
-    {modal && <div className="tm-overlay" onMouseDown={event => { if (!busy && event.target === event.currentTarget) setModal(false); }}><section className="tm-dialog" role="dialog" aria-modal="true" aria-labelledby="tm-edit-title">
-      <header><div><span className="tm-kicker">{editing ? "REFINE YOUR COURSE" : "ADD TO YOUR COURSE"}</span><h2 id="tm-edit-title">{editing ? "Edit lesson" : "A new lesson."}</h2><p>Build a purposeful step in the learning journey.</p></div><button className="tm-icon" aria-label="Close editor" onClick={() => setModal(false)}><X size={18} /></button></header>
-      <div className="tm-dialog-body">
-        <label className="tm-field">Lesson title<input autoFocus maxLength={200} value={form.title} onChange={event => setForm({ ...form, title: event.target.value })} placeholder="e.g. The four clear openings" /></label>
-        <div className="tm-form-row"><label className="tm-field">Course unit<select value={form.unit} onChange={event => setForm({ ...form, unit: event.target.value as LessonInput["unit"] })}>{unitNames.map(unit => <option key={unit}>{unit}</option>)}</select></label><label className="tm-field">Length <small>OPTIONAL</small><input maxLength={20} value={form.duration} onChange={event => setForm({ ...form, duration: event.target.value })} placeholder="12 minutes" /></label></div>
-        <label className="tm-field">Material type<select value={form.type} onChange={event => setForm({ ...form, type: event.target.value as LessonType, ...(event.target.value === "quiz" && !form.questions.length ? { questions: [blankQuestion()] } : {}) })}>{lessonTypes.map(type => <option key={type.value} value={type.value}>{type.label}</option>)}</select></label>
-        {form.type === "video" && <><label className="tm-field">YouTube video link <small>PUBLIC OR UNLISTED</small><span className="tm-input-icon"><Youtube size={17} /><input value={form.url} onChange={event => setForm({ ...form, url: event.target.value })} placeholder="https://youtube.com/watch?v=…" /></span></label><p className="tm-helper">Students can watch the video directly in their course workspace.</p></>}
-        {form.type === "reading" && <label className="tm-field">Reading text<textarea rows={7} maxLength={30000} value={form.body} onChange={event => setForm({ ...form, body: event.target.value })} placeholder="Write the lesson text for students…" /></label>}
-        {form.type === "resource" && <><label className="tm-field">Secure resource URL <small>HTTPS REQUIRED</small><input type="url" value={form.url} onChange={event => setForm({ ...form, url: event.target.value })} placeholder="https://…" /></label><label className="tm-field">Link label<input maxLength={120} value={form.linkLabel} onChange={event => setForm({ ...form, linkLabel: event.target.value })} placeholder="Open the illustrated rule sheet" /></label><label className="tm-field">Student guidance<textarea rows={3} value={form.body} onChange={event => setForm({ ...form, body: event.target.value })} placeholder="What should students look for in this resource?" /></label></>}
-        {form.type === "practice" && <label className="tm-field">Guided-practice instructions<textarea rows={7} maxLength={30000} value={form.body} onChange={event => setForm({ ...form, body: event.target.value })} placeholder="Describe the practice steps, what to listen for, and how students should work through them…" /></label>}
-        {form.type === "quiz" && <div className="tm-question-editor"><div className="tm-question-title"><span>QUIZ QUESTIONS <small>Answer keys remain private</small></span><button onClick={() => setForm(current => ({ ...current, questions: [...current.questions, blankQuestion()] }))}><Plus size={14} /> Add question</button></div>
-          {form.questions.map((question, index) => <article className="tm-question-card" key={question.id}><div className="tm-question-head"><strong>Question {index + 1}</strong><button aria-label={`Remove question ${index + 1}`} onClick={() => setForm(current => ({ ...current, questions: current.questions.filter((_, itemIndex) => itemIndex !== index) }))}><Trash2 size={14} /></button></div>
-            <label className="tm-field">Prompt<textarea rows={2} value={question.prompt} onChange={event => updateQuestion(index, { prompt: event.target.value })} placeholder="Write the question students will answer" /></label>
-            <label className="tm-field">Response format<select value={question.type} onChange={event => updateQuestion(index, { type: event.target.value as DraftQuestion["type"] })}><option value="multiple_choice">Multiple choice</option><option value="short_answer">Short answer</option></select></label>
-            {question.type === "multiple_choice" ? <div className="tm-options-editor"><span>Options <small>Choose the correct answer</small></span>{question.options.map((option, optionIndex) => <div className="tm-option-row" key={`${question.id}-option-${optionIndex}`}><input type="radio" name={`correct-${question.id}`} aria-label={`Mark option ${optionIndex + 1} correct`} checked={question.correctOptionIndex === optionIndex} onChange={() => updateQuestion(index, { correctOptionIndex: optionIndex })} /><input aria-label={`Answer option ${optionIndex + 1}`} value={option} onChange={event => updateQuestion(index, { options: question.options.map((value, i) => i === optionIndex ? event.target.value : value) })} placeholder={`Option ${optionIndex + 1}`} />{question.options.length > 2 && <button aria-label={`Remove option ${optionIndex + 1}`} onClick={() => updateQuestion(index, { options: question.options.filter((_, i) => i !== optionIndex), correctOptionIndex: question.correctOptionIndex >= optionIndex ? Math.max(0, question.correctOptionIndex - 1) : question.correctOptionIndex })}><X size={13} /></button>}</div>)}<button className="tm-text-action" onClick={() => updateQuestion(index, { options: [...question.options, ""] })}>+ Add option</button></div> : <label className="tm-field">Accepted answers <small>ONE PER LINE</small><textarea rows={3} value={question.acceptedAnswers} onChange={event => updateQuestion(index, { acceptedAnswers: event.target.value })} placeholder={"e.g.\nIkhfa\nالإخفاء"} /></label>}
-            <label className="tm-field">Explanation <small>OPTIONAL</small><textarea rows={2} value={question.explanation} onChange={event => updateQuestion(index, { explanation: event.target.value })} placeholder="A short explanation shown after checking" /></label>
-          </article>)}
-          {!form.questions.length && <div className="tm-no-questions">Add at least one question for this quiz.</div>}
-        </div>}
-        {errorMessage && <p className="tm-error" role="alert">{errorMessage}</p>}
-      </div>
-      <footer><button className="tm-cancel" onClick={() => setModal(false)}>Cancel</button><button className="tm-draft" disabled={busy} onClick={() => void submitLesson("Draft")}>{busy ? "Saving…" : "Save draft"}</button><button className="tm-primary" disabled={busy || !form.title.trim()} onClick={() => void submitLesson("Published")}><Check size={15} /> Publish</button></footer>
-    </section></div>}
-    {invitation && <div className="tm-overlay" onMouseDown={event => { if (!invite.isPending && event.target === event.currentTarget) setInvitation(false); }}><form className="tm-dialog tm-invite" onSubmit={submitInvite} role="dialog" aria-modal="true" aria-labelledby="tm-invite-title"><header><div><span className="tm-kicker">GROW THE TEACHING TEAM</span><h2 id="tm-invite-title">Invite a teacher.</h2><p>They’ll receive a secure link to join the course.</p></div><button type="button" className="tm-icon" aria-label="Close invitation" onClick={() => setInvitation(false)}><X size={18} /></button></header><label className="tm-field">Teacher’s email<input type="email" required maxLength={254} autoComplete="email" value={inviteEmail} onChange={event => setInviteEmail(event.target.value)} placeholder="name@example.com" /></label>{invite.isError && <p role="alert" className="tm-error">{invite.error instanceof Error ? invite.error.message : "Invitation could not be sent."}</p>}<footer><button type="button" className="tm-cancel" onClick={() => setInvitation(false)}>Cancel</button><button className="tm-primary" disabled={invite.isPending || !inviteEmail.trim()}><UserPlus size={14} />{invite.isPending ? "Sending…" : "Send invitation"}</button></footer></form></div>}
-    {notice && <div className="tm-toast" role="status">{notice}</div>}
+  return <main className="si-app">
+    <div className="si-shell">
+      <aside className={`si-sidebar ${mobileMenu ? "is-open" : ""}`} aria-label="Teacher workspace navigation">
+        <div className="si-brand">
+          <span className="si-brand-mark">AR</span>
+          <span className="si-brand-type"><strong>AL-RAAJIH</strong><small>TEACHER STUDIO</small></span>
+          <button type="button" className="si-icon-button si-mobile-close" onClick={() => setMobileMenu(false)} aria-label="Close navigation" data-testid="button-close-navigation"><X size={18} /></button>
+        </div>
+        <div className="si-side-label">YOUR COURSE</div>
+        <section className="si-sidebar-course" aria-label="Tuhfatul Atfaal course">
+          <div className="si-course-cover"><img src={courseArt} alt="" /><span lang="ar" dir="rtl">ط</span></div>
+          <div className="si-sidebar-course-copy"><strong>Tuhfatul Atfaal</strong><span>Foundations of tajweed</span></div>
+          <div className="si-sidebar-counts"><span><i /> {publishedCount} published</span><span>{draftCount} draft</span></div>
+        </section>
+        <div className="si-side-label si-workspace-label">WORKSPACE</div>
+        <nav className="si-nav" aria-label="Teacher pages">
+          <button type="button" className={page === "overview" ? "active" : ""} aria-current={page === "overview" ? "page" : undefined} onClick={() => { setPage("overview"); setMobileMenu(false); }} data-testid="nav-course-overview">
+            <Home size={17} /><span>Course overview</span>
+          </button>
+          <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => { setPage("library"); setMobileMenu(false); }} data-testid="nav-lesson-library">
+            <BookOpen size={17} /><span>Lesson library</span><i>{String(lessons.length).padStart(2, "0")}</i>
+          </button>
+        </nav>
+        <div className="si-side-label si-links-label">COURSE LINKS</div>
+        <nav className="si-nav si-link-nav" aria-label="Course actions">
+          <button type="button" onClick={() => { openStudentPreview(); setMobileMenu(false); }} data-testid="link-student-preview"><Eye size={17} /><span>Student preview</span><ArrowUpRight size={14} /></button>
+          <button type="button" onClick={() => void signOut()} data-testid="button-sign-out"><LogOut size={17} /><span>Sign out</span></button>
+        </nav>
+        <div className="si-sidebar-bottom">
+          <div className="si-teacher-avatar" aria-hidden="true">{user?.fullName?.trim().slice(0, 1).toUpperCase() || "T"}</div>
+          <div><small>COURSE INSTRUCTOR</small><strong>{user?.fullName || "Course teacher"}</strong></div>
+          <span className="si-online-dot" aria-hidden="true" />
+        </div>
+      </aside>
+      {mobileMenu && <button type="button" className="si-scrim" aria-label="Close navigation" onClick={() => setMobileMenu(false)} data-testid="button-navigation-scrim" />}
+
+      <section className="si-main">
+        <header className="si-topbar">
+          <div className="si-breadcrumb">
+            <button type="button" className="si-icon-button si-mobile-menu" onClick={() => setMobileMenu(true)} aria-label="Open navigation" data-testid="button-open-navigation"><Menu size={19} /></button>
+            <span>My courses</span><ChevronRight size={14} /><strong>Tuhfatul Atfaal</strong>
+          </div>
+          <div className="si-topbar-right">
+            <span className="si-ready"><i /> {busy ? "Saving changes…" : "Studio ready"}</span>
+            <button type="button" className="si-signout" onClick={() => void signOut()} data-testid="button-sign-out-top"><LogOut size={14} /><span>Sign out</span></button>
+          </div>
+        </header>
+
+        <div className="si-content">
+          {errorMessage && !modal && !invitation && <p className="si-form-error" role="alert">{errorMessage}</p>}
+          <section className="si-welcome">
+            <div>
+              <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
+              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : <>Your course <em>lessons.</em></>}</h1>
+              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : "Author, refine, and publish the materials in your course."}</p>
+            </div>
+            <div className="si-welcome-actions">
+              <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button>
+              <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>
+            </div>
+          </section>
+
+          {page === "overview" ? (
+            <div className="si-dashboard-grid">
+              <div className="si-primary-column">
+                <section className="si-feature-card" aria-label="Featured course">
+                  <div className="si-feature-media">
+                    <img src={courseArt} alt="Open Arabic manuscript on a teacher’s reading desk" />
+                    <div className="si-media-wash" />
+                    <span className="si-media-tag"><i /> YOUR FEATURED COURSE</span>
+                    <span className="si-arabic-title" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</span>
+                    <span className="si-media-caption">A GUIDED STUDY IN TAJWEED</span>
+                  </div>
+                  <div className="si-feature-copy">
+                    <span className="si-feature-kicker"><BookOpen size={13} /> COURSE OVERVIEW</span>
+                    <h2>Tuhfatul Atfaal</h2>
+                    <p>Give students a thoughtful path through tajweed, one lesson at a time.</p>
+                    <button type="button" className="si-text-link" onClick={openStudentPreview} data-testid="button-preview-student-space">Preview the student space <ArrowUpRight size={15} /></button>
+                  </div>
+                </section>
+
+                <section className="si-lessons-panel" aria-labelledby="si-recent-title">
+                  <div className="si-section-heading">
+                    <div><span className="si-eyebrow">RECENTLY TOUCHED</span><h2 id="si-recent-title">Lessons in progress <span>{String(lessons.length).padStart(2, "0")}</span></h2></div>
+                    <button type="button" className="si-view-all" onClick={() => setPage("library")} data-testid="button-open-lesson-library">Open lesson library <ArrowRight size={15} /></button>
+                  </div>
+                  <LessonRows lessons={recentLessons} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} emptyText="Your lesson library is ready." />
+                </section>
+              </div>
+
+              <aside className="si-aside" aria-label="Course summary">
+                <section className="si-status-card">
+                  <div className="si-card-heading"><div><span className="si-eyebrow">COURSE STATUS</span><h2>A clear path.</h2></div><span className="si-course-pill">TAJWEED</span></div>
+                  <div className="si-status-summary">
+                    <div className="si-count-ring" aria-label={`${publishedCount} published lessons`} data-testid="status-published-count" style={{ background: `conic-gradient(var(--si-olive) 0deg ${lessons.length ? (publishedCount / lessons.length) * 360 : 0}deg, #e7e8de ${lessons.length ? (publishedCount / lessons.length) * 360 : 0}deg 360deg)` }}><span>{String(publishedCount).padStart(2, "0")}</span></div>
+                    <div><strong>Live for students</strong><span>published lessons</span><small>Only published lessons appear in the learning space.</small></div>
+                  </div>
+                  <div className="si-publish-track" aria-hidden="true"><span style={{ width: `${lessons.length ? (publishedCount / lessons.length) * 100 : 0}%` }} /></div>
+                  <div className="si-status-foot"><span><ShieldCheck size={14} /> {draftCount} kept in drafts</span><strong>{lessons.length} total</strong></div>
+                </section>
+
+                <section className="si-course-card">
+                  <div className="si-course-card-top">
+                    <div><span className="si-eyebrow">YOUR COURSE</span><h2>Tuhfatul<br />Atfaal</h2></div>
+                    <span className="si-monogram" lang="ar" dir="rtl">ط</span>
+                  </div>
+                  <p>A focused study in the foundations of tajweed.</p>
+                  <div className="si-course-stats">
+                    <span><BookOpen size={14} /> {lessons.length} authored lessons</span>
+                    <span><FileText size={14} /> {unitNames.length} course units</span>
+                  </div>
+                  {unitNames.map((unit, index) => {
+                    const unitLessonCount = lessons.filter(lesson => lesson.unit === unit).length;
+                    return <div className="si-course-unit" key={unit}><span>{String(index + 1).padStart(2, "0")}</span><strong>{unit}</strong><small>{unitLessonCount} {unitLessonCount === 1 ? "lesson" : "lessons"}</small></div>;
+                  })}
+                </section>
+
+                <section className="si-help-card">
+                  <span className="si-help-icon"><CircleHelp size={17} /></span>
+                  <div><span className="si-eyebrow">BUILD A CLEAR LESSON</span><strong>Choose a teaching format</strong><p>Video, reading, resource, guided practice or quiz.</p></div>
+                  <button type="button" aria-label="Add a lesson" onClick={openCreate} data-testid="button-add-lesson-quick"><Plus size={17} /></button>
+                </section>
+              </aside>
+            </div>
+          ) : (
+            <section className="si-library" aria-labelledby="si-library-title">
+              <div className="si-library-head">
+                <div><span className="si-eyebrow">COURSE CONTENT</span><h2 id="si-library-title">Lesson library <span>{lessons.length}</span></h2><p>Search, refine, and manage your course materials.</p></div>
+                <label className="si-search"><Search size={15} /><input aria-label="Search lessons" data-testid="input-search-lessons" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a lesson" />{query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")} data-testid="button-clear-search"><X size={13} /></button>}</label>
+              </div>
+              <div className="si-library-toolbar">
+                <div className="si-filters" aria-label="Filter lessons">
+                  {(["All lessons", "Published", "Draft"] as const).map(item => <button type="button" key={item} className={filter === item ? "selected" : ""} aria-pressed={filter === item} onClick={() => setFilter(item)} data-testid={`filter-lessons-${item.toLowerCase().replace(" ", "-")}`}>{item}<span>{item === "All lessons" ? lessons.length : lessons.filter(lesson => lesson.status === item).length}</span></button>)}
+                </div>
+                <button type="button" className="si-sort" onClick={() => setSortOldest(value => !value)} data-testid="button-sort-lessons">{sortOldest ? "Oldest edited" : "Recently edited"} <ChevronDown size={14} /></button>
+              </div>
+              <LessonRows lessons={filtered} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} emptyText={query ? `No lesson matches “${query}”.` : "Your lesson library is ready when you are."} />
+              <div className="si-student-note"><ShieldCheck size={16} /><span><strong>Only published lessons are visible to students.</strong> Drafts remain here while you refine them.</span></div>
+            </section>
+          )}
+
+          <footer className="si-footer">AL-RAAJIH INSTITUTE <i /> TEACHING WITH CARE, LEARNING WITH PURPOSE</footer>
+        </div>
+      </section>
+    </div>
+
+    {modal && <div className="si-overlay" onMouseDown={event => { if (!busy && event.target === event.currentTarget) setModal(false); }} data-testid="dialog-overlay-lesson">
+      <form className="si-dialog" onSubmit={event => { event.preventDefault(); void submitLesson("Draft"); }} role="dialog" aria-modal="true" aria-labelledby="si-editor-title" data-testid="dialog-edit-lesson">
+        <header><div><span className="si-eyebrow">{editing ? "REFINE YOUR COURSE" : "ADD TO YOUR COURSE"}</span><h2 id="si-editor-title">{editing ? "Edit lesson" : "A new lesson."}</h2><p>Build a purposeful step in the learning journey.</p></div><button type="button" className="si-icon-button" aria-label="Close editor" disabled={busy} onClick={() => setModal(false)} data-testid="button-close-lesson-editor"><X size={18} /></button></header>
+        <div className="si-dialog-body">
+          <label className="si-field">Lesson title<input autoFocus maxLength={200} value={form.title} onChange={event => setForm(current => ({ ...current, title: event.target.value }))} placeholder="e.g. The four clear openings" data-testid="input-lesson-title" /></label>
+          <div className="si-form-row">
+            <label className="si-field">Course unit<select value={form.unit} onChange={event => setForm(current => ({ ...current, unit: event.target.value as LessonInput["unit"] }))} data-testid="select-lesson-unit">{unitNames.map(unit => <option key={unit}>{unit}</option>)}</select></label>
+            <label className="si-field">Length <small>OPTIONAL</small><input maxLength={20} value={form.duration} onChange={event => setForm(current => ({ ...current, duration: event.target.value }))} placeholder="12 minutes" data-testid="input-lesson-duration" /></label>
+          </div>
+          <label className="si-field">Material type<select value={form.type} onChange={event => setForm(current => ({ ...current, type: event.target.value as LessonType, ...(event.target.value === "quiz" && !current.questions.length ? { questions: [blankQuestion()] } : {}) }))} data-testid="select-lesson-type">{lessonTypes.map(type => <option key={type.value} value={type.value}>{type.label}</option>)}</select></label>
+          {form.type === "video" && <>
+            <label className="si-field">YouTube video link <small>PUBLIC OR UNLISTED</small><input type="url" value={form.url} onChange={event => setForm(current => ({ ...current, url: event.target.value }))} placeholder="https://youtube.com/watch?v=…" data-testid="input-video-url" /></label>
+            <p className="si-dialog-note">Students can watch the video directly in their course workspace.</p>
+          </>}
+          {form.type === "reading" && <label className="si-field">Reading text<textarea rows={7} maxLength={30000} value={form.body} onChange={event => setForm(current => ({ ...current, body: event.target.value }))} placeholder="Write the lesson text for students…" data-testid="input-reading-text" /></label>}
+          {form.type === "resource" && <>
+            <label className="si-field">Secure resource URL <small>HTTPS REQUIRED</small><input type="url" value={form.url} onChange={event => setForm(current => ({ ...current, url: event.target.value }))} placeholder="https://…" data-testid="input-resource-url" /></label>
+            <label className="si-field">Link label<input maxLength={120} value={form.linkLabel} onChange={event => setForm(current => ({ ...current, linkLabel: event.target.value }))} placeholder="Open the illustrated rule sheet" data-testid="input-resource-label" /></label>
+            <label className="si-field">Student guidance<textarea rows={3} maxLength={30000} value={form.body} onChange={event => setForm(current => ({ ...current, body: event.target.value }))} placeholder="What should students look for in this resource?" data-testid="input-resource-guidance" /></label>
+          </>}
+          {form.type === "practice" && <label className="si-field">Guided-practice instructions<textarea rows={7} maxLength={30000} value={form.body} onChange={event => setForm(current => ({ ...current, body: event.target.value }))} placeholder="Describe the practice steps, what to listen for, and how students should work through them…" data-testid="input-practice-instructions" /></label>}
+          {form.type === "quiz" && <div className="si-question-editor">
+            <div className="si-question-title"><span>QUIZ QUESTIONS<small>Answer keys remain private</small></span><button type="button" onClick={() => setForm(current => ({ ...current, questions: [...current.questions, blankQuestion()] }))} data-testid="button-add-quiz-question"><Plus size={14} /> Add question</button></div>
+            {form.questions.map((question, index) => <article className="si-question-card" key={question.id}>
+              <div className="si-question-head"><strong>Question {index + 1}</strong><button type="button" aria-label={`Remove question ${index + 1}`} onClick={() => setForm(current => ({ ...current, questions: current.questions.filter((_, itemIndex) => itemIndex !== index) }))} data-testid={`button-remove-quiz-question-${index + 1}`}><Trash2 size={14} /></button></div>
+              <label className="si-field">Prompt<textarea rows={2} value={question.prompt} onChange={event => updateQuestion(index, { prompt: event.target.value })} placeholder="Write the question students will answer" data-testid={`input-quiz-prompt-${index + 1}`} /></label>
+              <label className="si-field">Response format<select value={question.type} onChange={event => updateQuestion(index, { type: event.target.value as DraftQuestion["type"] })} data-testid={`select-quiz-format-${index + 1}`}><option value="multiple_choice">Multiple choice</option><option value="short_answer">Short answer</option></select></label>
+              {question.type === "multiple_choice" ? <div className="si-options-editor">
+                <span className="si-options-heading">Options <small>Choose the correct answer</small></span>
+                {question.options.map((option, optionIndex) => <div className="si-option-row" key={`${question.id}-option-${optionIndex}`}>
+                  <input type="radio" name={`correct-${question.id}`} aria-label={`Mark option ${optionIndex + 1} correct`} checked={question.correctOptionIndex === optionIndex} onChange={() => updateQuestion(index, { correctOptionIndex: optionIndex })} />
+                  <input aria-label={`Answer option ${optionIndex + 1}`} value={option} onChange={event => updateQuestion(index, { options: question.options.map((value, i) => i === optionIndex ? event.target.value : value) })} placeholder={`Option ${optionIndex + 1}`} data-testid={`input-quiz-option-${index + 1}-${optionIndex + 1}`} />
+                  {question.options.length > 2 && <button type="button" aria-label={`Remove option ${optionIndex + 1}`} onClick={() => updateQuestion(index, { options: question.options.filter((_, i) => i !== optionIndex), correctOptionIndex: question.correctOptionIndex >= optionIndex ? Math.max(0, question.correctOptionIndex - 1) : question.correctOptionIndex })} data-testid={`button-remove-quiz-option-${index + 1}-${optionIndex + 1}`}><X size={13} /></button>}
+                </div>)}
+                <button type="button" className="si-text-action" onClick={() => updateQuestion(index, { options: [...question.options, ""] })} data-testid={`button-add-quiz-option-${index + 1}`}>+ Add option</button>
+              </div> : <label className="si-field">Accepted answers <small>ONE PER LINE</small><textarea rows={3} value={question.acceptedAnswers} onChange={event => updateQuestion(index, { acceptedAnswers: event.target.value })} placeholder={"e.g.\nIkhfa\nالإخفاء"} data-testid={`input-quiz-accepted-answers-${index + 1}`} /></label>}
+              <label className="si-field">Explanation <small>OPTIONAL</small><textarea rows={2} value={question.explanation} onChange={event => updateQuestion(index, { explanation: event.target.value })} placeholder="A short explanation shown after checking" data-testid={`input-quiz-explanation-${index + 1}`} /></label>
+            </article>)}
+            {!form.questions.length && <div className="si-no-questions">Add at least one question for this quiz.</div>}
+          </div>}
+          {errorMessage && <p className="si-form-error" role="alert">{errorMessage}</p>}
+        </div>
+        <footer><button type="button" className="si-secondary-button" onClick={() => setModal(false)} disabled={busy} data-testid="button-cancel-lesson">Cancel</button><button type="submit" className="si-secondary-button" disabled={busy} data-testid="button-save-lesson-draft">{busy ? "Saving…" : "Save draft"}</button><button type="button" className="si-primary-button" disabled={busy || !form.title.trim()} onClick={() => void submitLesson("Published")} data-testid="button-publish-lesson"><Check size={15} /> Publish</button></footer>
+      </form>
+    </div>}
+    {invitation && <div className="si-overlay" onMouseDown={event => { if (!invite.isPending && event.target === event.currentTarget) setInvitation(false); }} data-testid="dialog-overlay-invitation">
+      <form className="si-dialog si-invite-dialog" onSubmit={submitInvite} role="dialog" aria-modal="true" aria-labelledby="si-invite-title" data-testid="dialog-invite-teacher">
+        <header><div><span className="si-eyebrow">GROW THE TEACHING TEAM</span><h2 id="si-invite-title">Invite a teacher.</h2><p>They’ll receive a secure link to join the course.</p></div><button type="button" className="si-icon-button" aria-label="Close invitation" disabled={invite.isPending} onClick={() => setInvitation(false)} data-testid="button-close-invitation"><X size={18} /></button></header>
+        <div className="si-dialog-body"><label className="si-field">Teacher’s email<input type="email" required maxLength={254} autoComplete="email" value={inviteEmail} onChange={event => setInviteEmail(event.target.value)} placeholder="name@example.com" data-testid="input-invite-email" /></label>
+          {(errorMessage || invite.isError) && <p role="alert" className="si-form-error">{errorMessage || (invite.error instanceof Error ? invite.error.message : "Invitation could not be sent.")}</p>}
+        </div>
+        <footer><button type="button" className="si-secondary-button" disabled={invite.isPending} onClick={() => setInvitation(false)} data-testid="button-cancel-invitation">Cancel</button><button className="si-primary-button" disabled={invite.isPending || !inviteEmail.trim()} data-testid="button-send-invitation"><UserPlus size={14} />{invite.isPending ? "Sending…" : "Send invitation"}</button></footer>
+      </form>
+    </div>}
+    {notice && <div className="si-toast" role="status" data-testid="status-dashboard-notice">{notice}</div>}
   </main>;
 }
 
 function LessonRows({ lessons, onEdit, onPublish, onDelete, emptyText }: { lessons: TeacherLesson[]; onEdit: (lesson: TeacherLesson) => void; onPublish: (lesson: TeacherLesson) => void; onDelete: (lesson: TeacherLesson) => void; emptyText?: string }) {
-  if (!lessons.length) return <div className="tm-empty"><BookOpen size={22} /><strong>{emptyText ?? "No lessons have been added yet."}</strong><p>Build a video, reading, resource, guided practice, or quiz for your students.</p></div>;
-  return <div className="tm-table"><div className="tm-table-head"><span>LESSON</span><span>COURSE UNIT</span><span>STATUS</span><span>LAST EDITED</span><span /></div>{lessons.map(lesson => <article className="tm-row" key={lesson.id}><div className="tm-lesson-cell"><span className="tm-row-icon">{typeIcon(lesson.type)}</span><span><strong>{lesson.title}</strong><small>{lesson.type} <i /> <Clock3 size={11} /> {lesson.duration || "No duration"}</small></span></div><span className="tm-unit">{lesson.unit}</span><button className={`tm-status ${lesson.status === "Published" ? "live" : ""}`} onClick={() => onPublish(lesson)} aria-label={`${lesson.status === "Published" ? "Move to drafts" : "Publish"}: ${lesson.title}`}><i />{lesson.status}</button><time>{new Date(lesson.updated).toLocaleDateString()}</time><div className="tm-row-actions"><button aria-label={`Edit ${lesson.title}`} onClick={() => onEdit(lesson)}><Edit3 size={14} /></button><button aria-label={`Delete ${lesson.title}`} onClick={() => onDelete(lesson)}><Trash2 size={14} /></button></div></article>)}</div>;
+  if (!lessons.length) return <div className="si-empty" data-testid="empty-lessons"><BookOpen size={22} /><strong>{emptyText ?? "No lessons have been added yet."}</strong><span>Build a video, reading, resource, guided practice, or quiz for your students.</span></div>;
+  return <div className="si-lesson-list" aria-label="Course lessons">{lessons.map(lesson => <article className="si-lesson-row" key={lesson.id} data-testid={`row-lesson-${lesson.id}`}>
+    <span className="si-lesson-icon" aria-hidden="true">{typeIcon(lesson.type)}</span>
+    <span className="si-lesson-copy"><small>{lesson.unit}</small><strong>{lesson.title}</strong><span className="si-lesson-meta">{lesson.type} <i /> <Clock3 size={11} /> {lesson.duration || "No duration"}</span></span>
+    <button type="button" className={`si-status ${lesson.status === "Published" ? "is-published" : ""}`} onClick={() => onPublish(lesson)} aria-label={`${lesson.status === "Published" ? "Move to drafts" : "Publish"}: ${lesson.title}`} data-testid={`button-toggle-status-${lesson.id}`}><i />{lesson.status}</button>
+    <time dateTime={lesson.updated}>{Number.isNaN(Date.parse(lesson.updated)) ? "—" : new Date(lesson.updated).toLocaleDateString()}</time>
+    <div className="si-row-actions"><button type="button" onClick={() => onEdit(lesson)} aria-label={`Edit ${lesson.title}`} data-testid={`button-edit-lesson-${lesson.id}`}><Edit3 size={15} /></button><button type="button" onClick={() => onDelete(lesson)} aria-label={`Delete ${lesson.title}`} data-testid={`button-delete-lesson-${lesson.id}`}><Trash2 size={15} /></button></div>
+  </article>)}</div>;
 }
