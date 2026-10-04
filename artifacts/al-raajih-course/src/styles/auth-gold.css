@@ -72,19 +72,8 @@
 .auth-hadith-entry { width: 100%; }
 .auth-hadith-arabic { width: 100%; color: #26382d; font-size: clamp(24px, 2.5vw, 31px); line-height: 1.45; text-align: center; }
 .auth-hadith-translation { max-width: 620px; margin: 7px auto 0; color: #566156; font-size: clamp(14px, 1.2vw, 16px); line-height: 1.45; }
-.auth-hadith-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 20px; margin-top: 8px; }
-.auth-hadith-citation { justify-content: center; margin-top: 0; }
+.auth-hadith-citation { justify-content: center; margin-top: 7px; }
 .auth-hadith-citation a { color: #596f4e; font-size: 10px; letter-spacing: .04em; text-decoration-color: rgba(89, 111, 78, .5); }
-.auth-hadith-controls { justify-content: center; gap: 9px; margin-top: 0; padding-top: 0; }
-.auth-hadith-arrow,
-.auth-hadith-toggle { border-color: rgba(38, 56, 45, .24); color: #41573c; }
-.auth-hadith-arrow:hover,
-.auth-hadith-toggle:hover { border-color: var(--auth-gilt); color: #26382d; background: rgba(164, 137, 93, .08); }
-.auth-hadith-toggle { min-width: 66px; min-height: 32px; margin-left: 5px; }
-.auth-hadith-count { min-width: 40px; color: #566156; font-size: 9px; text-align: center; }
-.auth-hadith-count i { color: #89806b; }
-.auth-hadith-arrow:focus-visible,
-.auth-hadith-toggle:focus-visible,
 .auth-hadith-citation a:focus-visible { outline-color: #596f4e; }
 .auth-signin-layout {
   display: flex;
@@ -99,7 +88,6 @@
   box-shadow: none;
 }
 .auth-introduction { padding: 0; text-align: center; }
-.auth-eyebrow { margin-bottom: 11px; color: var(--auth-gilt); letter-spacing: .2em; }
 .auth-introduction h1 { color: var(--auth-ink); font-size: clamp(36px, 3.8vw, 46px); }
 .auth-copy { max-width: 520px; margin: 8px auto 0; color: #566156; font-size: 12px; line-height: 1.6; }
 .auth-page .auth-card {
@@ -144,8 +132,7 @@
   .auth-hadith { min-height: 0; padding: 15px 18px; }
   .auth-hadith-arabic { line-height: 1.6; }
   .auth-hadith-translation { margin-top: 7px; }
-  .auth-hadith-meta { gap: 7px 14px; margin-top: 7px; }
-  .auth-hadith-controls { margin-top: 0; padding-top: 0; }
+  .auth-hadith-citation { margin-top: 7px; }
 }
 @media (max-width: 480px) {
   .auth-header { min-height: 70px; padding-inline: 16px; }
@@ -156,9 +143,8 @@
   .auth-hadith { min-height: 0; padding: 12px 12px 10px; }
   .auth-hadith-arabic { font-size: clamp(19px, 5.8vw, 23px); line-height: 1.4; }
   .auth-hadith-translation { margin-top: 6px; font-size: 13px; line-height: 1.4; }
-  .auth-hadith-meta { gap: 7px 12px; margin-top: 7px; }
+  .auth-hadith-citation { margin-top: 7px; }
   .auth-hadith-citation a { font-size: 9px; }
-  .auth-hadith-controls { gap: 8px; margin-top: 0; padding-top: 0; }
   .auth-signin-layout { gap: 12px; margin-top: 0; }
   .auth-introduction h1 { font-size: 37px; }
   .auth-copy { font-size: 11px; }
@@ -171,9 +157,8 @@
   .auth-hadith { padding-block: 9px; }
   .auth-hadith-arabic { font-size: 29px; line-height: 1.4; }
   .auth-hadith-translation { margin-top: 5px; }
-  .auth-hadith-meta { margin-top: 5px; }
+  .auth-hadith-citation { margin-top: 5px; }
   .auth-signin-layout { gap: 12px; }
-  .auth-eyebrow { margin-bottom: 8px; }
   .auth-introduction h1 { font-size: 44px; }
   .auth-copy { margin-top: 6px; }
   .auth-page .auth-card-intro { margin-bottom: 10px; }

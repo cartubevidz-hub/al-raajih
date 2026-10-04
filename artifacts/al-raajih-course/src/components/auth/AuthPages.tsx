@@ -103,7 +103,7 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
   }
 
   return (
-    <AuthFrame eyebrow="RETURN TO YOUR STUDY" title="Welcome back.">
+    <AuthFrame title="Welcome back.">
       <div className="auth-card">
         <p className="auth-card-intro">Sign in to pick up where your recitation study left off.</p>
         <form className="auth-form" onSubmit={submit} noValidate>
@@ -165,7 +165,7 @@ export function SignUpPage() {
   }
 
   return (
-    <AuthFrame eyebrow={invitationToken ? "TEACHER INVITATION" : "BEGIN YOUR STUDY"} title={invitationToken ? "Join the teaching circle." : "Begin your study."}>
+    <AuthFrame title={invitationToken ? "Join the teaching circle." : "Begin your study."}>
       <div className="auth-card">
         {notice ? (
           <div className="auth-success-panel">
@@ -250,7 +250,7 @@ export function VerifyEmailPage({ onAuthenticated }: AuthPageProps) {
   }
 
   return (
-    <AuthFrame eyebrow="CONFIRM YOUR EMAIL" title="A note before you begin.">
+    <AuthFrame title="A note before you begin.">
       <div className="auth-card">
         <p className="auth-card-intro">Confirm your email address to keep your course account secure.</p>
         {verifyNotice ? <FormAlert tone="success">{verifyNotice}</FormAlert> : (
@@ -296,7 +296,7 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <AuthFrame eyebrow="ACCOUNT HELP" title="Find your way back.">
+    <AuthFrame title="Find your way back.">
       <div className="auth-card">
         <p className="auth-card-intro">Share the email on your account and we’ll send instructions to set a new password.</p>
         <form className="auth-form" onSubmit={submit} noValidate>
@@ -337,7 +337,7 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <AuthFrame eyebrow="SET A NEW PASSWORD" title="A fresh beginning.">
+    <AuthFrame title="A fresh beginning.">
       <div className="auth-card">
         {notice ? (
           <div className="auth-success-panel">
