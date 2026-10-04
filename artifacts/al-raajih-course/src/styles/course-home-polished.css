@@ -605,8 +605,8 @@
 
 /* Inverted public-course palette: dark hero and enquiry, earthy course details. */
 .polished-course {
-  --course-champagne: #d1b875;
-  --course-champagne-light: #e6d8a9;
+  --course-champagne: #e2c46c;
+  --course-champagne-light: #f2dfa5;
   --course-antique-gold: #927a4d;
   --library-paper: #11120f;
   --library-paper-shadow: #28271f;
@@ -632,9 +632,9 @@
 }
 
 .polished-course .raajih-cta {
-  border: 1px solid rgba(230, 216, 169, .88);
+  border: 1px solid rgba(242, 223, 165, .9);
   background: var(--course-champagne);
-  box-shadow: 0 5px 18px rgba(209, 184, 117, .14);
+  box-shadow: 0 5px 18px rgba(226, 196, 108, .18);
   color: #171710;
 }
 
@@ -643,7 +643,7 @@
 }
 
 .polished-course .raajih-logo {
-  filter: brightness(0) invert(1) sepia(.18) saturate(.65);
+  filter: brightness(0) saturate(100%) invert(82%) sepia(39%) saturate(568%) hue-rotate(7deg) brightness(103%) contrast(96%);
 }
 
 .polished-course .raajih-hero:after {
@@ -651,7 +651,7 @@
 }
 
 .polished-course .raajih-eyebrow {
-  color: #c8b58e;
+  color: var(--course-champagne-light);
 }
 
 .polished-course .raajih-title,
@@ -680,7 +680,7 @@
 }
 
 .polished-course .raajih-guide-mark {
-  border-color: rgba(209, 184, 117, .78);
+  border-color: rgba(226, 196, 108, .86);
   background: rgba(238, 233, 220, .04);
   color: var(--course-champagne-light);
 }
@@ -691,7 +691,7 @@
 }
 
 .polished-course .raajih-scroll {
-  border-bottom-color: rgba(209, 184, 117, .78);
+  border-bottom-color: rgba(226, 196, 108, .86);
 }
 
 .polished-course .raajih-scroll span {
@@ -699,8 +699,8 @@
 }
 
 .polished-course .raajih-art {
-  border-color: rgba(209, 184, 117, .84);
-  box-shadow: 0 28px 65px rgba(0, 0, 0, .35), 0 0 24px rgba(209, 184, 117, .08);
+  border-color: rgba(226, 196, 108, .9);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, .35), 0 0 24px rgba(226, 196, 108, .1);
 }
 
 .polished-course .raajih-preview {
@@ -790,7 +790,7 @@
 }
 
 .polished-course .ei-form-panel {
-  border-color: rgba(209, 184, 117, .46);
+  border-color: rgba(226, 196, 108, .5);
   background: rgba(28, 29, 24, .88);
   box-shadow: 0 20px 48px rgba(0, 0, 0, .22);
 }
@@ -806,7 +806,7 @@
 .polished-course .ei-field textarea:focus {
   border-bottom-color: var(--course-champagne);
   background: rgba(238, 233, 220, .09);
-  outline-color: rgba(209, 184, 117, .48);
+  outline-color: rgba(226, 196, 108, .52);
 }
 
 .polished-course .ei-error {
@@ -820,7 +820,7 @@
 }
 
 .polished-course .ei-success {
-  border-color: rgba(209, 184, 117, .58);
+  border-color: rgba(226, 196, 108, .62);
   background: #25251e;
   color: #eee9dc;
 }
@@ -828,7 +828,7 @@
 .polished-course .ei-submit {
   border-color: var(--course-champagne);
   background: var(--course-champagne);
-  box-shadow: 0 5px 18px rgba(209, 184, 117, .14);
+  box-shadow: 0 5px 18px rgba(226, 196, 108, .18);
   color: #171710;
 }
 
