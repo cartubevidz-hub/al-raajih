@@ -59,27 +59,37 @@ export function AlRaajihCoursePoster() {
           <section className="raajih-poster-topics" aria-labelledby="raajih-poster-topics-title">
             <div className="raajih-poster-topics-heading">
               <span>IN THE SHARḤ</span>
-              <h2 id="raajih-poster-topics-title">Topics of study</h2>
+              <h2 id="raajih-poster-topics-title">
+                Topics
+                <br />
+                of study
+              </h2>
             </div>
-            <div className="raajih-poster-topic-grid">
-              <article className="raajih-poster-topic raajih-poster-topic-primary">
+            <div className="raajih-poster-topic-list">
+              <article className="raajih-poster-topic">
                 <span className="raajih-poster-topic-number">01</span>
-                <h3>Nūn sākinah &amp; tanwīn</h3>
-                <p>Iẓhār · idghām · iqlāb · ikhfāʾ</p>
+                <div className="raajih-poster-topic-copy">
+                  <h3>Nūn sākinah &amp; tanwīn</h3>
+                  <p>Iẓhār · idghām · iqlāb · ikhfāʾ</p>
+                </div>
               </article>
               <article className="raajih-poster-topic">
                 <span className="raajih-poster-topic-number">02</span>
-                <h3>Mīm sākinah</h3>
+                <div className="raajih-poster-topic-copy">
+                  <h3>Mīm sākinah</h3>
+                </div>
               </article>
               <article className="raajih-poster-topic">
                 <span className="raajih-poster-topic-number">03</span>
-                <h3>The letters of madd</h3>
+                <div className="raajih-poster-topic-copy">
+                  <h3>The letters of madd</h3>
+                </div>
               </article>
             </div>
           </section>
 
           <footer className="raajih-poster-enrol">
-            <span>ENROLMENT</span>
+            <span className="raajih-poster-enrol-label">ENROLMENT</span>
             <strong>By bank transfer</strong>
             <span className="raajih-poster-enrol-mark" aria-hidden="true">↗</span>
           </footer>

@@ -140,8 +140,8 @@
 .raajih-poster-art {
   position: relative;
   width: 100%;
-  height: 35cqw;
-  margin: 3.3cqw 0 0;
+  height: 31cqw;
+  margin: 2.8cqw 0 0;
   overflow: hidden;
   border: 1px solid rgba(178, 154, 112, .78);
   background: #171511;
@@ -205,102 +205,121 @@
 }
 
 .raajih-poster-topics {
-  margin-top: 2.3cqw;
+  display: grid;
+  grid-template-columns: .74fr 1.66fr;
+  align-items: stretch;
+  gap: 3.2cqw;
+  margin-top: 2.4cqw;
+  padding: 1.7cqw 0;
+  border-bottom: 1px solid var(--poster-rule);
   text-align: left;
 }
 
 .raajih-poster-topics-heading {
   display: flex;
-  align-items: baseline;
-  gap: 1.8cqw;
-  padding-bottom: 1.1cqw;
-  border-bottom: 1px solid var(--poster-rule);
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15cqw;
 }
 
-.raajih-poster-topics-heading > span,
-.raajih-poster-enrol > span:first-child {
+.raajih-poster-topics-heading > span {
   color: var(--poster-brass);
   font-size: 1.38cqw;
   font-weight: 600;
-  letter-spacing: .15em;
+  letter-spacing: .16em;
 }
 
 .raajih-poster-topics-heading h2 {
   margin: 0;
   color: var(--poster-ink);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.65cqw;
+  font-size: 3.05cqw;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.02;
 }
 
-.raajih-poster-topic-grid {
-  display: grid;
-  grid-template-columns: 1.55fr 1fr 1fr;
-  gap: 2.3cqw;
-  padding-top: 1.25cqw;
+.raajih-poster-topic-list {
+  display: flex;
+  flex-direction: column;
 }
 
 .raajih-poster-topic {
   min-width: 0;
-  padding-left: 1.5cqw;
-  border-left: 1px solid var(--poster-rule);
+  display: grid;
+  grid-template-columns: 4.8cqw minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.2cqw;
+  padding: 1.05cqw 0;
+  border-bottom: 1px solid var(--poster-rule);
 }
 
-.raajih-poster-topic:first-child {
-  padding-left: 0;
-  border-left: 0;
+.raajih-poster-topic:last-child {
+  border-bottom: 0;
 }
 
 .raajih-poster-topic-number {
-  display: block;
-  margin-bottom: .45cqw;
+  align-self: start;
+  padding-top: .2cqw;
   color: var(--poster-brass);
   font-family: "DM Sans", sans-serif;
-  font-size: 1.32cqw;
+  font-size: 1.42cqw;
   font-weight: 600;
   letter-spacing: .13em;
+}
+
+.raajih-poster-topic-copy {
+  min-width: 0;
 }
 
 .raajih-poster-topic h3 {
   margin: 0;
   color: var(--poster-ink);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.05cqw;
+  font-size: 2.12cqw;
   font-weight: 400;
   line-height: 1.2;
 }
 
 .raajih-poster-topic p {
-  margin: .55cqw 0 0;
+  margin: .4cqw 0 0;
   color: rgba(238, 232, 217, .9);
   font-family: "DM Sans", sans-serif;
-  font-size: 1.48cqw;
-  line-height: 1.38;
+  font-size: 1.42cqw;
+  line-height: 1.3;
 }
 
 .raajih-poster-enrol {
-  min-height: 6.1cqw;
-  margin-top: 2cqw;
-  padding-top: 1.15cqw;
-  display: flex;
-  align-items: baseline;
-  gap: 1.5cqw;
-  border-top: 1px solid rgba(178, 154, 112, .48);
+  min-height: 8cqw;
+  margin-top: 1.9cqw;
+  padding: 1.8cqw 2.4cqw;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.8cqw;
+  background: var(--poster-brass);
+  color: var(--poster-black);
+}
+
+.raajih-poster-enrol-label {
+  color: rgba(8, 8, 7, .78);
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.32cqw;
+  font-weight: 700;
+  letter-spacing: .16em;
 }
 
 .raajih-poster-enrol strong {
-  color: var(--poster-ink);
+  color: var(--poster-black);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.2cqw;
-  font-weight: 400;
+  font-size: 2.65cqw;
+  font-weight: 500;
+  line-height: 1.05;
 }
 
 .raajih-poster-enrol-mark {
-  margin-left: auto;
-  color: var(--poster-brass-bright);
+  color: var(--poster-black);
   font-family: "DM Sans", sans-serif;
-  font-size: 1.9cqw;
+  font-size: 2.25cqw;
 }
 
 @media screen and (max-width: 560px) {
