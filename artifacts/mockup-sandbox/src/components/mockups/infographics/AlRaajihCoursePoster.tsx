@@ -2,6 +2,7 @@ import "./AlRaajihCoursePoster.css";
 
 const assetBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/infographics/assets/`;
 const COURSE_WHATSAPP_NUMBER = "447300031267";
+const COURSE_WHATSAPP_DISPLAY = "07300 031267 (+44)";
 const courseWhatsAppUrl = new URL(`https://wa.me/${COURSE_WHATSAPP_NUMBER}`);
 courseWhatsAppUrl.searchParams.set(
   "text",
@@ -101,10 +102,10 @@ export function AlRaajihCoursePoster() {
               href={courseWhatsAppUrl.toString()}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Message Al-Raajih Institute on WhatsApp at wa.me/${COURSE_WHATSAPP_NUMBER}`}
+              aria-label={`Message Al-Raajih Institute on WhatsApp at ${COURSE_WHATSAPP_DISPLAY}`}
             >
               <strong>Message us on WhatsApp</strong>
-              <span>{`wa.me/${COURSE_WHATSAPP_NUMBER}`}</span>
+              <span>{COURSE_WHATSAPP_DISPLAY}</span>
             </a>
             <span className="raajih-poster-enrol-mark" aria-hidden="true">↗</span>
           </footer>
