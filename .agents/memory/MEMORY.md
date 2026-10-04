@@ -1,3 +1,3 @@
 - [Course video home](course-video-home.md) — Tuhfatul Atfaal videos belong in this institute-branded, authenticated learning space.
-- [Course palette direction](course-hero-style.md) — keep the landing page dark with forest-charcoal, muted sage, and restrained brass; preserve the poster’s black/brass treatment.
+- [Course palette direction](course-hero-style.md) — public course pages use warm paper, forest ink, olive actions, and restrained brass; the poster remains black/brass.
 - [Student dashboard style](student-dashboard-style.md) — use near-black surfaces, the olive/brass palette, and the new editorial type pairing in the learner space.

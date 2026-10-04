@@ -2,6 +2,7 @@ import { EnquirySection } from "@/components/enquiry-section";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import "@/styles/course.css";
 import "@/styles/course-home-polished.css";
+import "@/styles/course-home-light-editorial.css";
 import { Link } from "wouter";
 
 const IMG = `${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`;
