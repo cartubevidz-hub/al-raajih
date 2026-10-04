@@ -81,8 +81,41 @@
 }
 
 .polished-course .raajih-study-topics {
+  position: relative;
   border-top: 1px solid rgba(38, 56, 45, 0.24);
   border-bottom: 1px solid rgba(38, 56, 45, 0.24);
+}
+
+.polished-course .raajih-study-folio {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: -56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.polished-course .raajih-study-folio-label {
+  color: #76603e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.polished-course .raajih-study-folio-rule {
+  width: 1px;
+  min-height: 28px;
+  flex: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(164, 137, 93, 0.64),
+    rgba(164, 137, 93, 0.12)
+  );
 }
 
 .polished-course .raajih-study-topic {
@@ -152,6 +185,10 @@
   .polished-course .raajih-study {
     padding-right: 38px;
     padding-left: 38px;
+  }
+
+  .polished-course .raajih-study-folio {
+    display: none;
   }
 
   .polished-course .raajih-study-heading {

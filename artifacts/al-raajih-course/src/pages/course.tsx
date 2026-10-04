@@ -91,6 +91,10 @@ export default function CoursePage() {
             </div>
 
             <div className="raajih-study-topics">
+              <aside className="raajih-study-folio" aria-hidden="true">
+                <span className="raajih-study-folio-label">01—03</span>
+                <span className="raajih-study-folio-rule" />
+              </aside>
               <article className="raajih-study-topic">
                 <div className="raajih-study-topic-meta">
                   <span>01</span>
