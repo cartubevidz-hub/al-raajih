@@ -32,13 +32,16 @@ import type {
   GetTeacherInvitationParams,
   HealthStatus,
   LessonInput,
+  LessonQuizAnswerInput,
+  LessonQuizAnswerResult,
   OneTimeTokenInput,
   PasswordResetInput,
   PortalAccess,
   SignUpInput,
   TeacherInvitationInput,
   TeacherInvitationPreview,
-  TeacherInvitationReceipt
+  TeacherInvitationReceipt,
+  TeacherLesson
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -1023,6 +1026,72 @@ export function useListLessons<TData = Awaited<ReturnType<typeof listLessons>>, 
 
 
 
+export const getCheckLessonQuizAnswerUrl = (id: number,) => {
+
+
+
+
+  return `/api/lessons/${id}/quiz/check`
+}
+
+export const checkLessonQuizAnswer = async (id: number,
+    lessonQuizAnswerInput: LessonQuizAnswerInput, options?: RequestInit): Promise<LessonQuizAnswerResult> => {
+
+  return customFetch<LessonQuizAnswerResult>(getCheckLessonQuizAnswerUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(lessonQuizAnswerInput)
+  }
+);}
+
+
+
+
+
+export const getCheckLessonQuizAnswerMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkLessonQuizAnswer>>, TError,{id: number;data: BodyType<LessonQuizAnswerInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof checkLessonQuizAnswer>>, TError,{id: number;data: BodyType<LessonQuizAnswerInput>}, TContext> => {
+
+const mutationKey = ['checkLessonQuizAnswer'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof checkLessonQuizAnswer>>, {id: number;data: BodyType<LessonQuizAnswerInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  checkLessonQuizAnswer(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CheckLessonQuizAnswerMutationResult = NonNullable<Awaited<ReturnType<typeof checkLessonQuizAnswer>>>
+    export type CheckLessonQuizAnswerMutationBody = BodyType<LessonQuizAnswerInput>
+    export type CheckLessonQuizAnswerMutationError = ErrorType<void>
+
+    export const useCheckLessonQuizAnswer = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkLessonQuizAnswer>>, TError,{id: number;data: BodyType<LessonQuizAnswerInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof checkLessonQuizAnswer>>,
+        TError,
+        {id: number;data: BodyType<LessonQuizAnswerInput>},
+        TContext
+      > => {
+      return useMutation(getCheckLessonQuizAnswerMutationOptions(options));
+    }
+
 export const getListTeacherLessonsUrl = () => {
 
 
@@ -1031,9 +1100,9 @@ export const getListTeacherLessonsUrl = () => {
   return `/api/teacher/lessons`
 }
 
-export const listTeacherLessons = async ( options?: RequestInit): Promise<CourseLesson[]> => {
+export const listTeacherLessons = async ( options?: RequestInit): Promise<TeacherLesson[]> => {
 
-  return customFetch<CourseLesson[]>(getListTeacherLessonsUrl(),
+  return customFetch<TeacherLesson[]>(getListTeacherLessonsUrl(),
   {
     ...options,
     method: 'GET'
@@ -1102,9 +1171,9 @@ export const getCreateLessonUrl = () => {
   return `/api/teacher/lessons`
 }
 
-export const createLesson = async (lessonInput: LessonInput, options?: RequestInit): Promise<CourseLesson> => {
+export const createLesson = async (lessonInput: LessonInput, options?: RequestInit): Promise<TeacherLesson> => {
 
-  return customFetch<CourseLesson>(getCreateLessonUrl(),
+  return customFetch<TeacherLesson>(getCreateLessonUrl(),
   {
     ...options,
     method: 'POST',
@@ -1239,9 +1308,9 @@ export const getUpdateLessonUrl = (id: number,) => {
 }
 
 export const updateLesson = async (id: number,
-    lessonInput: LessonInput, options?: RequestInit): Promise<CourseLesson> => {
+    lessonInput: LessonInput, options?: RequestInit): Promise<TeacherLesson> => {
 
-  return customFetch<CourseLesson>(getUpdateLessonUrl(id),
+  return customFetch<TeacherLesson>(getUpdateLessonUrl(id),
   {
     ...options,
     method: 'PUT',

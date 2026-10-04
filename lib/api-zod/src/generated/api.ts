@@ -263,25 +263,54 @@ export const UpdateAdminUserResponse = zod.object({
 })
 
 
-export const listLessonsResponseOneTitleMax = 200;
-
-export const listLessonsResponseOneDurationMax = 20;
-
-export const listLessonsResponseOneUrlMax = 2048;
-
-
-
 export const ListLessonsResponseItem = zod.object({
-  "title": zod.string().min(1).max(listLessonsResponseOneTitleMax),
-  "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
-  "duration": zod.string().max(listLessonsResponseOneDurationMax),
-  "url": zod.string().max(listLessonsResponseOneUrlMax),
-  "status": zod.enum(['Published', 'Draft'])
-}).and(zod.object({
   "id": zod.number(),
+  "title": zod.string(),
+  "unit": zod.string(),
+  "duration": zod.string(),
+  "url": zod.string(),
+  "status": zod.enum(['Published']),
+  "type": zod.enum(['video', 'reading', 'resource', 'practice', 'quiz']),
+  "content": zod.object({
+  "body": zod.string().optional(),
+  "linkLabel": zod.string().optional(),
+  "questions": zod.array(zod.object({
+  "id": zod.string(),
+  "type": zod.enum(['multiple_choice', 'short_answer']),
+  "prompt": zod.string(),
+  "options": zod.array(zod.string()).optional()
+})).optional()
+}),
   "updated": zod.string()
-}))
+})
 export const ListLessonsResponse = zod.array(ListLessonsResponseItem)
+
+
+export const CheckLessonQuizAnswerParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const checkLessonQuizAnswerBodyQuestionIdMax = 80;
+
+export const checkLessonQuizAnswerBodyOptionIndexMin = 0;
+export const checkLessonQuizAnswerBodyOptionIndexMax = 5;
+
+export const checkLessonQuizAnswerBodyAnswerMax = 2000;
+
+
+
+export const CheckLessonQuizAnswerBody = zod.object({
+  "questionId": zod.string().min(1).max(checkLessonQuizAnswerBodyQuestionIdMax),
+  "optionIndex": zod.number().min(checkLessonQuizAnswerBodyOptionIndexMin).max(checkLessonQuizAnswerBodyOptionIndexMax).optional(),
+  "answer": zod.string().max(checkLessonQuizAnswerBodyAnswerMax).optional()
+})
+
+export const CheckLessonQuizAnswerResponse = zod.object({
+  "questionId": zod.string(),
+  "isCorrect": zod.boolean(),
+  "explanation": zod.string(),
+  "expectedAnswer": zod.string().nullable()
+})
 
 
 export const listTeacherLessonsResponseOneTitleMax = 200;
@@ -290,6 +319,30 @@ export const listTeacherLessonsResponseOneDurationMax = 20;
 
 export const listTeacherLessonsResponseOneUrlMax = 2048;
 
+export const listTeacherLessonsResponseOneContentBodyMax = 30000;
+
+export const listTeacherLessonsResponseOneContentLinkLabelMax = 120;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemIdMax = 80;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemPromptMax = 1200;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemOptionsItemMax = 500;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemOptionsMin = 2;
+export const listTeacherLessonsResponseOneContentQuestionsItemOptionsMax = 6;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemCorrectOptionIndexMin = 0;
+export const listTeacherLessonsResponseOneContentQuestionsItemCorrectOptionIndexMax = 5;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemAcceptedAnswersItemMax = 500;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemAcceptedAnswersMax = 10;
+
+export const listTeacherLessonsResponseOneContentQuestionsItemExplanationMax = 2000;
+
+export const listTeacherLessonsResponseOneContentQuestionsMax = 50;
+
 
 
 export const ListTeacherLessonsResponseItem = zod.object({
@@ -297,7 +350,21 @@ export const ListTeacherLessonsResponseItem = zod.object({
   "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
   "duration": zod.string().max(listTeacherLessonsResponseOneDurationMax),
   "url": zod.string().max(listTeacherLessonsResponseOneUrlMax),
-  "status": zod.enum(['Published', 'Draft'])
+  "status": zod.enum(['Published', 'Draft']),
+  "type": zod.enum(['video', 'reading', 'resource', 'practice', 'quiz']),
+  "content": zod.object({
+  "body": zod.string().max(listTeacherLessonsResponseOneContentBodyMax).optional(),
+  "linkLabel": zod.string().max(listTeacherLessonsResponseOneContentLinkLabelMax).optional(),
+  "questions": zod.array(zod.object({
+  "id": zod.string().min(1).max(listTeacherLessonsResponseOneContentQuestionsItemIdMax),
+  "type": zod.enum(['multiple_choice', 'short_answer']),
+  "prompt": zod.string().min(1).max(listTeacherLessonsResponseOneContentQuestionsItemPromptMax),
+  "options": zod.array(zod.string().min(1).max(listTeacherLessonsResponseOneContentQuestionsItemOptionsItemMax)).min(listTeacherLessonsResponseOneContentQuestionsItemOptionsMin).max(listTeacherLessonsResponseOneContentQuestionsItemOptionsMax).optional(),
+  "correctOptionIndex": zod.number().min(listTeacherLessonsResponseOneContentQuestionsItemCorrectOptionIndexMin).max(listTeacherLessonsResponseOneContentQuestionsItemCorrectOptionIndexMax).optional(),
+  "acceptedAnswers": zod.array(zod.string().min(1).max(listTeacherLessonsResponseOneContentQuestionsItemAcceptedAnswersItemMax)).min(1).max(listTeacherLessonsResponseOneContentQuestionsItemAcceptedAnswersMax).optional(),
+  "explanation": zod.string().max(listTeacherLessonsResponseOneContentQuestionsItemExplanationMax).optional()
+})).max(listTeacherLessonsResponseOneContentQuestionsMax).optional()
+})
 }).and(zod.object({
   "id": zod.number(),
   "updated": zod.string()
@@ -311,6 +378,30 @@ export const createLessonBodyDurationMax = 20;
 
 export const createLessonBodyUrlMax = 2048;
 
+export const createLessonBodyContentBodyMax = 30000;
+
+export const createLessonBodyContentLinkLabelMax = 120;
+
+export const createLessonBodyContentQuestionsItemIdMax = 80;
+
+export const createLessonBodyContentQuestionsItemPromptMax = 1200;
+
+export const createLessonBodyContentQuestionsItemOptionsItemMax = 500;
+
+export const createLessonBodyContentQuestionsItemOptionsMin = 2;
+export const createLessonBodyContentQuestionsItemOptionsMax = 6;
+
+export const createLessonBodyContentQuestionsItemCorrectOptionIndexMin = 0;
+export const createLessonBodyContentQuestionsItemCorrectOptionIndexMax = 5;
+
+export const createLessonBodyContentQuestionsItemAcceptedAnswersItemMax = 500;
+
+export const createLessonBodyContentQuestionsItemAcceptedAnswersMax = 10;
+
+export const createLessonBodyContentQuestionsItemExplanationMax = 2000;
+
+export const createLessonBodyContentQuestionsMax = 50;
+
 
 
 export const CreateLessonBody = zod.object({
@@ -318,7 +409,21 @@ export const CreateLessonBody = zod.object({
   "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
   "duration": zod.string().max(createLessonBodyDurationMax),
   "url": zod.string().max(createLessonBodyUrlMax),
-  "status": zod.enum(['Published', 'Draft'])
+  "status": zod.enum(['Published', 'Draft']),
+  "type": zod.enum(['video', 'reading', 'resource', 'practice', 'quiz']),
+  "content": zod.object({
+  "body": zod.string().max(createLessonBodyContentBodyMax).optional(),
+  "linkLabel": zod.string().max(createLessonBodyContentLinkLabelMax).optional(),
+  "questions": zod.array(zod.object({
+  "id": zod.string().min(1).max(createLessonBodyContentQuestionsItemIdMax),
+  "type": zod.enum(['multiple_choice', 'short_answer']),
+  "prompt": zod.string().min(1).max(createLessonBodyContentQuestionsItemPromptMax),
+  "options": zod.array(zod.string().min(1).max(createLessonBodyContentQuestionsItemOptionsItemMax)).min(createLessonBodyContentQuestionsItemOptionsMin).max(createLessonBodyContentQuestionsItemOptionsMax).optional(),
+  "correctOptionIndex": zod.number().min(createLessonBodyContentQuestionsItemCorrectOptionIndexMin).max(createLessonBodyContentQuestionsItemCorrectOptionIndexMax).optional(),
+  "acceptedAnswers": zod.array(zod.string().min(1).max(createLessonBodyContentQuestionsItemAcceptedAnswersItemMax)).min(1).max(createLessonBodyContentQuestionsItemAcceptedAnswersMax).optional(),
+  "explanation": zod.string().max(createLessonBodyContentQuestionsItemExplanationMax).optional()
+})).max(createLessonBodyContentQuestionsMax).optional()
+})
 })
 
 export const createLessonResponseOneTitleMax = 200;
@@ -327,6 +432,30 @@ export const createLessonResponseOneDurationMax = 20;
 
 export const createLessonResponseOneUrlMax = 2048;
 
+export const createLessonResponseOneContentBodyMax = 30000;
+
+export const createLessonResponseOneContentLinkLabelMax = 120;
+
+export const createLessonResponseOneContentQuestionsItemIdMax = 80;
+
+export const createLessonResponseOneContentQuestionsItemPromptMax = 1200;
+
+export const createLessonResponseOneContentQuestionsItemOptionsItemMax = 500;
+
+export const createLessonResponseOneContentQuestionsItemOptionsMin = 2;
+export const createLessonResponseOneContentQuestionsItemOptionsMax = 6;
+
+export const createLessonResponseOneContentQuestionsItemCorrectOptionIndexMin = 0;
+export const createLessonResponseOneContentQuestionsItemCorrectOptionIndexMax = 5;
+
+export const createLessonResponseOneContentQuestionsItemAcceptedAnswersItemMax = 500;
+
+export const createLessonResponseOneContentQuestionsItemAcceptedAnswersMax = 10;
+
+export const createLessonResponseOneContentQuestionsItemExplanationMax = 2000;
+
+export const createLessonResponseOneContentQuestionsMax = 50;
+
 
 
 export const CreateLessonResponse = zod.object({
@@ -334,7 +463,21 @@ export const CreateLessonResponse = zod.object({
   "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
   "duration": zod.string().max(createLessonResponseOneDurationMax),
   "url": zod.string().max(createLessonResponseOneUrlMax),
-  "status": zod.enum(['Published', 'Draft'])
+  "status": zod.enum(['Published', 'Draft']),
+  "type": zod.enum(['video', 'reading', 'resource', 'practice', 'quiz']),
+  "content": zod.object({
+  "body": zod.string().max(createLessonResponseOneContentBodyMax).optional(),
+  "linkLabel": zod.string().max(createLessonResponseOneContentLinkLabelMax).optional(),
+  "questions": zod.array(zod.object({
+  "id": zod.string().min(1).max(createLessonResponseOneContentQuestionsItemIdMax),
+  "type": zod.enum(['multiple_choice', 'short_answer']),
+  "prompt": zod.string().min(1).max(createLessonResponseOneContentQuestionsItemPromptMax),
+  "options": zod.array(zod.string().min(1).max(createLessonResponseOneContentQuestionsItemOptionsItemMax)).min(createLessonResponseOneContentQuestionsItemOptionsMin).max(createLessonResponseOneContentQuestionsItemOptionsMax).optional(),
+  "correctOptionIndex": zod.number().min(createLessonResponseOneContentQuestionsItemCorrectOptionIndexMin).max(createLessonResponseOneContentQuestionsItemCorrectOptionIndexMax).optional(),
+  "acceptedAnswers": zod.array(zod.string().min(1).max(createLessonResponseOneContentQuestionsItemAcceptedAnswersItemMax)).min(1).max(createLessonResponseOneContentQuestionsItemAcceptedAnswersMax).optional(),
+  "explanation": zod.string().max(createLessonResponseOneContentQuestionsItemExplanationMax).optional()
+})).max(createLessonResponseOneContentQuestionsMax).optional()
+})
 }).and(zod.object({
   "id": zod.number(),
   "updated": zod.string()
@@ -373,6 +516,30 @@ export const updateLessonBodyDurationMax = 20;
 
 export const updateLessonBodyUrlMax = 2048;
 
+export const updateLessonBodyContentBodyMax = 30000;
+
+export const updateLessonBodyContentLinkLabelMax = 120;
+
+export const updateLessonBodyContentQuestionsItemIdMax = 80;
+
+export const updateLessonBodyContentQuestionsItemPromptMax = 1200;
+
+export const updateLessonBodyContentQuestionsItemOptionsItemMax = 500;
+
+export const updateLessonBodyContentQuestionsItemOptionsMin = 2;
+export const updateLessonBodyContentQuestionsItemOptionsMax = 6;
+
+export const updateLessonBodyContentQuestionsItemCorrectOptionIndexMin = 0;
+export const updateLessonBodyContentQuestionsItemCorrectOptionIndexMax = 5;
+
+export const updateLessonBodyContentQuestionsItemAcceptedAnswersItemMax = 500;
+
+export const updateLessonBodyContentQuestionsItemAcceptedAnswersMax = 10;
+
+export const updateLessonBodyContentQuestionsItemExplanationMax = 2000;
+
+export const updateLessonBodyContentQuestionsMax = 50;
+
 
 
 export const UpdateLessonBody = zod.object({
@@ -380,7 +547,21 @@ export const UpdateLessonBody = zod.object({
   "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
   "duration": zod.string().max(updateLessonBodyDurationMax),
   "url": zod.string().max(updateLessonBodyUrlMax),
-  "status": zod.enum(['Published', 'Draft'])
+  "status": zod.enum(['Published', 'Draft']),
+  "type": zod.enum(['video', 'reading', 'resource', 'practice', 'quiz']),
+  "content": zod.object({
+  "body": zod.string().max(updateLessonBodyContentBodyMax).optional(),
+  "linkLabel": zod.string().max(updateLessonBodyContentLinkLabelMax).optional(),
+  "questions": zod.array(zod.object({
+  "id": zod.string().min(1).max(updateLessonBodyContentQuestionsItemIdMax),
+  "type": zod.enum(['multiple_choice', 'short_answer']),
+  "prompt": zod.string().min(1).max(updateLessonBodyContentQuestionsItemPromptMax),
+  "options": zod.array(zod.string().min(1).max(updateLessonBodyContentQuestionsItemOptionsItemMax)).min(updateLessonBodyContentQuestionsItemOptionsMin).max(updateLessonBodyContentQuestionsItemOptionsMax).optional(),
+  "correctOptionIndex": zod.number().min(updateLessonBodyContentQuestionsItemCorrectOptionIndexMin).max(updateLessonBodyContentQuestionsItemCorrectOptionIndexMax).optional(),
+  "acceptedAnswers": zod.array(zod.string().min(1).max(updateLessonBodyContentQuestionsItemAcceptedAnswersItemMax)).min(1).max(updateLessonBodyContentQuestionsItemAcceptedAnswersMax).optional(),
+  "explanation": zod.string().max(updateLessonBodyContentQuestionsItemExplanationMax).optional()
+})).max(updateLessonBodyContentQuestionsMax).optional()
+})
 })
 
 export const updateLessonResponseOneTitleMax = 200;
@@ -389,6 +570,30 @@ export const updateLessonResponseOneDurationMax = 20;
 
 export const updateLessonResponseOneUrlMax = 2048;
 
+export const updateLessonResponseOneContentBodyMax = 30000;
+
+export const updateLessonResponseOneContentLinkLabelMax = 120;
+
+export const updateLessonResponseOneContentQuestionsItemIdMax = 80;
+
+export const updateLessonResponseOneContentQuestionsItemPromptMax = 1200;
+
+export const updateLessonResponseOneContentQuestionsItemOptionsItemMax = 500;
+
+export const updateLessonResponseOneContentQuestionsItemOptionsMin = 2;
+export const updateLessonResponseOneContentQuestionsItemOptionsMax = 6;
+
+export const updateLessonResponseOneContentQuestionsItemCorrectOptionIndexMin = 0;
+export const updateLessonResponseOneContentQuestionsItemCorrectOptionIndexMax = 5;
+
+export const updateLessonResponseOneContentQuestionsItemAcceptedAnswersItemMax = 500;
+
+export const updateLessonResponseOneContentQuestionsItemAcceptedAnswersMax = 10;
+
+export const updateLessonResponseOneContentQuestionsItemExplanationMax = 2000;
+
+export const updateLessonResponseOneContentQuestionsMax = 50;
+
 
 
 export const UpdateLessonResponse = zod.object({
@@ -396,7 +601,21 @@ export const UpdateLessonResponse = zod.object({
   "unit": zod.enum(['Begin here', 'Nūn sākinah & tanwīn', 'Mīm sākinah', 'Madd & completion']),
   "duration": zod.string().max(updateLessonResponseOneDurationMax),
   "url": zod.string().max(updateLessonResponseOneUrlMax),
-  "status": zod.enum(['Published', 'Draft'])
+  "status": zod.enum(['Published', 'Draft']),
+  "type": zod.enum(['video', 'reading', 'resource', 'practice', 'quiz']),
+  "content": zod.object({
+  "body": zod.string().max(updateLessonResponseOneContentBodyMax).optional(),
+  "linkLabel": zod.string().max(updateLessonResponseOneContentLinkLabelMax).optional(),
+  "questions": zod.array(zod.object({
+  "id": zod.string().min(1).max(updateLessonResponseOneContentQuestionsItemIdMax),
+  "type": zod.enum(['multiple_choice', 'short_answer']),
+  "prompt": zod.string().min(1).max(updateLessonResponseOneContentQuestionsItemPromptMax),
+  "options": zod.array(zod.string().min(1).max(updateLessonResponseOneContentQuestionsItemOptionsItemMax)).min(updateLessonResponseOneContentQuestionsItemOptionsMin).max(updateLessonResponseOneContentQuestionsItemOptionsMax).optional(),
+  "correctOptionIndex": zod.number().min(updateLessonResponseOneContentQuestionsItemCorrectOptionIndexMin).max(updateLessonResponseOneContentQuestionsItemCorrectOptionIndexMax).optional(),
+  "acceptedAnswers": zod.array(zod.string().min(1).max(updateLessonResponseOneContentQuestionsItemAcceptedAnswersItemMax)).min(1).max(updateLessonResponseOneContentQuestionsItemAcceptedAnswersMax).optional(),
+  "explanation": zod.string().max(updateLessonResponseOneContentQuestionsItemExplanationMax).optional()
+})).max(updateLessonResponseOneContentQuestionsMax).optional()
+})
 }).and(zod.object({
   "id": zod.number(),
   "updated": zod.string()

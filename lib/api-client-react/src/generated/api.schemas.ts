@@ -169,6 +169,105 @@ export interface TeacherInvitationReceipt {
   message: string;
 }
 
+export type LessonType = typeof LessonType[keyof typeof LessonType];
+
+
+export const LessonType = {
+  video: 'video',
+  reading: 'reading',
+  resource: 'resource',
+  practice: 'practice',
+  quiz: 'quiz',
+} as const;
+
+export type QuizQuestionType = typeof QuizQuestionType[keyof typeof QuizQuestionType];
+
+
+export const QuizQuestionType = {
+  multiple_choice: 'multiple_choice',
+  short_answer: 'short_answer',
+} as const;
+
+export interface TeacherQuizQuestion {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  id: string;
+  type: QuizQuestionType;
+  /**
+     * @minLength 1
+     * @maxLength 1200
+     */
+  prompt: string;
+  /**
+     * @minItems 2
+     * @maxItems 6
+     * @items.minLength 1
+     * @items.maxLength 500
+     */
+  options?: string[];
+  /**
+     * @minimum 0
+     * @maximum 5
+     */
+  correctOptionIndex?: number;
+  /**
+     * @minItems 1
+     * @maxItems 10
+     * @items.minLength 1
+     * @items.maxLength 500
+     */
+  acceptedAnswers?: string[];
+  /** @maxLength 2000 */
+  explanation?: string;
+}
+
+export interface StudentQuizQuestion {
+  id: string;
+  type: QuizQuestionType;
+  prompt: string;
+  options?: string[];
+}
+
+export interface TeacherLessonContent {
+  /** @maxLength 30000 */
+  body?: string;
+  /** @maxLength 120 */
+  linkLabel?: string;
+  /** @maxItems 50 */
+  questions?: TeacherQuizQuestion[];
+}
+
+export interface StudentLessonContent {
+  body?: string;
+  linkLabel?: string;
+  questions?: StudentQuizQuestion[];
+}
+
+export interface LessonQuizAnswerInput {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  questionId: string;
+  /**
+     * @minimum 0
+     * @maximum 5
+     */
+  optionIndex?: number;
+  /** @maxLength 2000 */
+  answer?: string;
+}
+
+export interface LessonQuizAnswerResult {
+  questionId: string;
+  isCorrect: boolean;
+  explanation: string;
+  /** @nullable */
+  expectedAnswer: string | null;
+}
+
 export type LessonInputUnit = typeof LessonInputUnit[keyof typeof LessonInputUnit];
 
 
@@ -199,9 +298,30 @@ export interface LessonInput {
   /** @maxLength 2048 */
   url: string;
   status: LessonInputStatus;
+  type: LessonType;
+  content: TeacherLessonContent;
 }
 
-export type CourseLesson = LessonInput & {
+export type CourseLessonStatus = typeof CourseLessonStatus[keyof typeof CourseLessonStatus];
+
+
+export const CourseLessonStatus = {
+  Published: 'Published',
+} as const;
+
+export interface CourseLesson {
+  id: number;
+  title: string;
+  unit: string;
+  duration: string;
+  url: string;
+  status: CourseLessonStatus;
+  type: LessonType;
+  content: StudentLessonContent;
+  updated: string;
+}
+
+export type TeacherLesson = LessonInput & {
   id: number;
   updated: string;
 };

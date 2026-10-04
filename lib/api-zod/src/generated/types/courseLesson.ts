@@ -5,9 +5,18 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import type { LessonInput } from './lessonInput';
+import type { CourseLessonStatus } from './courseLessonStatus';
+import type { LessonType } from './lessonType';
+import type { StudentLessonContent } from './studentLessonContent';
 
-export type CourseLesson = LessonInput & {
+export interface CourseLesson {
   id: number;
+  title: string;
+  unit: string;
+  duration: string;
+  url: string;
+  status: CourseLessonStatus;
+  type: LessonType;
+  content: StudentLessonContent;
   updated: string;
-};
+}

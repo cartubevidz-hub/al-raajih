@@ -268,6 +268,32 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/CourseLesson"
+  /lessons/{id}/quiz/check:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: checkLessonQuizAnswer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LessonQuizAnswerInput"
+      responses:
+        "200":
+          description: Answer feedback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonQuizAnswerResult"
+        "400":
+          description: Invalid answer or lesson is not a quiz
+        "404":
+          description: Published quiz not found
   /teacher/lessons:
     get:
       operationId: listTeacherLessons
@@ -279,7 +305,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/CourseLesson"
+                  $ref: "#/components/schemas/TeacherLesson"
     post:
       operationId: createLesson
       requestBody:
@@ -294,7 +320,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CourseLesson"
+                $ref: "#/components/schemas/TeacherLesson"
   /teacher/invitations:
     post:
       operationId: createTeacherInvitation
@@ -343,7 +369,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CourseLesson"
+                $ref: "#/components/schemas/TeacherLesson"
     delete:
       operationId: deleteLesson
       responses:
@@ -533,9 +559,118 @@ components:
           pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
         message:
           type: string
+    LessonType:
+      type: string
+      enum: [video, reading, resource, practice, quiz]
+    QuizQuestionType:
+      type: string
+      enum: [multiple_choice, short_answer]
+    TeacherQuizQuestion:
+      type: object
+      required: [id, type, prompt]
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 80
+        type:
+          $ref: "#/components/schemas/QuizQuestionType"
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 1200
+        options:
+          type: array
+          minItems: 2
+          maxItems: 6
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
+        correctOptionIndex:
+          type: integer
+          minimum: 0
+          maximum: 5
+        acceptedAnswers:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
+        explanation:
+          type: string
+          maxLength: 2000
+    StudentQuizQuestion:
+      type: object
+      required: [id, type, prompt]
+      properties:
+        id:
+          type: string
+        type:
+          $ref: "#/components/schemas/QuizQuestionType"
+        prompt:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+    TeacherLessonContent:
+      type: object
+      properties:
+        body:
+          type: string
+          maxLength: 30000
+        linkLabel:
+          type: string
+          maxLength: 120
+        questions:
+          type: array
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/TeacherQuizQuestion"
+    StudentLessonContent:
+      type: object
+      properties:
+        body:
+          type: string
+        linkLabel:
+          type: string
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/StudentQuizQuestion"
+    LessonQuizAnswerInput:
+      type: object
+      required: [questionId]
+      properties:
+        questionId:
+          type: string
+          minLength: 1
+          maxLength: 80
+        optionIndex:
+          type: integer
+          minimum: 0
+          maximum: 5
+        answer:
+          type: string
+          maxLength: 2000
+    LessonQuizAnswerResult:
+      type: object
+      required: [questionId, isCorrect, explanation, expectedAnswer]
+      properties:
+        questionId:
+          type: string
+        isCorrect:
+          type: boolean
+        explanation:
+          type: string
+        expectedAnswer:
+          type: ["string", "null"]
     LessonInput:
       type: object
-      required: [title, unit, duration, url, status]
+      required: [title, unit, duration, url, status, type, content]
       properties:
         title:
           type: string
@@ -553,7 +688,34 @@ components:
         status:
           type: string
           enum: [Published, Draft]
+        type:
+          $ref: "#/components/schemas/LessonType"
+        content:
+          $ref: "#/components/schemas/TeacherLessonContent"
     CourseLesson:
+      type: object
+      required: [id, title, unit, duration, url, status, type, content, updated]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        unit:
+          type: string
+        duration:
+          type: string
+        url:
+          type: string
+        status:
+          type: string
+          enum: [Published]
+        type:
+          $ref: "#/components/schemas/LessonType"
+        content:
+          $ref: "#/components/schemas/StudentLessonContent"
+        updated:
+          type: string
+    TeacherLesson:
       allOf:
         - $ref: "#/components/schemas/LessonInput"
         - type: object

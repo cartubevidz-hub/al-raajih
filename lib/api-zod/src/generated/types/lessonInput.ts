@@ -7,6 +7,8 @@
  */
 import type { LessonInputStatus } from './lessonInputStatus';
 import type { LessonInputUnit } from './lessonInputUnit';
+import type { LessonType } from './lessonType';
+import type { TeacherLessonContent } from './teacherLessonContent';
 
 export interface LessonInput {
   /**
@@ -20,4 +22,6 @@ export interface LessonInput {
   /** @maxLength 2048 */
   url: string;
   status: LessonInputStatus;
+  type: LessonType;
+  content: TeacherLessonContent;
 }

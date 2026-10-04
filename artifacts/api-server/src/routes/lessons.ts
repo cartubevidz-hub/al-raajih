@@ -1,5 +1,11 @@
 import { Router, type IRouter } from "express";
-import { CreateTeacherInvitationBody, CreateTeacherInvitationResponse } from "@workspace/api-zod";
+import {
+  CheckLessonQuizAnswerBody, CheckLessonQuizAnswerParams, CheckLessonQuizAnswerResponse,
+  CreateLessonBody, CreateLessonResponse, CreateTeacherInvitationBody, CreateTeacherInvitationResponse,
+  DeleteLessonParams, ListLessonsResponse, ListTeacherLessonsResponse,
+  UpdateLessonBody, UpdateLessonParams, UpdateLessonResponse,
+} from "@workspace/api-zod";
+import type { LessonInput, TeacherLessonContent, TeacherQuizQuestion } from "@workspace/api-zod";
 import { authUsersTable, db, lessonsTable, teacherInvitationsTable } from "@workspace/db";
 import { and, asc, eq, gt } from "drizzle-orm";
 import { youtubeId } from "../lib/youtube";
@@ -9,10 +15,111 @@ import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
 
 const router: IRouter = Router();
 const units = ["Begin here", "Nūn sākinah & tanwīn", "Mīm sākinah", "Madd & completion"];
-const output = (row: typeof lessonsTable.$inferSelect) => ({
+type LessonInputData = LessonInput;
+type LessonContent = TeacherLessonContent;
+type QuizQuestion = TeacherQuizQuestion;
+
+const lessonFields = (row: typeof lessonsTable.$inferSelect) => ({
   id: row.id, title: row.title, unit: row.unit, duration: row.duration,
-  url: row.url, status: row.status, updated: row.updatedAt.toISOString(),
+  url: row.url, status: row.status, type: row.type, updated: row.updatedAt.toISOString(),
 });
+const teacherOutput = (row: typeof lessonsTable.$inferSelect) => ({
+  ...lessonFields(row),
+  content: row.content as LessonContent,
+});
+const studentOutput = (row: typeof lessonsTable.$inferSelect) => {
+  const stored = row.content as LessonContent;
+  const questions = stored.questions?.map(question => ({
+    id: question.id,
+    type: question.type,
+    prompt: question.prompt,
+    ...(question.options ? { options: question.options } : {}),
+  }));
+  return {
+    ...lessonFields(row),
+    status: "Published" as const,
+    content: {
+      ...(stored.body !== undefined ? { body: stored.body } : {}),
+      ...(stored.linkLabel !== undefined ? { linkLabel: stored.linkLabel } : {}),
+      ...(questions ? { questions } : {}),
+    },
+  };
+};
+
+const hasHttpsUrl = (value: string) => {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+const validateQuestion = (question: QuizQuestion): string | null => {
+  if (!question.prompt.trim()) return "Every quiz question needs a prompt.";
+  if (question.type === "multiple_choice") {
+    if (!question.options || question.options.length < 2 || question.options.some(option => !option.trim())) {
+      return "Multiple-choice questions need at least two non-empty choices.";
+    }
+    if (!Number.isInteger(question.correctOptionIndex) || question.correctOptionIndex! < 0 || question.correctOptionIndex! >= question.options.length) {
+      return "Choose the correct answer for every multiple-choice question.";
+    }
+    return null;
+  }
+  if (!question.acceptedAnswers?.some(answer => answer.trim())) {
+    return "Add at least one accepted answer for each written-answer question.";
+  }
+  return null;
+};
+
+const validateLesson = (lesson: LessonInputData): string | null => {
+  if (!lesson.title.trim()) return "Enter a lesson title.";
+  if (!units.includes(lesson.unit)) return "Choose a course unit.";
+  if (lesson.url.trim()) {
+    if (lesson.type === "video" && !youtubeId(lesson.url.trim())) return "Enter a valid YouTube link.";
+    if (lesson.type === "resource" && !hasHttpsUrl(lesson.url.trim())) return "Resource links must use HTTPS.";
+  }
+  if (lesson.status !== "Published") return null;
+  if (lesson.type === "video" && !youtubeId(lesson.url.trim())) {
+    return "Add a valid YouTube link before publishing this video lesson.";
+  }
+  if (lesson.type === "reading" && !lesson.content.body?.trim()) {
+    return "Add the reading text before publishing.";
+  }
+  if (lesson.type === "resource" && !hasHttpsUrl(lesson.url.trim())) {
+    return "Add a valid HTTPS resource link before publishing.";
+  }
+  if (lesson.type === "practice" && !lesson.content.body?.trim()) {
+    return "Add the practice instructions before publishing.";
+  }
+  if (lesson.type === "quiz") {
+    const questions = lesson.content.questions ?? [];
+    if (!questions.length) return "Add at least one question before publishing the quiz.";
+    for (const question of questions) {
+      const problem = validateQuestion(question);
+      if (problem) return problem;
+    }
+  }
+  return null;
+};
+
+const lessonInput = (
+  body: unknown,
+  schema: typeof CreateLessonBody | typeof UpdateLessonBody,
+) => {
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) return { error: "Check the lesson details and try again." } as const;
+  const problem = validateLesson(parsed.data as LessonInputData);
+  if (problem) return { error: problem } as const;
+  return { data: parsed.data as LessonInputData } as const;
+};
+
+const normalizeAnswer = (answer: string) =>
+  answer.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+
+const parseLessonId = (raw: string | string[] | undefined): number | null => {
+  const id = Number(Array.isArray(raw) ? raw[0] : raw);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+};
 
 router.get("/portal", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
@@ -100,42 +207,123 @@ router.post("/teacher/invitations", authRateLimit, async (req, res): Promise<voi
   }
 });
 router.get("/lessons", async (_req, res): Promise<void> => {
-  res.json((await db.select().from(lessonsTable).where(eq(lessonsTable.status, "Published")).orderBy(asc(lessonsTable.id))).map(output));
+  const rows = await db.select().from(lessonsTable)
+    .where(eq(lessonsTable.status, "Published"))
+    .orderBy(asc(lessonsTable.id));
+  res.json(ListLessonsResponse.parse(rows.map(studentOutput)));
 });
 router.get("/teacher/lessons", async (_req, res): Promise<void> => {
-  res.json((await db.select().from(lessonsTable).orderBy(asc(lessonsTable.id))).map(output));
+  const rows = await db.select().from(lessonsTable).orderBy(asc(lessonsTable.id));
+  res.json(ListTeacherLessonsResponse.parse(rows.map(teacherOutput)));
 });
-router.use("/teacher/lessons", (req, res, next) => {
-  if (!["POST", "PUT"].includes(req.method)) { next(); return; }
-  const body = req.body;
-  if (!body || typeof body.title !== "string" || !body.title.trim() || body.title.length > 200
-    || !units.includes(body.unit) || !["Draft", "Published"].includes(body.status)
-    || typeof body.duration !== "string" || body.duration.length > 20
-    || typeof body.url !== "string" || body.url.length > 2048
-    || (body.url.trim() && !youtubeId(body.url.trim()))
-    || (body.status === "Published" && !youtubeId(body.url.trim()))) {
-    res.status(400).json({ error: "Enter a title, a course unit, and a valid YouTube link before publishing. Drafts may have no video." }); return;
+
+router.post("/lessons/:id/quiz/check", async (req, res): Promise<void> => {
+  const id = parseLessonId(req.params.id);
+  if (!id || !CheckLessonQuizAnswerParams.safeParse({ id }).success) {
+    res.status(400).json({ error: "Invalid lesson ID." });
+    return;
   }
-  next();
+  const parsedAnswer = CheckLessonQuizAnswerBody.safeParse(req.body);
+  if (!parsedAnswer.success) {
+    res.status(400).json({ error: "Enter an answer to check." });
+    return;
+  }
+  const [lesson] = await db.select().from(lessonsTable)
+    .where(eq(lessonsTable.id, id)).limit(1);
+  if (!lesson || lesson.status !== "Published") {
+    res.status(404).json({ error: "Published quiz not found." });
+    return;
+  }
+  if (lesson.type !== "quiz") {
+    res.status(400).json({ error: "This lesson does not contain a quiz." });
+    return;
+  }
+  const content = lesson.content as LessonContent;
+  const question = content.questions?.find(item => item.id === parsedAnswer.data.questionId);
+  if (!question) {
+    res.status(404).json({ error: "Quiz question not found." });
+    return;
+  }
+
+  let isCorrect = false;
+  let expectedAnswer: string | null = null;
+  if (question.type === "multiple_choice") {
+    if (parsedAnswer.data.optionIndex === undefined || parsedAnswer.data.answer !== undefined) {
+      res.status(400).json({ error: "Choose one of the answer options." });
+      return;
+    }
+    if (!question.options || parsedAnswer.data.optionIndex >= question.options.length) {
+      res.status(400).json({ error: "Choose a valid answer option." });
+      return;
+    }
+    const correctIndex = question.correctOptionIndex;
+    if (correctIndex === undefined || !question.options[correctIndex]) {
+      res.status(500).json({ error: "This quiz question is not configured correctly." });
+      return;
+    }
+    isCorrect = parsedAnswer.data.optionIndex === correctIndex;
+    expectedAnswer = question.options[correctIndex];
+  } else {
+    const answer = parsedAnswer.data.answer;
+    if (typeof answer !== "string" || !answer.trim() || parsedAnswer.data.optionIndex !== undefined) {
+      res.status(400).json({ error: "Enter a written answer to check." });
+      return;
+    }
+    const accepted = question.acceptedAnswers ?? [];
+    expectedAnswer = accepted[0] ?? null;
+    isCorrect = accepted.some(value => normalizeAnswer(value) === normalizeAnswer(answer));
+  }
+
+  res.json(CheckLessonQuizAnswerResponse.parse({
+    questionId: question.id,
+    isCorrect,
+    explanation: question.explanation ?? "",
+    expectedAnswer,
+  }));
 });
-const input = (body: Record<string, string>) => ({
-  title: body.title.trim(), unit: body.unit, duration: body.duration.trim(),
-  url: body.url.trim(), status: body.status, updatedAt: new Date(),
-});
+
 router.post("/teacher/lessons", async (req, res): Promise<void> => {
-  const [row] = await db.insert(lessonsTable).values(input(req.body)).returning();
-  res.status(201).json(output(row));
+  const parsed = lessonInput(req.body, CreateLessonBody);
+  if (!parsed.data) {
+    res.status(400).json({ error: parsed.error });
+    return;
+  }
+  const [row] = await db.insert(lessonsTable).values({
+    title: parsed.data.title.trim(),
+    unit: parsed.data.unit,
+    duration: parsed.data.duration.trim(),
+    url: parsed.data.url.trim(),
+    type: parsed.data.type,
+    content: parsed.data.content,
+    status: parsed.data.status,
+    updatedAt: new Date(),
+  }).returning();
+  res.status(201).json(CreateLessonResponse.parse(teacherOutput(row)));
 });
 router.put("/teacher/lessons/:id", async (req, res): Promise<void> => {
-  const id = Number(req.params.id);
-  if (!Number.isSafeInteger(id) || id < 1) { res.status(400).json({ error: "Invalid lesson ID." }); return; }
-  const [row] = await db.update(lessonsTable).set(input(req.body)).where(eq(lessonsTable.id, id)).returning();
+  const id = parseLessonId(req.params.id);
+  if (!id || !UpdateLessonParams.safeParse({ id }).success) { res.status(400).json({ error: "Invalid lesson ID." }); return; }
+  const parsed = lessonInput(req.body, UpdateLessonBody);
+  if (!parsed.data) {
+    res.status(400).json({ error: parsed.error });
+    return;
+  }
+  const [row] = await db.update(lessonsTable).set({
+    title: parsed.data.title.trim(),
+    unit: parsed.data.unit,
+    duration: parsed.data.duration.trim(),
+    url: parsed.data.url.trim(),
+    type: parsed.data.type,
+    content: parsed.data.content,
+    status: parsed.data.status,
+    updatedAt: new Date(),
+  }).where(eq(lessonsTable.id, id)).returning();
   if (!row) { res.status(404).json({ error: "Lesson not found." }); return; }
-  res.json(output(row));
+  res.json(UpdateLessonResponse.parse(teacherOutput(row)));
 });
 router.delete("/teacher/lessons/:id", async (req, res): Promise<void> => {
-  const id = Number(req.params.id);
-  if (!Number.isSafeInteger(id) || id < 1) { res.status(400).json({ error: "Invalid lesson ID." }); return; }
+  const id = parseLessonId(req.params.id);
+  if (!id || !DeleteLessonParams.safeParse({ id }).success) { res.status(400).json({ error: "Invalid lesson ID." }); return; }
   const [row] = await db.delete(lessonsTable).where(eq(lessonsTable.id, id)).returning();
   if (!row) { res.status(404).json({ error: "Lesson not found." }); return; }
   res.status(204).end();
