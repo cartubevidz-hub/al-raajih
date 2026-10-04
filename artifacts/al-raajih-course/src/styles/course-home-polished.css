@@ -605,11 +605,15 @@
 
 /* Inverted public-course palette: dark hero and enquiry, earthy course details. */
 .polished-course {
+  --course-champagne: #d1b875;
+  --course-champagne-light: #e6d8a9;
+  --course-antique-gold: #927a4d;
   --library-paper: #11120f;
   --library-paper-shadow: #28271f;
   --library-ink: #eee9dc;
-  --library-olive: #b49768;
+  --library-olive: var(--course-champagne);
   --library-olive-deep: #725c3d;
+  --library-gilt: var(--course-champagne);
   --library-rule: rgba(238, 233, 220, .2);
 }
 
@@ -625,6 +629,17 @@
 
 .polished-course .raajih-header:after {
   background: var(--library-gilt);
+}
+
+.polished-course .raajih-cta {
+  border: 1px solid rgba(230, 216, 169, .88);
+  background: var(--course-champagne);
+  box-shadow: 0 5px 18px rgba(209, 184, 117, .14);
+  color: #171710;
+}
+
+.polished-course .raajih-cta:hover {
+  background: var(--course-champagne-light);
 }
 
 .polished-course .raajih-logo {
@@ -648,7 +663,7 @@
 
 .polished-course .raajih-title em,
 .polished-course .raajih-hero-meta>div:last-child strong {
-  color: #c2a574;
+  color: var(--course-champagne);
 }
 
 .polished-course .raajih-description {
@@ -665,9 +680,9 @@
 }
 
 .polished-course .raajih-guide-mark {
-  border-color: rgba(194, 165, 116, .72);
+  border-color: rgba(209, 184, 117, .78);
   background: rgba(238, 233, 220, .04);
-  color: #c2a574;
+  color: var(--course-champagne-light);
 }
 
 .polished-course .raajih-guide-label,
@@ -676,14 +691,23 @@
 }
 
 .polished-course .raajih-scroll {
-  border-bottom-color: rgba(194, 165, 116, .67);
+  border-bottom-color: rgba(209, 184, 117, .78);
+}
+
+.polished-course .raajih-scroll span {
+  color: var(--course-champagne);
+}
+
+.polished-course .raajih-art {
+  border-color: rgba(209, 184, 117, .84);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, .35), 0 0 24px rgba(209, 184, 117, .08);
 }
 
 .polished-course .raajih-preview {
   --preview-paper: #292d24;
-  --preview-gilt: #a9875b;
-  --preview-gilt-light: #846944;
-  border-top-color: rgba(115, 91, 57, .35);
+  --preview-gilt: #806d42;
+  --preview-gilt-light: #806d42;
+  border-top-color: rgba(146, 122, 77, .38);
   background:
     radial-gradient(ellipse at 13% 0%, rgba(181, 140, 93, .12), transparent 38%),
     radial-gradient(ellipse at 90% 100%, rgba(110, 77, 43, .1), transparent 35%),
@@ -702,7 +726,7 @@
 }
 
 .polished-course .raajih-preview-heading h2 em {
-  color: #8e7049;
+  color: #806d42;
 }
 
 .polished-course .raajih-preview-intro {
@@ -710,7 +734,7 @@
 }
 
 .polished-course .raajih-preview-arabic {
-  color: #806443;
+  color: #806d42;
 }
 
 .polished-course .raajih-preview-intro>p:last-child {
@@ -740,7 +764,7 @@
 }
 
 .polished-course .raajih-preview-topic-rule {
-  background: linear-gradient(90deg, var(--preview-gilt), rgba(132, 105, 68, .12));
+  background: linear-gradient(90deg, var(--course-antique-gold), rgba(146, 122, 77, .12));
 }
 
 .polished-course .raajih-enquire {
@@ -748,8 +772,8 @@
   --ei-paper-light: #1c1d18;
   --ei-ink: #eee9dc;
   --ei-ink-soft: rgba(238, 233, 220, .68);
-  --ei-olive: #b49768;
-  --ei-gilt: #c2a574;
+  --ei-olive: var(--course-champagne);
+  --ei-gilt: var(--course-champagne-light);
   --ei-line: rgba(238, 233, 220, .2);
   background:
     radial-gradient(ellipse at 92% 5%, rgba(169, 135, 91, .12), transparent 30%),
@@ -758,7 +782,7 @@
 }
 
 .polished-course .ei-opening h2 em {
-  color: #c2a574;
+  color: var(--course-champagne);
 }
 
 .polished-course .ei-content {
@@ -766,7 +790,7 @@
 }
 
 .polished-course .ei-form-panel {
-  border-color: rgba(194, 165, 116, .38);
+  border-color: rgba(209, 184, 117, .46);
   background: rgba(28, 29, 24, .88);
   box-shadow: 0 20px 48px rgba(0, 0, 0, .22);
 }
@@ -780,9 +804,9 @@
 
 .polished-course .ei-field input:focus,
 .polished-course .ei-field textarea:focus {
-  border-bottom-color: #c2a574;
+  border-bottom-color: var(--course-champagne);
   background: rgba(238, 233, 220, .09);
-  outline-color: rgba(194, 165, 116, .42);
+  outline-color: rgba(209, 184, 117, .48);
 }
 
 .polished-course .ei-error {
@@ -796,16 +820,22 @@
 }
 
 .polished-course .ei-success {
-  border-color: rgba(194, 165, 116, .55);
+  border-color: rgba(209, 184, 117, .58);
   background: #25251e;
   color: #eee9dc;
 }
 
 .polished-course .ei-submit {
-  border-color: #725c3d;
-  background: #725c3d;
+  border-color: var(--course-champagne);
+  background: var(--course-champagne);
+  box-shadow: 0 5px 18px rgba(209, 184, 117, .14);
+  color: #171710;
 }
 
 .polished-course .ei-submit:hover:not(:disabled) {
-  background: #846944;
+  background: var(--course-champagne-light);
+}
+
+.polished-course .ei-submit-arrow {
+  color: #55472a;
 }
