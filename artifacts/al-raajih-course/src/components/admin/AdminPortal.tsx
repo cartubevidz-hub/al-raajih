@@ -197,7 +197,7 @@ export default function AdminPortal() {
         </a>
         <div className="admin-topbar-right">
           <span className="admin-course-label"><span className="admin-live-dot" /> Tuhfatul Atfaal</span>
-          <a className="admin-studio-link" href="/teacher" data-testid="link-teacher-studio">
+          <a className="admin-studio-link" href="/teacher" aria-label="Open teacher studio" data-testid="link-teacher-studio">
             Teacher studio <ArrowUpRight size={15} />
           </a>
           <button className="admin-signout" type="button" onClick={() => void signOut()} data-testid="button-admin-signout">
