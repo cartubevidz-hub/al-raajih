@@ -38,7 +38,7 @@ import {
   revokeSession,
   verifyPassword,
 } from "../lib/auth";
-import { escapeHtml, getAppOrigin, sendCourseEmail, sendPasswordResetEmail } from "../lib/course-email";
+import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
 
 const router: IRouter = Router();
 const VERIFY_TOKEN_LIFETIME_MS = 24 * 60 * 60 * 1000;
@@ -468,7 +468,7 @@ router.post("/auth/forgot-password", authRateLimit, async (request, response): P
     });
     try {
       const link = emailLink(getAppOrigin(request), "/reset-password", rawToken);
-      await sendPasswordResetEmail(passwordResetEmail(email, link));
+      await sendCourseEmail(passwordResetEmail(email, link));
     } catch (error) {
       request.log.warn({ err: error }, "Could not send course password reset email");
       response.status(503).json({ error: "Email could not be sent right now. Please try again." });
