@@ -36,6 +36,7 @@ export function AuthFrame({
           className="auth-hadith"
           aria-label="A rotating reminder from authentic hadith"
         >
+          <span className="auth-hadith-mark" aria-hidden="true">“</span>
           <div className="auth-hadith-entry" key={hadith.id}>
             <p className="auth-hadith-arabic" lang="ar" dir="rtl">{hadith.arabic}</p>
             <blockquote className="auth-hadith-translation">“{hadith.translation}”</blockquote>
