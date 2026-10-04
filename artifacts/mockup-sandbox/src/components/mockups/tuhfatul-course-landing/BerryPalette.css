@@ -131,17 +131,12 @@
   --preview-gilt: #c18998;
   --preview-gilt-light: #81364f;
   border-top-color: rgba(193, 137, 152, .45);
-  background:
-    radial-gradient(ellipse at 13% 0%, rgba(193, 137, 152, .12), transparent 38%),
-    radial-gradient(ellipse at 90% 100%, rgba(129, 54, 79, .07), transparent 36%),
-    linear-gradient(125deg, #f0e7ea 0%, #efe8eb 52%, #f8f4f2 100%);
+  background: var(--library-paper);
   color: var(--library-ink);
 }
 
 .polished-course.berry-palette .raajih-preview:before {
-  background:
-    repeating-linear-gradient(135deg, transparent 0, transparent 57px, rgba(41, 35, 42, .018) 58px, transparent 59px),
-    radial-gradient(ellipse at 88% 95%, rgba(193, 137, 152, .08), transparent 38%);
+  background: none;
 }
 
 .polished-course.berry-palette .raajih-preview-eyebrow,
