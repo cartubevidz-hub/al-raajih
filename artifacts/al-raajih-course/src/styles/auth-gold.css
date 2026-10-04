@@ -132,25 +132,31 @@
 .auth-footer i { width: 20px; background: var(--auth-gilt); }
 @media (max-width: 820px) {
   .auth-header { padding-inline: max(20px, calc((100vw - 580px) / 2)); }
-  .auth-layout { width: min(100% - 40px, 580px); grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0 46px; }
+  .auth-layout { width: min(100% - 40px, 580px); grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 0 34px; }
   .auth-signin-layout { gap: 19px; margin-top: 0; }
   .auth-introduction { padding-left: 0; text-align: center; }
   .auth-copy { margin-inline: auto; }
-  .auth-hadith { min-height: 370px; padding: 35px; }
+  .auth-hadith { min-height: 0; padding: 26px; }
+  .auth-hadith-kicker { margin-bottom: 16px; }
+  .auth-hadith-arabic { line-height: 1.6; }
+  .auth-hadith-translation { margin-top: 12px; }
+  .auth-hadith-citation { margin-top: 12px; }
+  .auth-hadith-controls { margin-top: 12px; padding-top: 12px; }
 }
 @media (max-width: 480px) {
   .auth-header { min-height: 70px; padding-inline: 16px; }
   .auth-header .raajih-brand { min-height: 40px; }
   .auth-header .raajih-logo { width: clamp(126px, 38vw, 154px); }
   .auth-back-link { font-size: 9px; }
-  .auth-layout { width: calc(100% - 28px); gap: 26px; padding: 27px 0 34px; }
-  .auth-hadith { min-height: 355px; padding: 27px 22px; }
-  .auth-hadith-kicker { margin-bottom: 25px; font-size: 8px; }
-  .auth-hadith-arabic { font-size: 28px; line-height: 1.8; }
-  .auth-hadith-translation { margin-top: 18px; font-size: 16px; }
-  .auth-hadith-citation { margin-top: 17px; }
+  .auth-layout { width: calc(100% - 28px); gap: 18px; padding: 15px 0 24px; }
+  .auth-hadith { min-height: 0; padding: 17px 16px 14px; }
+  .auth-hadith-kicker { margin-bottom: 10px; font-size: 7px; }
+  .auth-hadith-arabic { font-size: clamp(20px, 6.3vw, 24px); line-height: 1.45; }
+  .auth-hadith-translation { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+  .auth-hadith-citation { margin-top: 9px; }
   .auth-hadith-citation a { font-size: 9px; }
-  .auth-hadith-controls { padding-top: 25px; }
+  .auth-hadith-controls { gap: 10px; margin-top: 10px; padding-top: 10px; }
+  .auth-signin-layout { gap: 14px; margin-top: 0; }
   .auth-introduction h1 { font-size: 40px; }
   .auth-copy { font-size: 11px; }
   .auth-page .auth-card { padding: 23px 20px; }
