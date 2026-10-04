@@ -7,4 +7,4 @@ Use a light editorial treatment for the public Tuhfatul Atfaal page: warm readin
 
 **Why:** on 4 October 2026, the user approved the light editorial course mockup and asked to apply it to the live artifact. The poster remains a separate black/brass asset.
 
-**How to apply:** use warm paper, forest ink, and olive for the public course page; keep brass to subtle framing. Preserve course content and the real enquiry behavior. For the poster, use only verified course facts and do not invent years, contact details, availability, or QR destinations.
+**How to apply:** use warm paper, forest ink, and olive for the public course page; keep brass to subtle framing. Preserve verified course content. The enrolment section now uses the manual WhatsApp bank-transfer flow documented separately. For the poster, use only verified course facts and do not invent years, contact details, availability, or QR destinations.

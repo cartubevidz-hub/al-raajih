@@ -1,4 +1,4 @@
-import { EnquirySection } from "@/components/enquiry-section";
+import { EnrollmentSection } from "@/components/enrollment-section";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import "@/styles/course.css";
 import "@/styles/course-home-polished.css";
@@ -52,7 +52,7 @@ export default function CoursePage() {
                   </div>
                 </div>
               </div>
-              <a className="raajih-scroll" href="#enquire">Ask about the course <span aria-hidden="true">↓</span></a>
+              <a className="raajih-scroll" href="#enrol">Enrol by bank transfer <span aria-hidden="true">↓</span></a>
             </div>
             <figure className="raajih-art-wrap">
               <div className="raajih-art">
@@ -127,7 +127,7 @@ export default function CoursePage() {
           </div>
         </section>
 
-        <EnquirySection />
+        <EnrollmentSection />
       </main>
       </div>
     </div>

@@ -308,6 +308,105 @@
   color: #26382d;
 }
 
+.polished-course .ei-lead {
+  max-width: 640px;
+  margin: 20px 0 0;
+  color: #566156;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.polished-course .ei-course-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(38, 56, 45, .18);
+}
+
+.polished-course .ei-course-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.polished-course .ei-course-summary span {
+  color: #526749;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.polished-course .ei-course-summary strong {
+  color: #26382d;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.polished-course .ei-course-summary > div:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.polished-course .ei-course-summary > div:last-child strong {
+  color: #596f4e;
+  font-size: 28px;
+}
+
+.polished-course .ei-transfer-note {
+  max-width: 680px;
+  margin: 0;
+  color: #566156;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.polished-course .ei-whatsapp-status {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 2px solid #a4895d;
+  background: rgba(164, 137, 93, .08);
+  color: #26382d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.polished-course .ei-fallback-link {
+  display: inline-flex;
+  margin-top: 10px;
+  color: #41573c;
+  font-size: 12px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .polished-course .ei-lead {
+    margin-top: 16px;
+    font-size: 13px;
+  }
+
+  .polished-course .ei-course-summary {
+    gap: 14px;
+  }
+
+  .polished-course .ei-course-summary strong {
+    font-size: 17px;
+  }
+
+  .polished-course .ei-course-summary > div:last-child strong {
+    font-size: 24px;
+  }
+
+  .polished-course .ei-submit {
+    gap: 15px;
+  }
+}
+
 .polished-course .raajih-page a:focus-visible,
 .polished-course .raajih-page button:focus-visible,
 .polished-course .raajih-page input:focus-visible,

@@ -1,7 +1,7 @@
 kind = "web"
 previewPath = "/"
 title = "Al-Raajih · Tuhfatul Atfaal"
-description = "A course website for Al-Raajih Institute’s guided study of Tuhfatul Atfaal with Ustadh Ibrahim, with course information, a £45 one-off fee and a saved enquiry form."
+description = "A course website for Al-Raajih Institute’s guided study of Tuhfatul Atfaal with Ustadh Ibrahim, with a £45 one-off course fee and a WhatsApp flow for requesting bank-transfer instructions."
 version = "1.0.0"
 id = "artifacts/al-raajih-course"
 router = "path"
