@@ -9,7 +9,7 @@ import { INSTITUTE_LOGO_URL } from '@/lib/brand';
 import { useCourseLessons } from '@/hooks/use-course-lessons';
 import { useAppAuth } from '@/hooks/auth-context';
 import './CoursePlatform.css';
-import './Premium.css';
+import './StudentWorkspace.css';
 
 type Lesson = {
   id: string;
@@ -340,7 +340,7 @@ function CoursePlatformContent({ userId }: { userId: string }) {
 
 export default function CoursePlatform({ userId }: { userId: string }) {
   return (
-    <div className="premium-portal">
+    <div className="student-workspace">
       <CoursePlatformContent userId={userId} />
     </div>
   );
