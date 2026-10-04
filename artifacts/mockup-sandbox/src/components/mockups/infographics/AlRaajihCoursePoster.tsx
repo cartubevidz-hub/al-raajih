@@ -104,8 +104,8 @@ export function AlRaajihCoursePoster() {
               rel="noreferrer"
               aria-label={`Message Al-Raajih Institute on WhatsApp at ${COURSE_WHATSAPP_DISPLAY}`}
             >
-              <strong>Message us on WhatsApp</strong>
-              <span>{COURSE_WHATSAPP_DISPLAY}</span>
+              <strong>{COURSE_WHATSAPP_DISPLAY}</strong>
+              <span>Message us on WhatsApp</span>
             </a>
             <span className="raajih-poster-enrol-mark" aria-hidden="true">↗</span>
           </footer>
