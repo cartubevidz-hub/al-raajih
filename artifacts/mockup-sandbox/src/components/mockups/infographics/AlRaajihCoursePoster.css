@@ -308,12 +308,42 @@
   letter-spacing: .16em;
 }
 
-.raajih-poster-enrol strong {
+.raajih-poster-enrol-link {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: .42cqw;
+  color: var(--poster-black);
+  text-align: center;
+  text-decoration: none;
+}
+
+.raajih-poster-enrol-link:focus-visible {
+  outline: 2px solid var(--poster-black);
+  outline-offset: 3px;
+}
+
+.raajih-poster-enrol-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.raajih-poster-enrol-link strong {
   color: var(--poster-black);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.65cqw;
+  font-size: 2.5cqw;
   font-weight: 500;
   line-height: 1.05;
+}
+
+.raajih-poster-enrol-link span {
+  color: rgba(8, 8, 7, .82);
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.28cqw;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.2;
 }
 
 .raajih-poster-enrol-mark {

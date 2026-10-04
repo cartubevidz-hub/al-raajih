@@ -1,2 +1,2 @@
-// Temporary test WhatsApp number supplied for this flow; replace before launch.
-export const COURSE_WHATSAPP_NUMBER = "447748675970";
+// Final Al-Raajih course WhatsApp contact for enrolment.
+export const COURSE_WHATSAPP_NUMBER = "447300031267";

@@ -1,6 +1,12 @@
 import "./AlRaajihCoursePoster.css";
 
 const assetBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/infographics/assets/`;
+const COURSE_WHATSAPP_NUMBER = "447300031267";
+const courseWhatsAppUrl = new URL(`https://wa.me/${COURSE_WHATSAPP_NUMBER}`);
+courseWhatsAppUrl.searchParams.set(
+  "text",
+  "Assalamu alaikum, I'm interested in enrolling in Tuhfatul Atfaal.",
+);
 
 export function AlRaajihCoursePoster() {
   return (
@@ -90,7 +96,16 @@ export function AlRaajihCoursePoster() {
 
           <footer className="raajih-poster-enrol">
             <span className="raajih-poster-enrol-label">ENROLMENT</span>
-            <strong>By bank transfer</strong>
+            <a
+              className="raajih-poster-enrol-link"
+              href={courseWhatsAppUrl.toString()}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Message Al-Raajih Institute on WhatsApp at wa.me/${COURSE_WHATSAPP_NUMBER}`}
+            >
+              <strong>Message us on WhatsApp</strong>
+              <span>{`wa.me/${COURSE_WHATSAPP_NUMBER}`}</span>
+            </a>
             <span className="raajih-poster-enrol-mark" aria-hidden="true">↗</span>
           </footer>
         </main>
