@@ -122,7 +122,7 @@
 .auth-signup-note { max-width: 410px; margin: 0; color: var(--auth-muted); font-size: 10px; line-height: 1.7; text-align: center; }
 .auth-footer { display: flex; min-height: 49px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 12px; padding: 10px 20px 14px; color: #85877b; font-size: 7px; letter-spacing: .16em; text-align: center; }
 .auth-footer i { width: 22px; height: 1px; background: #baa474; }
-.course-auth-loading { display: grid; min-height: 100dvh; place-items: center; background: #f3f5fa; color: #59677a; font: 16px "Playfair Display", Georgia, serif; }
+.course-auth-loading { display: grid; min-height: 100dvh; place-items: center; background: #f8f4f2; color: #6d6268; font: 16px "Playfair Display", Georgia, serif; }
 
 @keyframes auth-hadith-arrive {
   from { transform: translateY(4px); opacity: .45; }
