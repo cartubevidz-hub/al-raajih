@@ -1,3 +1,3 @@
 - [Course video home](course-video-home.md) — Tuhfatul Atfaal videos belong in this institute-branded, authenticated learning space.
-- [Course visual identity](course-hero-style.md) — preserve the brass title accent and medallion; the Tuhfatul poster uses the approved black/brass treatment.
+- [Course palette direction](course-hero-style.md) — keep the landing page dark with forest-charcoal, muted sage, and restrained brass; preserve the poster’s black/brass treatment.
 - [Student dashboard style](student-dashboard-style.md) — use near-black surfaces, the olive/brass palette, and the new editorial type pairing in the learner space.
