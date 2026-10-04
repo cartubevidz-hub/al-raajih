@@ -23,7 +23,6 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 clamp(22px, 6vw, 88px);
-  border-bottom: 1px solid var(--auth-line);
 }
 .auth-header .raajih-brand { text-decoration: none; }
 .auth-header .raajih-logo { width: 236px; }
@@ -75,8 +74,6 @@
 }
 .auth-hadith::before { top: -57px; left: -57px; }
 .auth-hadith::after { right: -57px; bottom: -57px; }
-.auth-hadith-header { position: relative; z-index: 1; }
-.auth-hadith-kicker { margin: 0 0 20px; color: #dfc391; font-size: 9px; font-weight: 600; letter-spacing: .21em; text-transform: uppercase; }
 .auth-hadith-controls { position: relative; z-index: 1; display: flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 17px; margin-top: 21px; }
 .auth-hadith-toggle,
 .auth-hadith-arrow {
@@ -177,7 +174,6 @@
   .auth-back-link { max-width: 96px; font-size: 8px; line-height: 1.5; }
   .auth-layout { width: calc(100% - 24px); padding-top: 17px; }
   .auth-hadith { min-height: 270px; padding: 26px 15px 23px; }
-  .auth-hadith-kicker { margin-bottom: 13px; font-size: 8px; }
   .auth-hadith-arabic { font-size: 25px; line-height: 1.8; }
   .auth-hadith-translation { margin-top: 9px; font-size: 15px; }
   .auth-hadith-citation { margin-top: 11px; }

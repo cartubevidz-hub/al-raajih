@@ -60,9 +60,6 @@ export function AuthFrame({
           onFocusCapture={() => setFocusWithinHadith(true)}
           onBlurCapture={handleHadithBlur}
         >
-          <div className="auth-hadith-header">
-            <p className="auth-hadith-kicker">A REMINDER FOR THE SEEKER</p>
-          </div>
           <div className="auth-hadith-entry" key={hadith.id}>
             <p className="auth-hadith-arabic" lang="ar" dir="rtl">{hadith.arabic}</p>
             <blockquote className="auth-hadith-translation">“{hadith.translation}”</blockquote>
