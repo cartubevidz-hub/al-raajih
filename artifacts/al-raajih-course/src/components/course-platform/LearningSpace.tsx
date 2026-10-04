@@ -8,6 +8,7 @@ import {
   Circle, Clock3, ExternalLink, FileText, Link2, LogOut, Menu, Play, Search, Settings2, X,
 } from "lucide-react";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
+import StudentDashboard from "./StudentDashboard";
 import "./LearningSpace.css";
 
 const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
@@ -22,7 +23,7 @@ function youtubeEmbed(url: string) {
   catch { return null; }
 }
 
-export default function LearningSpace() {
+export default function LearningSpace({ userId: authenticatedUserId }: { userId: string }) {
   const { signOut, user } = useAppAuth();
   const query = useListLessons();
   const checker = useCheckLessonQuizAnswer();
@@ -57,7 +58,7 @@ export default function LearningSpace() {
     return [...grouped.entries()];
   }, [lessons]);
 
-  const userId = user?.id;
+  const userId = user?.id ?? authenticatedUserId;
   useEffect(() => {
     if (!userId || studyLoaded.current === userId) return;
     const saved = readSaved(userId);
@@ -72,6 +73,12 @@ export default function LearningSpace() {
   const openLesson = (id: number) => {
     setActiveId(id); setTab("lesson"); setNoteEditing(false); setMobileNav(false);
     resetQuiz();
+  };
+  const openPrivateNotes = () => {
+    const lesson = active ?? nextStudyLesson ?? lessons[0];
+    if (!lesson) return;
+    if (!active) { setActiveId(lesson.id); setMobileNav(false); resetQuiz(); }
+    setTab("notes"); setNoteEditing(false); setSettingsOpen(false);
   };
   function resetQuiz() { setQuizIndex(0); setQuizAnswer(null); setQuizFeedback(null); setQuizCorrect(0); setQuizChecked(0); setQuizEnded(false); }
   const activeIndex = active ? lessons.findIndex(lesson => lesson.id === active.id) : -1;
@@ -101,26 +108,25 @@ export default function LearningSpace() {
 
   if (query.isLoading) return <main className="ls-state"><div><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /><small>YOUR STUDY SPACE</small><h1>Opening your course</h1><p>Gathering your published lessons and saved progress.</p><i /><i /><i /></div></main>;
   if (query.error) return <main className="ls-state"><div role="alert"><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /><small>A MOMENT, PLEASE</small><h1>Your lessons did not load.</h1><p>{query.error.message}</p><button onClick={() => void query.refetch()}>Try again <ArrowRight size={15} /></button></div></main>;
+  if (!active) return <StudentDashboard
+    lessons={lessons}
+    completed={completed}
+    completedCount={completedCount}
+    progress={progress}
+    units={units}
+    nextStudyLesson={nextStudyLesson}
+    filteredLessons={filtered}
+    search={search}
+    onSearchChange={setSearch}
+    onOpenLesson={openLesson}
+    onOpenPrivateNotes={openPrivateNotes}
+    onSignOut={signOut}
+    settingsOpen={settingsOpen}
+    onSettingsToggle={() => setSettingsOpen(value => !value)}
+  />;
   return <main className="learning-space">
-    <header className="ls-header"><button className="ls-brand" aria-label="Return to course overview" onClick={() => setActiveId(null)}><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /></button><div className="ls-context"><span>STUDENT SPACE</span><i /> TUHFATUL ATFAAL</div><div className="ls-header-actions">{active && <button className="ls-back" onClick={() => setActiveId(null)}><ArrowLeft size={14} /> Course overview</button>}<button className="ls-icon" aria-label="Course settings" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}><Settings2 size={17} /></button>{settingsOpen && <div className="ls-settings"><small>YOUR STUDY SPACE</small><p>Your progress and notes are private to this account and device.</p><button onClick={() => { setTab("notes"); setSettingsOpen(false); }}>Open private notes <ChevronRight size={14} /></button><button onClick={() => void signOut()}><LogOut size={14} /> Sign out</button></div>}</div></header>
-     {!active ? <div className="ls-overview">
-       <div className="ls-study-heading"><div><small className="ls-eyebrow"><i /> YOUR STUDY SPACE <span>·</span> TUHFATUL ATFAAL</small><h1>Return to your<br /><em>study.</em></h1><p>A guided study of tajweed with Ustadh Ibrahim. Pick up where you left off, or revisit any published lesson.</p></div><div className="ls-study-teacher"><span>I</span><div><small>YOUR TEACHER</small><strong>Ustadh Ibrahim</strong></div></div></div>
-       <div className="ls-study-layout">
-         <div className="ls-study-main">
-           <section className={`ls-next-card${nextStudyLesson ? "" : " is-empty"}`} aria-label="Next lesson">
-             <div className="ls-next-image"><img src={courseArt} alt="An open Arabic manuscript on a teacher’s reading desk" /><span className="ls-stage-label"><i /> TUHFATUL ATFAAL · STUDY ROOM</span><span lang="ar" dir="rtl" className="ls-stage-arabic">تُحْفَةُ الأَطْفَال</span>{nextStudyLesson && <button className="ls-stage-play" aria-label={`${completed.includes(nextStudyLesson.id) ? "Revisit" : "Open"} lesson: ${nextStudyLesson.title}`} onClick={() => openLesson(nextStudyLesson.id)}><Play size={18} fill="currentColor" /></button>}<span className="ls-stage-caption">WITH USTADH IBRAHIM</span></div>
-             <div className="ls-next-copy"><div className="ls-next-meta"><span>{nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "RETURN TO A LESSON" : "UP NEXT" : "COURSE UPDATE"}</span>{nextStudyLesson && <><i /><span>{nextStudyLesson.type.toUpperCase()}</span><i /><span>{nextStudyLesson.duration || "SELF-PACED"}</span></>}</div><h2>{nextStudyLesson ? nextStudyLesson.title : "Your study space is ready."}</h2><p>{nextStudyLesson ? `${nextStudyLesson.unit} · ${completed.includes(nextStudyLesson.id) ? "Revisit this lesson at your own pace." : "Continue with the next published lesson."}` : "Published lessons from Ustadh Ibrahim will appear here as they become available."}</p>{nextStudyLesson && <button className="ls-primary-action" onClick={() => openLesson(nextStudyLesson.id)}>{completed.includes(nextStudyLesson.id) ? "Revisit lesson" : completedCount ? "Continue lesson" : "Open first lesson"} <ArrowRight size={15} /></button>}</div>
-           </section>
-           <section className="ls-catalog ls-study-catalog" aria-label="Published course lessons"><div className="ls-catalog-heading"><div><small>YOUR COURSE</small><h2>Published lessons <sup>{String(lessons.length).padStart(2, "0")}</sup></h2></div>{lessons.length > 0 && <label><Search size={15} /><input aria-label="Search published lessons" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search lessons" /><button aria-label="Clear search" onClick={() => setSearch("")}><X size={14} /></button></label>}</div>
-             {!lessons.length ? <div className="ls-empty"><BookOpen size={20} /><div><strong>No lessons published yet</strong><p>When your teacher shares the first lesson, it will be ready here.</p></div></div> : filtered.length ? <div className="ls-list">{filtered.map(lesson => <button key={lesson.id} onClick={() => openLesson(lesson.id)}><small>{String(lessons.indexOf(lesson) + 1).padStart(2, "0")}</small><span className={completed.includes(lesson.id) ? "done" : ""}>{completed.includes(lesson.id) ? <Check size={14} /> : iconFor(lesson.type)}</span><div><small>{lesson.unit} · {lesson.type}</small><strong>{lesson.title}</strong></div><time><Clock3 size={13} /> {lesson.duration || "—"}</time><ArrowRight size={15} /></button>)}</div> : <div className="ls-empty">No published lessons match “{search}”. <button onClick={() => setSearch("")}>Clear search</button></div>}
-           </section>
-         </div>
-         <aside className="ls-study-aside" aria-label="Course progress and information"><section className="ls-progress-card"><div className="ls-progress-card-top"><div><small>YOUR PROGRESS</small><strong>{progress}<i>%</i></strong></div><span>{String(completedCount).padStart(2, "0")}<i> / {String(lessons.length).padStart(2, "0")}</i></span></div><div className="ls-track" role="progressbar" aria-label="Course completion" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${progress}%` }} /></div><p>{lessons.length ? `${completedCount} of ${lessons.length} lessons complete` : "Progress begins when lessons are published."}</p></section>
-           <section className="ls-path-card"><small>THE STUDY PATH</small><div className="ls-path-mark"><span lang="ar" dir="rtl">ط</span></div><h2>Tuhfatul<br />Atfaal</h2><p>A poem in the foundations of tajweed, studied one lesson at a time.</p><div className="ls-path-facts"><span>COURSE</span><strong>{lessons.length} published {lessons.length === 1 ? "lesson" : "lessons"}</strong></div></section>
-           {lessons.length > 0 && <section className="ls-quick-list"><div><small>COURSE INDEX</small><span>{String(lessons.length).padStart(2, "0")} LESSONS</span></div>{units.slice(0, 3).map(([unit, items], index) => <div className="ls-quick-unit" key={unit}><span>{String(index + 1).padStart(2, "0")}</span><strong>{unit}</strong><small>{items.filter(item => completed.includes(item.id)).length}/{items.length}</small></div>)}<p>Choose any lesson below to begin.</p></section>}
-         </aside>
-       </div><footer className="ls-footer">AL-RAAJIH INSTITUTE <i /> A STUDY IN THE FOUNDATIONS OF TAJWEED</footer>
-    </div> : <div className="ls-workspace">
+    <header className="ls-header"><button className="ls-brand" aria-label="Return to course overview" onClick={() => setActiveId(null)}><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /></button><div className="ls-context"><span>STUDENT SPACE</span><i /> TUHFATUL ATFAAL</div><div className="ls-header-actions"><button className="ls-back" onClick={() => setActiveId(null)}><ArrowLeft size={14} /> Course overview</button><button className="ls-icon" aria-label="Course settings" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}><Settings2 size={17} /></button>{settingsOpen && <div className="ls-settings"><small>YOUR STUDY SPACE</small><p>Your progress and notes are private to this account and device.</p><button onClick={openPrivateNotes}>Open private notes <ChevronRight size={14} /></button><button onClick={() => void signOut()}><LogOut size={14} /> Sign out</button></div>}</div></header>
+      <div className="ls-workspace">
       <aside className={`ls-rail ${mobileNav ? "open" : ""}`}><div className="ls-rail-top"><button onClick={() => setActiveId(null)}><ArrowLeft size={14} /> Course overview</button><button className="ls-icon ls-close" aria-label="Close course contents" onClick={() => setMobileNav(false)}><X size={17} /></button></div><div className="ls-rail-progress"><div><small>YOUR PROGRESS</small><b>{progress}%</b></div><span><i style={{ width: `${progress}%` }} /></span><small>{completed.length} of {lessons.length} lessons complete</small></div><div className="ls-rail-label">COURSE CONTENTS <label><Search size={14} /><input aria-label="Search course contents" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search" /></label></div><nav aria-label="Published course lessons">{units.map(([unit, items], unitIndex) => { const matching = items.filter(lesson => filtered.some(match => match.id === lesson.id)); if (!matching.length) return null; return <section key={unit}><div><small>{String(unitIndex + 1).padStart(2, "0")}</small><strong>{unit}</strong></div>{matching.map(lesson => <button key={lesson.id} className={lesson.id === active.id ? "current" : ""} aria-current={lesson.id === active.id ? "page" : undefined} onClick={() => openLesson(lesson.id)}><span>{completed.includes(lesson.id) ? <CheckCircle2 size={15} /> : iconFor(lesson.type)}</span><span><strong>{lesson.title}</strong><small>{lesson.duration || lesson.type}</small></span></button>)}</section>; })}</nav><div className="ls-rail-teacher"><span>I</span><div><small>YOUR TEACHER</small><strong>Ustadh Ibrahim</strong></div></div></aside>
       {mobileNav && <button className="ls-scrim" aria-label="Close course contents" onClick={() => setMobileNav(false)} />}
       <section className="ls-main"><div className="ls-mobile-bar"><button className="ls-icon" aria-label="Open lesson list" onClick={() => setMobileNav(true)}><Menu size={19} /></button><span>Tuhfatul Atfaal</span><small>{activeIndex + 1} / {lessons.length}</small></div>
@@ -143,7 +149,7 @@ export default function LearningSpace() {
           <div className="ls-pagination">{previous ? <button onClick={() => openLesson(previous.id)}><ChevronLeft size={16} /><span><small>PREVIOUS</small>{previous.title}</span></button> : <span><small>COURSE START</small>This is the first lesson</span>}<i />{next ? <button onClick={() => openLesson(next.id)}><span><small>NEXT LESSON</small>{next.title}</span><ChevronRight size={16} /></button> : <span><small>END OF PUBLISHED LESSONS</small>You have reached the latest lesson</span>}</div><footer className="ls-footer">AL-RAAJIH INSTITUTE <i /> A STUDY IN THE FOUNDATIONS OF TAJWEED</footer>
         </div>
       </section>
-    </div>}
+     </div>
   </main>;
 }
 
