@@ -72,27 +72,9 @@ export function AlRaajihCoursePoster() {
                 of study
               </h2>
             </div>
-            <div className="raajih-poster-topic-list">
-              <article className="raajih-poster-topic">
-                <span className="raajih-poster-topic-number">01</span>
-                <div className="raajih-poster-topic-copy">
-                  <h3>Nūn sākinah &amp; tanwīn</h3>
-                  <p>Iẓhār · idghām · iqlāb · ikhfāʾ</p>
-                </div>
-              </article>
-              <article className="raajih-poster-topic">
-                <span className="raajih-poster-topic-number">02</span>
-                <div className="raajih-poster-topic-copy">
-                  <h3>Mīm sākinah</h3>
-                </div>
-              </article>
-              <article className="raajih-poster-topic">
-                <span className="raajih-poster-topic-number">03</span>
-                <div className="raajih-poster-topic-copy">
-                  <h3>The letters of madd</h3>
-                </div>
-              </article>
-            </div>
+            <p className="raajih-poster-study-copy">
+              Explore the foundational rules of Tajweed through the classical poem of Imam al-Jamzuri.
+            </p>
           </section>
 
           <footer className="raajih-poster-enrol">
