@@ -2,7 +2,7 @@ import "./AlRaajihCoursePoster.css";
 
 const assetBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/infographics/assets/`;
 const COURSE_WHATSAPP_NUMBER = "447300031267";
-const COURSE_WHATSAPP_DISPLAY = "07300 031267 (+44)";
+const COURSE_WHATSAPP_DISPLAY = "07300 031267";
 const courseWhatsAppUrl = new URL(`https://wa.me/${COURSE_WHATSAPP_NUMBER}`);
 courseWhatsAppUrl.searchParams.set(
   "text",
