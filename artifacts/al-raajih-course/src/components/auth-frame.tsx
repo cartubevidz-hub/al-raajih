@@ -34,6 +34,7 @@ export function AuthFrame({
       <section className="auth-layout" aria-label="Account access">
         <aside
           className="auth-hadith"
+          data-hadith-id={hadith.id}
           aria-label="A rotating reminder from authentic hadith"
         >
           <span className="auth-hadith-mark" aria-hidden="true">“</span>
