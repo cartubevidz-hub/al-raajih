@@ -31,10 +31,6 @@ export function AlRaajihCoursePoster() {
             <em>Atfaal</em>
           </h1>
 
-          <p className="raajih-poster-description">
-            A guided course with Ustadh Ibrahim.
-          </p>
-
           <figure className="raajih-poster-art">
             <img
               src={`${assetBase}manuscript.png`}
@@ -63,7 +59,7 @@ export function AlRaajihCoursePoster() {
 
           <section className="raajih-poster-topics" aria-label="Study overview">
             <p className="raajih-poster-study-copy">
-              Explore the foundational rules of Tajweed through the classical poem of Imam al-Jamzuri.
+              A guided course exploring the foundational rules of Tajweed through the classical poem of Imam al-Jamzuri.
             </p>
           </section>
 
