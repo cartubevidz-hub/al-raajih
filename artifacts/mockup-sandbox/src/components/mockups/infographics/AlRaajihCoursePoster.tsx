@@ -32,9 +32,7 @@ export function AlRaajihCoursePoster() {
           </h1>
 
           <p className="raajih-poster-description">
-            Guided sharḥ of the poem’s
-            <br />
-            core tajwīd rules.
+            A guided course with Ustadh Ibrahim.
           </p>
 
           <figure className="raajih-poster-art">
@@ -64,9 +62,6 @@ export function AlRaajihCoursePoster() {
           </section>
 
           <section className="raajih-poster-topics" aria-label="Study overview">
-            <div className="raajih-poster-topics-heading">
-              <span>IN THE SHARḤ</span>
-            </div>
             <p className="raajih-poster-study-copy">
               Explore the foundational rules of Tajweed through the classical poem of Imam al-Jamzuri.
             </p>

@@ -205,50 +205,25 @@
 }
 
 .raajih-poster-topics {
-  display: grid;
-  grid-template-columns: .74fr 1.66fr;
-  align-items: stretch;
-  gap: 3.2cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 17.5cqw;
   margin-top: 2.4cqw;
-  padding: 1.7cqw 0;
+  padding: 2.2cqw 0;
   border-bottom: 1px solid var(--poster-rule);
-  text-align: left;
-}
-
-.raajih-poster-topics-heading {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.15cqw;
-}
-
-.raajih-poster-topics-heading > span {
-  color: var(--poster-brass);
-  font-size: 1.38cqw;
-  font-weight: 600;
-  letter-spacing: .16em;
-}
-
-.raajih-poster-topics-heading h2 {
-  margin: 0;
-  color: var(--poster-ink);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 3.05cqw;
-  font-weight: 400;
-  line-height: 1.02;
+  text-align: center;
 }
 
 .raajih-poster-study-copy {
-  align-self: center;
-  max-width: 100%;
-  margin: 0;
+  max-width: 72cqw;
+  margin: 0 auto;
   color: rgba(238, 232, 217, .9);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.05cqw;
+  font-size: 2.3cqw;
   line-height: 1.5;
   letter-spacing: .005em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .raajih-poster-enrol {
