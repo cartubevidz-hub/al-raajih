@@ -82,15 +82,15 @@
   border: 1px solid rgba(207, 181, 129, .76);
   background: rgba(207, 181, 129, .035);
   color: var(--poster-brass-bright);
-  font-size: 1.27cqw;
+  font-size: clamp(8px, 1.8cqw, 18px);
   font-weight: 600;
-  letter-spacing: .22em;
+  letter-spacing: .16em;
   white-space: nowrap;
 }
 
 .raajih-poster-mode-mark {
-  width: .62cqw;
-  height: .62cqw;
+  width: clamp(3px, .8cqw, 8px);
+  height: clamp(3px, .8cqw, 8px);
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--poster-brass-bright);
@@ -177,22 +177,22 @@
 .raajih-poster-detail span {
   margin-bottom: .52cqw;
   color: var(--poster-brass);
-  font-size: 1.42cqw;
+  font-size: clamp(8px, 1.9cqw, 19px);
   font-weight: 600;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
 }
 
 .raajih-poster-detail strong {
   color: var(--poster-ink);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.75cqw;
+  font-size: clamp(12px, 3.4cqw, 34px);
   font-weight: 400;
   line-height: 1.15;
 }
 
 .raajih-poster-detail.raajih-poster-fee strong {
   color: var(--poster-brass-bright);
-  font-size: 3.55cqw;
+  font-size: clamp(14px, 4.1cqw, 41px);
 }
 
 .raajih-poster-topics {
@@ -207,11 +207,11 @@
 }
 
 .raajih-poster-study-copy {
-  max-width: 72cqw;
+  max-width: 78cqw;
   margin: 0 auto;
   color: rgba(238, 232, 217, .9);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.3cqw;
+  font-size: clamp(12px, 3.4cqw, 34px);
   line-height: 1.5;
   letter-spacing: .005em;
   text-wrap: balance;
@@ -232,9 +232,9 @@
 .raajih-poster-enrol-label {
   color: rgba(8, 8, 7, .78);
   font-family: "DM Sans", sans-serif;
-  font-size: 1.32cqw;
+  font-size: clamp(8px, 1.7cqw, 17px);
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
 }
 
 .raajih-poster-enrol-link {
@@ -261,7 +261,7 @@
 .raajih-poster-enrol-link strong {
   color: var(--poster-black);
   font-family: "DM Sans", sans-serif;
-  font-size: 3.8cqw;
+  font-size: clamp(16px, 4.4cqw, 44px);
   font-weight: 800;
   letter-spacing: .01em;
   line-height: 1;
@@ -270,9 +270,9 @@
 .raajih-poster-enrol-link span {
   color: rgba(8, 8, 7, .82);
   font-family: "DM Sans", sans-serif;
-  font-size: 1.3cqw;
+  font-size: clamp(8px, 1.65cqw, 16.5px);
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: .08em;
   line-height: 1.2;
   text-transform: uppercase;
 }
