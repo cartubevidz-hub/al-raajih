@@ -12,15 +12,15 @@
 
       :root {
         color-scheme: light;
-        --paper: #f3f0e6;
-        --paper-light: #faf8f0;
-        --paper-shadow: #e9e4d6;
-        --forest: #26382d;
-        --olive: #596f4e;
-        --olive-deep: #41573c;
-        --brass: #a4895d;
-        --brass-soft: #b59b68;
-        --rule: rgba(38, 56, 45, 0.23);
+        --paper: #080807;
+        --paper-light: #eee8d9;
+        --paper-shadow: #171511;
+        --forest: #080807;
+        --olive: #b29a70;
+        --olive-deep: #b29a70;
+        --brass: #b29a70;
+        --brass-soft: #cfb581;
+        --rule: rgba(178, 154, 112, 0.38);
       }
 
       * {
@@ -51,17 +51,17 @@
         padding: 6mm;
         overflow: hidden;
         background:
-          radial-gradient(ellipse at 50% 36%, rgba(164, 137, 93, 0.09), transparent 39%),
-          radial-gradient(ellipse at 50% 100%, rgba(89, 111, 78, 0.045), transparent 42%),
+          radial-gradient(ellipse at 50% 36%, rgba(178, 154, 112, 0.075), transparent 39%),
+          radial-gradient(ellipse at 50% 100%, rgba(178, 154, 112, 0.035), transparent 42%),
           var(--paper);
-        color: var(--forest);
+        color: var(--paper-light);
       }
 
       .frame {
         position: absolute;
         z-index: 2;
         inset: 2.4cqw;
-        border: 1px solid rgba(164, 137, 93, 0.72);
+        border: 1px solid rgba(178, 154, 112, 0.48);
         pointer-events: none;
       }
 
@@ -81,7 +81,7 @@
         bottom: 0;
         left: 7.6cqw;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(38, 56, 45, 0.22) 16%, rgba(38, 56, 45, 0.22) 84%, transparent);
+        background: linear-gradient(90deg, transparent, rgba(178, 154, 112, 0.58) 16%, rgba(178, 154, 112, 0.58) 84%, transparent);
         content: "";
       }
 
@@ -90,7 +90,7 @@
         width: 28cqw;
         height: auto;
         object-fit: contain;
-        filter: brightness(0) saturate(100%) invert(20%) sepia(16%) saturate(714%) hue-rotate(91deg) brightness(91%) contrast(89%);
+        filter: none;
       }
 
       .live-label {
@@ -100,9 +100,9 @@
         justify-content: center;
         gap: 1.1cqw;
         padding: 0 1.7cqw;
-        border: 1px solid rgba(164, 137, 93, 0.78);
-        background: rgba(164, 137, 93, 0.04);
-        color: var(--olive-deep);
+        border: 1px solid rgba(207, 181, 129, 0.76);
+        background: rgba(207, 181, 129, 0.035);
+        color: var(--brass-soft);
         font-size: 1.8cqw;
         font-weight: 700;
         letter-spacing: 0.16em;
@@ -114,7 +114,7 @@
         height: 0.8cqw;
         flex: 0 0 auto;
         border-radius: 50%;
-        background: var(--brass);
+        background: var(--brass-soft);
         content: "";
       }
 
@@ -127,7 +127,7 @@
 
       .course-title {
         margin: 0;
-        color: var(--forest);
+        color: var(--paper-light);
         font-family: Georgia, "Times New Roman", serif;
         font-size: 10.15cqw;
         font-weight: 400;
@@ -142,7 +142,7 @@
 
       .course-title em {
         margin-top: 0.05em;
-        color: var(--olive);
+        color: var(--brass-soft);
         font-size: 11.65cqw;
         font-weight: 400;
         font-style: italic;
@@ -155,10 +155,11 @@
         height: 31cqw;
         margin: 6cqw 0 0;
         overflow: hidden;
-        border: 1px solid rgba(164, 137, 93, 0.78);
+        border: 1px solid rgba(178, 154, 112, 0.78);
         background: var(--paper-shadow);
         object-fit: cover;
         object-position: center 54%;
+        filter: saturate(0.84) brightness(0.91) contrast(1.04);
       }
 
       .details {
@@ -168,8 +169,8 @@
         gap: 0 4.2cqw;
         margin-top: 2.4cqw;
         padding: 0.4cqw 2.3cqw;
-        border-top: 1px solid rgba(164, 137, 93, 0.75);
-        border-bottom: 1px solid var(--rule);
+        border-top: 1px solid rgba(178, 154, 112, 0.66);
+        border-bottom: 1px solid rgba(178, 154, 112, 0.4);
         text-align: left;
       }
 
@@ -187,14 +188,14 @@
 
       .detail-label {
         margin-bottom: 0.52cqw;
-        color: var(--olive-deep);
+        color: var(--brass);
         font-size: 1.9cqw;
         font-weight: 700;
         letter-spacing: 0.12em;
       }
 
       .detail-value {
-        color: var(--forest);
+        color: var(--paper-light);
         font-family: Georgia, "Times New Roman", serif;
         font-size: 3.4cqw;
         font-weight: 400;
@@ -202,7 +203,7 @@
       }
 
       .detail-fee .detail-value {
-        color: var(--olive);
+        color: var(--brass-soft);
         font-size: 4.1cqw;
       }
 
@@ -214,7 +215,7 @@
         margin: 2.4cqw 0 0;
         padding: 2.2cqw 0;
         border-bottom: 1px solid var(--rule);
-        color: rgba(38, 56, 45, 0.9);
+        color: rgba(238, 232, 217, 0.9);
         font-family: Georgia, "Times New Roman", serif;
         font-size: 2.8cqw;
         line-height: 1.42;
@@ -233,24 +234,24 @@
         gap: 1.8cqw;
         margin: 1.9cqw 7.6cqw 0;
         padding: 1.8cqw 2.4cqw;
-        background: var(--olive-deep);
-        color: var(--paper-light);
+        background: var(--brass);
+        color: var(--forest);
         text-decoration: none;
         transition: background 160ms ease, box-shadow 160ms ease;
       }
 
       .enrolment:hover {
-        background: var(--forest);
-        box-shadow: 0 0 0 2px rgba(164, 137, 93, 0.48);
+        background: var(--brass-soft);
+        box-shadow: 0 0 0 2px rgba(207, 181, 129, 0.48);
       }
 
       .enrolment:focus-visible {
-        outline: 2px solid var(--brass);
+        outline: 2px solid var(--forest);
         outline-offset: 3px;
       }
 
       .enrolment-label {
-        color: rgba(250, 248, 240, 0.84);
+        color: rgba(8, 8, 7, 0.78);
         font-size: 1.7cqw;
         font-weight: 700;
         letter-spacing: 0.12em;
@@ -262,7 +263,7 @@
         flex-direction: column;
         align-items: center;
         gap: 0.48cqw;
-        color: var(--paper-light);
+        color: var(--forest);
         text-align: center;
       }
 
@@ -277,7 +278,7 @@
 
       .enrolment-action {
         display: block;
-        color: rgba(250, 248, 240, 0.82);
+        color: rgba(8, 8, 7, 0.82);
         font-size: 1.65cqw;
         font-weight: 700;
         letter-spacing: 0.08em;
@@ -286,7 +287,7 @@
       }
 
       .enrolment-mark {
-        color: #e5d8bc;
+        color: var(--forest);
         font-size: 2.25cqw;
       }
 
@@ -295,12 +296,12 @@
           width: 100%;
           height: 100%;
           min-height: 100vh;
-          background: #d7d4ca;
+          background: #25221c;
         }
 
         .poster {
           margin: 24px auto;
-          box-shadow: 0 16px 55px rgba(28, 36, 29, 0.2);
+          box-shadow: 0 28px 75px rgba(0, 0, 0, 0.42);
         }
       }
 
