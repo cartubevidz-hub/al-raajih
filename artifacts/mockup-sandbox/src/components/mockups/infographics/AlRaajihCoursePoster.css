@@ -207,12 +207,12 @@
 }
 
 .raajih-poster-study-copy {
-  max-width: 78cqw;
+  max-width: 80cqw;
   margin: 0 auto;
   color: rgba(238, 232, 217, .9);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(12px, 3.4cqw, 34px);
-  line-height: 1.5;
+  font-size: clamp(14px, 2.8cqw, 28px);
+  line-height: 1.42;
   letter-spacing: .005em;
   text-wrap: balance;
 }
