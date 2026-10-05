@@ -63,14 +63,9 @@ export function AlRaajihCoursePoster() {
             </div>
           </section>
 
-          <section className="raajih-poster-topics" aria-labelledby="raajih-poster-topics-title">
+          <section className="raajih-poster-topics" aria-label="Study overview">
             <div className="raajih-poster-topics-heading">
               <span>IN THE SHARḤ</span>
-              <h2 id="raajih-poster-topics-title">
-                Topics
-                <br />
-                of study
-              </h2>
             </div>
             <p className="raajih-poster-study-copy">
               Explore the foundational rules of Tajweed through the classical poem of Imam al-Jamzuri.
