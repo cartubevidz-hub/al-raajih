@@ -70,3 +70,45 @@ mtime_ms = 1791115184193
 storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:cf15f81f-af35-44b6-9ac0-c4981ff99520/e4a7326d-eabc-4ee8-aea6-e40c29283865/33627b09-b773-447b-8886-1d2424fa0ba8"
 storage_version_token = "1791115194152978"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "QiHq5KKfwPRkyKh1_7vHC"
+uri = "file://exports/al-raajih-course-poster-refresh.pdf"
+type = "pdf"
+title = "Course poster — print PDF"
+description = "A4 print-ready poster with a clickable WhatsApp enrolment link."
+logical_id = "1b3a51a5-10ea-4ca1-bff0-1e75d40cf30a"
+content_hash = "sha256:8e47b59a38ce86c6d9665ea7995b9970a7a3815e03584de0f11d7cbf03a85687"
+size = 955935
+mtime_ms = 1791205797487
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:7cea61c5-c055-42b3-83a1-f73f04423e24/1b3a51a5-10ea-4ca1-bff0-1e75d40cf30a/ee601fc7-2c3d-4a13-92ac-3313f05b6c9e"
+storage_version_token = "1791205882163409"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "aTeJcL7gEIT22X_MYDRRB"
+uri = "file://exports/al-raajih-course-poster-refresh.png"
+type = "image"
+title = "Course poster — high-resolution PNG"
+description = "High-resolution A4 poster using the warm paper, forest, olive, and brass palette."
+logical_id = "0c751561-1b10-4c10-906d-331335235010"
+content_hash = "sha256:9b04b50b72def1f728d00b7749df8f5aa3ae379a8546300a6279183802e18db1"
+size = 4199760
+mtime_ms = 1791205812955
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:7cea61c5-c055-42b3-83a1-f73f04423e24/0c751561-1b10-4c10-906d-331335235010/cbd58dff-52e3-4f68-aafd-3425790fa25d"
+storage_version_token = "1791205882940192"
+content_type = "image/png"
+
+[[outputs]]
+id = "iA61P6fmN2NldZpXfHbn0"
+uri = "file://exports/al-raajih-course-poster-refresh.jpg"
+type = "image"
+title = "Course poster — JPEG"
+description = "High-resolution JPEG copy for sharing and printing."
+logical_id = "18739ea3-05de-4b1f-9040-453f42c23c52"
+content_hash = "sha256:7713a04a9a732d56db90bd8deb3eeb2d72082d381dffa8ac425fa988c602a94f"
+size = 1381973
+mtime_ms = 1791205813751
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:7cea61c5-c055-42b3-83a1-f73f04423e24/18739ea3-05de-4b1f-9040-453f42c23c52/a2ffe571-077e-4c0a-bebf-50d7781caa24"
+storage_version_token = "1791205883688626"
+content_type = "image/jpeg"
