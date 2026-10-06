@@ -74,54 +74,43 @@ export default function CoursePage() {
           <div className="raajih-study-inner">
             <div className="raajih-study-heading">
               <div className="raajih-study-title">
-                <p className="raajih-study-eyebrow">A sharḥ of the poem</p>
-                <h2 id="study-title">
-                  What you’ll <em>study.</em>
-                </h2>
-              </div>
-              <div className="raajih-study-intro">
-                <p className="raajih-study-arabic" lang="ar" dir="rtl">
-                  تُحْفَةُ الأَطْفَال
+                <p className="raajih-study-eyebrow">
+                  A live, guided walkthrough of Tuhfatul Atfaal, made simple and practical.
                 </p>
-                <p>
-                  A guided explanation of Tuhfatul Atfaal and its central tajwīd
-                  rulings, taught live with Ustadh Ibrahim.
-                </p>
+                <h2 id="study-title">What you&apos;ll study.</h2>
               </div>
             </div>
 
             <div className="raajih-study-topics">
-              <aside className="raajih-study-folio" aria-hidden="true">
-                <span className="raajih-study-folio-label">01—03</span>
-                <span className="raajih-study-folio-rule" />
-              </aside>
               <article className="raajih-study-topic">
                 <div className="raajih-study-topic-meta">
                   <span>01</span>
-                  <span>The poem</span>
+                  <span>THE POEM</span>
                 </div>
                 <h3>Tuhfatul Atfaal</h3>
                 <p>
-                  A teacher-led sharḥ of the poem and the rulings it sets out.
+                  A clear, accessible explanation of the poem&apos;s verses.
                 </p>
               </article>
               <article className="raajih-study-topic">
                 <div className="raajih-study-topic-meta">
                   <span>02</span>
-                  <span>Nūn sākinah &amp; tanwīn</span>
+                  <span>THE RULES</span>
                 </div>
-                <h3>Four key rulings</h3>
+                <h3>Learn the rules</h3>
                 <p>
-                  Iẓhār, idghām, iqlāb and ikhfāʾ, explained through the text.
+                  The foundational rules of tajweed, understood clearly.
                 </p>
               </article>
               <article className="raajih-study-topic">
                 <div className="raajih-study-topic-meta">
                   <span>03</span>
-                  <span>Mīm sākinah &amp; madd</span>
+                  <span>IN PRACTICE</span>
                 </div>
-                <h3>Continue the study</h3>
-                <p>The rulings of mīm sākinah and the letters of madd.</p>
+                <h3>Apply them with confidence</h3>
+                <p>
+                  Practical guidance on applying tajweed when reading the Qur&apos;an.
+                </p>
               </article>
             </div>
           </div>

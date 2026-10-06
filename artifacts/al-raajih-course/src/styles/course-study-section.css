@@ -3,11 +3,11 @@
   overflow: hidden;
   padding: clamp(66px, 8vw, 104px) clamp(24px, 8vw, 124px)
     clamp(76px, 8vw, 104px);
-  border-top: 1px solid rgba(164, 137, 93, 0.32);
+  border-block: 1px solid rgba(197, 171, 125, 0.42);
   background:
-    radial-gradient(ellipse at 92% 0%, rgba(164, 137, 93, 0.075), transparent 34%),
-    linear-gradient(115deg, #eeeadd 0%, #f3f0e6 58%, #ece8da 100%);
-  color: #26382d;
+    radial-gradient(ellipse at 86% 2%, rgba(168, 179, 145, 0.12), transparent 36%),
+    linear-gradient(115deg, #1e3026 0%, #26392d 54%, #203329 100%);
+  color: #f2eddf;
 }
 
 .polished-course .raajih-study-inner {
@@ -18,9 +18,9 @@
 
 .polished-course .raajih-study-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
-  gap: clamp(42px, 8vw, 112px);
+  gap: clamp(28px, 5vw, 54px);
   margin-bottom: clamp(43px, 6vw, 68px);
 }
 
@@ -28,62 +28,35 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 19px;
-  color: #76603e;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  max-width: 600px;
+  margin: 0 0 22px;
+  color: rgba(242, 237, 223, 0.76);
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.7;
 }
 
 .polished-course .raajih-study-eyebrow::before {
-  width: 30px;
+  width: 34px;
+  min-width: 34px;
   height: 1px;
-  background: #a4895d;
+  background: #c0a779;
   content: "";
 }
 
 .polished-course .raajih-study-heading h2 {
   margin: 0;
-  color: #26382d;
+  color: #f2eddf;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(54px, 6.4vw, 82px);
+  font-size: clamp(48px, 6vw, 76px);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.055em;
 }
 
-.polished-course .raajih-study-heading h2 em {
-  color: #596f4e;
-  font-weight: 400;
-}
-
-.polished-course .raajih-study-intro {
-  max-width: 420px;
-  justify-self: end;
-  padding: 3px 0 3px 27px;
-  border-left: 1px solid rgba(164, 137, 93, 0.62);
-}
-
-.polished-course .raajih-study-arabic {
-  margin: 0 0 11px;
-  color: #596f4e;
-  font-family: "Instrument Serif", serif;
-  font-size: 29px;
-  line-height: 1.2;
-}
-
-.polished-course .raajih-study-intro > p:last-child {
-  margin: 0;
-  color: rgba(38, 56, 45, 0.82);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
 .polished-course .raajih-study-topics {
   position: relative;
-  border-top: 1px solid rgba(38, 56, 45, 0.24);
-  border-bottom: 1px solid rgba(38, 56, 45, 0.24);
+  border-top: 1px solid rgba(242, 237, 223, 0.28);
+  border-bottom: 1px solid rgba(242, 237, 223, 0.28);
 }
 
 .polished-course .raajih-study-folio {
@@ -120,27 +93,30 @@
 
 .polished-course .raajih-study-topic {
   display: grid;
-  grid-template-columns: minmax(125px, 0.48fr) minmax(240px, 0.94fr) minmax(
-      0,
-      1.08fr
-    );
+  grid-template-columns: minmax(150px, 0.52fr) minmax(240px, 0.94fr) minmax(0, 1.08fr);
   align-items: center;
   gap: clamp(22px, 4vw, 58px);
-  min-height: 138px;
-  padding: 27px 0;
-  border-bottom: 1px solid rgba(38, 56, 45, 0.17);
+  min-height: 132px;
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(242, 237, 223, 0.16);
+  transition: padding 220ms ease, border-color 220ms ease;
 }
 
 .polished-course .raajih-study-topic:last-child {
   border-bottom: 0;
 }
 
+.polished-course .raajih-study-topic:hover {
+  padding-inline: 8px;
+  border-bottom-color: rgba(192, 167, 121, 0.72);
+}
+
 .polished-course .raajih-study-topic-meta {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  color: #76603e;
+  gap: 9px;
+  color: #c0a779;
 }
 
 .polished-course .raajih-study-topic-meta span:first-child {
@@ -153,14 +129,13 @@
 .polished-course .raajih-study-topic-meta span:last-child {
   font-size: 8px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.17em;
   line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .polished-course .raajih-study-topic h3 {
   margin: 0;
-  color: #26382d;
+  color: #f2eddf;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(25px, 2.5vw, 32px);
   font-weight: 400;
@@ -171,7 +146,7 @@
 .polished-course .raajih-study-topic > p {
   max-width: 400px;
   margin: 0;
-  color: rgba(38, 56, 45, 0.8);
+  color: rgba(242, 237, 223, 0.78);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -192,15 +167,12 @@
   }
 
   .polished-course .raajih-study-heading {
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.82fr);
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 
   .polished-course .raajih-study-topic {
-    grid-template-columns: minmax(108px, 0.43fr) minmax(200px, 0.92fr) minmax(
-        0,
-        1.05fr
-      );
+    grid-template-columns: minmax(120px, 0.43fr) minmax(200px, 0.92fr) minmax(0, 1.05fr);
     gap: 23px;
   }
 }
@@ -217,60 +189,43 @@
   }
 
   .polished-course .raajih-study-eyebrow {
-    margin-bottom: 16px;
-    font-size: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
   }
 
   .polished-course .raajih-study-heading h2 {
-    font-size: clamp(48px, 12.5vw, 68px);
-  }
-
-  .polished-course .raajih-study-intro {
-    justify-self: stretch;
-    padding-left: 18px;
-  }
-
-  .polished-course .raajih-study-arabic {
-    font-size: 26px;
-  }
-
-  .polished-course .raajih-study-intro > p:last-child {
-    font-size: 13px;
+    font-size: clamp(43px, 11vw, 62px);
   }
 
   .polished-course .raajih-study-topic {
     position: relative;
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 5px 13px;
+    grid-template-columns: 1fr;
+    gap: 9px;
     min-height: 0;
-    padding: 22px 0 24px;
+    padding: 21px 0 23px;
   }
 
   .polished-course .raajih-study-topic-meta {
-    display: contents;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
   }
 
   .polished-course .raajih-study-topic-meta span:first-child {
-    position: absolute;
-    top: 24px;
-    left: 0;
     font-size: 18px;
   }
 
   .polished-course .raajih-study-topic-meta span:last-child {
-    grid-column: 2;
-    color: #76603e;
+    color: #c0a779;
     font-size: 7px;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.17em;
   }
 
   .polished-course .raajih-study-topic h3 {
-    grid-column: 2;
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .polished-course .raajih-study-topic > p {
-    grid-column: 2;
     max-width: 420px;
     font-size: 12px;
   }
@@ -282,10 +237,7 @@
     padding-left: 19px;
   }
 
-  .polished-course .raajih-study-topic {
-    grid-template-columns: 30px minmax(0, 1fr);
-    column-gap: 10px;
-  }
+  .polished-course .raajih-study-topic:hover { padding-inline: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
