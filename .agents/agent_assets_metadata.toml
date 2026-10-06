@@ -131,14 +131,14 @@ content_type = "application/pdf"
 id = "kjhgUyrDlZlzoB1DGoAsY"
 uri = "file://exports/al-raajih-course-poster-selected-design.png"
 type = "image"
-title = "Black poster — high-resolution PNG"
-description = "3306 × 4678 A4 poster in the original black, cream, and brass palette."
+title = "Tuhfatul Atfaal course poster — PNG"
+description = "High-resolution A4 poster image, 3306 × 4678 pixels."
 logical_id = "254453c0-2157-4d64-98d0-03526b05222a"
 content_hash = "sha256:064539eaed922a7a496316c7bae9c030c1d648d71918103a3ede3e5f5bc4029e"
 size = 4994701
 mtime_ms = 1791206569006
-storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:7cea61c5-c055-42b3-83a1-f73f04423e24/254453c0-2157-4d64-98d0-03526b05222a/17eb78a4-8c3c-4f5d-8710-a776a55e523b"
-storage_version_token = "1791206586367007"
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:7cea61c5-c055-42b3-83a1-f73f04423e24/254453c0-2157-4d64-98d0-03526b05222a/e61e322b-3b63-47fa-8652-fb865f947095"
+storage_version_token = "1791286033609583"
 content_type = "image/png"
 
 [[outputs]]
