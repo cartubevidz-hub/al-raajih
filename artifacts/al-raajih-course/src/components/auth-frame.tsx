@@ -51,7 +51,14 @@ export function AuthFrame({
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <path d="M5 3H13V11M13 3L3 13" stroke="currentColor" strokeWidth="1.5" />
+                  <path
+                    d="M9 3h4v4M13 3 7 9m4 0v4H3V5h4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
                 </svg>
               </a>
             </div>

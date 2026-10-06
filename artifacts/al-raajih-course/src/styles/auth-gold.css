@@ -112,12 +112,24 @@
   transform: translateX(-50%);
 }
 .auth-hadith-citation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   color: #816b43;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .035em;
+  line-height: 1.25;
+  white-space: nowrap;
   text-decoration-color: rgba(129, 107, 67, .52);
   text-underline-offset: 4px;
+}
+.auth-citation-external-icon {
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  overflow: visible;
 }
 .auth-hadith-citation a:hover { color: #5d684e; }
 .auth-hadith-citation a:focus-visible { outline-color: var(--auth-olive); }
