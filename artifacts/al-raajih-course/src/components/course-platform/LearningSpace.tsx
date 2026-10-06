@@ -8,7 +8,7 @@ import {
   Circle, Clock3, ExternalLink, FileText, Link2, LogOut, Menu, Play, Search, Settings2, X,
 } from "lucide-react";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
-import StudentDashboard from "./StudentDashboard";
+import StudentDashboard, { type StudentDashboardPage } from "./StudentDashboard";
 import "./LearningSpace.css";
 
 const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
@@ -29,6 +29,7 @@ export default function LearningSpace({ userId: authenticatedUserId }: { userId:
   const checker = useCheckLessonQuizAnswer();
   const lessons = query.data ?? [];
   const [activeId, setActiveId] = useState<number | null>(null);
+  const [dashboardPage, setDashboardPage] = useState<StudentDashboardPage>("study");
   const [tab, setTab] = useState<"lesson" | "transcript" | "notes">("lesson");
   const [completed, setCompleted] = useState<number[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -109,6 +110,8 @@ export default function LearningSpace({ userId: authenticatedUserId }: { userId:
   if (query.isLoading) return <main className="ls-state"><div><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /><small>YOUR STUDY SPACE</small><h1>Opening your course</h1><p>Gathering your published lessons and saved progress.</p><i /><i /><i /></div></main>;
   if (query.error) return <main className="ls-state"><div role="alert"><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /><small>A MOMENT, PLEASE</small><h1>Your lessons did not load.</h1><p>{query.error.message}</p><button onClick={() => void query.refetch()}>Try again <ArrowRight size={15} /></button></div></main>;
   if (!active) return <StudentDashboard
+    activePage={dashboardPage}
+    onPageChange={setDashboardPage}
     lessons={lessons}
     completed={completed}
     completedCount={completedCount}

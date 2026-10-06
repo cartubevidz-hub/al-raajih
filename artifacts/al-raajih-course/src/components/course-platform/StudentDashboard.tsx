@@ -9,8 +9,11 @@ import "./StudentDashboard.css";
 const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
 type LessonFilter = "all" | "in-progress" | "completed";
 type LessonUnit = [string, CourseLesson[]];
+export type StudentDashboardPage = "study" | "lessons" | "progress";
 
 type StudentDashboardProps = {
+  activePage: StudentDashboardPage;
+  onPageChange: (page: StudentDashboardPage) => void;
   lessons: CourseLesson[];
   completed: number[];
   completedCount: number;
@@ -34,6 +37,8 @@ const filters: { value: LessonFilter; label: string }[] = [
 ];
 
 export default function StudentDashboard({
+  activePage,
+  onPageChange,
   lessons,
   completed,
   completedCount,
@@ -50,6 +55,11 @@ export default function StudentDashboard({
   onSettingsToggle,
 }: StudentDashboardProps) {
   const [filter, setFilter] = useState<LessonFilter>("all");
+  const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : "Progress";
+  const navigateToPage = (page: StudentDashboardPage) => {
+    onPageChange(page);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  };
   const visibleLessons = useMemo(
     () => filteredLessons.filter(lesson => {
       const isComplete = completed.includes(lesson.id);
@@ -74,25 +84,25 @@ export default function StudentDashboard({
     <main className="sw-app">
       <div className="sw-shell">
         <aside className="sw-sidebar" aria-label="Student workspace navigation">
-          <a className="sw-brand" href="#overview" aria-label="Al-Raajih student home" data-testid="link-student-home">
+          <button className="sw-brand" type="button" onClick={() => navigateToPage("study")} aria-label="Al-Raajih student home" data-testid="link-student-home">
             <span className="sw-brand-mark">AR</span>
             <span className="sw-brand-type"><strong>AL-RAAJIH</strong><small>LEARNING SPACE</small></span>
-          </a>
+          </button>
 
           <div className="sw-side-label">YOUR WORKSPACE</div>
           <nav className="sw-nav">
-            <a className="active" href="#overview" aria-current="page" data-testid="link-my-study"><Home size={17} /><span>My study</span></a>
-            <a href="#lessons" data-testid="link-course-lessons"><BookOpen size={17} /><span>Course lessons</span><i>{String(lessons.length).padStart(2, "0")}</i></a>
-            <a href="#progress" data-testid="link-course-progress"><CheckCircle2 size={17} /><span>Progress</span></a>
+            <button className={activePage === "study" ? "active" : ""} type="button" aria-current={activePage === "study" ? "page" : undefined} onClick={() => navigateToPage("study")} data-testid="link-my-study"><Home size={17} /><span>My study</span></button>
+            <button className={activePage === "lessons" ? "active" : ""} type="button" aria-current={activePage === "lessons" ? "page" : undefined} onClick={() => navigateToPage("lessons")} data-testid="link-course-lessons"><BookOpen size={17} /><span>Course lessons</span><i>{String(lessons.length).padStart(2, "0")}</i></button>
+            <button className={activePage === "progress" ? "active" : ""} type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="link-course-progress"><CheckCircle2 size={17} /><span>Progress</span></button>
           </nav>
 
           <div className="sw-side-label sw-course-label">CURRENT COURSE</div>
-          <a className="sw-sidebar-course" href="#lessons" data-testid="link-sidebar-course">
+          <button className="sw-sidebar-course" type="button" onClick={() => navigateToPage("lessons")} data-testid="link-sidebar-course">
             <div className="sw-sidebar-cover"><img src={courseArt} alt="" /><span lang="ar" dir="rtl">ط</span></div>
             <span className="sw-sidebar-course-copy"><strong>Tuhfatul Atfaal</strong><span>Foundations of tajweed</span></span>
             <span className="sw-mini-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></span>
             <span className="sw-mini-progress-caption"><span>{progress}% complete</span><span>{String(completedCount).padStart(2, "0")} / {String(lessons.length).padStart(2, "0")}</span></span>
-          </a>
+          </button>
 
           <div className="sw-sidebar-bottom">
             <div className="sw-teacher-avatar" aria-hidden="true">I</div>
@@ -103,7 +113,7 @@ export default function StudentDashboard({
 
         <section className="sw-main">
           <header className="sw-topbar">
-            <div className="sw-breadcrumb"><span>Student space</span><ChevronRight size={14} /><strong>My study</strong></div>
+            <div className="sw-breadcrumb"><span>Student space</span><ChevronRight size={14} /><strong>{activePageLabel}</strong></div>
             <div className="sw-settings-wrap">
               <button className="sw-settings-button" type="button" aria-label="Course settings" aria-expanded={settingsOpen} aria-controls="sw-settings-menu" onClick={onSettingsToggle} data-testid="button-course-settings">
                 <Settings2 size={17} />
@@ -118,94 +128,110 @@ export default function StudentDashboard({
           </header>
 
           <div className="sw-content">
-            <section className="sw-welcome" id="overview">
-              <div>
-                <div className="sw-eyebrow"><span /> YOUR LEARNING HOME</div>
-                <h1>Good to see you <em>back.</em></h1>
-                <p>Your Tuhfatul Atfaal study, all in one place.</p>
-              </div>
-              <a className="sw-instructor-chip" href="#instructor" data-testid="link-instructor">
-                <span className="sw-instructor-initial" aria-hidden="true">I</span>
-                <span><small>LEARNING WITH</small><strong>Ustadh Ibrahim</strong></span>
-                <ChevronRight size={16} />
-              </a>
-            </section>
+            {activePage === "study" && <>
+              <section className="sw-welcome" id="overview">
+                <div>
+                  <div className="sw-eyebrow"><span /> YOUR LEARNING HOME</div>
+                  <h1>Good to see you <em>back.</em></h1>
+                  <p>Your Tuhfatul Atfaal study, all in one place.</p>
+                </div>
+                <a className="sw-instructor-chip" href="#instructor" data-testid="link-instructor">
+                  <span className="sw-instructor-initial" aria-hidden="true">I</span>
+                  <span><small>LEARNING WITH</small><strong>Ustadh Ibrahim</strong></span>
+                  <ChevronRight size={16} />
+                </a>
+              </section>
 
-            <div className="sw-dashboard-grid">
-              <div className="sw-primary-column">
-                <section className="sw-feature-card" aria-labelledby="sw-feature-title">
-                  <div className="sw-media">
-                    <img src={courseArt} alt="Open Arabic manuscript on a teacher’s reading desk" />
-                    <div className="sw-media-top">
-                      <span><i /> {nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "RETURN TO YOUR STUDY" : "NEXT IN YOUR STUDY" : "YOUR COURSE"}</span>
-                      {nextStudyLesson && <span className="sw-media-unit">{nextStudyLesson.unit}</span>}
-                    </div>
-                    <span className="sw-arabic-title" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</span>
-                    {nextStudyLesson && <button className="sw-play" type="button" aria-label={`Open lesson: ${nextStudyLesson.title}`} onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-open-next-lesson">
-                      <Play size={19} fill="currentColor" />
-                    </button>}
-                    <div className="sw-media-bottom"><span>{nextStudyLesson ? "LESSON" : "COURSE OVERVIEW"}</span><span>WITH USTADH IBRAHIM</span></div>
-                  </div>
-                  <div className="sw-feature-copy">
-                    <div className="sw-feature-meta">
-                      <span className="sw-up-next">{nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "READY TO REVISIT" : "UP NEXT" : "COURSE UPDATE"}</span>
-                      {nextStudyLesson && <><i /> {nextStudyLesson.type.toUpperCase()} <i /> <Clock3 size={13} /> {(nextStudyLesson.duration || "SELF-PACED").toUpperCase()}</>}
-                    </div>
-                    <h2 id="sw-feature-title">{nextStudyLesson?.title ?? "Your study space is ready."}</h2>
-                    <p>{nextStudyLesson
-                      ? <>{nextStudyLesson.unit} <span>·</span> {completed.includes(nextStudyLesson.id) ? "Revisit this lesson at your own pace." : "Continue with the next published lesson."}</>
-                      : "Published lessons from Ustadh Ibrahim will appear here as they become available."}</p>
-                    <div className="sw-feature-actions">
-                      {nextStudyLesson && <button className="sw-continue" type="button" onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-continue-lesson">
-                        {resumeLabel}<ArrowRight size={16} />
-                      </button>}
-                      <a className="sw-secondary-action" href="#lessons" data-testid="link-browse-lessons"><BookOpen size={16} /><span>Browse lessons</span></a>
-                    </div>
-                  </div>
-                </section>
-
-                <section className="sw-lessons" id="lessons" aria-labelledby="sw-lessons-title">
-                  <div className="sw-section-heading">
-                    <div><div className="sw-eyebrow">YOUR COURSE</div><h2 id="sw-lessons-title">Course lessons <span>{String(lessons.length).padStart(2, "0")}</span></h2></div>
-                    {lessons.length > 0 && <a href="#lessons" className="sw-view-all">View all <ArrowRight size={15} /></a>}
-                  </div>
-
-                  {lessons.length === 0 ? <div className="sw-empty">
-                    <BookOpen size={19} /><strong>No lessons published yet</strong>
-                    <span>When your teacher shares the first lesson, it will be ready here.</span>
-                  </div> : <>
-                    <div className="sw-list-toolbar">
-                      <div className="sw-filters" role="group" aria-label="Filter lessons">
-                        {filters.map(option => <button key={option.value} className={filter === option.value ? "selected" : ""} type="button" aria-pressed={filter === option.value} onClick={() => setFilter(option.value)} data-testid={`filter-lessons-${option.value}`}>
-                          {option.label}
-                        </button>)}
+              <div className="sw-dashboard-grid">
+                <div className="sw-primary-column">
+                  <section className="sw-feature-card" aria-labelledby="sw-feature-title">
+                    <div className="sw-media">
+                      <img src={courseArt} alt="Open Arabic manuscript on a teacher’s reading desk" />
+                      <div className="sw-media-top">
+                        <span><i /> {nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "RETURN TO YOUR STUDY" : "NEXT IN YOUR STUDY" : "YOUR COURSE"}</span>
+                        {nextStudyLesson && <span className="sw-media-unit">{nextStudyLesson.unit}</span>}
                       </div>
-                      <label className="sw-search"><Search size={15} /><input aria-label="Search lessons" value={search} onChange={event => onSearchChange(event.target.value)} placeholder="Find a lesson" data-testid="input-search-course-lessons" />
-                        {search && <button type="button" aria-label="Clear search" onClick={() => onSearchChange("")} data-testid="button-clear-course-search"><X size={13} /></button>}
-                      </label>
+                      <span className="sw-arabic-title" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</span>
+                      {nextStudyLesson && <button className="sw-play" type="button" aria-label={`Open lesson: ${nextStudyLesson.title}`} onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-open-next-lesson">
+                        <Play size={19} fill="currentColor" />
+                      </button>}
+                      <div className="sw-media-bottom"><span>{nextStudyLesson ? "LESSON" : "COURSE OVERVIEW"}</span><span>WITH USTADH IBRAHIM</span></div>
                     </div>
+                    <div className="sw-feature-copy">
+                      <div className="sw-feature-meta">
+                        <span className="sw-up-next">{nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "READY TO REVISIT" : "UP NEXT" : "COURSE UPDATE"}</span>
+                        {nextStudyLesson && <><i /> {nextStudyLesson.type.toUpperCase()} <i /> <Clock3 size={13} /> {(nextStudyLesson.duration || "SELF-PACED").toUpperCase()}</>}
+                      </div>
+                      <h2 id="sw-feature-title">{nextStudyLesson?.title ?? "Your study space is ready."}</h2>
+                      <p>{nextStudyLesson
+                        ? <>{nextStudyLesson.unit} <span>·</span> {completed.includes(nextStudyLesson.id) ? "Revisit this lesson at your own pace." : "Continue with the next published lesson."}</>
+                        : "Published lessons from Ustadh Ibrahim will appear here as they become available."}</p>
+                      <div className="sw-feature-actions">
+                        {nextStudyLesson && <button className="sw-continue" type="button" onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-continue-lesson">
+                          {resumeLabel}<ArrowRight size={16} />
+                        </button>}
+                        <button className="sw-secondary-action" type="button" onClick={() => navigateToPage("lessons")} data-testid="link-browse-lessons"><BookOpen size={16} /><span>Browse lessons</span></button>
+                      </div>
+                    </div>
+                  </section>
+                </div>
 
-                    {visibleLessons.length ? <div className="sw-lesson-list">
-                      {visibleLessons.map(lesson => {
-                        const isComplete = completed.includes(lesson.id);
-                        const isCurrent = nextStudyLesson?.id === lesson.id;
-                        return <button key={lesson.id} className={`sw-lesson-row ${isCurrent ? "current" : ""}`} type="button" aria-current={isCurrent ? "true" : undefined} onClick={() => onOpenLesson(lesson.id)} data-testid={`button-open-lesson-${lesson.id}`}>
-                          <span className={`sw-lesson-status ${isComplete ? "complete" : ""}`}>{isComplete ? <Check size={15} /> : <Play size={12} fill="currentColor" />}</span>
-                          <span className="sw-lesson-copy"><small>{lesson.unit}</small><strong>{lesson.title}</strong></span>
-                          <span className="sw-lesson-duration"><Clock3 size={13} /> {lesson.duration || "—"}</span>
-                          <ChevronRight size={17} className="sw-row-arrow" />
-                        </button>;
-                      })}
-                    </div> : <div className="sw-empty">
-                      <Search size={18} /><strong>No lessons found</strong><span>Try another search or filter.</span>
-                      <button type="button" onClick={clearFilters} data-testid="button-reset-course-filters">Show all lessons</button>
-                    </div>}
-                  </>}
-                </section>
+                <aside className="sw-dashboard-aside" aria-label="Your instructor">
+                  <section className="sw-guide-card" id="instructor" aria-label="Your instructor">
+                    <div className="sw-guide-avatar" aria-hidden="true">I</div>
+                    <div><span className="sw-eyebrow">YOUR INSTRUCTOR</span><strong>Ustadh Ibrahim</strong><p>Guidance for your Tuhfatul Atfaal study.</p></div>
+                  </section>
+                </aside>
+              </div>
+            </>}
+
+            {activePage === "lessons" && <section className="sw-lessons" id="lessons" aria-labelledby="sw-lessons-title">
+              <div className="sw-section-heading">
+                <div><div className="sw-eyebrow">YOUR COURSE</div><h1 id="sw-lessons-title">Course lessons <span>{String(lessons.length).padStart(2, "0")}</span></h1></div>
+                {lessons.length > 0 && <a href="#lessons" className="sw-view-all">View all <ArrowRight size={15} /></a>}
               </div>
 
-              <aside className="sw-dashboard-aside" aria-label="Course summary">
-                <section className="sw-progress-card" id="progress" aria-labelledby="sw-progress-title">
+              {lessons.length === 0 ? <div className="sw-empty">
+                <BookOpen size={19} /><strong>No lessons published yet</strong>
+                <span>When your teacher shares the first lesson, it will be ready here.</span>
+              </div> : <>
+                <div className="sw-list-toolbar">
+                  <div className="sw-filters" role="group" aria-label="Filter lessons">
+                    {filters.map(option => <button key={option.value} className={filter === option.value ? "selected" : ""} type="button" aria-pressed={filter === option.value} onClick={() => setFilter(option.value)} data-testid={`filter-lessons-${option.value}`}>
+                      {option.label}
+                    </button>)}
+                  </div>
+                  <label className="sw-search"><Search size={15} /><input aria-label="Search lessons" value={search} onChange={event => onSearchChange(event.target.value)} placeholder="Find a lesson" data-testid="input-search-course-lessons" />
+                    {search && <button type="button" aria-label="Clear search" onClick={() => onSearchChange("")} data-testid="button-clear-course-search"><X size={13} /></button>}
+                  </label>
+                </div>
+
+                {visibleLessons.length ? <div className="sw-lesson-list">
+                  {visibleLessons.map(lesson => {
+                    const isComplete = completed.includes(lesson.id);
+                    const isCurrent = nextStudyLesson?.id === lesson.id;
+                    return <button key={lesson.id} className={`sw-lesson-row ${isCurrent ? "current" : ""}`} type="button" aria-current={isCurrent ? "true" : undefined} onClick={() => onOpenLesson(lesson.id)} data-testid={`button-open-lesson-${lesson.id}`}>
+                      <span className={`sw-lesson-status ${isComplete ? "complete" : ""}`}>{isComplete ? <Check size={15} /> : <Play size={12} fill="currentColor" />}</span>
+                      <span className="sw-lesson-copy"><small>{lesson.unit}</small><strong>{lesson.title}</strong></span>
+                      <span className="sw-lesson-duration"><Clock3 size={13} /> {lesson.duration || "—"}</span>
+                      <ChevronRight size={17} className="sw-row-arrow" />
+                    </button>;
+                  })}
+                </div> : <div className="sw-empty">
+                  <Search size={18} /><strong>No lessons found</strong><span>Try another search or filter.</span>
+                  <button type="button" onClick={clearFilters} data-testid="button-reset-course-filters">Show all lessons</button>
+                </div>}
+              </>}
+            </section>}
+
+            {activePage === "progress" && <>
+              <header className="sw-page-intro">
+                <span className="sw-eyebrow">YOUR JOURNEY</span>
+                <h1>Progress</h1>
+                <p>See how your Tuhfatul Atfaal study is taking shape.</p>
+              </header>
+              <div className="sw-progress-grid" id="progress">
+                <section className="sw-progress-card" aria-labelledby="sw-progress-title">
                   <div className="sw-card-heading"><div><span className="sw-eyebrow">YOUR PROGRESS</span><h2 id="sw-progress-title">Steady steps.</h2></div><span className="sw-period">THIS COURSE</span></div>
                   <div className="sw-progress-body">
                     <div className="sw-progress-ring" role="progressbar" aria-label="Course completion" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-valuetext={`${progress}% complete`} style={{ background: `conic-gradient(var(--sw-olive) 0deg ${progress * 3.6}deg, #e7e8de ${progress * 3.6}deg 360deg)` }} data-testid="progress-course-home"><span>{progress}<i>%</i></span></div>
@@ -226,24 +252,19 @@ export default function StudentDashboard({
                     const unitCompleted = unitLessons.filter(lesson => completed.includes(lesson.id)).length;
                     return <div className="sw-unit" key={unit} data-testid={`row-course-unit-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{unit}</strong><small>{unitCompleted}/{unitLessons.length}</small></div>;
                   })}</div>}
-                  <a className="sw-course-link" href="#lessons" data-testid="link-open-course-contents">Open course contents <ArrowRight size={15} /></a>
+                  <button className="sw-course-link" type="button" onClick={() => navigateToPage("lessons")} data-testid="link-open-course-contents">Open course contents <ArrowRight size={15} /></button>
                 </section>
-
-                <section className="sw-guide-card" id="instructor" aria-label="Your instructor">
-                  <div className="sw-guide-avatar" aria-hidden="true">I</div>
-                  <div><span className="sw-eyebrow">YOUR INSTRUCTOR</span><strong>Ustadh Ibrahim</strong><p>Guidance for your Tuhfatul Atfaal study.</p></div>
-                </section>
-              </aside>
-            </div>
+              </div>
+            </>}
 
             <footer className="sw-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>TUHFATUL ATFAAL · STUDENT SPACE</span></footer>
           </div>
         </section>
 
         <nav className="sw-mobile-nav" aria-label="Student navigation">
-          <a href="#overview" aria-current="page" data-testid="mobile-link-study"><Home size={18} /><span>Study</span></a>
-          <a href="#lessons" data-testid="mobile-link-lessons"><BookOpen size={18} /><span>Lessons</span></a>
-          <a href="#progress" data-testid="mobile-link-progress"><CheckCircle2 size={18} /><span>Progress</span></a>
+          <button type="button" aria-current={activePage === "study" ? "page" : undefined} onClick={() => navigateToPage("study")} data-testid="mobile-link-study"><Home size={18} /><span>Study</span></button>
+          <button type="button" aria-current={activePage === "lessons" ? "page" : undefined} onClick={() => navigateToPage("lessons")} data-testid="mobile-link-lessons"><BookOpen size={18} /><span>Lessons</span></button>
+          <button type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="mobile-link-progress"><CheckCircle2 size={18} /><span>Progress</span></button>
         </nav>
       </div>
     </main>
