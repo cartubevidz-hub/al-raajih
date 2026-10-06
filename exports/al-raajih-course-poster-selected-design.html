@@ -292,15 +292,25 @@
       }
 
       @media screen {
+        html {
+          width: 100%;
+          height: auto;
+        }
+
         body {
           width: 100%;
-          height: 100%;
+          height: auto;
           min-height: 100vh;
+          overflow-x: hidden;
           background: #25221c;
         }
 
         .poster {
-          margin: 24px auto;
+          width: min(210mm, calc(100vw - 24px));
+          height: auto;
+          aspect-ratio: 210 / 297;
+          margin: 12px auto;
+          padding: 2.857cqw;
           box-shadow: 0 28px 75px rgba(0, 0, 0, 0.42);
         }
       }
