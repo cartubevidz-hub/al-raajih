@@ -126,6 +126,7 @@ export default function AdminPortal() {
   const usersQuery = useListAdminUsers();
   const updateUser = useUpdateAdminUser();
   const createInvitation = useCreateTeacherInvitation();
+  const [activePage, setActivePage] = useState<"accounts" | "teaching">("accounts");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<AccountFilter>("all");
   const [inviteEmail, setInviteEmail] = useState("");
@@ -189,72 +190,81 @@ export default function AdminPortal() {
   const queryError = usersQuery.error ? errorText(usersQuery.error, "We could not load the account directory.") : "";
 
   return (
-    <main className="admin-portal" data-testid="admin-portal">
+    <main className="admin-portal" data-admin-page={activePage} data-testid="admin-portal">
       <header className="admin-topbar">
         <a className="admin-brand" href="/admin" aria-label="Al-Raajih Institute admin home" data-testid="link-admin-home">
           <span className="admin-brand-mark"><BookOpen size={20} strokeWidth={1.6} /></span>
           <span><strong>Al-Raajih</strong><small>INSTITUTE · TAJWEED</small></span>
         </a>
         <div className="admin-topbar-right">
-          <span className="admin-course-label"><span className="admin-live-dot" /> Tuhfatul Atfaal</span>
-          <a className="admin-studio-link" href="/teacher" aria-label="Open teacher studio" data-testid="link-teacher-studio">
-            Teacher studio <ArrowUpRight size={15} />
-          </a>
+          <nav className="admin-page-switcher" aria-label="Admin pages">
+            <button
+              type="button"
+              className={activePage === "accounts" ? "is-current" : ""}
+              aria-pressed={activePage === "accounts"}
+              onClick={() => setActivePage("accounts")}
+              data-testid="nav-accounts"
+            >
+              Accounts
+            </button>
+            <button
+              type="button"
+              className={activePage === "teaching" ? "is-current" : ""}
+              aria-pressed={activePage === "teaching"}
+              onClick={() => setActivePage("teaching")}
+              data-testid="nav-teacher-studio"
+            >
+              Teaching
+            </button>
+          </nav>
           <button className="admin-signout" type="button" onClick={() => void signOut()} data-testid="button-admin-signout">
             <LogOut size={14} /> Sign out
           </button>
         </div>
       </header>
 
-      <div className="admin-layout">
-        <aside className="admin-rail" aria-label="Admin navigation">
-          <div className="admin-rail-section">
-            <span className="admin-rail-caption">WORKSPACE</span>
-            <div className="admin-rail-item active" aria-current="page" data-testid="nav-accounts">
-              <UsersRound size={17} /><span>Accounts</span><span className="rail-count">{counts.all}</span>
-            </div>
-            <a className="admin-rail-item" href="/teacher" data-testid="nav-teacher-studio">
-              <GraduationCap size={17} /><span>Teacher studio</span><ArrowUpRight className="rail-external" size={13} />
-            </a>
-          </div>
-          <div className="admin-rail-note">
-            <span className="rail-note-mark" aria-hidden="true" />
-            <p>Keep the circle of study in good order.</p>
-            <small>ACCESS · PEOPLE · TRUST</small>
-          </div>
-          <div className="admin-rail-foot">ADMINISTRATION<br /><span>AL-RAAJIH INSTITUTE</span></div>
-        </aside>
-
+      <div className="admin-layout" data-admin-page={activePage}>
         <section className="admin-main">
           <div className="admin-heading-row">
             <div>
-              <p className="admin-eyebrow">COURSE ADMINISTRATION <span>／</span> ACCESS</p>
-              <h1>Accounts <span className="title-period">.</span></h1>
-              <p className="admin-intro">A considered view of everyone learning and teaching with us.</p>
+              <p className="admin-eyebrow">COURSE ADMINISTRATION <span>／</span> {activePage === "accounts" ? "ACCESS" : "TEACHING"}</p>
+              <h1>
+                {activePage === "accounts" ? <>Accounts <span className="title-period">.</span></> : "Teaching circle"}
+              </h1>
+              <p className="admin-intro">
+                {activePage === "accounts"
+                  ? "A considered view of everyone learning and teaching with us."
+                  : "Invite teachers and keep their access in one place."}
+              </p>
             </div>
-            <div className="admin-date-stamp"><span>COURSE SPACE</span><strong>Tuhfatul Atfaal</strong><small>AL-RAAJIH INSTITUTE</small></div>
+            {activePage === "accounts" && (
+              <div className="admin-date-stamp"><span>COURSE SPACE</span><strong>Tuhfatul Atfaal</strong><small>AL-RAAJIH INSTITUTE</small></div>
+            )}
           </div>
 
-          <div className="admin-overview" aria-label="Account totals">
-            <div className="overview-item primary-total" data-testid="total-accounts">
-              <span className="overview-label">ALL ACCOUNTS</span><strong>{usersQuery.isLoading ? "—" : counts.all}</strong>
-              <span className="overview-foot">In the course space</span>
+          {activePage === "accounts" && (
+            <div className="admin-overview" aria-label="Account totals">
+              <div className="overview-item primary-total" data-testid="total-accounts">
+                <span className="overview-label">ALL ACCOUNTS</span><strong>{usersQuery.isLoading ? "—" : counts.all}</strong>
+                <span className="overview-foot">In the course space</span>
+              </div>
+              <div className="overview-item" data-testid="total-students">
+                <span className="overview-label"><span className="mini-dot student-dot" /> STUDENTS</span><strong>{usersQuery.isLoading ? "—" : counts.students}</strong>
+                <span className="overview-foot">Learning the text</span>
+              </div>
+              <div className="overview-item" data-testid="total-teachers">
+                <span className="overview-label"><span className="mini-dot teacher-dot" /> TEACHERS</span><strong>{usersQuery.isLoading ? "—" : counts.teachers}</strong>
+                <span className="overview-foot">Guiding the study</span>
+              </div>
+              <div className="overview-item" data-testid="total-inactive">
+                <span className="overview-label"><span className="mini-dot inactive-dot" /> INACTIVE</span><strong>{usersQuery.isLoading ? "—" : counts.inactive}</strong>
+                <span className="overview-foot">Access paused</span>
+              </div>
             </div>
-            <div className="overview-item" data-testid="total-students">
-              <span className="overview-label"><span className="mini-dot student-dot" /> STUDENTS</span><strong>{usersQuery.isLoading ? "—" : counts.students}</strong>
-              <span className="overview-foot">Learning the text</span>
-            </div>
-            <div className="overview-item" data-testid="total-teachers">
-              <span className="overview-label"><span className="mini-dot teacher-dot" /> TEACHERS</span><strong>{usersQuery.isLoading ? "—" : counts.teachers}</strong>
-              <span className="overview-foot">Guiding the study</span>
-            </div>
-            <div className="overview-item" data-testid="total-inactive">
-              <span className="overview-label"><span className="mini-dot inactive-dot" /> INACTIVE</span><strong>{usersQuery.isLoading ? "—" : counts.inactive}</strong>
-              <span className="overview-foot">Access paused</span>
-            </div>
-          </div>
+          )}
 
           <div className="admin-content-grid">
+            {activePage === "accounts" && (
             <section className="directory-panel" aria-labelledby="directory-title">
               <div className="panel-heading">
                 <div><p className="panel-kicker">PEOPLE & ACCESS</p><h2 id="directory-title">Account directory</h2></div>
@@ -331,7 +341,9 @@ export default function AdminPortal() {
               )}
               <div className="directory-footnote"><ShieldCheck size={15} /><span>Administrator accounts are protected from role and status changes.</span></div>
             </section>
+            )}
 
+            {activePage === "teaching" && (
             <aside className="admin-side-column">
               <section className="invite-panel" aria-labelledby="invite-title">
                 <div className="invite-icon"><Mail size={18} /></div>
@@ -373,6 +385,7 @@ export default function AdminPortal() {
                 <span className="studio-decoration" aria-hidden="true">ط</span>
               </section>
             </aside>
+            )}
           </div>
           <footer className="admin-footer"><span>AL-RAAJIH INSTITUTE</span><span>Learn with care. Teach with clarity.</span><span>TAHFATUL ATFAAL · ADMIN</span></footer>
         </section>

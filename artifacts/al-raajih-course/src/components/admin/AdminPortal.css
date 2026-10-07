@@ -630,3 +630,86 @@
   .admin-footer span:nth-child(2) { order: 3; width: 100%; padding-bottom: 9px; font-size: 10px; }
   .admin-footer span { font-size: 7px; }
 }
+
+/* The app bar is the single navigation surface for the admin workspace. */
+.admin-topbar {
+  height: 68px;
+  padding-inline: clamp(18px, 3.2vw, 48px);
+}
+
+.admin-topbar-right { gap: clamp(12px, 2vw, 24px); }
+
+.admin-page-switcher {
+  order: -1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #e5e2d8;
+  border-radius: 12px;
+  background: #f4f2ea;
+}
+
+.admin-page-switcher button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  color: #778176;
+  background: transparent;
+  cursor: pointer;
+  font: 600 10px/1 var(--app-font-sans);
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.admin-page-switcher button:hover { color: var(--admin-sage-dark); }
+
+.admin-page-switcher button.is-current {
+  color: var(--admin-sage-dark);
+  background: var(--admin-white);
+  box-shadow: 0 2px 6px rgba(33, 45, 35, .08);
+}
+
+.admin-page-switcher button:focus-visible {
+  outline: 2px solid #84947a;
+  outline-offset: 2px;
+}
+
+.admin-layout {
+  min-height: calc(100dvh - 68px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.admin-main {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px clamp(24px, 4.3vw, 68px) 21px;
+}
+
+.admin-content-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.admin-side-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  align-items: start;
+  gap: 20px;
+  max-width: 960px;
+}
+
+@media (min-width: 1500px) {
+  .admin-main { padding-right: 72px; padding-left: 72px; }
+}
+
+@media (max-width: 700px) {
+  .admin-topbar { height: 58px; padding-inline: 15px; }
+  .admin-topbar-right { gap: 10px; }
+  .admin-layout { min-height: calc(100dvh - 58px); }
+  .admin-main { padding: 21px 14px calc(28px + env(safe-area-inset-bottom)); }
+  .admin-page-switcher { gap: 1px; padding: 2px; border-radius: 10px; }
+  .admin-page-switcher button { min-height: 29px; padding-inline: 8px; font-size: 9px; }
+  .admin-side-column { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+}
