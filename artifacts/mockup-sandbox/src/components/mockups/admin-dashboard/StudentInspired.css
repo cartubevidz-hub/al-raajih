@@ -173,3 +173,133 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* The app bar owns the page switcher; the directory stays focused on access. */
+.student-inspired-preview .admin-page-switcher {
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #e5e2d8;
+  border-radius: 12px;
+  background: #f4f2ea;
+}
+
+.student-inspired-preview .admin-page-switcher button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  color: #778176;
+  background: transparent;
+  cursor: pointer;
+  font: 600 10px/1 var(--app-font-sans);
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.student-inspired-preview .admin-page-switcher button:hover {
+  color: #42543b;
+}
+
+.student-inspired-preview .admin-page-switcher button.is-current {
+  color: #42543b;
+  background: #fcfaf4;
+  box-shadow: 0 2px 6px rgba(33, 45, 35, .08);
+}
+
+.student-inspired-preview .admin-page-switcher button:focus-visible {
+  outline: 2px solid #84947a;
+  outline-offset: 2px;
+}
+
+.student-inspired-preview[data-admin-page="accounts"] .admin-side-column {
+  display: none;
+}
+
+.student-inspired-preview[data-admin-page="accounts"] .admin-content-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.student-inspired-preview[data-admin-page="teaching"] .admin-heading-row > div:first-child .admin-eyebrow,
+.student-inspired-preview[data-admin-page="teaching"] .admin-heading-row h1,
+.student-inspired-preview[data-admin-page="teaching"] .admin-heading-row .admin-intro {
+  font-size: 0;
+}
+
+.student-inspired-preview[data-admin-page="teaching"] .admin-heading-row > div:first-child .admin-eyebrow::after {
+  content: "COURSE ADMINISTRATION  /  TEACHING";
+  color: #8b9589;
+  font: 700 8px/1.5 var(--app-font-sans);
+  letter-spacing: 1.05px;
+}
+
+.student-inspired-preview[data-admin-page="teaching"] .admin-heading-row h1::after {
+  content: "Teaching circle";
+  color: #26382d;
+  font: 500 clamp(30px, 3vw, 40px)/1.15 var(--app-font-serif);
+  letter-spacing: -.85px;
+}
+
+.student-inspired-preview[data-admin-page="teaching"] .admin-heading-row .admin-intro::after {
+  content: "Invite teachers and keep their access in one place.";
+  color: #798174;
+  font: 11px/1.5 var(--app-font-sans);
+}
+
+.student-inspired-preview[data-admin-page="teaching"] .admin-date-stamp,
+.student-inspired-preview[data-admin-page="teaching"] .admin-overview,
+.student-inspired-preview[data-admin-page="teaching"] .directory-panel {
+  display: none;
+}
+
+.student-inspired-preview[data-admin-page="teaching"] .admin-content-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.student-inspired-preview[data-admin-page="teaching"] .admin-side-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  align-items: start;
+  gap: 20px;
+  max-width: 960px;
+}
+
+.student-inspired-preview[data-admin-page="teaching"] [data-testid="nav-accounts"] {
+  color: #6e7c75;
+  background: transparent;
+  font-weight: 400;
+}
+
+.student-inspired-preview[data-admin-page="teaching"] [data-testid="nav-teacher-studio"] {
+  color: #42543b;
+  background: #e9ede4;
+  font-weight: 650;
+}
+
+.student-inspired-preview[data-admin-page="teaching"] [data-testid="nav-teacher-studio"] .rail-external {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .student-inspired-preview .admin-page-switcher {
+    padding: 2px;
+    gap: 1px;
+    border-radius: 10px;
+  }
+
+  .student-inspired-preview .admin-page-switcher button {
+    min-height: 29px;
+    padding-inline: 8px;
+    font-size: 9px;
+  }
+
+  .student-inspired-preview .admin-studio-link {
+    display: none;
+  }
+
+  .student-inspired-preview[data-admin-page="teaching"] .admin-side-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+}
