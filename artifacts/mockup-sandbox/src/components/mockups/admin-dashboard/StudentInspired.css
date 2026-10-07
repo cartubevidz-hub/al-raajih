@@ -303,3 +303,22 @@
     gap: 13px;
   }
 }
+
+/* Keep one clear navigation surface: the app bar owns page switching. */
+.student-inspired-preview .admin-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.student-inspired-preview .admin-rail,
+.student-inspired-preview .admin-course-label,
+.student-inspired-preview .admin-studio-link {
+  display: none;
+}
+
+.student-inspired-preview .admin-page-switcher {
+  order: -1;
+}
+
+.student-inspired-preview .admin-topbar-right {
+  gap: clamp(10px, 1.5vw, 20px);
+}
