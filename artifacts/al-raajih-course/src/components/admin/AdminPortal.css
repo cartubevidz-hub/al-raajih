@@ -1,4 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
 .admin-portal {
+  --app-font-sans: "Plus Jakarta Sans", sans-serif;
+  --app-font-serif: "Lora", Georgia, serif;
+  --app-font-mono: "IBM Plex Mono", monospace;
   --admin-ink: #26382d;
   --admin-ink-soft: #53604f;
   --admin-muted: #798174;
@@ -441,4 +446,187 @@
 
 @media (prefers-reduced-motion: reduce) {
   .admin-portal *, .admin-portal *::before, .admin-portal *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Student workspace alignment: calm paper surfaces, deliberate density and
+   the same Lora / Jakarta type system, without softening the admin controls. */
+.admin-portal {
+  font: 13px/1.5 var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: radial-gradient(ellipse at 72% 0%, rgba(224, 226, 210, .52), transparent 42%), var(--admin-paper);
+}
+
+.admin-portal .admin-topbar {
+  height: 68px;
+  padding-inline: clamp(18px, 3.2vw, 48px);
+  background: rgba(252, 250, 244, .94);
+}
+
+.admin-brand-mark { width: 39px; height: 39px; border-radius: 14px; }
+.admin-brand strong { font-family: var(--app-font-serif); }
+.admin-brand small { letter-spacing: 1.35px; }
+.admin-topbar-right { gap: clamp(12px, 2vw, 28px); }
+.admin-course-label { font-size: 10px; }
+.admin-studio-link { font-size: 10px; }
+.admin-signout { border-radius: 11px; font-family: var(--app-font-sans); }
+
+.admin-layout {
+  min-height: calc(100dvh - 68px);
+  grid-template-columns: 244px minmax(0, 1fr);
+}
+
+.admin-rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: calc(100dvh - 68px);
+  padding: 25px 15px 18px;
+  border-right-color: rgba(211, 209, 195, .76);
+  border-radius: 0 28px 28px 0;
+  background: rgba(250, 248, 241, .94);
+}
+
+.admin-rail-caption { letter-spacing: 1.1px; }
+.admin-rail-item { min-height: 43px; border-radius: 13px; font-size: 11px; }
+.admin-rail-note { margin-top: 48px; }
+.admin-rail-note p { font-family: var(--app-font-serif); }
+.admin-main { padding-top: 30px; }
+.admin-heading-row { margin-bottom: 23px; }
+.admin-heading-row h1 { font: 500 clamp(30px, 3vw, 40px)/1.15 var(--app-font-serif); letter-spacing: -.85px; }
+.admin-eyebrow, .panel-kicker { font-size: 8px; letter-spacing: 1.05px; }
+.admin-intro { font-size: 11px; }
+.admin-date-stamp strong { font-family: var(--app-font-serif); }
+
+.admin-overview {
+  min-height: 101px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  box-shadow: 0 9px 28px rgba(42, 53, 42, .035);
+}
+.overview-item { padding: 14px 18px 12px; }
+.overview-item strong { font-family: var(--app-font-serif); font-size: 27px; }
+.overview-label { font-size: 8px; letter-spacing: 1px; }
+.overview-foot { font-size: 9px; }
+
+.admin-content-grid { grid-template-columns: minmax(0, 1fr) 274px; gap: 18px; }
+.directory-panel {
+  padding: 18px 18px 0;
+  border-radius: 21px;
+  border-color: rgba(223, 220, 208, .96);
+  box-shadow: 0 9px 28px rgba(42, 53, 42, .045);
+}
+.panel-heading h2, .invite-panel h2, .studio-card h3,
+.admin-state-panel h3, .admin-confirm-dialog h2 { font-family: var(--app-font-serif); }
+.panel-heading h2 { font-size: 21px; }
+.directory-toolbar { padding: 14px 0 12px; }
+.admin-search {
+  height: 35px;
+  border-radius: 11px;
+  background: #fbfaf5;
+}
+.admin-search input { font-size: 9px; }
+.filter-tabs { gap: 4px; padding: 3px; border-radius: 13px; background: #f1f0e9; }
+.filter-tabs button { min-height: 28px; border-radius: 10px; font-size: 8px; }
+.filter-tabs button.selected {
+  background: var(--admin-white);
+  color: var(--admin-sage-dark);
+  box-shadow: 0 2px 6px rgba(33, 45, 35, .08);
+}
+.admin-table-head, .admin-account-row {
+  grid-template-columns: minmax(155px, 1.65fr) minmax(112px, 1fr) minmax(91px, .9fr) minmax(83px, .78fr) minmax(76px, .65fr);
+  column-gap: 9px;
+}
+.admin-table-head { min-height: 34px; font-size: 7px; }
+.admin-account-row { min-height: 59px; }
+.admin-person { gap: 9px; }
+.admin-avatar { width: 32px; height: 32px; font-family: var(--app-font-serif); }
+.admin-person-copy strong { font-size: 10px; }
+.admin-person-copy > span { font-size: 9px; }
+.admin-role { padding: 5px 7px; border-radius: 999px; font-size: 8px; }
+.admin-state, .admin-verification { font-size: 8px; }
+.admin-date-cell { font-size: 9px; }
+.admin-action-button { border-radius: 9px; font-size: 8px; }
+.directory-footnote { margin-inline: -18px; padding-inline: 18px; border-radius: 0 0 21px 21px; }
+
+.admin-side-column { gap: 14px; }
+.invite-panel {
+  padding: 18px;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #f0f0e6 0%, #f8f6ee 64%);
+}
+.invite-panel h2 { font-size: 21px; }
+.invite-description { font-size: 9px; }
+.invite-panel form > label { font-size: 9px; }
+.invite-input-wrap input { height: 37px; border-radius: 10px; font-size: 9px; }
+.admin-button { min-height: 38px; border-radius: 11px; font-size: 9px; }
+.studio-card { min-height: 170px; border-radius: 21px; }
+.studio-card h3 { font-size: 18px; }
+.studio-card p, .studio-card a { font-size: 9px; }
+.admin-footer { min-height: 48px; margin-top: 16px; }
+.admin-footer span:nth-child(2) { font-family: var(--app-font-serif); }
+.admin-confirm-dialog { border-radius: 18px; }
+
+@media (max-width: 1120px) {
+  .admin-layout { grid-template-columns: 218px minmax(0, 1fr); }
+  .admin-content-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-side-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .invite-panel, .studio-card { height: 100%; }
+}
+
+@media (max-width: 880px) {
+  .admin-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin-main { padding: 26px 22px 18px; }
+  .admin-table-head, .admin-account-row {
+    grid-template-columns: minmax(155px, 1.65fr) minmax(112px, 1fr) minmax(91px, .9fr) minmax(83px, .78fr) minmax(76px, .65fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-portal .admin-topbar { height: 58px; padding-inline: 15px; }
+  .admin-brand-mark { width: 35px; height: 35px; }
+  .admin-brand strong { font-size: 16px; }
+  .admin-topbar-right { gap: 10px; }
+  .admin-signout { white-space: nowrap; }
+  .admin-course-label, .admin-rail { display: none; }
+  .admin-layout { display: block; min-height: calc(100dvh - 58px); }
+  .admin-main { padding: 21px 14px calc(28px + env(safe-area-inset-bottom)); }
+  .admin-heading-row { margin-bottom: 17px; }
+  .admin-heading-row h1 { font-size: 31px; }
+  .admin-date-stamp { display: none; }
+  .admin-overview { margin-bottom: 15px; grid-template-columns: 1fr 1fr; }
+  .overview-item { min-height: 83px; padding: 11px 13px; }
+  .overview-item:nth-child(odd) { border-left: 0; }
+  .overview-item:nth-child(n+3) { border-bottom: 0; }
+  .admin-content-grid { gap: 13px; }
+  .directory-panel { padding: 15px 12px 0; }
+  .panel-heading h2 { font-size: 19px; }
+  .directory-toolbar { padding: 12px 0 10px; flex-direction: column; align-items: stretch; gap: 9px; }
+  .admin-search { width: 100%; }
+  .filter-tabs { width: 100%; justify-content: space-between; }
+  .filter-tabs button { padding-inline: 7px; }
+  .admin-table-head { display: none; }
+  .admin-account-row {
+    position: relative;
+    min-height: 0;
+    padding: 12px 1px 15px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 9px;
+    column-gap: 7px;
+  }
+  .admin-person { grid-column: 1; grid-row: 1; }
+  .admin-role-cell { grid-column: 1; grid-row: 2; padding-left: 41px; }
+  .admin-status-cell { grid-column: 2; grid-row: 1; align-items: flex-end; }
+  .admin-date-cell { grid-column: 2; grid-row: 2; align-self: center; font-size: 8px; }
+  .admin-actions { position: static; grid-column: 2; grid-row: 3; justify-self: end; align-self: end; }
+  .admin-person-copy strong { font-size: 10px; }
+  .admin-person-copy > span { font-size: 8px; }
+  .admin-role-control { gap: 7px; }
+  .admin-state, .admin-verification { font-size: 7px; }
+  .directory-footnote { min-height: 42px; margin-inline: -12px; padding: 8px 12px; border-radius: 0 0 21px 21px; font-size: 8px; }
+  .admin-side-column { grid-template-columns: 1fr; }
+  .invite-panel { padding: 16px; }
+  .studio-card { min-height: 160px; }
+  .admin-footer { min-height: 48px; flex-wrap: wrap; row-gap: 0; }
+  .admin-footer span:nth-child(2) { order: 3; width: 100%; padding-bottom: 9px; font-size: 10px; }
+  .admin-footer span { font-size: 7px; }
 }
