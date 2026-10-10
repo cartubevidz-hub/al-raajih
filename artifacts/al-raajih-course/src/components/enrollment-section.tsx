@@ -258,9 +258,6 @@ export function EnrollmentSection() {
                   aria-describedby="enrollment-note"
                 >
                   <span>Notify the institute on WhatsApp</span>
-                  <span aria-hidden="true" className="ei-submit-arrow">
-                    ↗
-                  </span>
                 </button>
               </div>
 
