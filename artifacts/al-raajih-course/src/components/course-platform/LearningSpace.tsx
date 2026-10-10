@@ -10,6 +10,7 @@ import {
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import StudentDashboard, { type StudentDashboardPage } from "./StudentDashboard";
 import "./LearningSpace.css";
+import "./LearningSpaceAligned.css";
 
 const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
 type SavedStudy = { completed: number[]; notes: Record<string, string> };
@@ -127,7 +128,7 @@ export default function LearningSpace({ userId: authenticatedUserId }: { userId:
     settingsOpen={settingsOpen}
     onSettingsToggle={() => setSettingsOpen(value => !value)}
   />;
-  return <main className="learning-space">
+  return <main className="learning-space aligned-lesson">
     <header className="ls-header"><button className="ls-brand" aria-label="Return to course overview" onClick={() => setActiveId(null)}><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /></button><div className="ls-context"><span>STUDENT SPACE</span><i /> TUHFATUL ATFAAL</div><div className="ls-header-actions"><button className="ls-back" onClick={() => setActiveId(null)}><ArrowLeft size={14} /> Course overview</button><button className="ls-icon" aria-label="Course settings" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}><Settings2 size={17} /></button>{settingsOpen && <div className="ls-settings"><small>YOUR STUDY SPACE</small><p>Your progress and notes are private to this account and device.</p><button onClick={openPrivateNotes}>Open private notes <ChevronRight size={14} /></button><button onClick={() => void signOut()}><LogOut size={14} /> Sign out</button></div>}</div></header>
       <div className="ls-workspace">
       <aside className={`ls-rail ${mobileNav ? "open" : ""}`}><div className="ls-rail-top"><button onClick={() => setActiveId(null)}><ArrowLeft size={14} /> Course overview</button><button className="ls-icon ls-close" aria-label="Close course contents" onClick={() => setMobileNav(false)}><X size={17} /></button></div><div className="ls-rail-progress"><div><small>YOUR PROGRESS</small><b>{progress}%</b></div><span><i style={{ width: `${progress}%` }} /></span><small>{completed.length} of {lessons.length} lessons complete</small></div><div className="ls-rail-label">COURSE CONTENTS <label><Search size={14} /><input aria-label="Search course contents" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search" /></label></div><nav aria-label="Published course lessons">{units.map(([unit, items], unitIndex) => { const matching = items.filter(lesson => filtered.some(match => match.id === lesson.id)); if (!matching.length) return null; return <section key={unit}><div><small>{String(unitIndex + 1).padStart(2, "0")}</small><strong>{unit}</strong></div>{matching.map(lesson => <button key={lesson.id} className={lesson.id === active.id ? "current" : ""} aria-current={lesson.id === active.id ? "page" : undefined} onClick={() => openLesson(lesson.id)}><span>{completed.includes(lesson.id) ? <CheckCircle2 size={15} /> : iconFor(lesson.type)}</span><span><strong>{lesson.title}</strong><small>{lesson.duration || lesson.type}</small></span></button>)}</section>; })}</nav><div className="ls-rail-teacher"><span>I</span><div><small>YOUR TEACHER</small><strong>Ustadh Ibrahim</strong></div></div></aside>
