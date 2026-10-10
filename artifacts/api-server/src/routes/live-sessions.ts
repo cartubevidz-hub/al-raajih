@@ -52,6 +52,10 @@ function parseSessionInput(body: unknown, schema: typeof CreateLiveSessionBody |
   try {
     const meetingUrl = new URL(input.meetingUrl);
     if (meetingUrl.protocol !== "https:") return { error: "The class link must use HTTPS." } as const;
+    const host = meetingUrl.hostname.toLowerCase();
+    const isGoogleMeet = host === "meet.google.com";
+    const isZoom = host === "zoom.us" || host.endsWith(".zoom.us");
+    if (!isGoogleMeet && !isZoom) return { error: "Use a secure Google Meet or Zoom meeting link." } as const;
     new Intl.DateTimeFormat("en", { timeZone: input.timeZone });
   } catch {
     return { error: "Enter a valid secure class link and time zone." } as const;

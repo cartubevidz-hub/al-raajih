@@ -170,7 +170,7 @@ export default function CoursePlatform() {
               <div>
                 <div className="teacher-overline"><span>COURSE MANAGEMENT</span><i /> INSTRUCTOR VIEW</div>
                 <h2>{active === 'overview' ? 'As-salāmu ʿalaykum, Ustadh.' : active === 'lessons' ? 'Your course lessons.' : 'Live classes.'}</h2>
-                <p>{active === 'overview' ? 'A thoughtful course begins with a clear next step.' : active === 'lessons' ? 'Shape each lesson, then share it with your students.' : 'Share a Google Meet link and class details with your students.'}</p>
+               <p>{active === 'overview' ? 'A thoughtful course begins with a clear next step.' : active === 'lessons' ? 'Shape each lesson, then share it with your students.' : 'Schedule a Zoom or Google Meet class and share it with your students.'}</p>
               </div>
               {active === 'lessons' && <div className="teacher-page-actions"><button className="teacher-primary" onClick={openCreate}><Plus size={16} /> Add a lesson</button></div>}
             </div>
@@ -189,7 +189,7 @@ export default function CoursePlatform() {
                 <div><span className="teacher-eyebrow">QUICK ACTIONS</span><h3>Keep the course moving</h3><p>Choose what you’d like to set up next.</p></div>
                 <div className="teacher-overview-actions">
                   <button className="teacher-secondary" onClick={openCreate}><Plus size={15} /> Add a lesson</button>
-                  <button className="teacher-primary" onClick={openLiveClassSetup}><CalendarDays size={15} /> Add Google Meet link</button>
+                   <button className="teacher-primary" onClick={openLiveClassSetup}><CalendarDays size={15} /> Schedule a live class</button>
                 </div>
               </section>
             </> : <>

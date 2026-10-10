@@ -357,6 +357,8 @@
 .teacher-live-copy > strong { overflow: hidden; color: #393b33; font: 15px 'Instrument Serif', serif; text-overflow: ellipsis; white-space: nowrap; }
 .teacher-live-copy > span { display: flex; align-items: center; gap: 5px; color: #838477; font-size: 8px; }
 .teacher-live-copy > small { overflow: hidden; color: #929184; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.teacher-live-copy > small { display: flex; align-items: center; gap: 5px; }
+.teacher-live-copy > small svg { flex: 0 0 auto; color: #748066; }
 .teacher-live-status { padding: 4px 6px; border: 1px solid #e3dfd3; color: #8e8d81; font: 700 6px 'DM Sans', sans-serif; letter-spacing: .5px; white-space: nowrap; }
 .teacher-live-status.live { border-color: #e7d5c5; color: #956749; background: #f7f0e8; }
 .teacher-live-status.upcoming { border-color: #dce0d4; color: #68735a; background: #f1f2eb; }
@@ -408,6 +410,10 @@
 .teacher-link-input { display: flex; height: 38px; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #ddd8c9; color: #9a554e; background: #fdfbf5; }
 .teacher-link-input input { height: 35px; flex: 1; padding: 0; border: 0; outline: none; background: transparent; }
 .teacher-link-input > svg:last-child { color: #a2a091; }
+.teacher-meeting-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.teacher-meeting-options button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; border: 1px solid #ddd8c9; color: #727568; background: #fdfbf5; font: 500 9px 'DM Sans', sans-serif; cursor: pointer; transition: border-color .16s, background .16s, color .16s; }
+.teacher-meeting-options button:hover { border-color: #aeb39f; }
+.teacher-meeting-options button.is-selected { border-color: #9ba38a; color: #46513f; background: #eef0e8; }
 .teacher-upload-note { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 11px; border: 1px dashed #d6d1c3; color: #838573; background: #f4f1e8; }
 .teacher-upload-note > span { display: flex; flex-direction: column; gap: 3px; }
 .teacher-upload-note strong { color: #64685a; font-size: 8px; font-weight: 600; }

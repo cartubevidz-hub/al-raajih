@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink,
-  FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Settings2, X,
+  FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Settings2, Video, X,
 } from "lucide-react";
 import type { CourseLesson, LiveSession } from "@workspace/api-client-react";
 import CommunityFeed from "./CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
+import { getMeetingProvider, meetingProviderDomain, meetingProviderName } from "@/lib/meeting-provider";
 import "./StudentDashboard.css";
 
 const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
@@ -222,12 +223,18 @@ export default function StudentDashboard({
                           <div className="sw-live-copy">
                             <h2 id="sw-live-class-title">{nextLiveClass.title}</h2>
                             <p className="sw-live-time"><CalendarDays size={14} /> {liveClassTime} <span>· {nextLiveClass.durationMinutes} min</span></p>
+                            {getMeetingProvider(nextLiveClass.meetingUrl) && <div className="sw-live-platform">
+                              <span className="sw-live-platform-icon"><Video size={16} /></span>
+                              <span><strong>{meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!)}</strong><small>{meetingProviderDomain(getMeetingProvider(nextLiveClass.meetingUrl)!)}</small></span>
+                              <span className="sw-live-platform-status">READY</span>
+                            </div>}
                             {nextLiveClass.details && <p className="sw-live-details">{nextLiveClass.details}</p>}
                             {nextLiveClass.accessDetails && <p className="sw-live-access">{nextLiveClass.accessDetails}</p>}
                           </div>
-                          <a className="sw-live-join" href={nextLiveClass.meetingUrl} target="_blank" rel="noreferrer" data-testid="link-join-live-class">
-                            Join class <ExternalLink size={15} />
+                          <a className="sw-live-join" href={nextLiveClass.meetingUrl} target="_blank" rel="noopener noreferrer" data-testid="link-join-live-class">
+                            Join {getMeetingProvider(nextLiveClass.meetingUrl) ? meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!) : "live class"} <ExternalLink size={15} />
                           </a>
+                          <span className="sw-live-open-note">Opens in a new tab</span>
                           <span className="sw-live-teacher">WITH {nextLiveClass.teacherName.toUpperCase()}</span>
                         </> : <div className="sw-live-state">
                           <strong id="sw-live-class-title">No class scheduled</strong>

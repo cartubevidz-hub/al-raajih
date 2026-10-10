@@ -199,10 +199,17 @@
 .sw-live-time { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 0; color: #68745f; font-size: 9px; font-weight: 600; }
 .sw-live-time svg { color: #8c8e75; }
 .sw-live-time span { color: #969587; font-weight: 400; }
+.sw-live-platform { display: flex; align-items: center; gap: 9px; margin-top: 13px; padding: 10px; border: 1px solid #e0e3d8; border-radius: 12px; background: rgba(248, 248, 241, .9); }
+.sw-live-platform-icon { display: grid; width: 33px; height: 33px; flex: 0 0 auto; place-items: center; border: 1px solid #d8ddcf; border-radius: 10px; color: #637253; background: #eef0e8; }
+.sw-live-platform > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.sw-live-platform strong { color: #46513f; font-size: 9px; font-weight: 700; }
+.sw-live-platform small { overflow: hidden; color: #929184; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.sw-live-platform-status { padding: 4px 6px; border-radius: 999px; color: #6b755d; background: #e9ede3; font: 700 6px "IBM Plex Mono", monospace; letter-spacing: .5px; }
 .sw-live-details, .sw-live-access { margin: 10px 0 0; color: #778071; font-size: 9px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .sw-live-access { padding: 9px 10px; border-radius: 10px; background: #f0efe7; color: #686b5d; }
 .sw-live-join { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding: 0 12px; border: 1px solid var(--sw-olive-dark); border-radius: 11px; background: var(--sw-olive-dark); color: #f8f6ec !important; font-size: 9px; font-weight: 700; transition: background .18s, transform .18s; }
 .sw-live-join:hover { transform: translateY(-1px); background: #354b36; }
+.sw-live-open-note { display: block; margin-top: 6px; color: #9a9b8c; font-size: 7px; text-align: center; }
 .sw-live-teacher { display: block; margin-top: 10px; color: #999889; font: 700 7px "IBM Plex Mono", monospace; letter-spacing: .5px; }
 .sw-live-state { display: flex; min-height: 87px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding-top: 10px; color: #858a7c; font-size: 9px; line-height: 1.55; }
 .sw-live-state>strong { color: #475547; font: 500 16px "Lora", serif; }
