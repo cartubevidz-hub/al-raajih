@@ -469,6 +469,109 @@ paths:
           description: Sign in to access the course
         "404":
           description: Course community post not found
+  /live-sessions:
+    get:
+      operationId: listUpcomingLiveSessions
+      tags: [live sessions]
+      summary: List active and upcoming course live sessions
+      responses:
+        "200":
+          description: Active and upcoming live sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LiveSession"
+        "401":
+          description: Sign in to access course live sessions
+  /teacher/live-sessions:
+    get:
+      operationId: listTeacherLiveSessions
+      tags: [live sessions]
+      summary: List course live sessions for teachers
+      responses:
+        "200":
+          description: Course live sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LiveSession"
+        "401":
+          description: Sign in to manage course live sessions
+        "403":
+          description: Teacher or administrator access required
+    post:
+      operationId: createLiveSession
+      tags: [live sessions]
+      summary: Publish a course live session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LiveSessionInput"
+      responses:
+        "201":
+          description: Live session published
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LiveSession"
+        "400":
+          description: Invalid live session details
+        "401":
+          description: Sign in to manage course live sessions
+        "403":
+          description: Teacher or administrator access required
+  /teacher/live-sessions/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    patch:
+      operationId: updateLiveSession
+      tags: [live sessions]
+      summary: Update a published course live session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LiveSessionInput"
+      responses:
+        "200":
+          description: Live session updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LiveSession"
+        "400":
+          description: Invalid live session details
+        "401":
+          description: Sign in to manage course live sessions
+        "403":
+          description: Teacher or administrator access required
+        "404":
+          description: Live session not found
+    delete:
+      operationId: deleteLiveSession
+      tags: [live sessions]
+      summary: Remove a published course live session
+      responses:
+        "204":
+          description: Live session removed
+        "401":
+          description: Sign in to manage course live sessions
+        "403":
+          description: Teacher or administrator access required
+        "404":
+          description: Live session not found
   /resources/upload-url:
     post:
       operationId: requestCourseResourceUploadUrl
@@ -1015,8 +1118,11 @@ components:
           maxLength: 2000
     CourseResourceUploadRequest:
       type: object
-      required: [fileName, size]
+      required: [kind, fileName, size]
       properties:
+        kind:
+          type: string
+          enum: [resource, recording]
         fileName:
           type: string
           minLength: 1
@@ -1024,10 +1130,10 @@ components:
         size:
           type: integer
           minimum: 1
-          maximum: 52428800
+          maximum: 1073741824
     CourseResourceUploadResponse:
       type: object
-      required: [uploadURL, objectPath, fileName, size, contentType]
+      required: [uploadURL, objectPath, kind, fileName, size, contentType]
       properties:
         uploadURL:
           type: string
@@ -1035,6 +1141,9 @@ components:
           type: string
           minLength: 1
           maxLength: 1024
+        kind:
+          type: string
+          enum: [resource, recording]
         fileName:
           type: string
         size:
@@ -1043,8 +1152,11 @@ components:
           type: string
     CourseResourceInput:
       type: object
-      required: [title, description, fileName, size, objectPath]
+      required: [kind, title, description, fileName, size, objectPath]
       properties:
+        kind:
+          type: string
+          enum: [resource, recording]
         title:
           type: string
           minLength: 1
@@ -1059,17 +1171,20 @@ components:
         size:
           type: integer
           minimum: 1
-          maximum: 52428800
+          maximum: 1073741824
         objectPath:
           type: string
           minLength: 1
           maxLength: 1024
     CourseResource:
       type: object
-      required: [id, title, description, fileName, contentType, size, createdAt, uploaderName]
+      required: [id, kind, title, description, fileName, contentType, size, createdAt, uploaderName]
       properties:
         id:
           type: integer
+        kind:
+          type: string
+          enum: [resource, recording]
         title:
           type: string
         description:
@@ -1085,6 +1200,62 @@ components:
           format: date-time
         uploaderName:
           type: string
+    LiveSessionInput:
+      type: object
+      required: [title, meetingUrl, startsAt, timeZone, durationMinutes]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        details:
+          type: string
+          maxLength: 1000
+        meetingUrl:
+          type: string
+          pattern: "^https://"
+          maxLength: 2048
+        startsAt:
+          type: string
+          format: date-time
+        timeZone:
+          type: string
+          minLength: 1
+          maxLength: 80
+        durationMinutes:
+          type: integer
+          minimum: 15
+          maximum: 480
+        accessDetails:
+          type: string
+          maxLength: 500
+    LiveSession:
+      type: object
+      required: [id, title, details, meetingUrl, startsAt, timeZone, durationMinutes, accessDetails, teacherName, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        details:
+          type: string
+        meetingUrl:
+          type: string
+          pattern: "^https://"
+        startsAt:
+          type: string
+          format: date-time
+        timeZone:
+          type: string
+        durationMinutes:
+          type: integer
+        accessDetails:
+          type: string
+        teacherName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
     HealthStatus:
       type: object
       properties:

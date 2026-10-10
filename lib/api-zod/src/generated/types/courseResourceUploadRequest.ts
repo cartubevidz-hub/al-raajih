@@ -5,8 +5,10 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CourseResourceUploadRequestKind } from './courseResourceUploadRequestKind';
 
 export interface CourseResourceUploadRequest {
+  kind: CourseResourceUploadRequestKind;
   /**
      * @minLength 1
      * @maxLength 255
@@ -14,7 +16,7 @@ export interface CourseResourceUploadRequest {
   fileName: string;
   /**
      * @minimum 1
-     * @maximum 52428800
+     * @maximum 1073741824
      */
   size: number;
 }

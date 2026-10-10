@@ -1,4 +1,3 @@
-import { Readable } from "node:stream";
 import { desc, eq } from "drizzle-orm";
 import {
   CreateCourseResourceBody,
@@ -21,6 +20,7 @@ import { ObjectNotFoundError, ObjectStorageService } from "../lib/objectStorage"
 const router: IRouter = Router();
 const objectStorage = new ObjectStorageService();
 const MAX_RESOURCE_SIZE = 50 * 1024 * 1024;
+const MAX_RECORDING_SIZE = 1024 * 1024 * 1024;
 
 const mimeTypesByExtension: Record<string, string> = {
   ".pdf": "application/pdf",
@@ -34,6 +34,8 @@ const mimeTypesByExtension: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
 };
 
 function isTeacherOrAdmin(role: string): boolean {
@@ -54,8 +56,30 @@ function fileContentType(fileName: string): string | null {
   return mimeTypesByExtension[extension] ?? null;
 }
 
+function maxFileSize(kind: "resource" | "recording"): number {
+  return kind === "recording" ? MAX_RECORDING_SIZE : MAX_RESOURCE_SIZE;
+}
+
+function parseByteRange(header: string | undefined, size: number): { start: number; end: number } | null | false {
+  if (!header) return null;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!match || (!match[1] && !match[2])) return false;
+
+  if (!match[1]) {
+    const suffixLength = Number(match[2]);
+    if (!Number.isSafeInteger(suffixLength) || suffixLength <= 0) return false;
+    return { start: Math.max(0, size - suffixLength), end: size - 1 };
+  }
+
+  const start = Number(match[1]);
+  const requestedEnd = match[2] ? Number(match[2]) : size - 1;
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(requestedEnd) || start >= size || requestedEnd < start) return false;
+  return { start, end: Math.min(requestedEnd, size - 1) };
+}
+
 function resourceOutput(row: {
   id: number;
+  kind: "resource" | "recording";
   title: string;
   description: string;
   fileName: string;
@@ -66,6 +90,7 @@ function resourceOutput(row: {
 }) {
   return {
     id: row.id,
+    kind: row.kind,
     title: row.title,
     description: row.description,
     fileName: row.fileName,
@@ -90,18 +115,19 @@ router.post("/resources/upload-url", async (req, res): Promise<void> => {
 
   const parsed = RequestCourseResourceUploadUrlBody.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: "Choose a supported file under 50 MB." });
+    res.status(400).json({ error: "Choose a supported file and upload category." });
     return;
   }
 
   const fileName = safeFileName(parsed.data.fileName);
   const contentType = fileContentType(fileName);
-  if (!fileName || !contentType) {
-    res.status(400).json({ error: "Use a PDF, PowerPoint, Word, Excel, PNG, JPG, or WebP file." });
+  const isRecording = parsed.data.kind === "recording";
+  if (!fileName || !contentType || contentType.startsWith("video/") !== isRecording) {
+    res.status(400).json({ error: isRecording ? "Use an MP4 or WebM video for a recording." : "Use a PDF, Office document, spreadsheet, PNG, JPG, or WebP file." });
     return;
   }
-  if (parsed.data.size > MAX_RESOURCE_SIZE) {
-    res.status(413).json({ error: "Files must be 50 MB or smaller." });
+  if (parsed.data.size > maxFileSize(parsed.data.kind)) {
+    res.status(413).json({ error: isRecording ? "Recordings must be 1 GB or smaller." : "Resources must be 50 MB or smaller." });
     return;
   }
 
@@ -111,6 +137,7 @@ router.post("/resources/upload-url", async (req, res): Promise<void> => {
     res.json(RequestCourseResourceUploadUrlResponse.parse({
       uploadURL,
       objectPath,
+      kind: parsed.data.kind,
       fileName,
       size: parsed.data.size,
       contentType,
@@ -132,6 +159,7 @@ router.get("/resources", async (req, res): Promise<void> => {
   const rows = await db
     .select({
       id: courseResourcesTable.id,
+      kind: courseResourcesTable.kind,
       title: courseResourcesTable.title,
       description: courseResourcesTable.description,
       fileName: courseResourcesTable.fileName,
@@ -169,7 +197,8 @@ router.post("/teacher/resources", async (req, res): Promise<void> => {
   const fileName = safeFileName(parsed.data.fileName);
   const contentType = fileContentType(fileName);
   const objectPath = parsed.data.objectPath;
-  if (!title || !fileName || !contentType || !/^\/objects\/uploads\/[0-9a-f-]{36}$/i.test(objectPath)) {
+  const isRecording = parsed.data.kind === "recording";
+  if (!title || !fileName || !contentType || contentType.startsWith("video/") !== isRecording || !/^\/objects\/uploads\/[0-9a-f-]{36}$/i.test(objectPath)) {
     res.status(400).json({ error: "The resource details or upload path are invalid." });
     return;
   }
@@ -178,7 +207,7 @@ router.post("/teacher/resources", async (req, res): Promise<void> => {
     const file = await objectStorage.getObjectEntityFile(objectPath);
     const [metadata] = await file.getMetadata();
     const actualSize = Number(metadata.size);
-    if (actualSize !== parsed.data.size || actualSize < 1 || actualSize > MAX_RESOURCE_SIZE) {
+    if (actualSize !== parsed.data.size || actualSize < 1 || actualSize > maxFileSize(parsed.data.kind)) {
       res.status(400).json({ error: "The uploaded file does not match the selected file." });
       return;
     }
@@ -190,6 +219,7 @@ router.post("/teacher/resources", async (req, res): Promise<void> => {
     const [created] = await db
       .insert(courseResourcesTable)
       .values({
+        kind: parsed.data.kind,
         title,
         description: parsed.data.description.trim(),
         fileName,
@@ -281,6 +311,7 @@ router.get("/resources/:id/file", async (req, res): Promise<void> => {
       objectPath: courseResourcesTable.objectPath,
       fileName: courseResourcesTable.fileName,
       contentType: courseResourcesTable.contentType,
+      size: courseResourcesTable.size,
     })
     .from(courseResourcesTable)
     .where(eq(courseResourcesTable.id, params.data.id))
@@ -292,22 +323,37 @@ router.get("/resources/:id/file", async (req, res): Promise<void> => {
 
   try {
     const file = await objectStorage.getObjectEntityFile(resource.objectPath);
-    const response = await objectStorage.downloadObject(file, 300);
-    res.status(response.status);
-    response.headers.forEach((value, key) => res.setHeader(key, value));
+    const range = parseByteRange(req.headers.range, resource.size);
+    if (range === false) {
+      res.setHeader("Content-Range", `bytes */${resource.size}`);
+      res.status(416).end();
+      return;
+    }
     res.setHeader("Content-Type", resource.contentType);
     res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Accept-Ranges", "bytes");
     const asciiName = resource.fileName.replace(/["\\\r\n]/g, "_").replace(/[^\x20-\x7e]/g, "_");
     res.setHeader(
       "Content-Disposition",
       `inline; filename="${asciiName}"; filename*=UTF-8''${encodeURIComponent(resource.fileName)}`,
     );
-
-    if (response.body) {
-      Readable.fromWeb(response.body as ReadableStream<Uint8Array>).pipe(res);
+    const start = range?.start;
+    const end = range?.end;
+    if (range) {
+      res.status(206);
+      res.setHeader("Content-Range", `bytes ${start}-${end}/${resource.size}`);
+      res.setHeader("Content-Length", String(end - start + 1));
     } else {
-      res.end();
+      res.status(200);
+      res.setHeader("Content-Length", String(resource.size));
     }
+    const stream = file.createReadStream(range ? { start, end } : undefined);
+    stream.on("error", (error) => {
+      req.log.error({ err: error, resourceId: params.data.id }, "Could not stream course resource file");
+      if (!res.headersSent) res.status(500).json({ error: "Could not open this resource. Please try again." });
+      else res.destroy(error);
+    });
+    stream.pipe(res);
   } catch (error) {
     if (error instanceof ObjectNotFoundError) {
       res.status(404).json({ error: "Course resource file not found." });

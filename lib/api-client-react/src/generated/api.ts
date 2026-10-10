@@ -42,6 +42,8 @@ import type {
   LessonInput,
   LessonQuizAnswerInput,
   LessonQuizAnswerResult,
+  LiveSession,
+  LiveSessionInput,
   OneTimeTokenInput,
   PasswordResetInput,
   PortalAccess,
@@ -1727,6 +1729,374 @@ export const useCreateCommunityReply = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getCreateCommunityReplyMutationOptions(options));
+    }
+
+export const getListUpcomingLiveSessionsUrl = () => {
+
+
+
+
+  return `/api/live-sessions`
+}
+
+/**
+ * @summary List active and upcoming course live sessions
+ */
+export const listUpcomingLiveSessions = async ( options?: RequestInit): Promise<LiveSession[]> => {
+
+  return customFetch<LiveSession[]>(getListUpcomingLiveSessionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListUpcomingLiveSessionsQueryKey = () => {
+    return [
+    `/api/live-sessions`
+    ] as const;
+    }
+
+
+export const getListUpcomingLiveSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListUpcomingLiveSessionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listUpcomingLiveSessions>>> = ({ signal }) => listUpcomingLiveSessions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListUpcomingLiveSessionsQueryResult = NonNullable<Awaited<ReturnType<typeof listUpcomingLiveSessions>>>
+export type ListUpcomingLiveSessionsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List active and upcoming course live sessions
+ */
+
+export function useListUpcomingLiveSessions<TData = Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListUpcomingLiveSessionsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListTeacherLiveSessionsUrl = () => {
+
+
+
+
+  return `/api/teacher/live-sessions`
+}
+
+/**
+ * @summary List course live sessions for teachers
+ */
+export const listTeacherLiveSessions = async ( options?: RequestInit): Promise<LiveSession[]> => {
+
+  return customFetch<LiveSession[]>(getListTeacherLiveSessionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTeacherLiveSessionsQueryKey = () => {
+    return [
+    `/api/teacher/live-sessions`
+    ] as const;
+    }
+
+
+export const getListTeacherLiveSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTeacherLiveSessionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherLiveSessions>>> = ({ signal }) => listTeacherLiveSessions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTeacherLiveSessionsQueryResult = NonNullable<Awaited<ReturnType<typeof listTeacherLiveSessions>>>
+export type ListTeacherLiveSessionsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List course live sessions for teachers
+ */
+
+export function useListTeacherLiveSessions<TData = Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTeacherLiveSessionsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateLiveSessionUrl = () => {
+
+
+
+
+  return `/api/teacher/live-sessions`
+}
+
+/**
+ * @summary Publish a course live session
+ */
+export const createLiveSession = async (liveSessionInput: LiveSessionInput, options?: RequestInit): Promise<LiveSession> => {
+
+  return customFetch<LiveSession>(getCreateLiveSessionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(liveSessionInput)
+  }
+);}
+
+
+
+
+
+export const getCreateLiveSessionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createLiveSession>>, TError,{data: BodyType<LiveSessionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createLiveSession>>, TError,{data: BodyType<LiveSessionInput>}, TContext> => {
+
+const mutationKey = ['createLiveSession'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createLiveSession>>, {data: BodyType<LiveSessionInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createLiveSession(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateLiveSessionMutationResult = NonNullable<Awaited<ReturnType<typeof createLiveSession>>>
+    export type CreateLiveSessionMutationBody = BodyType<LiveSessionInput>
+    export type CreateLiveSessionMutationError = ErrorType<void>
+
+    /**
+ * @summary Publish a course live session
+ */
+export const useCreateLiveSession = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createLiveSession>>, TError,{data: BodyType<LiveSessionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createLiveSession>>,
+        TError,
+        {data: BodyType<LiveSessionInput>},
+        TContext
+      > => {
+      return useMutation(getCreateLiveSessionMutationOptions(options));
+    }
+
+export const getUpdateLiveSessionUrl = (id: number,) => {
+
+
+
+
+  return `/api/teacher/live-sessions/${id}`
+}
+
+/**
+ * @summary Update a published course live session
+ */
+export const updateLiveSession = async (id: number,
+    liveSessionInput: LiveSessionInput, options?: RequestInit): Promise<LiveSession> => {
+
+  return customFetch<LiveSession>(getUpdateLiveSessionUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(liveSessionInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateLiveSessionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLiveSession>>, TError,{id: number;data: BodyType<LiveSessionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateLiveSession>>, TError,{id: number;data: BodyType<LiveSessionInput>}, TContext> => {
+
+const mutationKey = ['updateLiveSession'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateLiveSession>>, {id: number;data: BodyType<LiveSessionInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateLiveSession(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateLiveSessionMutationResult = NonNullable<Awaited<ReturnType<typeof updateLiveSession>>>
+    export type UpdateLiveSessionMutationBody = BodyType<LiveSessionInput>
+    export type UpdateLiveSessionMutationError = ErrorType<void>
+
+    /**
+ * @summary Update a published course live session
+ */
+export const useUpdateLiveSession = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLiveSession>>, TError,{id: number;data: BodyType<LiveSessionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateLiveSession>>,
+        TError,
+        {id: number;data: BodyType<LiveSessionInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateLiveSessionMutationOptions(options));
+    }
+
+export const getDeleteLiveSessionUrl = (id: number,) => {
+
+
+
+
+  return `/api/teacher/live-sessions/${id}`
+}
+
+/**
+ * @summary Remove a published course live session
+ */
+export const deleteLiveSession = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteLiveSessionUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteLiveSessionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLiveSession>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteLiveSession>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteLiveSession'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteLiveSession>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteLiveSession(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteLiveSessionMutationResult = NonNullable<Awaited<ReturnType<typeof deleteLiveSession>>>
+
+    export type DeleteLiveSessionMutationError = ErrorType<void>
+
+    /**
+ * @summary Remove a published course live session
+ */
+export const useDeleteLiveSession = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLiveSession>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteLiveSession>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteLiveSessionMutationOptions(options));
     }
 
 export const getRequestCourseResourceUploadUrlUrl = () => {

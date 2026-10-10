@@ -1,12 +1,15 @@
 import { createInsertSchema } from "drizzle-zod";
-import { index, integer, pgTable, serial, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { index, integer, pgEnum, pgTable, serial, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { z } from "zod/v4";
 import { authUsersTable } from "./auth";
+
+export const courseResourceKind = pgEnum("course_resource_kind", ["resource", "recording"]);
 
 export const courseResourcesTable = pgTable(
   "course_resources",
   {
     id: serial("id").primaryKey(),
+    kind: courseResourceKind("kind").notNull().default("resource"),
     title: text("title").notNull(),
     description: text("description").notNull().default(""),
     fileName: text("file_name").notNull(),

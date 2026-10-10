@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CourseResourceUploadResponseKind } from './courseResourceUploadResponseKind';
 
 export interface CourseResourceUploadResponse {
   uploadURL: string;
@@ -13,6 +14,7 @@ export interface CourseResourceUploadResponse {
      * @maxLength 1024
      */
   objectPath: string;
+  kind: CourseResourceUploadResponseKind;
   fileName: string;
   size: number;
   contentType: string;

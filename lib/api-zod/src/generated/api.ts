@@ -772,15 +772,172 @@ export const CreateCommunityReplyResponse = zod.object({
 
 
 /**
+ * @summary List active and upcoming course live sessions
+ */
+export const listUpcomingLiveSessionsResponseMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const ListUpcomingLiveSessionsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(listUpcomingLiveSessionsResponseMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "accessDetails": zod.string(),
+  "teacherName": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+export const ListUpcomingLiveSessionsResponse = zod.array(ListUpcomingLiveSessionsResponseItem)
+
+
+/**
+ * @summary List course live sessions for teachers
+ */
+export const listTeacherLiveSessionsResponseMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const ListTeacherLiveSessionsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(listTeacherLiveSessionsResponseMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "accessDetails": zod.string(),
+  "teacherName": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+export const ListTeacherLiveSessionsResponse = zod.array(ListTeacherLiveSessionsResponseItem)
+
+
+/**
+ * @summary Publish a course live session
+ */
+export const createLiveSessionBodyTitleMax = 160;
+
+export const createLiveSessionBodyDetailsMax = 1000;
+
+export const createLiveSessionBodyMeetingUrlMax = 2048;
+
+
+export const createLiveSessionBodyMeetingUrlRegExp = new RegExp('^https:/');
+export const createLiveSessionBodyTimeZoneMax = 80;
+
+export const createLiveSessionBodyDurationMinutesMin = 15;
+export const createLiveSessionBodyDurationMinutesMax = 480;
+
+export const createLiveSessionBodyAccessDetailsMax = 500;
+
+
+
+export const CreateLiveSessionBody = zod.object({
+  "title": zod.string().min(1).max(createLiveSessionBodyTitleMax),
+  "details": zod.string().max(createLiveSessionBodyDetailsMax).optional(),
+  "meetingUrl": zod.string().max(createLiveSessionBodyMeetingUrlMax).regex(createLiveSessionBodyMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string().min(1).max(createLiveSessionBodyTimeZoneMax),
+  "durationMinutes": zod.number().min(createLiveSessionBodyDurationMinutesMin).max(createLiveSessionBodyDurationMinutesMax),
+  "accessDetails": zod.string().max(createLiveSessionBodyAccessDetailsMax).optional()
+})
+
+export const createLiveSessionResponseMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const CreateLiveSessionResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(createLiveSessionResponseMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "accessDetails": zod.string(),
+  "teacherName": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Update a published course live session
+ */
+
+
+
+export const UpdateLiveSessionParams = zod.object({
+  "id": zod.coerce.number().min(1)
+})
+
+export const updateLiveSessionBodyTitleMax = 160;
+
+export const updateLiveSessionBodyDetailsMax = 1000;
+
+export const updateLiveSessionBodyMeetingUrlMax = 2048;
+
+
+export const updateLiveSessionBodyMeetingUrlRegExp = new RegExp('^https:/');
+export const updateLiveSessionBodyTimeZoneMax = 80;
+
+export const updateLiveSessionBodyDurationMinutesMin = 15;
+export const updateLiveSessionBodyDurationMinutesMax = 480;
+
+export const updateLiveSessionBodyAccessDetailsMax = 500;
+
+
+
+export const UpdateLiveSessionBody = zod.object({
+  "title": zod.string().min(1).max(updateLiveSessionBodyTitleMax),
+  "details": zod.string().max(updateLiveSessionBodyDetailsMax).optional(),
+  "meetingUrl": zod.string().max(updateLiveSessionBodyMeetingUrlMax).regex(updateLiveSessionBodyMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string().min(1).max(updateLiveSessionBodyTimeZoneMax),
+  "durationMinutes": zod.number().min(updateLiveSessionBodyDurationMinutesMin).max(updateLiveSessionBodyDurationMinutesMax),
+  "accessDetails": zod.string().max(updateLiveSessionBodyAccessDetailsMax).optional()
+})
+
+export const updateLiveSessionResponseMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const UpdateLiveSessionResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(updateLiveSessionResponseMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "accessDetails": zod.string(),
+  "teacherName": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Remove a published course live session
+ */
+
+
+
+export const DeleteLiveSessionParams = zod.object({
+  "id": zod.coerce.number().min(1)
+})
+
+export const DeleteLiveSessionResponse = zod.void()
+
+
+/**
  * @summary Request a secure upload URL for a course resource
  */
 export const requestCourseResourceUploadUrlBodyFileNameMax = 255;
 
-export const requestCourseResourceUploadUrlBodySizeMax = 52428800;
+export const requestCourseResourceUploadUrlBodySizeMax = 1073741824;
 
 
 
 export const RequestCourseResourceUploadUrlBody = zod.object({
+  "kind": zod.enum(['resource', 'recording']),
   "fileName": zod.string().min(1).max(requestCourseResourceUploadUrlBodyFileNameMax),
   "size": zod.number().min(1).max(requestCourseResourceUploadUrlBodySizeMax)
 })
@@ -792,6 +949,7 @@ export const requestCourseResourceUploadUrlResponseObjectPathMax = 1024;
 export const RequestCourseResourceUploadUrlResponse = zod.object({
   "uploadURL": zod.string(),
   "objectPath": zod.string().min(1).max(requestCourseResourceUploadUrlResponseObjectPathMax),
+  "kind": zod.enum(['resource', 'recording']),
   "fileName": zod.string(),
   "size": zod.number(),
   "contentType": zod.string()
@@ -803,6 +961,7 @@ export const RequestCourseResourceUploadUrlResponse = zod.object({
  */
 export const ListCourseResourcesResponseItem = zod.object({
   "id": zod.number(),
+  "kind": zod.enum(['resource', 'recording']),
   "title": zod.string(),
   "description": zod.string(),
   "fileName": zod.string(),
@@ -823,13 +982,14 @@ export const createCourseResourceBodyDescriptionMax = 1000;
 
 export const createCourseResourceBodyFileNameMax = 255;
 
-export const createCourseResourceBodySizeMax = 52428800;
+export const createCourseResourceBodySizeMax = 1073741824;
 
 export const createCourseResourceBodyObjectPathMax = 1024;
 
 
 
 export const CreateCourseResourceBody = zod.object({
+  "kind": zod.enum(['resource', 'recording']),
   "title": zod.string().min(1).max(createCourseResourceBodyTitleMax),
   "description": zod.string().max(createCourseResourceBodyDescriptionMax),
   "fileName": zod.string().min(1).max(createCourseResourceBodyFileNameMax),
@@ -839,6 +999,7 @@ export const CreateCourseResourceBody = zod.object({
 
 export const CreateCourseResourceResponse = zod.object({
   "id": zod.number(),
+  "kind": zod.enum(['resource', 'recording']),
   "title": zod.string(),
   "description": zod.string(),
   "fileName": zod.string(),

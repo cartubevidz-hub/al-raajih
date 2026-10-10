@@ -424,7 +424,16 @@ export interface CommunityReplyInput {
   body: string;
 }
 
+export type CourseResourceUploadRequestKind = typeof CourseResourceUploadRequestKind[keyof typeof CourseResourceUploadRequestKind];
+
+
+export const CourseResourceUploadRequestKind = {
+  resource: 'resource',
+  recording: 'recording',
+} as const;
+
 export interface CourseResourceUploadRequest {
+  kind: CourseResourceUploadRequestKind;
   /**
      * @minLength 1
      * @maxLength 255
@@ -432,10 +441,18 @@ export interface CourseResourceUploadRequest {
   fileName: string;
   /**
      * @minimum 1
-     * @maximum 52428800
+     * @maximum 1073741824
      */
   size: number;
 }
+
+export type CourseResourceUploadResponseKind = typeof CourseResourceUploadResponseKind[keyof typeof CourseResourceUploadResponseKind];
+
+
+export const CourseResourceUploadResponseKind = {
+  resource: 'resource',
+  recording: 'recording',
+} as const;
 
 export interface CourseResourceUploadResponse {
   uploadURL: string;
@@ -444,12 +461,22 @@ export interface CourseResourceUploadResponse {
      * @maxLength 1024
      */
   objectPath: string;
+  kind: CourseResourceUploadResponseKind;
   fileName: string;
   size: number;
   contentType: string;
 }
 
+export type CourseResourceInputKind = typeof CourseResourceInputKind[keyof typeof CourseResourceInputKind];
+
+
+export const CourseResourceInputKind = {
+  resource: 'resource',
+  recording: 'recording',
+} as const;
+
 export interface CourseResourceInput {
+  kind: CourseResourceInputKind;
   /**
      * @minLength 1
      * @maxLength 160
@@ -464,7 +491,7 @@ export interface CourseResourceInput {
   fileName: string;
   /**
      * @minimum 1
-     * @maximum 52428800
+     * @maximum 1073741824
      */
   size: number;
   /**
@@ -474,8 +501,17 @@ export interface CourseResourceInput {
   objectPath: string;
 }
 
+export type CourseResourceKind = typeof CourseResourceKind[keyof typeof CourseResourceKind];
+
+
+export const CourseResourceKind = {
+  resource: 'resource',
+  recording: 'recording',
+} as const;
+
 export interface CourseResource {
   id: number;
+  kind: CourseResourceKind;
   title: string;
   description: string;
   fileName: string;
@@ -483,6 +519,48 @@ export interface CourseResource {
   size: number;
   createdAt: string;
   uploaderName: string;
+}
+
+export interface LiveSessionInput {
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  title: string;
+  /** @maxLength 1000 */
+  details?: string;
+  /**
+     * @maxLength 2048
+     * @pattern ^https://
+     */
+  meetingUrl: string;
+  startsAt: string;
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  timeZone: string;
+  /**
+     * @minimum 15
+     * @maximum 480
+     */
+  durationMinutes: number;
+  /** @maxLength 500 */
+  accessDetails?: string;
+}
+
+export interface LiveSession {
+  id: number;
+  title: string;
+  details: string;
+  /** @pattern ^https:// */
+  meetingUrl: string;
+  startsAt: string;
+  timeZone: string;
+  durationMinutes: number;
+  accessDetails: string;
+  teacherName: string;
+  createdAt: string;
 }
 
 export interface HealthStatus {

@@ -5,8 +5,10 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CourseResourceInputKind } from './courseResourceInputKind';
 
 export interface CourseResourceInput {
+  kind: CourseResourceInputKind;
   /**
      * @minLength 1
      * @maxLength 160
@@ -21,7 +23,7 @@ export interface CourseResourceInput {
   fileName: string;
   /**
      * @minimum 1
-     * @maximum 52428800
+     * @maximum 1073741824
      */
   size: number;
   /**
