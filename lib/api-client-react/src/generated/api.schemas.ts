@@ -424,6 +424,67 @@ export interface CommunityReplyInput {
   body: string;
 }
 
+export interface CourseResourceUploadRequest {
+  /**
+     * @minLength 1
+     * @maxLength 255
+     */
+  fileName: string;
+  /**
+     * @minimum 1
+     * @maximum 52428800
+     */
+  size: number;
+}
+
+export interface CourseResourceUploadResponse {
+  uploadURL: string;
+  /**
+     * @minLength 1
+     * @maxLength 1024
+     */
+  objectPath: string;
+  fileName: string;
+  size: number;
+  contentType: string;
+}
+
+export interface CourseResourceInput {
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  title: string;
+  /** @maxLength 1000 */
+  description: string;
+  /**
+     * @minLength 1
+     * @maxLength 255
+     */
+  fileName: string;
+  /**
+     * @minimum 1
+     * @maximum 52428800
+     */
+  size: number;
+  /**
+     * @minLength 1
+     * @maxLength 1024
+     */
+  objectPath: string;
+}
+
+export interface CourseResource {
+  id: number;
+  title: string;
+  description: string;
+  fileName: string;
+  contentType: string;
+  size: number;
+  createdAt: string;
+  uploaderName: string;
+}
+
 export interface HealthStatus {
   status: string;
 }

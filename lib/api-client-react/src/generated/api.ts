@@ -30,6 +30,10 @@ import type {
   CourseEnquiryInput,
   CourseEnquiryReceipt,
   CourseLesson,
+  CourseResource,
+  CourseResourceInput,
+  CourseResourceUploadRequest,
+  CourseResourceUploadResponse,
   CourseUser,
   CredentialsInput,
   EmailInput,
@@ -1724,6 +1728,302 @@ export const useCreateCommunityReply = <TError = ErrorType<void>,
       > => {
       return useMutation(getCreateCommunityReplyMutationOptions(options));
     }
+
+export const getRequestCourseResourceUploadUrlUrl = () => {
+
+
+
+
+  return `/api/resources/upload-url`
+}
+
+/**
+ * @summary Request a secure upload URL for a course resource
+ */
+export const requestCourseResourceUploadUrl = async (courseResourceUploadRequest: CourseResourceUploadRequest, options?: RequestInit): Promise<CourseResourceUploadResponse> => {
+
+  return customFetch<CourseResourceUploadResponse>(getRequestCourseResourceUploadUrlUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(courseResourceUploadRequest)
+  }
+);}
+
+
+
+
+
+export const getRequestCourseResourceUploadUrlMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestCourseResourceUploadUrl>>, TError,{data: BodyType<CourseResourceUploadRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestCourseResourceUploadUrl>>, TError,{data: BodyType<CourseResourceUploadRequest>}, TContext> => {
+
+const mutationKey = ['requestCourseResourceUploadUrl'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestCourseResourceUploadUrl>>, {data: BodyType<CourseResourceUploadRequest>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestCourseResourceUploadUrl(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestCourseResourceUploadUrlMutationResult = NonNullable<Awaited<ReturnType<typeof requestCourseResourceUploadUrl>>>
+    export type RequestCourseResourceUploadUrlMutationBody = BodyType<CourseResourceUploadRequest>
+    export type RequestCourseResourceUploadUrlMutationError = ErrorType<void>
+
+    /**
+ * @summary Request a secure upload URL for a course resource
+ */
+export const useRequestCourseResourceUploadUrl = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestCourseResourceUploadUrl>>, TError,{data: BodyType<CourseResourceUploadRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof requestCourseResourceUploadUrl>>,
+        TError,
+        {data: BodyType<CourseResourceUploadRequest>},
+        TContext
+      > => {
+      return useMutation(getRequestCourseResourceUploadUrlMutationOptions(options));
+    }
+
+export const getListCourseResourcesUrl = () => {
+
+
+
+
+  return `/api/resources`
+}
+
+/**
+ * @summary List available course resources
+ */
+export const listCourseResources = async ( options?: RequestInit): Promise<CourseResource[]> => {
+
+  return customFetch<CourseResource[]>(getListCourseResourcesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCourseResourcesQueryKey = () => {
+    return [
+    `/api/resources`
+    ] as const;
+    }
+
+
+export const getListCourseResourcesQueryOptions = <TData = Awaited<ReturnType<typeof listCourseResources>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourseResources>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCourseResourcesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCourseResources>>> = ({ signal }) => listCourseResources({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCourseResources>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCourseResourcesQueryResult = NonNullable<Awaited<ReturnType<typeof listCourseResources>>>
+export type ListCourseResourcesQueryError = ErrorType<void>
+
+
+/**
+ * @summary List available course resources
+ */
+
+export function useListCourseResources<TData = Awaited<ReturnType<typeof listCourseResources>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourseResources>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCourseResourcesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateCourseResourceUrl = () => {
+
+
+
+
+  return `/api/teacher/resources`
+}
+
+/**
+ * @summary Add an uploaded file to the course resource library
+ */
+export const createCourseResource = async (courseResourceInput: CourseResourceInput, options?: RequestInit): Promise<CourseResource> => {
+
+  return customFetch<CourseResource>(getCreateCourseResourceUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(courseResourceInput)
+  }
+);}
+
+
+
+
+
+export const getCreateCourseResourceMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCourseResource>>, TError,{data: BodyType<CourseResourceInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createCourseResource>>, TError,{data: BodyType<CourseResourceInput>}, TContext> => {
+
+const mutationKey = ['createCourseResource'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCourseResource>>, {data: BodyType<CourseResourceInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createCourseResource(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateCourseResourceMutationResult = NonNullable<Awaited<ReturnType<typeof createCourseResource>>>
+    export type CreateCourseResourceMutationBody = BodyType<CourseResourceInput>
+    export type CreateCourseResourceMutationError = ErrorType<void>
+
+    /**
+ * @summary Add an uploaded file to the course resource library
+ */
+export const useCreateCourseResource = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCourseResource>>, TError,{data: BodyType<CourseResourceInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createCourseResource>>,
+        TError,
+        {data: BodyType<CourseResourceInput>},
+        TContext
+      > => {
+      return useMutation(getCreateCourseResourceMutationOptions(options));
+    }
+
+export const getGetCourseResourceFileUrl = (id: number,) => {
+
+
+
+
+  return `/api/resources/${id}/file`
+}
+
+/**
+ * @summary Open or download a course resource file
+ */
+export const getCourseResourceFile = async (id: number, options?: RequestInit): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetCourseResourceFileUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCourseResourceFileQueryKey = (id: number,) => {
+    return [
+    `/api/resources/${id}/file`
+    ] as const;
+    }
+
+
+export const getGetCourseResourceFileQueryOptions = <TData = Awaited<ReturnType<typeof getCourseResourceFile>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCourseResourceFile>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCourseResourceFileQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCourseResourceFile>>> = ({ signal }) => getCourseResourceFile(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCourseResourceFile>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCourseResourceFileQueryResult = NonNullable<Awaited<ReturnType<typeof getCourseResourceFile>>>
+export type GetCourseResourceFileQueryError = ErrorType<void>
+
+
+/**
+ * @summary Open or download a course resource file
+ */
+
+export function useGetCourseResourceFile<TData = Awaited<ReturnType<typeof getCourseResourceFile>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCourseResourceFile>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCourseResourceFileQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export const getHealthCheckUrl = () => {
 

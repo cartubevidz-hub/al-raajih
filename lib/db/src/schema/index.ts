@@ -21,3 +21,4 @@ export * from "./lessons";
 export * from "./auth";
 export * from "./community-posts";
 export * from "./community-replies";
+export * from "./course-resources";

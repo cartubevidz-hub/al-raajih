@@ -772,6 +772,97 @@ export const CreateCommunityReplyResponse = zod.object({
 
 
 /**
+ * @summary Request a secure upload URL for a course resource
+ */
+export const requestCourseResourceUploadUrlBodyFileNameMax = 255;
+
+export const requestCourseResourceUploadUrlBodySizeMax = 52428800;
+
+
+
+export const RequestCourseResourceUploadUrlBody = zod.object({
+  "fileName": zod.string().min(1).max(requestCourseResourceUploadUrlBodyFileNameMax),
+  "size": zod.number().min(1).max(requestCourseResourceUploadUrlBodySizeMax)
+})
+
+export const requestCourseResourceUploadUrlResponseObjectPathMax = 1024;
+
+
+
+export const RequestCourseResourceUploadUrlResponse = zod.object({
+  "uploadURL": zod.string(),
+  "objectPath": zod.string().min(1).max(requestCourseResourceUploadUrlResponseObjectPathMax),
+  "fileName": zod.string(),
+  "size": zod.number(),
+  "contentType": zod.string()
+})
+
+
+/**
+ * @summary List available course resources
+ */
+export const ListCourseResourcesResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "fileName": zod.string(),
+  "contentType": zod.string(),
+  "size": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "uploaderName": zod.string()
+})
+export const ListCourseResourcesResponse = zod.array(ListCourseResourcesResponseItem)
+
+
+/**
+ * @summary Add an uploaded file to the course resource library
+ */
+export const createCourseResourceBodyTitleMax = 160;
+
+export const createCourseResourceBodyDescriptionMax = 1000;
+
+export const createCourseResourceBodyFileNameMax = 255;
+
+export const createCourseResourceBodySizeMax = 52428800;
+
+export const createCourseResourceBodyObjectPathMax = 1024;
+
+
+
+export const CreateCourseResourceBody = zod.object({
+  "title": zod.string().min(1).max(createCourseResourceBodyTitleMax),
+  "description": zod.string().max(createCourseResourceBodyDescriptionMax),
+  "fileName": zod.string().min(1).max(createCourseResourceBodyFileNameMax),
+  "size": zod.number().min(1).max(createCourseResourceBodySizeMax),
+  "objectPath": zod.string().min(1).max(createCourseResourceBodyObjectPathMax)
+})
+
+export const CreateCourseResourceResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "fileName": zod.string(),
+  "contentType": zod.string(),
+  "size": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "uploaderName": zod.string()
+})
+
+
+/**
+ * @summary Open or download a course resource file
+ */
+
+
+
+export const GetCourseResourceFileParams = zod.object({
+  "id": zod.coerce.number().min(1)
+})
+
+export const GetCourseResourceFileResponse = zod.unknown()
+
+
+/**
  * Returns server health status
  * @summary Health check
  */

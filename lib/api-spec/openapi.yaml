@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: admin
     description: Administration operations
+  - name: course resources
+    description: Course file library and uploads
 paths:
   /auth/me:
     get:
@@ -467,6 +469,96 @@ paths:
           description: Sign in to access the course
         "404":
           description: Course community post not found
+  /resources/upload-url:
+    post:
+      operationId: requestCourseResourceUploadUrl
+      tags: [course resources]
+      summary: Request a secure upload URL for a course resource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseResourceUploadRequest"
+      responses:
+        "200":
+          description: Secure upload URL generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseResourceUploadResponse"
+        "400":
+          description: Unsupported file or invalid metadata
+        "401":
+          description: Sign in to upload a course resource
+        "403":
+          description: Teacher or administrator access required
+        "413":
+          description: File exceeds the upload size limit
+  /resources:
+    get:
+      operationId: listCourseResources
+      tags: [course resources]
+      summary: List available course resources
+      responses:
+        "200":
+          description: Resources available to course learners
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CourseResource"
+        "401":
+          description: Sign in to access course resources
+  /teacher/resources:
+    post:
+      operationId: createCourseResource
+      tags: [course resources]
+      summary: Add an uploaded file to the course resource library
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseResourceInput"
+      responses:
+        "201":
+          description: Resource added to the course library
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseResource"
+        "400":
+          description: Invalid resource metadata or incomplete upload
+        "401":
+          description: Sign in to manage course resources
+        "403":
+          description: Teacher or administrator access required
+  /resources/{id}/file:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      operationId: getCourseResourceFile
+      tags: [course resources]
+      summary: Open or download a course resource file
+      responses:
+        "200":
+          description: Course resource file
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Sign in to access course resources
+        "404":
+          description: Course resource not found
   /healthz:
     get:
       operationId: healthCheck
@@ -898,6 +990,78 @@ components:
           type: string
           minLength: 1
           maxLength: 2000
+    CourseResourceUploadRequest:
+      type: object
+      required: [fileName, size]
+      properties:
+        fileName:
+          type: string
+          minLength: 1
+          maxLength: 255
+        size:
+          type: integer
+          minimum: 1
+          maximum: 52428800
+    CourseResourceUploadResponse:
+      type: object
+      required: [uploadURL, objectPath, fileName, size, contentType]
+      properties:
+        uploadURL:
+          type: string
+        objectPath:
+          type: string
+          minLength: 1
+          maxLength: 1024
+        fileName:
+          type: string
+        size:
+          type: integer
+        contentType:
+          type: string
+    CourseResourceInput:
+      type: object
+      required: [title, description, fileName, size, objectPath]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 1000
+        fileName:
+          type: string
+          minLength: 1
+          maxLength: 255
+        size:
+          type: integer
+          minimum: 1
+          maximum: 52428800
+        objectPath:
+          type: string
+          minLength: 1
+          maxLength: 1024
+    CourseResource:
+      type: object
+      required: [id, title, description, fileName, contentType, size, createdAt, uploaderName]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        fileName:
+          type: string
+        contentType:
+          type: string
+        size:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        uploaderName:
+          type: string
     HealthStatus:
       type: object
       properties:
