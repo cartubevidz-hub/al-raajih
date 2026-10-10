@@ -1,14 +1,15 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  getListTeacherLessonsQueryKey, useListTeacherLessons, useCreateLesson, useUpdateLesson,
+  getListTeacherLessonsQueryKey, getListCommunityPostsQueryKey, useListCommunityPosts, useCreateCommunityPost,
+  useListTeacherLessons, useCreateLesson, useUpdateLesson,
   useDeleteLesson, useCreateTeacherInvitation,
-  type LessonInput, type TeacherLesson, type TeacherQuizQuestion, type LessonType,
+  type LessonInput, type TeacherLesson, type TeacherQuizQuestion, type LessonType, type CommunityPostInput,
 } from "@workspace/api-client-react";
 import { useAppAuth } from "@/hooks/auth-context";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, Clock3,
-  Edit3, Eye, FileText, FileVideo2, Home, Link2, LogOut, Menu, Plus, Search, ShieldCheck,
+  Edit3, Eye, FileText, FileVideo2, Home, Link2, LogOut, Megaphone, Menu, MessageCircle, Plus, Search, Send, ShieldCheck,
   Trash2, UserPlus, X, Youtube,
 } from "lucide-react";
 import "./TeacherDashboard.css";
@@ -47,8 +48,10 @@ export default function TeacherMaterials() {
   const update = useUpdateLesson();
   const remove = useDeleteLesson();
   const invite = useCreateTeacherInvitation();
+  const community = useListCommunityPosts({ query: { queryKey: getListCommunityPostsQueryKey(), refetchInterval: 30_000, refetchOnWindowFocus: true } });
+  const createCommunityPost = useCreateCommunityPost();
   const lessons = list.data ?? [];
-  const [page, setPage] = useState<"overview" | "library">("overview");
+  const [page, setPage] = useState<"overview" | "library" | "community">("overview");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"All lessons" | "Published" | "Draft">("All lessons");
   const [sortOldest, setSortOldest] = useState(false);
@@ -60,6 +63,10 @@ export default function TeacherMaterials() {
   const [errorMessage, setErrorMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [communityKind, setCommunityKind] = useState<CommunityPostInput["kind"]>("announcement");
+  const [communityTitle, setCommunityTitle] = useState("");
+  const [communityBody, setCommunityBody] = useState("");
+  const [communityError, setCommunityError] = useState("");
   const busy = create.isPending || update.isPending || remove.isPending;
   const filtered = useMemo(() => lessons.filter(lesson =>
     (filter === "All lessons" || lesson.status === filter) &&
@@ -113,6 +120,21 @@ export default function TeacherMaterials() {
   const draftCount = lessons.filter(lesson => lesson.status === "Draft").length;
   const recentLessons = [...lessons].sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated)).slice(0, 3);
   const openStudentPreview = () => window.open(`${import.meta.env.BASE_URL}learn`, "_blank", "noopener,noreferrer");
+  const submitCommunityPost = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data: CommunityPostInput = { kind: communityKind, title: communityTitle.trim(), body: communityBody.trim() };
+    if (!data.title || !data.body) { setCommunityError("Add both a title and post text before publishing."); return; }
+    setCommunityError("");
+    try {
+      await createCommunityPost.mutateAsync({ data });
+      setCommunityTitle("");
+      setCommunityBody("");
+      await queryClient.invalidateQueries({ queryKey: getListCommunityPostsQueryKey() });
+      flash(data.kind === "announcement" ? "Announcement shared with students." : "Discussion started for students.");
+    } catch (error) {
+      setCommunityError(error instanceof Error ? error.message : "Could not publish this post. Please try again.");
+    }
+  };
 
   if (list.isLoading) return <main className="tm-state"><div><span className="tm-kicker">AL-RAAJIH · INSTRUCTOR SPACE</span><h1>Opening your studio</h1><p>Loading your lesson library.</p><i /><i /><i /></div></main>;
   if (list.error) return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>The library is resting.</h1><p>{list.error.message}</p><button type="button" className="si-primary-button" onClick={() => void list.refetch()} data-testid="button-retry-lessons">Try again</button></div></main>;
@@ -138,6 +160,9 @@ export default function TeacherMaterials() {
           </button>
           <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => { setPage("library"); setMobileMenu(false); }} data-testid="nav-lesson-library">
             <BookOpen size={17} /><span>Lesson library</span><i>{String(lessons.length).padStart(2, "0")}</i>
+          </button>
+          <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => { setPage("community"); setMobileMenu(false); }} data-testid="nav-course-announcements">
+            <Megaphone size={17} /><span>Announcements</span>
           </button>
         </nav>
         <div className="si-side-label si-links-label">COURSE LINKS</div>
@@ -170,12 +195,14 @@ export default function TeacherMaterials() {
           <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
-              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : <>Your course <em>lessons.</em></>}</h1>
-              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : "Author, refine, and publish the materials in your course."}</p>
+              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : <>Course <em>announcements.</em></>}</h1>
+              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : page === "library" ? "Author, refine, and publish the materials in your course." : "Share updates and start conversations with your learners."}</p>
             </div>
             <div className="si-welcome-actions">
-              <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button>
-              <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>
+              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : <>
+                <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button>
+                <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>
+              </>}
             </div>
           </section>
 
@@ -241,7 +268,7 @@ export default function TeacherMaterials() {
                 </section>
               </aside>
             </div>
-          ) : (
+          ) : page === "library" ? (
             <section className="si-library" aria-labelledby="si-library-title">
               <div className="si-library-head">
                 <div><span className="si-eyebrow">COURSE CONTENT</span><h2 id="si-library-title">Lesson library <span>{lessons.length}</span></h2><p>Search, refine, and manage your course materials.</p></div>
@@ -255,6 +282,34 @@ export default function TeacherMaterials() {
               </div>
               <LessonRows lessons={filtered} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} emptyText={query ? `No lesson matches “${query}”.` : "Your lesson library is ready when you are."} />
               <div className="si-student-note"><ShieldCheck size={16} /><span><strong>Only published lessons are visible to students.</strong> Drafts remain here while you refine them.</span></div>
+            </section>
+          ) : (
+            <section className="si-community" aria-labelledby="si-community-title">
+              <div className="si-community-head">
+                <div><span className="si-eyebrow">SHARE WITH YOUR LEARNERS</span><h2 id="si-community-title">Start a conversation</h2><p>Announcements and discussion posts are visible in every student’s course space.</p></div>
+              </div>
+              <form className="si-community-compose" onSubmit={event => void submitCommunityPost(event)} data-testid="form-create-community-post">
+                <div className="si-community-compose-row">
+                  <label className="si-field">Post type<select value={communityKind} onChange={event => setCommunityKind(event.target.value as CommunityPostInput["kind"])} data-testid="select-community-post-kind">
+                    <option value="announcement">Announcement</option>
+                    <option value="discussion">Discussion thread</option>
+                  </select></label>
+                  <label className="si-field">Title<input required maxLength={120} value={communityTitle} onChange={event => setCommunityTitle(event.target.value)} placeholder={communityKind === "announcement" ? "A note for the course" : "A question to explore together"} data-testid="input-community-post-title" /><small>{communityTitle.length}/120</small></label>
+                </div>
+                <label className="si-field">Message<textarea required rows={5} maxLength={5000} value={communityBody} onChange={event => setCommunityBody(event.target.value)} placeholder={communityKind === "announcement" ? "Share an update with your students…" : "Open a question or topic for the course community…"} data-testid="input-community-post-body" /><small>{communityBody.length}/5000</small></label>
+                {communityError && <p className="si-form-error" role="alert">{communityError}</p>}
+                <div className="si-community-compose-footer"><span><ShieldCheck size={14} /> Your post will be visible to course learners.</span><button type="submit" className="si-primary-button" disabled={createCommunityPost.isPending || !communityTitle.trim() || !communityBody.trim()} data-testid="button-publish-community-post"><Send size={14} /> {createCommunityPost.isPending ? "Publishing…" : "Publish post"}</button></div>
+              </form>
+              <div className="si-community-posts-head"><div><span className="si-eyebrow">COURSE COMMUNITY</span><h3>Published posts <span>{community.data?.length ?? 0}</span></h3></div><button type="button" className="si-view-all" onClick={() => void community.refetch()} disabled={community.isFetching}>Refresh posts <ArrowRight size={14} /></button></div>
+              {community.isLoading ? <div className="si-community-state">Loading course posts…</div> : community.error && !community.data ? <div className="si-community-state" role="alert"><strong>Course posts did not load.</strong><span>{community.error.message}</span><button type="button" onClick={() => void community.refetch()}>Try again</button></div> : community.data?.length ? (
+                <div className="si-community-posts">
+                  {community.data.map(post => <article className="si-community-post" key={post.id} data-testid={`teacher-community-post-${post.id}`}>
+                    <span className={`si-community-tag ${post.kind}`}>{post.kind === "announcement" ? <Megaphone size={12} /> : <MessageCircle size={12} />} {post.kind === "announcement" ? "Announcement" : "Discussion"}</span>
+                    <div><h4>{post.title}</h4><p>{post.body}</p></div>
+                    <footer><span>{post.replies.length} {post.replies.length === 1 ? "reply" : "replies"}</span><time dateTime={post.createdAt}>{new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(new Date(post.createdAt))}</time></footer>
+                  </article>)}
+                </div>
+              ) : <div className="si-community-state"><Megaphone size={19} /><strong>No posts published yet</strong><span>Your first announcement or discussion will appear here and in the student feed.</span></div>}
             </section>
           )}
 
