@@ -198,7 +198,7 @@ export default function CoursePlatform() {
                 <div className="teacher-filter-row"><div className="teacher-filters">{(['All lessons', 'Published', 'Draft'] as const).map(option => <button key={option} className={filter === option ? 'teacher-filter is-selected' : 'teacher-filter'} onClick={() => setFilter(option)}>{option}<span>{option === 'All lessons' ? lessons.length : lessons.filter(item => item.status === option).length}</span></button>)}</div><button className="teacher-sort" onClick={() => setReverse(!reverse)}>{reverse ? 'Oldest edited' : 'Recently edited'} <ChevronDown size={13} /></button></div>
                 <LessonTable lessons={filtered} onEdit={openEdit} onToggle={togglePublish} onRemove={removeLesson} emptyQuery={query} />
                 <div className="teacher-student-note"><ShieldCheck size={16} /><span><strong>Only published lessons are visible to students.</strong> Drafts are yours to refine in the meantime.</span></div>
-              </> : <LiveSessionManager request={request} onNotice={flash} openOnMount={openLiveClassOnEntry} />}
+              </> : <LiveSessionManager onNotice={flash} openOnMount={openLiveClassOnEntry} />}
             </>}
             <footer className="teacher-footer"><span>AL-RAAJIH INSTITUTE</span><i /> TEACHING WITH CARE, LEARNING WITH PURPOSE <span className="teacher-footer-right">TEACHER STUDIO · 2025</span></footer>
           </div>

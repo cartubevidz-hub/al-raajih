@@ -1,5 +1,14 @@
 import { useState, type FormEvent } from "react";
-import { useListTeacherLiveSessions, getListTeacherLiveSessionsQueryKey, type LiveSession } from "@workspace/api-client-react";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  getListTeacherLiveSessionsQueryKey,
+  useCreateLiveSession,
+  useDeleteLiveSession,
+  useListTeacherLiveSessions,
+  useUpdateLiveSession,
+  type LiveSession,
+  type LiveSessionInput,
+} from "@workspace/api-client-react";
 import { CalendarDays, Clock3, Edit3, ExternalLink, Link2, Plus, Radio, Trash2, Video, X } from "lucide-react";
 import { getMeetingProvider, meetingProviderName, type MeetingProvider } from "@/lib/meeting-provider";
 
@@ -15,7 +24,6 @@ type SessionForm = {
 };
 
 type Props = {
-  request: (path: string, method?: string, body?: unknown) => Promise<unknown>;
   onNotice: (message: string) => void;
   openOnMount?: boolean;
 };
@@ -101,16 +109,20 @@ function sessionState(session: LiveSession, now: number): "live" | "upcoming" | 
   return start > now ? "upcoming" : "ended";
 }
 
-export default function LiveSessionManager({ request, onNotice, openOnMount = false }: Props) {
+export default function LiveSessionManager({ onNotice, openOnMount = false }: Props) {
+  const queryClient = useQueryClient();
+  const createSession = useCreateLiveSession();
+  const updateSession = useUpdateLiveSession();
+  const deleteSession = useDeleteLiveSession();
   const sessionsQuery = useListTeacherLiveSessions({
     query: { queryKey: getListTeacherLiveSessionsQueryKey(), refetchInterval: 60_000, staleTime: 0 },
   });
   const [dialogOpen, setDialogOpen] = useState(openOnMount);
   const [editing, setEditing] = useState<LiveSession | null>(null);
   const [form, setForm] = useState<SessionForm>(emptyForm);
-  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const sessions = sessionsQuery.data ?? [];
+  const busy = createSession.isPending || updateSession.isPending || deleteSession.isPending;
 
   const openCreate = () => {
     setError("");
@@ -153,43 +165,37 @@ export default function LiveSessionManager({ request, onNotice, openOnMount = fa
       return;
     }
 
-    setBusy(true);
     setError("");
     try {
-      await request(
-        editing ? `teacher/live-sessions/${editing.id}` : "teacher/live-sessions",
-        editing ? "PATCH" : "POST",
-        {
-          title: form.title.trim(),
-          details: form.details.trim(),
-          meetingUrl: form.meetingUrl.trim(),
-          startsAt,
-          timeZone: form.timeZone.trim(),
-          durationMinutes,
-          accessDetails: form.accessDetails.trim(),
-        },
-      );
+      const data: LiveSessionInput = {
+        title: form.title.trim(),
+        ...(form.details.trim() ? { details: form.details.trim() } : {}),
+        meetingUrl: form.meetingUrl.trim(),
+        startsAt,
+        timeZone: form.timeZone.trim(),
+        durationMinutes,
+        ...(form.accessDetails.trim() ? { accessDetails: form.accessDetails.trim() } : {}),
+      };
+      if (editing) await updateSession.mutateAsync({ id: editing.id, data });
+      else await createSession.mutateAsync({ data });
+      await queryClient.invalidateQueries({ queryKey: getListTeacherLiveSessionsQueryKey() });
       await sessionsQuery.refetch();
       setDialogOpen(false);
       onNotice(editing ? "Live class details updated." : "Live class shared with students.");
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "Could not save the live class.");
-    } finally {
-      setBusy(false);
     }
   };
   const remove = async (session: LiveSession) => {
     if (busy || !window.confirm(`Remove “${session.title}” from the student dashboard?`)) return;
-    setBusy(true);
     setError("");
     try {
-      await request(`teacher/live-sessions/${session.id}`, "DELETE");
+      await deleteSession.mutateAsync({ id: session.id });
+      await queryClient.invalidateQueries({ queryKey: getListTeacherLiveSessionsQueryKey() });
       await sessionsQuery.refetch();
       onNotice("Live class removed from the student dashboard.");
     } catch (removeError) {
       setError(removeError instanceof Error ? removeError.message : "Could not remove the live class.");
-    } finally {
-      setBusy(false);
     }
   };
 

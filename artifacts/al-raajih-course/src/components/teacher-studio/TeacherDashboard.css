@@ -252,6 +252,69 @@
 .si-invite-dialog { width: min(500px, 100%); }
 .si-toast { position: fixed; z-index: 80; right: 22px; bottom: 22px; max-width: min(420px, calc(100vw - 30px)); padding: 12px 16px; border: 1px solid #d5ddcd; border-radius: 13px; background: #f9f8f0; color: #455642; font-size: 10px; box-shadow: 0 10px 30px rgba(40, 51, 40, .13); animation: si-toast-in .2s ease-out both; }
 .si-mobile-menu, .si-mobile-close, .si-scrim { display: none; }
+.si-live-page { --tp-line: #e2dfd5; --tp-olive: #596f4e; --tp-deep: #42543b; }
+.si-live-intro { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 14px 16px; border: 1px solid #e2dfd5; border-radius: 15px; background: #f7f5ed; }
+.si-live-intro-icon { width: 34px; height: 34px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #dfddce; border-radius: 11px; background: #f1eee2; color: #758064; }
+.si-live-intro>div { min-width: 0; }
+.si-live-intro strong { color: #465347; font: 600 13px "Lora", serif; }
+.si-live-intro p { margin: 3px 0 0; color: #798174; font-size: 9px; line-height: 1.6; }
+.si-live-page .teacher-live-sessions { margin: 0; }
+.si-live-page .teacher-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.si-live-page .teacher-section-heading h3 { margin: 5px 0 0; color: #344438; font: 500 23px "Lora", serif; }
+.si-live-page .teacher-primary { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid #42543b; border-radius: 11px; background: #42543b; color: #f8f6ec; font-size: 9px; font-weight: 700; cursor: pointer; }
+.si-live-page .teacher-primary:hover:not(:disabled) { background: #354b36; }
+.si-live-page .teacher-live-list { display: grid; overflow: hidden; border: 1px solid #e2dfd5; border-radius: 15px; background: #fcfaf4; }
+.si-live-page .teacher-live-row { display: grid; min-height: 70px; grid-template-columns: 32px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 11px 14px; border-bottom: 1px solid #eeece2; }
+.si-live-page .teacher-live-row:last-child { border-bottom: 0; }
+.si-live-page .teacher-live-row.is-ended { opacity: .68; }
+.si-live-page .teacher-live-indicator { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #dedecf; border-radius: 10px; background: #fdfcf8; color: #718069; }
+.si-live-page .teacher-live-indicator.live { border-color: #e5d5c6; color: #a36b50; background: #f5eee7; }
+.si-live-page .teacher-live-indicator.upcoming { border-color: #d8ddcf; color: #6e775d; background: #eff0e8; }
+.si-live-page .teacher-live-copy { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.si-live-page .teacher-live-copy>strong { overflow: hidden; color: #364438; font: 500 14px "Lora", serif; text-overflow: ellipsis; white-space: nowrap; }
+.si-live-page .teacher-live-copy>span, .si-live-page .teacher-live-copy>small { display: flex; align-items: center; gap: 5px; color: #85897b; font-size: 8px; }
+.si-live-page .teacher-live-copy>small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.si-live-page .teacher-live-copy>small svg { flex: 0 0 auto; color: #748066; }
+.si-live-page .teacher-live-status { padding: 5px 7px; border: 1px solid #e3dfd3; border-radius: 999px; color: #8e8d81; font: 700 7px "DM Sans", sans-serif; letter-spacing: .5px; white-space: nowrap; }
+.si-live-page .teacher-live-status.live { border-color: #e7d5c5; color: #956749; background: #f7f0e8; }
+.si-live-page .teacher-live-status.upcoming { border-color: #dce0d4; color: #68735a; background: #f1f2eb; }
+.si-live-page .teacher-live-actions { display: flex; gap: 3px; }
+.si-live-page .teacher-live-actions a, .si-live-page .teacher-live-actions button { display: grid; width: 29px; height: 29px; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #858678; cursor: pointer; }
+.si-live-page .teacher-live-actions a:hover, .si-live-page .teacher-live-actions button:hover:not(:disabled) { background: #efeee6; color: #424a3c; }
+.si-live-page .teacher-live-actions button:disabled { opacity: .45; cursor: wait; }
+.si-live-page .teacher-live-empty { min-height: 125px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 18px; border: 1px dashed #d7d7ca; border-radius: 15px; background: #faf9f3; color: #858a7c; font-size: 9px; text-align: center; }
+.si-live-page .teacher-live-empty>svg { color: #718069; }
+.si-live-page .teacher-live-empty>button { padding: 7px 10px; border: 1px solid #d6dacd; border-radius: 9px; background: #f4f5ee; color: #42543b; font-size: 8px; cursor: pointer; }
+.si-live-page .teacher-error { margin: 0 0 10px; }
+.si-live-page .teacher-error, .si-live-page .teacher-live-empty[role="alert"] { color: #835346; }
+.si-live-page a:focus-visible, .si-live-page button:focus-visible, .si-live-page input:focus-visible, .si-live-page select:focus-visible, .si-live-page textarea:focus-visible { outline: 3px solid #84947a; outline-offset: 3px; }
+.teacher-modal-backdrop { position: fixed; z-index: 70; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(38, 48, 39, .4); backdrop-filter: blur(3px); }
+.teacher-modal { width: min(560px, 100%); max-height: min(92dvh, 850px); overflow: auto; padding: 23px; border: 1px solid #dedbce; border-radius: 19px; background: #fcfaf4; box-shadow: 0 24px 80px rgba(38, 50, 39, .2); }
+.teacher-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.teacher-modal-head h2 { margin: 6px 0 4px; color: #354539; font: 500 26px "Lora", serif; }
+.teacher-modal-head p { max-width: 420px; margin: 0; color: #798174; font-size: 9px; line-height: 1.6; }
+.teacher-modal-head .teacher-eyebrow { color: #8c8d7f; font-size: 8px; font-weight: 800; letter-spacing: 1px; }
+.teacher-icon { width: 32px; height: 32px; display: grid; flex: 0 0 auto; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #85897b; cursor: pointer; }
+.teacher-icon:hover { background: #eeeee5; color: #42543b; }
+.teacher-field { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; color: #4b594c; font-size: 9px; font-weight: 700; }
+.teacher-field input, .teacher-field select, .teacher-field textarea { width: 100%; min-height: 38px; padding: 9px 10px; border: 1px solid #dedccf; border-radius: 9px; background: #fbfaf5; color: #26382d; font: 9px "DM Sans", sans-serif; }
+.teacher-field textarea { min-height: 62px; resize: vertical; line-height: 1.6; }
+.teacher-field input::placeholder, .teacher-field textarea::placeholder { color: #a0a193; }
+.teacher-field>small { color: #929184; font-size: 7px; font-weight: 500; }
+.teacher-optional { margin-left: 4px; color: #9b8d68; font-size: 7px; letter-spacing: .7px; }
+.teacher-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.teacher-link-input { min-height: 39px; display: flex; align-items: center; gap: 7px; padding: 0 9px; border: 1px solid #dedccf; border-radius: 9px; background: #fbfaf5; color: #7c866d; }
+.teacher-link-input input { min-width: 0; min-height: 36px; flex: 1; padding-inline: 0; border: 0; outline: none; background: transparent; }
+.teacher-link-input>svg:last-child { color: #a2a091; }
+.teacher-meeting-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.teacher-meeting-options button { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #dedccf; border-radius: 9px; background: #fbfaf5; color: #727b6e; font-size: 9px; cursor: pointer; }
+.teacher-meeting-options button.is-selected { border-color: #cbd4c2; background: #edf1e9; color: #42543b; }
+.teacher-modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; padding-top: 14px; border-top: 1px solid #e9e6dc; }
+.teacher-cancel { min-height: 36px; padding: 0 12px; border: 1px solid #dedccf; border-radius: 9px; background: transparent; color: #687264; font-size: 9px; cursor: pointer; }
+.teacher-cancel:disabled, .teacher-modal-foot .teacher-primary:disabled { opacity: .55; cursor: not-allowed; }
+.si-recorded-note { margin: 4px 0 12px; padding: 11px 12px; border: 1px solid #e2dfd5; border-radius: 12px; background: #f4f2e9; }
+.si-recorded-note>span { display: inline-flex; align-items: center; gap: 6px; color: #657257; font-size: 8px; font-weight: 800; letter-spacing: .7px; }
+.si-recorded-note p { margin: 5px 0 0; color: #798174; font-size: 9px; line-height: 1.55; }
 @keyframes si-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 .tm-state { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--si-paper, #f2efe7); color: var(--si-ink, #26382d); text-align: center; font-family: "Plus Jakarta Sans", sans-serif; }
 .tm-state>div { width: min(460px, 100%); padding: 36px; border: 1px solid #e2dfd5; border-radius: 22px; background: #fcfaf4; }
@@ -336,6 +399,23 @@
   .si-dialog>footer { padding: 12px 17px; }
   .si-form-row { grid-template-columns: 1fr; gap: 0; }
   .si-toast { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); left: 14px; max-width: none; text-align: center; }
+}
+@media (max-width: 700px) {
+  .si-live-intro { align-items: flex-start; padding: 12px; }
+  .si-live-page .teacher-section-heading { align-items: flex-start; gap: 9px; }
+  .si-live-page .teacher-section-heading h3 { font-size: 20px; }
+  .si-live-page .teacher-section-heading>.teacher-primary { min-height: 36px; padding: 0 9px; font-size: 8px; }
+  .si-live-page .teacher-live-row { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; padding: 10px; }
+  .si-live-page .teacher-live-status { grid-column: 2; grid-row: 2; justify-self: start; }
+  .si-live-page .teacher-live-copy { grid-column: 2; grid-row: 1; }
+  .si-live-page .teacher-live-indicator { grid-column: 1; grid-row: 1; }
+  .si-live-page .teacher-live-actions { grid-column: 3; grid-row: 1 / span 2; }
+  .si-live-page .teacher-live-actions a, .si-live-page .teacher-live-actions button { width: 27px; height: 27px; }
+  .teacher-modal { max-height: calc(100dvh - 28px); padding: 17px; }
+  .teacher-modal-head h2 { font-size: 23px; }
+  .teacher-field-row { grid-template-columns: 1fr; gap: 0; }
+  .teacher-modal-foot { flex-wrap: wrap; }
+  .teacher-modal-foot .teacher-primary { flex: 1 0 100%; }
 }
 @media (max-width: 390px) {
   .si-breadcrumb>span, .si-breadcrumb>svg { display: none; }

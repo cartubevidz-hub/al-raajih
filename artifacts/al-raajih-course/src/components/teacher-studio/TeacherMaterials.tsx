@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getListTeacherLessonsQueryKey, getListCommunityPostsQueryKey, useListCommunityPosts, useCreateCommunityPost,
@@ -8,16 +8,17 @@ import {
 } from "@workspace/api-client-react";
 import { useAppAuth } from "@/hooks/auth-context";
 import {
-  ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, Clock3,
+  ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronDown, ChevronRight, CircleHelp, Clock3,
   Edit3, Eye, FileText, FileVideo2, FolderOpen, Home, Link2, LogOut, Megaphone, Menu, MessageCircle, Plus, Search, Send, ShieldCheck,
   Trash2, UserPlus, X, Youtube,
 } from "lucide-react";
 import "./TeacherDashboard.css";
 import ResourceLibrary from "../resources/ResourceLibrary";
+import LiveSessionManager from "./LiveSessionManager";
 
 const unitNames: LessonInput["unit"][] = ["Begin here", "Nūn sākinah & tanwīn", "Mīm sākinah", "Madd & completion"];
 const lessonTypes: { value: LessonType; label: string }[] = [
-  { value: "video", label: "Video lesson" }, { value: "reading", label: "Reading" },
+  { value: "video", label: "Recorded video lesson" }, { value: "reading", label: "Reading" },
   { value: "resource", label: "Resource link" }, { value: "practice", label: "Guided practice" },
   { value: "quiz", label: "Quiz" },
 ];
@@ -52,7 +53,8 @@ export default function TeacherMaterials() {
   const community = useListCommunityPosts({ query: { queryKey: getListCommunityPostsQueryKey(), refetchInterval: 30_000, refetchOnWindowFocus: true } });
   const createCommunityPost = useCreateCommunityPost();
   const lessons = list.data ?? [];
-  const [page, setPage] = useState<"overview" | "library" | "resources" | "community">("overview");
+  const [page, setPage] = useState<"overview" | "library" | "resources" | "community" | "live">("overview");
+  const [openLiveOnEntry, setOpenLiveOnEntry] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"All lessons" | "Published" | "Draft">("All lessons");
   const [sortOldest, setSortOldest] = useState(false);
@@ -68,6 +70,9 @@ export default function TeacherMaterials() {
   const [communityTitle, setCommunityTitle] = useState("");
   const [communityBody, setCommunityBody] = useState("");
   const [communityError, setCommunityError] = useState("");
+  useEffect(() => {
+    if (page === "live" && openLiveOnEntry) setOpenLiveOnEntry(false);
+  }, [page, openLiveOnEntry]);
   const busy = create.isPending || update.isPending || remove.isPending;
   const filtered = useMemo(() => lessons.filter(lesson =>
     (filter === "All lessons" || lesson.status === filter) &&
@@ -76,6 +81,7 @@ export default function TeacherMaterials() {
   const refresh = () => queryClient.invalidateQueries({ queryKey: getListTeacherLessonsQueryKey() });
   const flash = (text: string) => { setNotice(text); window.setTimeout(() => setNotice(""), 3000); };
   const openCreate = () => { setEditing(null); setForm(blankForm()); setErrorMessage(""); setModal(true); };
+  const openLiveClassSetup = () => { setOpenLiveOnEntry(true); setPage("live"); };
   const openEdit = (lesson: TeacherLesson) => { setEditing(lesson); setForm(formFromLesson(lesson)); setErrorMessage(""); setModal(true); };
   const mutateStatus = async (lesson: TeacherLesson) => {
     const data: LessonInput = { title: lesson.title, unit: lesson.unit as LessonInput["unit"], duration: lesson.duration, url: lesson.url, type: lesson.type, content: lesson.content, status: lesson.status === "Published" ? "Draft" : "Published" };
@@ -162,6 +168,9 @@ export default function TeacherMaterials() {
           <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => { setPage("library"); setMobileMenu(false); }} data-testid="nav-lesson-library">
             <BookOpen size={17} /><span>Lesson library</span><i>{String(lessons.length).padStart(2, "0")}</i>
           </button>
+          <button type="button" className={page === "live" ? "active" : ""} aria-current={page === "live" ? "page" : undefined} onClick={() => { setPage("live"); setOpenLiveOnEntry(false); setMobileMenu(false); }} data-testid="nav-live-classes">
+            <CalendarDays size={17} /><span>Live classes</span>
+          </button>
           <button type="button" className={page === "resources" ? "active" : ""} aria-current={page === "resources" ? "page" : undefined} onClick={() => { setPage("resources"); setMobileMenu(false); }} data-testid="nav-course-resources">
             <FolderOpen size={17} /><span>Course resources</span>
           </button>
@@ -199,11 +208,11 @@ export default function TeacherMaterials() {
           <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
-              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : <>Course <em>announcements.</em></>}</h1>
-              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : "Share updates and start conversations with your learners."}</p>
+              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : <>Course <em>announcements.</em></>}</h1>
+              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : "Share updates and start conversations with your learners."}</p>
             </div>
             <div className="si-welcome-actions">
-              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "resources" ? null : <>
+              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "resources" || page === "live" ? null : <>
                 <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button>
                 <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>
               </>}
@@ -266,9 +275,9 @@ export default function TeacherMaterials() {
                 </section>
 
                 <section className="si-help-card">
-                  <span className="si-help-icon"><CircleHelp size={17} /></span>
-                  <div><span className="si-eyebrow">BUILD A CLEAR LESSON</span><strong>Choose a teaching format</strong><p>Video, reading, resource, guided practice or quiz.</p></div>
-                  <button type="button" aria-label="Add a lesson" onClick={openCreate} data-testid="button-add-lesson-quick"><Plus size={17} /></button>
+                  <span className="si-help-icon"><CalendarDays size={17} /></span>
+                  <div><span className="si-eyebrow">LIVE TEACHING</span><strong>Schedule a live class</strong><p>Share a Zoom or Google Meet link with your students.</p></div>
+                  <button type="button" aria-label="Schedule a live class" onClick={openLiveClassSetup} data-testid="button-schedule-live-class-quick"><Plus size={17} /></button>
                 </section>
               </aside>
             </div>
@@ -287,6 +296,14 @@ export default function TeacherMaterials() {
               <LessonRows lessons={filtered} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} emptyText={query ? `No lesson matches “${query}”.` : "Your lesson library is ready when you are."} />
               <div className="si-student-note"><ShieldCheck size={16} /><span><strong>Only published lessons are visible to students.</strong> Drafts remain here while you refine them.</span></div>
             </section>
+          ) : page === "live" ? (
+            <div className="si-live-page">
+              <div className="si-live-intro">
+                <span className="si-live-intro-icon"><CalendarDays size={17} /></span>
+                <div><strong>Scheduled teaching, kept separate.</strong><p>Recorded lessons stay in your lesson library. Live meetings are shared with learners here and on their learning home.</p></div>
+              </div>
+              <LiveSessionManager onNotice={flash} openOnMount={openLiveOnEntry} />
+            </div>
           ) : page === "resources" ? (
             <ResourceLibrary mode="teacher" />
           ) : (
@@ -335,8 +352,9 @@ export default function TeacherMaterials() {
           </div>
           <label className="si-field">Material type<select value={form.type} onChange={event => setForm(current => ({ ...current, type: event.target.value as LessonType, ...(event.target.value === "quiz" && !current.questions.length ? { questions: [blankQuestion()] } : {}) }))} data-testid="select-lesson-type">{lessonTypes.map(type => <option key={type.value} value={type.value}>{type.label}</option>)}</select></label>
           {form.type === "video" && <>
-            <label className="si-field">YouTube video link <small>PUBLIC OR UNLISTED</small><input type="url" value={form.url} onChange={event => setForm(current => ({ ...current, url: event.target.value }))} placeholder="https://youtube.com/watch?v=…" data-testid="input-video-url" /></label>
-            <p className="si-dialog-note">Students can watch the video directly in their course workspace.</p>
+            <div className="si-recorded-note"><span><FileVideo2 size={15} /> RECORDED / ON-DEMAND VIDEO</span><p>This lesson is a prerecorded video. Live meetings are scheduled separately in Live classes.</p></div>
+            <label className="si-field">YouTube link for recorded lesson <small>PUBLIC OR UNLISTED</small><input type="url" value={form.url} onChange={event => setForm(current => ({ ...current, url: event.target.value }))} placeholder="https://youtube.com/watch?v=…" data-testid="input-video-url" /></label>
+            <p className="si-dialog-note">Students watch this hosted YouTube video from the course lesson page. Raw video uploads are not used for lessons.</p>
           </>}
           {form.type === "reading" && <label className="si-field">Reading text<textarea rows={7} maxLength={30000} value={form.body} onChange={event => setForm(current => ({ ...current, body: event.target.value }))} placeholder="Write the lesson text for students…" data-testid="input-reading-text" /></label>}
           {form.type === "resource" && <>
