@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowRight, BookOpen, Check, CheckCircle2, ChevronRight, Clock3, FileText, FolderOpen,
-  Home, LogOut, Megaphone, Play, Search, Settings2, X,
+  ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink,
+  FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Settings2, X,
 } from "lucide-react";
-import type { CourseLesson } from "@workspace/api-client-react";
+import type { CourseLesson, LiveSession } from "@workspace/api-client-react";
 import CommunityFeed from "./CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import "./StudentDashboard.css";
@@ -30,6 +30,10 @@ type StudentDashboardProps = {
   onSignOut: () => void | Promise<void>;
   settingsOpen: boolean;
   onSettingsToggle: () => void;
+  liveSessions: LiveSession[];
+  liveSessionsLoading: boolean;
+  liveSessionsError: string | null;
+  onRetryLiveSessions: () => void;
 };
 
 const filters: { value: LessonFilter; label: string }[] = [
@@ -55,6 +59,10 @@ export default function StudentDashboard({
   onSignOut,
   settingsOpen,
   onSettingsToggle,
+  liveSessions,
+  liveSessionsLoading,
+  liveSessionsError,
+  onRetryLiveSessions,
 }: StudentDashboardProps) {
   const [filter, setFilter] = useState<LessonFilter>("all");
   const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : activePage === "resources" ? "Resources" : activePage === "progress" ? "Progress" : "Announcements";
@@ -80,6 +88,22 @@ export default function StudentDashboard({
       : completedCount
         ? "Continue lesson"
         : "Start first lesson"
+    : "";
+  const now = Date.now();
+  const nextLiveClass = liveSessions.find(session => {
+    const start = new Date(session.startsAt).getTime();
+    return start + session.durationMinutes * 60_000 > now;
+  });
+  const liveClassStarted = !!nextLiveClass && new Date(nextLiveClass.startsAt).getTime() <= now;
+  const liveClassTime = nextLiveClass
+    ? new Intl.DateTimeFormat(undefined, {
+      weekday: "long",
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: nextLiveClass.timeZone,
+    }).format(new Date(nextLiveClass.startsAt))
     : "";
 
   return (
@@ -181,6 +205,35 @@ export default function StudentDashboard({
                 </div>
 
                 <aside className="sw-dashboard-aside" aria-label="Your instructor">
+                  <section className="sw-live-class-card" aria-labelledby="sw-live-class-title" data-testid="card-live-class">
+                    <div className="sw-live-card-heading">
+                      <span className={liveClassStarted ? "sw-live-pill is-live" : "sw-live-pill"}>
+                        <i /> {liveClassStarted ? "LIVE NOW" : "LIVE CLASS"}
+                      </span>
+                      <Radio size={17} aria-hidden="true" />
+                    </div>
+                    {liveSessionsLoading ? <div className="sw-live-state" role="status">Checking for your next class…</div>
+                      : liveSessionsError ? <div className="sw-live-state" role="alert">
+                        <strong>Class details unavailable</strong>
+                        <span>{liveSessionsError}</span>
+                        <button type="button" onClick={onRetryLiveSessions}>Try again</button>
+                      </div>
+                        : nextLiveClass ? <>
+                          <div className="sw-live-copy">
+                            <h2 id="sw-live-class-title">{nextLiveClass.title}</h2>
+                            <p className="sw-live-time"><CalendarDays size={14} /> {liveClassTime} <span>· {nextLiveClass.durationMinutes} min</span></p>
+                            {nextLiveClass.details && <p className="sw-live-details">{nextLiveClass.details}</p>}
+                            {nextLiveClass.accessDetails && <p className="sw-live-access">{nextLiveClass.accessDetails}</p>}
+                          </div>
+                          <a className="sw-live-join" href={nextLiveClass.meetingUrl} target="_blank" rel="noreferrer" data-testid="link-join-live-class">
+                            Join class <ExternalLink size={15} />
+                          </a>
+                          <span className="sw-live-teacher">WITH {nextLiveClass.teacherName.toUpperCase()}</span>
+                        </> : <div className="sw-live-state">
+                          <strong id="sw-live-class-title">No class scheduled</strong>
+                          <span>Your teacher’s next live class will appear here.</span>
+                        </div>}
+                  </section>
                   <section className="sw-guide-card" id="instructor" aria-label="Your instructor">
                     <div className="sw-guide-avatar" aria-hidden="true">I</div>
                     <div><span className="sw-eyebrow">YOUR INSTRUCTOR</span><strong>Ustadh Ibrahim</strong><p>Guidance for your Tuhfatul Atfaal study.</p></div>

@@ -337,17 +337,15 @@ router.get("/resources/:id/file", async (req, res): Promise<void> => {
       "Content-Disposition",
       `inline; filename="${asciiName}"; filename*=UTF-8''${encodeURIComponent(resource.fileName)}`,
     );
-    const start = range?.start;
-    const end = range?.end;
     if (range) {
       res.status(206);
-      res.setHeader("Content-Range", `bytes ${start}-${end}/${resource.size}`);
-      res.setHeader("Content-Length", String(end - start + 1));
+      res.setHeader("Content-Range", `bytes ${range.start}-${range.end}/${resource.size}`);
+      res.setHeader("Content-Length", String(range.end - range.start + 1));
     } else {
       res.status(200);
       res.setHeader("Content-Length", String(resource.size));
     }
-    const stream = file.createReadStream(range ? { start, end } : undefined);
+    const stream = file.createReadStream(range ? { start: range.start, end: range.end } : undefined);
     stream.on("error", (error) => {
       req.log.error({ err: error, resourceId: params.data.id }, "Could not stream course resource file");
       if (!res.headersSent) res.status(500).json({ error: "Could not open this resource. Please try again." });

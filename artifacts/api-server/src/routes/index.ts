@@ -5,6 +5,7 @@ import adminRouter from "./admin";
 import lessonsRouter from "./lessons";
 import communityRouter from "./community";
 import resourcesRouter from "./resources";
+import liveSessionsRouter from "./live-sessions";
 
 const router: IRouter = Router();
 
@@ -14,5 +15,6 @@ router.use(adminRouter);
 router.use(lessonsRouter);
 router.use(communityRouter);
 router.use(resourcesRouter);
+router.use(liveSessionsRouter);
 
 export default router;

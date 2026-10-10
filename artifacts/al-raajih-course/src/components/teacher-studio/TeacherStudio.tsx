@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { useCourseLessons, type SavedLesson } from '@/hooks/use-course-lessons';
 import { useAppAuth } from '@/hooks/auth-context';
 import type { TeacherInvitationReceipt } from '@workspace/api-client-react';
+import LiveSessionManager from './LiveSessionManager';
 import {
   ArrowLeft, ArrowUpRight, BookOpen, Check, CheckCircle2,
   ChevronDown, ChevronRight, CircleHelp, Clock3, Edit3, ExternalLink, Eye,
@@ -166,6 +167,7 @@ export default function CoursePlatform() {
                 <div className="teacher-stat"><span className="teacher-stat-icon teacher-stat-icon--olive"><Eye size={17} /></span><span className="teacher-stat-label">LIVE FOR STUDENTS</span><strong>{publishedCount.toString().padStart(2, '0')}</strong><small>Visible in the learning space</small></div>
                 <div className="teacher-stat teacher-stat--accent"><span className="teacher-stat-icon teacher-stat-icon--gold"><Sparkles size={17} /></span><span className="teacher-stat-label">NEXT GOOD STEP</span><strong className="teacher-stat-word">Add a video</strong><small>Keep your course moving forward</small></div>
               </div>
+              <LiveSessionManager request={request} onNotice={flash} />
               <section className="teacher-recent">
                 <div className="teacher-section-heading teacher-section-heading--recent"><div><span className="teacher-eyebrow">RECENTLY TOUCHED</span><h3>Lessons in progress</h3></div><button className="teacher-text-button" onClick={() => setActive('lessons')}>See all lessons <ChevronRight size={14} /></button></div>
                 <LessonTable lessons={lessons.slice(0, 3)} onEdit={openEdit} onToggle={togglePublish} onRemove={removeLesson} />

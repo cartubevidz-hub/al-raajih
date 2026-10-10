@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  useListLessons, useCheckLessonQuizAnswer, type CourseLesson, type StudentQuizQuestion,
+  useListLessons, useCheckLessonQuizAnswer, useListUpcomingLiveSessions,
+  getListUpcomingLiveSessionsQueryKey,
+  type CourseLesson, type LiveSession, type StudentQuizQuestion,
 } from "@workspace/api-client-react";
 import { useAppAuth } from "@/hooks/auth-context";
 import {
@@ -26,7 +28,11 @@ function youtubeEmbed(url: string) {
 
 export default function LearningSpace({ userId: authenticatedUserId }: { userId: string }) {
   const { signOut, user } = useAppAuth();
+  const userId = user?.id ?? authenticatedUserId;
   const query = useListLessons();
+  const liveSessionsQuery = useListUpcomingLiveSessions({
+    query: { queryKey: getListUpcomingLiveSessionsQueryKey(), enabled: !!userId, refetchInterval: 60_000, staleTime: 0 },
+  });
   const checker = useCheckLessonQuizAnswer();
   const lessons = query.data ?? [];
   const [activeId, setActiveId] = useState<number | null>(null);
@@ -60,7 +66,6 @@ export default function LearningSpace({ userId: authenticatedUserId }: { userId:
     return [...grouped.entries()];
   }, [lessons]);
 
-  const userId = user?.id ?? authenticatedUserId;
   useEffect(() => {
     if (!userId || studyLoaded.current === userId) return;
     const saved = readSaved(userId);
@@ -127,6 +132,10 @@ export default function LearningSpace({ userId: authenticatedUserId }: { userId:
     onSignOut={signOut}
     settingsOpen={settingsOpen}
     onSettingsToggle={() => setSettingsOpen(value => !value)}
+    liveSessions={liveSessionsQuery.data ?? []}
+    liveSessionsLoading={liveSessionsQuery.isLoading}
+    liveSessionsError={liveSessionsQuery.error ? "Live class information could not be loaded." : null}
+    onRetryLiveSessions={() => void liveSessionsQuery.refetch()}
   />;
   return <main className="learning-space aligned-lesson">
     <header className="ls-header"><button className="ls-brand" aria-label="Return to course overview" onClick={() => setActiveId(null)}><img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" /></button><div className="ls-context"><span>STUDENT SPACE</span><i /> TUHFATUL ATFAAL</div><div className="ls-header-actions"><button className="ls-back" onClick={() => setActiveId(null)}><ArrowLeft size={14} /> Course overview</button><button className="ls-icon" aria-label="Course settings" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(value => !value)}><Settings2 size={17} /></button>{settingsOpen && <div className="ls-settings"><small>YOUR STUDY SPACE</small><p>Your progress and notes are private to this account and device.</p><button onClick={openPrivateNotes}>Open private notes <ChevronRight size={14} /></button><button onClick={() => void signOut()}><LogOut size={14} /> Sign out</button></div>}</div></header>

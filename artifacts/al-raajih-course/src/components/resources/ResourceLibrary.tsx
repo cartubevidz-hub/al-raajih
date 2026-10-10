@@ -110,7 +110,7 @@ export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
     setUploadError("");
     try {
       setStage("signing");
-      const signed = await requestUpload.mutateAsync({ data: { fileName: selectedFile.name, size: selectedFile.size } });
+      const signed = await requestUpload.mutateAsync({ data: { kind: "resource", fileName: selectedFile.name, size: selectedFile.size } });
       setStage("uploading");
       const response = await fetch(signed.uploadURL, {
         method: "PUT",
@@ -125,6 +125,7 @@ export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
       setStage("saving");
       await createResource.mutateAsync({
         data: {
+          kind: "resource",
           title: cleanTitle,
           description: description.trim(),
           fileName: signed.fileName,
