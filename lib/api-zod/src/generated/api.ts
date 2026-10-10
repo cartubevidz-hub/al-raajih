@@ -661,6 +661,117 @@ export const CreateCourseEnquiryResponse = zod.object({
 
 
 /**
+ * @summary List course announcements and discussions
+ */
+export const listCommunityPostsResponseAuthorIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listCommunityPostsResponseRepliesItemAuthorIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListCommunityPostsResponseItem = zod.object({
+  "id": zod.number(),
+  "kind": zod.enum(['announcement', 'discussion']),
+  "title": zod.string(),
+  "body": zod.string(),
+  "author": zod.object({
+  "id": zod.string().regex(listCommunityPostsResponseAuthorIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date(),
+  "replies": zod.array(zod.object({
+  "id": zod.number(),
+  "postId": zod.number(),
+  "body": zod.string(),
+  "author": zod.object({
+  "id": zod.string().regex(listCommunityPostsResponseRepliesItemAuthorIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date()
+}))
+})
+export const ListCommunityPostsResponse = zod.array(ListCommunityPostsResponseItem)
+
+
+/**
+ * @summary Start a course announcement or discussion
+ */
+export const createCommunityPostBodyTitleMax = 120;
+
+export const createCommunityPostBodyBodyMax = 5000;
+
+
+
+export const CreateCommunityPostBody = zod.object({
+  "kind": zod.enum(['announcement', 'discussion']),
+  "title": zod.string().min(1).max(createCommunityPostBodyTitleMax),
+  "body": zod.string().min(1).max(createCommunityPostBodyBodyMax)
+})
+
+export const createCommunityPostResponseAuthorIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createCommunityPostResponseRepliesItemAuthorIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const CreateCommunityPostResponse = zod.object({
+  "id": zod.number(),
+  "kind": zod.enum(['announcement', 'discussion']),
+  "title": zod.string(),
+  "body": zod.string(),
+  "author": zod.object({
+  "id": zod.string().regex(createCommunityPostResponseAuthorIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date(),
+  "replies": zod.array(zod.object({
+  "id": zod.number(),
+  "postId": zod.number(),
+  "body": zod.string(),
+  "author": zod.object({
+  "id": zod.string().regex(createCommunityPostResponseRepliesItemAuthorIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * @summary Reply to a course announcement or discussion
+ */
+
+
+
+export const CreateCommunityReplyParams = zod.object({
+  "id": zod.coerce.number().min(1)
+})
+
+export const createCommunityReplyBodyBodyMax = 2000;
+
+
+
+export const CreateCommunityReplyBody = zod.object({
+  "body": zod.string().min(1).max(createCommunityReplyBodyBodyMax)
+})
+
+export const createCommunityReplyResponseAuthorIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const CreateCommunityReplyResponse = zod.object({
+  "id": zod.number(),
+  "postId": zod.number(),
+  "body": zod.string(),
+  "author": zod.object({
+  "id": zod.string().regex(createCommunityReplyResponseAuthorIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
  * Returns server health status
  * @summary Health check
  */

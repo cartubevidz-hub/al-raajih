@@ -352,6 +352,78 @@ export interface CourseEnquiryReceipt {
   message: string;
 }
 
+export type CommunityAuthorRole = typeof CommunityAuthorRole[keyof typeof CommunityAuthorRole];
+
+
+export const CommunityAuthorRole = {
+  student: 'student',
+  teacher: 'teacher',
+  admin: 'admin',
+} as const;
+
+export interface CommunityAuthor {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  id: string;
+  fullName: string;
+  role: CommunityAuthorRole;
+}
+
+export interface CommunityReply {
+  id: number;
+  postId: number;
+  body: string;
+  author: CommunityAuthor;
+  createdAt: string;
+}
+
+export type CommunityPostKind = typeof CommunityPostKind[keyof typeof CommunityPostKind];
+
+
+export const CommunityPostKind = {
+  announcement: 'announcement',
+  discussion: 'discussion',
+} as const;
+
+export interface CommunityPost {
+  id: number;
+  kind: CommunityPostKind;
+  title: string;
+  body: string;
+  author: CommunityAuthor;
+  createdAt: string;
+  replies: CommunityReply[];
+}
+
+export type CommunityPostInputKind = typeof CommunityPostInputKind[keyof typeof CommunityPostInputKind];
+
+
+export const CommunityPostInputKind = {
+  announcement: 'announcement',
+  discussion: 'discussion',
+} as const;
+
+export interface CommunityPostInput {
+  kind: CommunityPostInputKind;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  title: string;
+  /**
+     * @minLength 1
+     * @maxLength 5000
+     */
+  body: string;
+}
+
+export interface CommunityReplyInput {
+  /**
+     * @minLength 1
+     * @maxLength 2000
+     */
+  body: string;
+}
+
 export interface HealthStatus {
   status: string;
 }

@@ -396,6 +396,77 @@ paths:
           description: Invalid enquiry
         "429":
           description: Too many requests
+  /community/posts:
+    get:
+      operationId: listCommunityPosts
+      tags: [community]
+      summary: List course announcements and discussions
+      responses:
+        "200":
+          description: Course community posts with replies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CommunityPost"
+        "401":
+          description: Sign in to access the course community
+  /teacher/community/posts:
+    post:
+      operationId: createCommunityPost
+      tags: [community]
+      summary: Start a course announcement or discussion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityPostInput"
+      responses:
+        "201":
+          description: Course community post created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityPost"
+        "400":
+          description: Invalid post
+        "401":
+          description: Sign in to access the course
+        "403":
+          description: Teacher or administrator access required
+  /community/posts/{id}/replies:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    post:
+      operationId: createCommunityReply
+      tags: [community]
+      summary: Reply to a course announcement or discussion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityReplyInput"
+      responses:
+        "201":
+          description: Course community reply created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityReply"
+        "400":
+          description: Invalid reply
+        "401":
+          description: Sign in to access the course
+        "404":
+          description: Course community post not found
   /healthz:
     get:
       operationId: healthCheck
@@ -755,6 +826,78 @@ components:
           type: string
         message:
           type: string
+    CommunityAuthor:
+      type: object
+      required: [id, fullName, role]
+      properties:
+        id:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        fullName:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher, admin]
+    CommunityReply:
+      type: object
+      required: [id, postId, body, author, createdAt]
+      properties:
+        id:
+          type: integer
+        postId:
+          type: integer
+        body:
+          type: string
+        author:
+          $ref: "#/components/schemas/CommunityAuthor"
+        createdAt:
+          type: string
+          format: date-time
+    CommunityPost:
+      type: object
+      required: [id, kind, title, body, author, createdAt, replies]
+      properties:
+        id:
+          type: integer
+        kind:
+          type: string
+          enum: [announcement, discussion]
+        title:
+          type: string
+        body:
+          type: string
+        author:
+          $ref: "#/components/schemas/CommunityAuthor"
+        createdAt:
+          type: string
+          format: date-time
+        replies:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityReply"
+    CommunityPostInput:
+      type: object
+      required: [kind, title, body]
+      properties:
+        kind:
+          type: string
+          enum: [announcement, discussion]
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        body:
+          type: string
+          minLength: 1
+          maxLength: 5000
+    CommunityReplyInput:
+      type: object
+      required: [body]
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 2000
     HealthStatus:
       type: object
       properties:

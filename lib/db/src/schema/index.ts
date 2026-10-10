@@ -19,3 +19,5 @@
 
 export * from "./lessons";
 export * from "./auth";
+export * from "./community-posts";
+export * from "./community-replies";
