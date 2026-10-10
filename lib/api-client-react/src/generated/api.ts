@@ -1948,6 +1948,77 @@ export const useCreateCourseResource = <TError = ErrorType<void>,
       return useMutation(getCreateCourseResourceMutationOptions(options));
     }
 
+export const getDeleteCourseResourceUrl = (id: number,) => {
+
+
+
+
+  return `/api/teacher/resources/${id}`
+}
+
+/**
+ * @summary Remove an uploaded file from the course resource library
+ */
+export const deleteCourseResource = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteCourseResourceUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteCourseResourceMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCourseResource>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteCourseResource>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteCourseResource'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteCourseResource>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteCourseResource(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteCourseResourceMutationResult = NonNullable<Awaited<ReturnType<typeof deleteCourseResource>>>
+
+    export type DeleteCourseResourceMutationError = ErrorType<void>
+
+    /**
+ * @summary Remove an uploaded file from the course resource library
+ */
+export const useDeleteCourseResource = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCourseResource>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteCourseResource>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteCourseResourceMutationOptions(options));
+    }
+
 export const getGetCourseResourceFileUrl = (id: number,) => {
 
 

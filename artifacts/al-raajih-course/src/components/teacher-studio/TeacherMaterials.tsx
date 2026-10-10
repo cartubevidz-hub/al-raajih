@@ -9,10 +9,11 @@ import {
 import { useAppAuth } from "@/hooks/auth-context";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, Clock3,
-  Edit3, Eye, FileText, FileVideo2, Home, Link2, LogOut, Megaphone, Menu, MessageCircle, Plus, Search, Send, ShieldCheck,
+  Edit3, Eye, FileText, FileVideo2, FolderOpen, Home, Link2, LogOut, Megaphone, Menu, MessageCircle, Plus, Search, Send, ShieldCheck,
   Trash2, UserPlus, X, Youtube,
 } from "lucide-react";
 import "./TeacherDashboard.css";
+import ResourceLibrary from "../resources/ResourceLibrary";
 
 const unitNames: LessonInput["unit"][] = ["Begin here", "Nūn sākinah & tanwīn", "Mīm sākinah", "Madd & completion"];
 const lessonTypes: { value: LessonType; label: string }[] = [
@@ -51,7 +52,7 @@ export default function TeacherMaterials() {
   const community = useListCommunityPosts({ query: { queryKey: getListCommunityPostsQueryKey(), refetchInterval: 30_000, refetchOnWindowFocus: true } });
   const createCommunityPost = useCreateCommunityPost();
   const lessons = list.data ?? [];
-  const [page, setPage] = useState<"overview" | "library" | "community">("overview");
+  const [page, setPage] = useState<"overview" | "library" | "resources" | "community">("overview");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"All lessons" | "Published" | "Draft">("All lessons");
   const [sortOldest, setSortOldest] = useState(false);
@@ -161,6 +162,9 @@ export default function TeacherMaterials() {
           <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => { setPage("library"); setMobileMenu(false); }} data-testid="nav-lesson-library">
             <BookOpen size={17} /><span>Lesson library</span><i>{String(lessons.length).padStart(2, "0")}</i>
           </button>
+          <button type="button" className={page === "resources" ? "active" : ""} aria-current={page === "resources" ? "page" : undefined} onClick={() => { setPage("resources"); setMobileMenu(false); }} data-testid="nav-course-resources">
+            <FolderOpen size={17} /><span>Course resources</span>
+          </button>
           <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => { setPage("community"); setMobileMenu(false); }} data-testid="nav-course-announcements">
             <Megaphone size={17} /><span>Announcements</span>
           </button>
@@ -195,11 +199,11 @@ export default function TeacherMaterials() {
           <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
-              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : <>Course <em>announcements.</em></>}</h1>
-              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : page === "library" ? "Author, refine, and publish the materials in your course." : "Share updates and start conversations with your learners."}</p>
+              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : <>Course <em>announcements.</em></>}</h1>
+              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : "Share updates and start conversations with your learners."}</p>
             </div>
             <div className="si-welcome-actions">
-              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : <>
+              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "resources" ? null : <>
                 <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button>
                 <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>
               </>}
@@ -283,6 +287,8 @@ export default function TeacherMaterials() {
               <LessonRows lessons={filtered} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} emptyText={query ? `No lesson matches “${query}”.` : "Your lesson library is ready when you are."} />
               <div className="si-student-note"><ShieldCheck size={16} /><span><strong>Only published lessons are visible to students.</strong> Drafts remain here while you refine them.</span></div>
             </section>
+          ) : page === "resources" ? (
+            <ResourceLibrary mode="teacher" />
           ) : (
             <section className="si-community" aria-labelledby="si-community-title">
               <div className="si-community-head">

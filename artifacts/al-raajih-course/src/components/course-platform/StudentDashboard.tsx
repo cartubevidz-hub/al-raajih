@@ -1,16 +1,17 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowRight, BookOpen, Check, CheckCircle2, ChevronRight, Clock3, FileText,
+  ArrowRight, BookOpen, Check, CheckCircle2, ChevronRight, Clock3, FileText, FolderOpen,
   Home, LogOut, Megaphone, Play, Search, Settings2, X,
 } from "lucide-react";
 import type { CourseLesson } from "@workspace/api-client-react";
 import CommunityFeed from "./CommunityFeed";
+import ResourceLibrary from "../resources/ResourceLibrary";
 import "./StudentDashboard.css";
 
 const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
 type LessonFilter = "all" | "in-progress" | "completed";
 type LessonUnit = [string, CourseLesson[]];
-export type StudentDashboardPage = "study" | "lessons" | "progress" | "announcements";
+export type StudentDashboardPage = "study" | "lessons" | "resources" | "progress" | "announcements";
 
 type StudentDashboardProps = {
   activePage: StudentDashboardPage;
@@ -56,7 +57,7 @@ export default function StudentDashboard({
   onSettingsToggle,
 }: StudentDashboardProps) {
   const [filter, setFilter] = useState<LessonFilter>("all");
-  const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : activePage === "progress" ? "Progress" : "Announcements";
+  const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : activePage === "resources" ? "Resources" : activePage === "progress" ? "Progress" : "Announcements";
   const navigateToPage = (page: StudentDashboardPage) => {
     onPageChange(page);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -94,6 +95,7 @@ export default function StudentDashboard({
           <nav className="sw-nav">
             <button className={activePage === "study" ? "active" : ""} type="button" aria-current={activePage === "study" ? "page" : undefined} onClick={() => navigateToPage("study")} data-testid="link-my-study"><Home size={17} /><span>My study</span></button>
             <button className={activePage === "lessons" ? "active" : ""} type="button" aria-current={activePage === "lessons" ? "page" : undefined} onClick={() => navigateToPage("lessons")} data-testid="link-course-lessons"><BookOpen size={17} /><span>Course lessons</span><i>{String(lessons.length).padStart(2, "0")}</i></button>
+            <button className={activePage === "resources" ? "active" : ""} type="button" aria-current={activePage === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="link-course-resources"><FolderOpen size={17} /><span>Resources</span></button>
             <button className={activePage === "progress" ? "active" : ""} type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="link-course-progress"><CheckCircle2 size={17} /><span>Progress</span></button>
             <button className={activePage === "announcements" ? "active" : ""} type="button" aria-current={activePage === "announcements" ? "page" : undefined} onClick={() => navigateToPage("announcements")} data-testid="link-course-announcements"><Megaphone size={17} /><span>Announcements</span></button>
           </nav>
@@ -260,6 +262,7 @@ export default function StudentDashboard({
             </>}
 
             {activePage === "announcements" && <CommunityFeed />}
+            {activePage === "resources" && <ResourceLibrary mode="student" />}
 
             <footer className="sw-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>TUHFATUL ATFAAL · STUDENT SPACE</span></footer>
           </div>
@@ -268,6 +271,7 @@ export default function StudentDashboard({
         <nav className="sw-mobile-nav" aria-label="Student navigation">
           <button type="button" aria-current={activePage === "study" ? "page" : undefined} onClick={() => navigateToPage("study")} data-testid="mobile-link-study"><Home size={18} /><span>Study</span></button>
           <button type="button" aria-current={activePage === "lessons" ? "page" : undefined} onClick={() => navigateToPage("lessons")} data-testid="mobile-link-lessons"><BookOpen size={18} /><span>Lessons</span></button>
+          <button type="button" aria-current={activePage === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="mobile-link-resources"><FolderOpen size={18} /><span>Resources</span></button>
           <button type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="mobile-link-progress"><CheckCircle2 size={18} /><span>Progress</span></button>
           <button type="button" aria-current={activePage === "announcements" ? "page" : undefined} onClick={() => navigateToPage("announcements")} data-testid="mobile-link-announcements"><Megaphone size={18} /><span>Updates</span></button>
         </nav>

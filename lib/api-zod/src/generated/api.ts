@@ -850,6 +850,19 @@ export const CreateCourseResourceResponse = zod.object({
 
 
 /**
+ * @summary Remove an uploaded file from the course resource library
+ */
+
+
+
+export const DeleteCourseResourceParams = zod.object({
+  "id": zod.coerce.number().min(1)
+})
+
+export const DeleteCourseResourceResponse = zod.void()
+
+
+/**
  * @summary Open or download a course resource file
  */
 

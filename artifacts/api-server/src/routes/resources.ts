@@ -3,6 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import {
   CreateCourseResourceBody,
   CreateCourseResourceResponse,
+  DeleteCourseResourceParams,
   GetCourseResourceFileParams,
   ListCourseResourcesResponse,
   RequestCourseResourceUploadUrlBody,
@@ -210,6 +211,54 @@ router.post("/teacher/resources", async (req, res): Promise<void> => {
     }
     req.log.error({ err: error }, "Could not save course resource");
     res.status(500).json({ error: "Could not add this resource. Please try again." });
+  }
+});
+
+router.delete("/teacher/resources/:id", async (req, res): Promise<void> => {
+  res.setHeader("Cache-Control", "no-store");
+  const user = await getAuthenticatedUser(req);
+  if (!user) {
+    res.status(401).json({ error: "Sign in to manage course resources." });
+    return;
+  }
+  if (!isTeacherOrAdmin(user.role)) {
+    res.status(403).json({ error: "Teacher or administrator access is required to remove resources." });
+    return;
+  }
+
+  const params = DeleteCourseResourceParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(404).json({ error: "Course resource not found." });
+    return;
+  }
+
+  const [resource] = await db
+    .select({ id: courseResourcesTable.id, objectPath: courseResourcesTable.objectPath })
+    .from(courseResourcesTable)
+    .where(eq(courseResourcesTable.id, params.data.id))
+    .limit(1);
+  if (!resource) {
+    res.status(404).json({ error: "Course resource not found." });
+    return;
+  }
+
+  try {
+    await objectStorage.deleteObjectEntityFile(resource.objectPath);
+    await db.delete(courseResourcesTable).where(eq(courseResourcesTable.id, resource.id));
+    res.status(204).end();
+  } catch (error) {
+    if (error instanceof ObjectNotFoundError) {
+      try {
+        await db.delete(courseResourcesTable).where(eq(courseResourcesTable.id, resource.id));
+        res.status(204).end();
+      } catch (databaseError) {
+        req.log.error({ err: databaseError, resourceId: resource.id }, "Could not remove stale course resource record");
+        res.status(500).json({ error: "Could not remove this resource. Please try again." });
+      }
+      return;
+    }
+    req.log.error({ err: error, resourceId: resource.id }, "Could not remove course resource");
+    res.status(500).json({ error: "Could not remove this resource. Please try again." });
   }
 });
 

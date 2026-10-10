@@ -535,6 +535,29 @@ paths:
           description: Sign in to manage course resources
         "403":
           description: Teacher or administrator access required
+  /teacher/resources/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    delete:
+      operationId: deleteCourseResource
+      tags: [course resources]
+      summary: Remove an uploaded file from the course resource library
+      responses:
+        "204":
+          description: Resource removed
+        "401":
+          description: Sign in to manage course resources
+        "403":
+          description: Teacher or administrator access required
+        "404":
+          description: Course resource not found
+        "500":
+          description: Resource could not be removed
   /resources/{id}/file:
     parameters:
       - name: id
