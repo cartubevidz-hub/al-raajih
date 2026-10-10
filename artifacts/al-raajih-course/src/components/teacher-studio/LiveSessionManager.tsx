@@ -15,6 +15,7 @@ type SessionForm = {
 type Props = {
   request: (path: string, method?: string, body?: unknown) => Promise<unknown>;
   onNotice: (message: string) => void;
+  openOnMount?: boolean;
 };
 
 function localDateTimeValue(date: Date): string {
@@ -50,11 +51,11 @@ function sessionState(session: LiveSession, now: number): "live" | "upcoming" | 
   return start > now ? "upcoming" : "ended";
 }
 
-export default function LiveSessionManager({ request, onNotice }: Props) {
+export default function LiveSessionManager({ request, onNotice, openOnMount = false }: Props) {
   const sessionsQuery = useListTeacherLiveSessions({
     query: { queryKey: getListTeacherLiveSessionsQueryKey(), refetchInterval: 60_000, staleTime: 0 },
   });
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(openOnMount);
   const [editing, setEditing] = useState<LiveSession | null>(null);
   const [form, setForm] = useState<SessionForm>(emptyForm);
   const [busy, setBusy] = useState(false);
@@ -138,13 +139,13 @@ export default function LiveSessionManager({ request, onNotice }: Props) {
   return (
     <section className="teacher-live-sessions" aria-labelledby="teacher-live-sessions-title">
       <div className="teacher-section-heading">
-        <div><span className="teacher-eyebrow">JOINING DETAILS FOR STUDENTS</span><h3 id="teacher-live-sessions-title">Live classes</h3></div>
-        <button className="teacher-secondary" type="button" onClick={openCreate}><Plus size={14} /> Schedule a class</button>
+        <div><span className="teacher-eyebrow">SHARED ON THE STUDENT HOME</span><h3 id="teacher-live-sessions-title">Class schedule</h3></div>
+        <button className="teacher-primary" type="button" onClick={openCreate}><Plus size={15} /> Add Google Meet link</button>
       </div>
       {error && !dialogOpen && <p className="teacher-error" role="alert">{error}</p>}
       {sessionsQuery.isLoading ? <div className="teacher-live-empty" role="status">Loading live classes…</div>
         : sessionsQuery.error ? <div className="teacher-live-empty" role="alert"><span>{sessionsQuery.error.message}</span><button type="button" onClick={() => void sessionsQuery.refetch()}>Try again</button></div>
-          : sessions.length === 0 ? <div className="teacher-live-empty"><CalendarDays size={17} /><span>No live classes scheduled yet.</span><button type="button" onClick={openCreate}>Schedule the first class</button></div>
+          : sessions.length === 0 ? <div className="teacher-live-empty"><CalendarDays size={17} /><span>No live classes scheduled yet.</span><button type="button" onClick={openCreate}>Add Google Meet link</button></div>
             : <div className="teacher-live-list">
               {sessions.map(session => {
                 const state = sessionState(session, Date.now());
@@ -170,16 +171,16 @@ export default function LiveSessionManager({ request, onNotice }: Props) {
           <form onSubmit={event => void save(event)}>
             <fieldset disabled={busy} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
               <div className="teacher-modal-head">
-                <div><span className="teacher-eyebrow">STUDENT DASHBOARD LINK</span><h2 id="teacher-live-dialog-title">{editing ? "Edit live class" : "Schedule a live class"}</h2><p>Students will see the class link and time in their learning home.</p></div>
+                <div><span className="teacher-eyebrow">STUDENT HOME</span><h2 id="teacher-live-dialog-title">{editing ? "Edit live class" : "Add a live class"}</h2><p>Students will see the Google Meet link and class time in their learning home.</p></div>
                 <button className="teacher-icon" type="button" onClick={() => setDialogOpen(false)} aria-label="Close dialog"><X size={18} /></button>
               </div>
               {error && <p className="teacher-error" role="alert">{error}</p>}
               <label className="teacher-field">Class title
                 <input required maxLength={160} value={form.title} onChange={event => setForm(value => ({ ...value, title: event.target.value }))} placeholder="Weekly tajweed class" />
               </label>
-              <label className="teacher-field">Secure meeting link
-                <span className="teacher-link-input"><Link2 size={14} /><input required type="url" inputMode="url" value={form.meetingUrl} onChange={event => setForm(value => ({ ...value, meetingUrl: event.target.value }))} placeholder="https://…" /><ExternalLink size={13} /></span>
-                <small>Use the HTTPS link shared by your meeting provider.</small>
+              <label className="teacher-field">Google Meet link
+                <span className="teacher-link-input"><Link2 size={14} /><input required type="url" inputMode="url" value={form.meetingUrl} onChange={event => setForm(value => ({ ...value, meetingUrl: event.target.value }))} placeholder="https://meet.google.com/…" /><ExternalLink size={13} /></span>
+                <small>Paste the Meet link you want students to use to join.</small>
               </label>
               <label className="teacher-field">Date and time
                 <input required type="datetime-local" value={form.startsAt} onChange={event => setForm(value => ({ ...value, startsAt: event.target.value }))} />
