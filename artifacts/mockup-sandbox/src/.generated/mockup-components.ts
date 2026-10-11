@@ -3,6 +3,10 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/admin-dashboard/Current.tsx": () => import("../components/mockups/admin-dashboard/Current.tsx"),
   "./components/mockups/admin-dashboard/StudentInspired.tsx": () => import("../components/mockups/admin-dashboard/StudentInspired.tsx"),
+  "./components/mockups/al-raajih-course-redesign/CourseCatalog.tsx": () => import("../components/mockups/al-raajih-course-redesign/CourseCatalog.tsx"),
+  "./components/mockups/al-raajih-course-redesign/Current.tsx": () => import("../components/mockups/al-raajih-course-redesign/Current.tsx"),
+  "./components/mockups/al-raajih-course-redesign/JazariyyahDetail.tsx": () => import("../components/mockups/al-raajih-course-redesign/JazariyyahDetail.tsx"),
+  "./components/mockups/al-raajih-course-redesign/ShatibiyyaDetail.tsx": () => import("../components/mockups/al-raajih-course-redesign/ShatibiyyaDetail.tsx"),
   "./components/mockups/auth-frame/AuthFrame.tsx": () => import("../components/mockups/auth-frame/AuthFrame.tsx"),
   "./components/mockups/auth-frame/Current.tsx": () => import("../components/mockups/auth-frame/Current.tsx"),
   "./components/mockups/auth-frame/Hadith.tsx": () => import("../components/mockups/auth-frame/Hadith.tsx"),
