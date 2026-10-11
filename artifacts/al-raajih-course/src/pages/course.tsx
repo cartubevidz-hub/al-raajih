@@ -1,10 +1,9 @@
 import { EnrollmentSection } from "@/components/enrollment-section";
-import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import "@/styles/course.css";
 import "@/styles/course-home-polished.css";
 import "@/styles/course-home-light-editorial.css";
 import "@/styles/course-study-section.css";
-import { Link } from "wouter";
+import { PublicCourseNav } from "@/components/public-course-nav";
 
 const IMG = `${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`;
 
@@ -12,14 +11,7 @@ export default function CoursePage() {
   return (
     <div className="polished-course">
       <div className="raajih-page">
-      <header className="raajih-header">
-        <a className="raajih-brand" href="#top" aria-label="Al-Raajih Institute, top of page">
-          <img className="raajih-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
-        </a>
-        <div className="raajih-header-actions">
-          <Link className="raajih-cta raajih-topcta" href="/sign-in">Portal</Link>
-        </div>
-      </header>
+      <PublicCourseNav active="/courses/tuhfatul-atfaal" />
       <main id="top">
         <section className="raajih-hero" aria-labelledby="course-title">
           <div className="raajih-layout">
@@ -80,7 +72,6 @@ export default function CoursePage() {
                 <h2 id="study-title">What you&apos;ll study.</h2>
               </div>
             </div>
-
             <div className="raajih-study-topics">
               <article className="raajih-study-topic">
                 <div className="raajih-study-topic-meta">
@@ -88,9 +79,7 @@ export default function CoursePage() {
                   <span>THE POEM</span>
                 </div>
                 <h3>Tuhfatul Atfaal</h3>
-                <p>
-                  A clear, accessible explanation of the poem&apos;s verses.
-                </p>
+                <p>A clear, accessible explanation of the poem&apos;s verses.</p>
               </article>
               <article className="raajih-study-topic">
                 <div className="raajih-study-topic-meta">
@@ -98,9 +87,7 @@ export default function CoursePage() {
                   <span>THE RULES</span>
                 </div>
                 <h3>Learn the rules</h3>
-                <p>
-                  The foundational rules of tajweed, understood clearly.
-                </p>
+                <p>The foundational rules of tajweed, understood clearly.</p>
               </article>
               <article className="raajih-study-topic">
                 <div className="raajih-study-topic-meta">
@@ -108,11 +95,10 @@ export default function CoursePage() {
                   <span>IN PRACTICE</span>
                 </div>
                 <h3>Apply them with confidence</h3>
-                <p>
-                  Practical guidance on applying tajweed when reading the Qur&apos;an.
-                </p>
+                <p>Practical guidance on applying tajweed when reading the Qur&apos;an.</p>
               </article>
             </div>
+            <a className="raajih-scroll" href="#enrol" data-testid="link-tuhfatul-enrol">Continue to bank-transfer enrolment <span aria-hidden="true">↓</span></a>
           </div>
         </section>
 

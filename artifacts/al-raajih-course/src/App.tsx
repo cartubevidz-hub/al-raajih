@@ -13,6 +13,8 @@ import {
   type CourseUser,
 } from "@workspace/api-client-react";
 import CoursePage from "@/pages/course";
+import CourseHubPage from "@/pages/course-hub";
+import CourseAnnouncement from "@/pages/course-announcement";
 import NotFound from "@/pages/not-found";
 import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from "wouter";
 import {
@@ -32,7 +34,7 @@ function HomeRedirect() {
   const { user, isLoading } = useAppAuth();
   if (user) return <Redirect to="/portal" />;
   if (isLoading) return <div className="course-auth-loading">Checking your account…</div>;
-  return <CoursePage />;
+  return <CourseHubPage />;
 }
 
 function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" | "/teacher" | "/admin" }) {
@@ -129,6 +131,13 @@ function AppRoutes() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={HomeRedirect} />
+        <Route path="/courses/tuhfatul-atfaal" component={CoursePage} />
+        <Route path="/courses/jazariyyah">
+          <CourseAnnouncement title="Jazariyyah" teacher="Ustadh Abdul-Rahman" slug="jazariyyah" accent="jazariyyah" />
+        </Route>
+        <Route path="/courses/shatibiyya-durrah">
+          <CourseAnnouncement title="Shatibiyya + Durrah" teacher="Shaykh Yusuf" slug="shatibiyya-durrah" accent="shatibiyya" />
+        </Route>
         <Route path="/portal" component={PortalRedirect} />
         <Route path="/sign-in" component={AuthenticatedSignIn} />
         <Route path="/sign-up" component={SignUpPage} />
