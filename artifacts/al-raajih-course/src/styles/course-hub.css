@@ -21,6 +21,8 @@
 }
 
 .public-course-header {
+  --hub-olive: #526a48;
+  --hub-brass: #a58a5e;
   position: sticky;
   z-index: 5;
   top: 0;
@@ -48,35 +50,6 @@
   object-fit: contain;
   object-position: left center;
   filter: brightness(.32) sepia(.18) saturate(.75);
-}
-
-.public-course-links {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(13px, 2vw, 27px);
-}
-
-.public-course-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  color: #5b665c;
-  font-size: 10px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color .18s ease;
-}
-
-.public-course-link:hover,
-.public-course-link.is-active {
-  color: var(--hub-ink);
-}
-
-.public-course-link.is-active {
-  box-shadow: inset 0 -2px var(--hub-brass);
 }
 
 .public-portal-link {
@@ -427,14 +400,6 @@
     width: 166px;
   }
 
-  .public-course-links {
-    gap: 11px;
-  }
-
-  .public-course-link {
-    font-size: 9px;
-  }
-
   .public-portal-link {
     padding-inline: 11px;
     font-size: 9px;
@@ -528,27 +493,6 @@
   .public-portal-link {
     min-height: 38px;
     padding-inline: 11px;
-  }
-
-  .public-course-links {
-    order: 3;
-    width: calc(100% + 30px);
-    justify-content: flex-start;
-    gap: 20px;
-    margin-inline: -15px;
-    padding: 0 15px;
-    overflow-x: auto;
-    border-top: 1px solid rgba(38, 55, 45, .1);
-    scrollbar-width: none;
-  }
-
-  .public-course-links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .public-course-link {
-    min-height: 40px;
-    font-size: 9px;
   }
 
   .catalog-heading {

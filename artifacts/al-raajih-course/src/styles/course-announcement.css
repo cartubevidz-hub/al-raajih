@@ -35,10 +35,6 @@
   filter: brightness(.32) sepia(.18) saturate(.75);
 }
 
-.announcement-page .public-course-link.is-active {
-  color: var(--announce-ink);
-}
-
 .announcement-page a:focus-visible {
   outline: 2px solid var(--announce-accent);
   outline-offset: 3px;

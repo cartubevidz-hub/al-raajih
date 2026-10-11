@@ -7,6 +7,8 @@
 .raajih-cta:hover{background:#45483a;transform:translateY(-2px)}
 .raajih-cta span{font-size:15px;line-height:1}
 .raajih-hero{position:relative;display:flex;align-items:center;min-height:min(790px,calc(100dvh - 94px));padding:76px clamp(24px,8vw,124px) 104px}
+.raajih-course-library-link{position:absolute;z-index:3;top:22px;left:clamp(24px,8vw,124px);display:inline-flex;min-height:36px;align-items:center;gap:8px;color:var(--ink-soft);font-size:10px;font-weight:600;text-decoration:none;transition:color .18s,transform .18s}
+.raajih-course-library-link:hover{transform:translateX(-2px);color:var(--olive)}
 .raajih-hero:after{content:"";position:absolute;right:0;top:0;bottom:0;width:34%;z-index:-1;background:var(--paper-deep);clip-path:polygon(23% 0,100% 0,100% 100%,0 100%)}
 .raajih-layout{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,.88fr);align-items:center;gap:clamp(46px,8vw,120px);width:100%;max-width:1440px;margin:0 auto}
 .raajih-copy{position:relative;z-index:2;max-width:670px;animation:raajih-rise .65s both}
@@ -66,6 +68,7 @@
 }
 @media(max-width:640px){
   .raajih-header{height:72px;padding:0 18px;gap:12px}.raajih-logo{width:175px}.raajih-topcta{min-height:40px;padding:0 12px;font-size:8px}
+  .raajih-course-library-link{top:11px;left:23px}
   .raajih-hero{min-height:0;padding:49px 23px 51px}.raajih-hero:after{top:47%;width:58%;clip-path:polygon(27% 0,100% 0,100% 100%,0 100%)}
   .raajih-layout{display:flex;flex-direction:column;align-items:stretch;gap:31px}.raajih-eyebrow{margin-bottom:21px;font-size:8px}
   .raajih-title{font-size:clamp(58px,14vw,82px)}.raajih-description{max-width:420px;margin:24px 0 22px;font-size:13px}

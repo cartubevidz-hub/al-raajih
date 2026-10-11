@@ -17,7 +17,7 @@ export default function CourseAnnouncement({ title, teacher, slug, accent }: Cou
 
   return (
     <div className={`announcement-page theme-${accent}`}>
-      <PublicCourseNav active={`/courses/${slug}`} />
+      <PublicCourseNav />
       <main className={`announcement-main detail-${accent}`}>
         {accent === "jazariyyah" ? (
           <div className="jaz-detail">

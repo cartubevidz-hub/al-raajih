@@ -1,4 +1,6 @@
 import { EnrollmentSection } from "@/components/enrollment-section";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "wouter";
 import "@/styles/course.css";
 import "@/styles/course-home-polished.css";
 import "@/styles/course-home-light-editorial.css";
@@ -11,9 +13,13 @@ export default function CoursePage() {
   return (
     <div className="polished-course">
       <div className="raajih-page">
-      <PublicCourseNav active="/courses/tuhfatul-atfaal" />
+      <PublicCourseNav />
       <main id="top">
         <section className="raajih-hero" aria-labelledby="course-title">
+          <Link className="raajih-course-library-link" href="/courses#courses" data-testid="link-breadcrumb-courses-tuhfatul-atfaal">
+            <ArrowLeft aria-hidden="true" size={14} strokeWidth={1.8} />
+            <span>All courses</span>
+          </Link>
           <div className="raajih-layout">
             <div className="raajih-copy">
               <p className="raajih-eyebrow">Live tajwīd study <span>·</span> Al-Raajih Institute</p>
