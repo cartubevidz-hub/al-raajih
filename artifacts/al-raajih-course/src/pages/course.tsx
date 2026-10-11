@@ -38,11 +38,11 @@ export default function CoursePage() {
                 <div className="raajih-hero-meta" aria-label="Course details">
                   <div>
                     <span>Lessons</span>
-                    <strong>Twice weekly</strong>
+                    <strong>Weekly</strong>
                   </div>
                   <div>
                     <span>Begins</span>
-                    <strong>15 October</strong>
+                    <strong>17 October</strong>
                   </div>
                   <div>
                     <span>Course fee</span>

@@ -9,7 +9,7 @@ const courses = [
     slug: "tuhfatul-atfaal",
     title: "Tuhfatul Atfaal",
     teacher: "Ustadh Ibrahim",
-    detail: "Twice weekly · Begins 15 October · £45",
+    detail: "Weekly · Begins 17 October · £45",
     href: "/courses/tuhfatul-atfaal",
     palette: "olive",
     action: "View course and enrol",
