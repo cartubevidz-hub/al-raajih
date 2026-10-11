@@ -109,7 +109,13 @@ export default function CourseHubPage() {
             </header>
             <div className="catalog-course-grid">
               {courses.map((course) => (
-                <article className={`catalog-course-card tone-${course.palette}`} key={course.href} data-testid={`card-course-${course.slug}`}>
+                <Link
+                  className={`catalog-course-card tone-${course.palette}`}
+                  href={course.href}
+                  key={course.href}
+                  data-testid={`card-course-${course.slug}`}
+                  aria-label={`${course.title} — ${course.action}`}
+                >
                   <div className="catalog-course-art" aria-hidden="true">
                     <span>COURSE {course.number}</span>
                     <BookOpen size={30} strokeWidth={1.3} />
@@ -122,11 +128,11 @@ export default function CourseHubPage() {
                   </div>
                   <div className="catalog-course-footer">
                     <p className="catalog-course-detail">{course.detail}</p>
-                    <Link className="catalog-course-action" href={course.href} data-testid={`link-open-${course.slug}`}>
+                    <span className="catalog-course-action" data-testid={`link-open-${course.slug}`}>
                       <span>{course.action}</span><ArrowUpRight size={16} strokeWidth={1.7} aria-hidden="true" />
-                    </Link>
+                    </span>
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
           </section>

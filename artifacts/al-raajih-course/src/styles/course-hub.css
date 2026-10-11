@@ -226,6 +226,9 @@
   --tone-paper: #f8f5ed;
   --tone-wash: #e9e5d8;
   overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
   border: 1px solid rgba(50, 48, 38, .15);
   background: var(--tone-paper);
   transition: transform 180ms ease, border-color 180ms ease;
@@ -365,11 +368,7 @@
   white-space: nowrap;
 }
 
-.catalog-course-action:hover {
-  color: var(--tone-accent);
-}
-
-.catalog-course-action:focus-visible,
+.catalog-course-card:focus-visible,
 .catalog-footer a:focus-visible {
   outline: 2px solid var(--tone-accent, #73775a);
   outline-offset: 3px;
@@ -1021,19 +1020,24 @@
   transition: background-color .18s ease, color .18s ease, transform .18s ease;
 }
 
-#course-hub-app .catalog-course-action:hover {
+#course-hub-app .catalog-course-card:hover .catalog-course-action,
+#course-hub-app .catalog-course-card:focus-visible .catalog-course-action {
   transform: translateY(-1px);
   background: var(--tone-accent);
   color: white;
 }
 
-#course-hub-app .catalog-course-action:focus-visible,
 #course-hub-app .hub-app-nav-link:focus-visible,
 #course-hub-app .hub-app-portal-link:focus-visible,
 #course-hub-app .hub-app-topbar a:focus-visible,
 #course-hub-app .hub-app-mobile-shell a:focus-visible,
 #course-hub-app .hub-footer a:focus-visible {
   outline: 2px solid #a58a5e;
+  outline-offset: 3px;
+}
+
+#course-hub-app .catalog-course-card:focus-visible {
+  outline: 2px solid var(--tone-accent);
   outline-offset: 3px;
 }
 
