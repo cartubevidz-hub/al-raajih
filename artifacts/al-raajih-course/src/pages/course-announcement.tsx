@@ -89,7 +89,7 @@ export default function CourseAnnouncement({ title, teacher, slug, accent }: Cou
               <span className="sd-page-index">Course information <i /> Al-Raajih Institute</span>
             </header>
 
-            <main className="sd-main">
+            <div className="sd-main">
               <section className="sd-hero" aria-labelledby="announcement-title">
                 <div className="sd-hero-copy">
                   <p className="sd-eyebrow"><span className="sd-eyebrow-mark" /> A place for careful study</p>
@@ -148,7 +148,7 @@ export default function CourseAnnouncement({ title, teacher, slug, accent }: Cou
                   <span>Send an enquiry</span><ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.7} />
                 </a>
               </section>
-            </main>
+            </div>
           </div>
         )}
       </main>
