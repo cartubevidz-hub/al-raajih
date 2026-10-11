@@ -22,7 +22,6 @@ export default function CoursePage() {
           </Link>
           <div className="raajih-layout">
             <div className="raajih-copy">
-              <p className="raajih-eyebrow">Live tajwīd study <span>·</span> Al-Raajih Institute</p>
               <h1 className="raajih-title" id="course-title">Tuhfatul <em>Atfaal</em></h1>
               <p className="raajih-description">
                 Study the poem’s core tajwīd rules in a guided sharḥ.
