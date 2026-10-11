@@ -476,13 +476,14 @@
 @media (max-width: 620px) {
   .public-course-header {
     min-height: 66px;
-    flex-wrap: wrap;
+    justify-content: space-evenly;
+    flex-wrap: nowrap;
     gap: 0;
-    padding: 8px 15px 0;
+    padding: 0 15px;
   }
 
   .public-course-brand {
-    width: calc(100% - 126px);
+    width: auto;
     min-height: 43px;
   }
 
