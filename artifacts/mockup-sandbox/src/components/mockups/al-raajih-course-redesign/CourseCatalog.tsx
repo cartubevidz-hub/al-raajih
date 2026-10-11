@@ -1,7 +1,7 @@
 import "./_group.css";
 import "./CourseCatalog.css";
 import { CourseAppShell } from "./_shared/AppShell";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronRight } from "lucide-react";
 
 const courses = [
   {
@@ -38,29 +38,36 @@ export function CourseCatalog() {
     <CourseAppShell active="courses">
       <div className="raajih-catalog">
         <header className="catalog-heading" id="home">
-          <div>
+          <div className="catalog-heading-copy">
             <p className="catalog-eyebrow">Al-Raajih Institute <span>/</span> Courses</p>
-            <h1>Explore courses</h1>
+            <h1>Explore courses<span className="catalog-heading-period">.</span></h1>
             <p className="catalog-intro">Choose a course to meet its teacher and see the information currently available.</p>
           </div>
-          <span className="catalog-count"><strong>03</strong><span>courses<br />to explore</span></span>
+          <a className="catalog-jump-link" href="#courses">
+            Browse the library <ChevronRight size={15} strokeWidth={1.8} aria-hidden="true" />
+          </a>
         </header>
 
         <section className="catalog-library" id="courses" aria-labelledby="library-title">
           <header className="catalog-library-heading">
-            <h2 id="library-title">The course library</h2>
-            <span>Al-Raajih Institute</span>
+            <div>
+              <p className="catalog-section-kicker">Study at Al-Raajih</p>
+              <h2 id="library-title">The course library</h2>
+            </div>
+            <span className="catalog-library-count"><strong>03</strong> courses</span>
           </header>
           <div className="catalog-course-grid">
             {courses.map((course) => (
               <article className={`catalog-course-card tone-${course.palette}`} key={course.href}>
                 <div className="catalog-course-art" aria-hidden="true">
-                  <span>COURSE {course.number}</span>
-                  <BookOpen size={30} strokeWidth={1.3} />
-                  <span>AL-RAAJIH</span>
+                  <span className="catalog-course-index">COURSE <b>{course.number}</b></span>
+                  <span className="catalog-art-orbit catalog-art-orbit-one" />
+                  <span className="catalog-art-orbit catalog-art-orbit-two" />
+                  <span className="catalog-art-seal"><BookOpen size={27} strokeWidth={1.35} /></span>
+                  <span className="catalog-art-caption">AL-RAAJIH <i /></span>
                 </div>
                 <div className="catalog-course-copy">
-                  <p className="catalog-course-label">Al-Raajih course</p>
+                  <p className="catalog-course-label"><span />Al-Raajih course</p>
                   <h3>{course.title}</h3>
                   <p className="catalog-course-teacher">{course.teacher}</p>
                 </div>
