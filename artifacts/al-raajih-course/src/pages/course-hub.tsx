@@ -3,6 +3,9 @@ import { ArrowUpRight, BookOpen, LibraryBig } from "lucide-react";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import "@/styles/course-hub.css";
 
+const courseCover = (fileName: string) =>
+  `${import.meta.env.BASE_URL}images/course-covers/${fileName}`;
+
 const courses = [
   {
     number: "01",
@@ -10,6 +13,7 @@ const courses = [
     title: "Tuhfatul Atfaal",
     teacher: "Ustadh Ibrahim",
     detail: "Weekly · Begins 17 October · £45",
+    cover: courseCover("tuhfatul-atfaal.webp"),
     href: "/courses/tuhfatul-atfaal",
     palette: "olive",
     action: "View course and enrol",
@@ -20,6 +24,7 @@ const courses = [
     title: "Jazariyyah",
     teacher: "Ustadh Abdul-Rahman",
     detail: "Further course details forthcoming",
+    cover: courseCover("jazariyyah.webp"),
     href: "/courses/jazariyyah",
     palette: "blue",
     action: "Ask about this course",
@@ -30,6 +35,7 @@ const courses = [
     title: "Shatibiyya + Durrah",
     teacher: "Shaykh Yusuf",
     detail: "Further course details forthcoming",
+    cover: courseCover("shatibiyya-durrah.webp"),
     href: "/courses/shatibiyya-durrah",
     palette: "sage",
     action: "Ask about this course",
@@ -117,8 +123,8 @@ export default function CourseHubPage() {
                   aria-label={`${course.title} — ${course.action}`}
                 >
                   <div className="catalog-course-art" aria-hidden="true">
+                    <img src={course.cover} alt="" loading="lazy" decoding="async" />
                     <span>COURSE {course.number}</span>
-                    <BookOpen size={30} strokeWidth={1.3} />
                     <span>AL-RAAJIH</span>
                   </div>
                   <div className="catalog-course-copy">
