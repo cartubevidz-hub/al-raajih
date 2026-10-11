@@ -22,7 +22,7 @@ export default function CourseAnnouncement({ title, teacher, slug, accent }: Cou
         {accent === "jazariyyah" ? (
           <div className="jaz-detail">
             <div className="jaz-detail-topline">
-              <Link className="jaz-back-link" href="/#courses" data-testid={`link-breadcrumb-courses-${slug}`}>
+              <Link className="jaz-back-link" href="/courses#courses" data-testid={`link-breadcrumb-courses-${slug}`}>
                 <ArrowLeft aria-hidden="true" size={15} strokeWidth={1.8} />
                 <span>All courses</span>
               </Link>
@@ -82,7 +82,7 @@ export default function CourseAnnouncement({ title, teacher, slug, accent }: Cou
         ) : (
           <div className="sd-page">
             <header className="sd-page-heading">
-              <Link className="sd-back-link" href="/#courses" data-testid={`link-breadcrumb-courses-${slug}`}>
+              <Link className="sd-back-link" href="/courses#courses" data-testid={`link-breadcrumb-courses-${slug}`}>
                 <ArrowLeft aria-hidden="true" size={15} strokeWidth={1.7} />
                 <span>Course library</span>
               </Link>
@@ -152,7 +152,7 @@ export default function CourseAnnouncement({ title, teacher, slug, accent }: Cou
           </div>
         )}
       </main>
-      <footer className="announcement-footer"><Link href="/" data-testid={`link-institute-footer-${slug}`}>Al-Raajih Institute</Link><span>Course information</span><Link href="/sign-in" data-testid={`link-portal-footer-${slug}`}>Learner portal <ArrowUpRight size={14} aria-hidden="true" /></Link></footer>
+      <footer className="announcement-footer"><Link href="/courses" data-testid={`link-institute-footer-${slug}`}>Al-Raajih Institute</Link><span>Course information</span><Link href="/sign-in" data-testid={`link-portal-footer-${slug}`}>Learner portal <ArrowUpRight size={14} aria-hidden="true" /></Link></footer>
     </div>
   );
 }

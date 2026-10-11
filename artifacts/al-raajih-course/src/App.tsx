@@ -131,6 +131,7 @@ function AppRoutes() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={HomeRedirect} />
+        <Route path="/courses" component={CourseHubPage} />
         <Route path="/courses/tuhfatul-atfaal" component={CoursePage} />
         <Route path="/courses/jazariyyah">
           <CourseAnnouncement title="Jazariyyah" teacher="Ustadh Abdul-Rahman" slug="jazariyyah" accent="jazariyyah" />

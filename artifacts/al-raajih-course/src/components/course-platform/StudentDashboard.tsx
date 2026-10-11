@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink,
+  ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink, LibraryBig,
   FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Settings2, Video, X,
 } from "lucide-react";
 import type { CourseLesson, LiveSession } from "@workspace/api-client-react";
+import { Link } from "wouter";
 import CommunityFeed from "./CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import { getMeetingProvider, meetingProviderDomain, meetingProviderName } from "@/lib/meeting-provider";
@@ -143,16 +144,21 @@ export default function StudentDashboard({
         <section className="sw-main">
           <header className="sw-topbar">
             <div className="sw-breadcrumb"><span>Student space</span><ChevronRight size={14} /><strong>{activePageLabel}</strong></div>
-            <div className="sw-settings-wrap">
-              <button className="sw-settings-button" type="button" aria-label="Course settings" aria-expanded={settingsOpen} aria-controls="sw-settings-menu" onClick={onSettingsToggle} data-testid="button-course-settings">
-                <Settings2 size={17} />
-              </button>
-              {settingsOpen && <div className="sw-settings-menu" id="sw-settings-menu">
-                <small>YOUR STUDY SPACE</small>
-                <p>Your progress and notes are private to this account and device.</p>
-                <button type="button" onClick={onOpenPrivateNotes} disabled={!lessons.length} data-testid="button-open-private-notes">Open private notes <ChevronRight size={14} /></button>
-                <button type="button" onClick={() => void onSignOut()} data-testid="button-sign-out"><LogOut size={14} /> Sign out</button>
-              </div>}
+            <div className="sw-topbar-actions">
+              <Link className="sw-course-library-link" href="/courses" data-testid="link-all-courses-student">
+                <LibraryBig size={15} aria-hidden="true" /><span>All courses</span>
+              </Link>
+              <div className="sw-settings-wrap">
+                <button className="sw-settings-button" type="button" aria-label="Course settings" aria-expanded={settingsOpen} aria-controls="sw-settings-menu" onClick={onSettingsToggle} data-testid="button-course-settings">
+                  <Settings2 size={17} />
+                </button>
+                {settingsOpen && <div className="sw-settings-menu" id="sw-settings-menu">
+                  <small>YOUR STUDY SPACE</small>
+                  <p>Your progress and notes are private to this account and device.</p>
+                  <button type="button" onClick={onOpenPrivateNotes} disabled={!lessons.length} data-testid="button-open-private-notes">Open private notes <ChevronRight size={14} /></button>
+                  <button type="button" onClick={() => void onSignOut()} data-testid="button-sign-out"><LogOut size={14} /> Sign out</button>
+                </div>}
+              </div>
             </div>
           </header>
 

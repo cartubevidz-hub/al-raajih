@@ -40,12 +40,12 @@ export default function CourseHubPage() {
   return (
     <div className="course-hub" id="course-hub-app">
       <aside className="hub-app-rail" aria-label="Al-Raajih Institute learning navigation">
-        <Link className="hub-app-brand" href="/" aria-label="Al-Raajih Institute course library">
+        <Link className="hub-app-brand" href="/courses" aria-label="Al-Raajih Institute course library">
           <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
         </Link>
         <p className="hub-app-rail-caption">Learning space</p>
         <nav className="hub-app-primary-nav" aria-label="Learning">
-          <Link className="hub-app-nav-link is-active" href="/" aria-current="page">
+          <Link className="hub-app-nav-link is-active" href="/courses" aria-current="page">
             <LibraryBig size={18} strokeWidth={1.8} aria-hidden="true" />
             <span>Course library</span>
           </Link>
@@ -70,7 +70,7 @@ export default function CourseHubPage() {
       <div className="hub-app-content">
         <div className="hub-app-mobile-shell">
           <header className="hub-app-mobile-header">
-            <Link href="/" aria-label="Al-Raajih Institute course library">
+            <Link href="/courses" aria-label="Al-Raajih Institute course library">
               <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
             </Link>
             <Link className="hub-app-mobile-portal" href="/sign-in" data-testid="link-mobile-portal">
@@ -78,7 +78,7 @@ export default function CourseHubPage() {
             </Link>
           </header>
           <nav className="hub-app-mobile-nav" aria-label="Course pages">
-            <Link className="is-active" href="/" aria-current="page">All courses</Link>
+            <Link className="is-active" href="/courses" aria-current="page">All courses</Link>
             {courses.map((course) => (
               <Link href={course.href} key={course.href}>{course.title}</Link>
             ))}

@@ -1,4 +1,6 @@
 .announcement-page {
+  --announce-display: "Playfair Display", Georgia, serif;
+  --announce-body: "DM Sans", sans-serif;
   --announce-paper: #f2efe5;
   --announce-paper-light: #f9f7f0;
   --announce-ink: #26372d;
@@ -10,7 +12,7 @@
   min-height: 100dvh;
   background: var(--announce-paper);
   color: var(--announce-ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--announce-body);
 }
 
 .announcement-page *,
@@ -181,7 +183,7 @@
 .jaz-hero h1,
 .sd-hero h1 {
   margin: 0;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-weight: 400;
   letter-spacing: -.045em;
 }
@@ -288,7 +290,7 @@
   border: 1px solid rgba(93, 113, 130, .48);
   border-radius: 50%;
   color: var(--jaz-blue-dark);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 15px;
 }
 
@@ -327,7 +329,7 @@
 .jaz-card-title-block h2 {
   margin: 0;
   color: var(--jaz-ink);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 29px;
   font-weight: 400;
 }
@@ -420,14 +422,14 @@
 
 .jaz-next-index span {
   color: var(--jaz-blue);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 21px;
 }
 
 .jaz-next-copy h2 {
   margin: 0;
   color: var(--jaz-ink);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: clamp(36px, 4vw, 53px);
   font-weight: 400;
   line-height: .98;
@@ -483,7 +485,7 @@
   background:
     radial-gradient(ellipse at 89% 8%, rgba(117, 129, 109, .09), transparent 30%),
     var(--sd-paper);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--announce-body);
 }
 
 .sd-page *,
@@ -615,7 +617,7 @@
   border-radius: 50%;
   background: rgba(226, 231, 220, .56);
   color: var(--sd-sage-dark);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 17px;
   font-style: italic;
 }
@@ -635,7 +637,7 @@
 }
 
 .sd-teacher-copy strong {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 17px;
   font-weight: 400;
 }
@@ -765,7 +767,7 @@
   left: 18px;
   margin: 0;
   color: var(--sd-sage-dark);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 14px;
   line-height: 1.2;
 }
@@ -791,7 +793,7 @@
   gap: 9px;
   padding-top: 5px;
   color: var(--sd-sage-dark);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 17px;
 }
 
@@ -807,7 +809,7 @@
 
 .sd-info-heading h2 {
   margin: 0;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: clamp(31px, 4vw, 46px);
   font-weight: 400;
   line-height: .98;
@@ -866,7 +868,7 @@
 
 .sd-enquiry-copy h2 {
   margin: 4px 0 3px;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--announce-display);
   font-size: 24px;
   font-weight: 400;
 }

@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import "@/styles/course-hub.css";
 
 const courses = [
-  { label: "Course hub", href: "/" },
+  { label: "Course hub", href: "/courses" },
   { label: "Tuhfatul Atfaal", href: "/courses/tuhfatul-atfaal" },
   { label: "Jazariyyah", href: "/courses/jazariyyah" },
   { label: "Shatibiyya + Durrah", href: "/courses/shatibiyya-durrah" },
@@ -12,7 +12,7 @@ const courses = [
 export function PublicCourseNav({ active }: { active?: string }) {
   return (
     <header className="public-course-header">
-      <Link className="public-course-brand" href="/" aria-label="Al-Raajih Institute course hub" data-testid="link-institute-home">
+      <Link className="public-course-brand" href="/courses" aria-label="Al-Raajih Institute course hub" data-testid="link-institute-home">
         <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
       </Link>
       <nav className="public-course-links" aria-label="Course navigation">

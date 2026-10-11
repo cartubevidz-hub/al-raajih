@@ -26,10 +26,10 @@ export function AuthFrame({
   return (
     <main className="auth-page">
       <header className="auth-header">
-        <Link className="raajih-brand" href="/" aria-label="Al-Raajih Institute course home">
+        <Link className="raajih-brand" href="/courses" aria-label="Al-Raajih Institute course home">
           <img className="raajih-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
         </Link>
-        <Link className="auth-back-link" href="/">Back to course <span aria-hidden="true">↗</span></Link>
+        <Link className="auth-back-link" href="/courses">Back to courses <span aria-hidden="true">↗</span></Link>
       </header>
       <section className="auth-layout" aria-label="Account access">
         <aside
