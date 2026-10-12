@@ -770,3 +770,14 @@
     transition: none;
   }
 }
+
+.rr-gateway--path-redesign {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(124, 103, 61, 0.06), transparent 62%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.012), transparent 40%, rgba(0, 0, 0, 0.16)),
+    var(--rr-night);
+}
+
+.rr-gateway--path-redesign::after {
+  display: none;
+}
