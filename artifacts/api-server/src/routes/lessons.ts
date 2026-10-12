@@ -20,7 +20,7 @@ type LessonContent = TeacherLessonContent;
 type QuizQuestion = TeacherQuizQuestion;
 
 const lessonFields = (row: typeof lessonsTable.$inferSelect) => ({
-  id: row.id, title: row.title, unit: row.unit, duration: row.duration,
+  id: row.id, courseId: row.courseId, title: row.title, unit: row.unit, duration: row.duration,
   url: row.url, status: row.status, type: row.type, updated: row.updatedAt.toISOString(),
 });
 const teacherOutput = (row: typeof lessonsTable.$inferSelect) => ({
