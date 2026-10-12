@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
 
 .raajih-gateway {
   --gateway-night: #11120f;
@@ -112,7 +112,7 @@
 .raajih-gateway__title {
   margin: 0;
   color: var(--gateway-ivory);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(46px, 6.8vw, 82px);
   font-weight: 400;
   letter-spacing: -.035em;
@@ -215,7 +215,7 @@
 
 .raajih-gateway__track-mark {
   color: var(--gateway-gold);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Amiri", Georgia, serif;
   font-size: 21px;
   line-height: 1;
 }
@@ -225,7 +225,7 @@
   z-index: 1;
   margin: 20px 0 23px;
   color: var(--gateway-ivory);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(43px, 5.3vw, 68px);
   font-weight: 400;
   letter-spacing: -.035em;
