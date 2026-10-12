@@ -19,7 +19,6 @@ export function Redesigned() {
 
       <main className="rr-main">
         <section className="rr-intro" aria-labelledby="redesigned-track-title">
-          <p className="rr-kicker">Your studies begin here</p>
           <h1 className="rr-title" id="redesigned-track-title">
             Choose a <em>path</em>
           </h1>

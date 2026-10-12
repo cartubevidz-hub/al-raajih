@@ -39,7 +39,6 @@ export default function TrackSelectionPage() {
 
       <main className="rr-main">
         <section className="rr-intro" aria-labelledby="rr-title">
-          <p className="rr-kicker">Your studies begin here</p>
           <h1 className="rr-title" id="rr-title">Choose a <em>path</em></h1>
           <p className="rr-description">Choose an area of study to explore.</p>
           <div className="rr-divider" aria-hidden="true"><span /><i /><span /></div>
