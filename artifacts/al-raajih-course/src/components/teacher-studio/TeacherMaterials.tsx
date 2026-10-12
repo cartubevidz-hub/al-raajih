@@ -9,7 +9,7 @@ import {
 import { useAppAuth } from "@/hooks/auth-context";
 import {
   ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronDown, ChevronRight, CircleHelp, Clock3,
-  Edit3, Eye, FileText, FileVideo2, FolderOpen, Home, Link2, LogOut, Megaphone, Menu, MessageCircle, Plus, Search, Send, ShieldCheck,
+  Edit3, Eye, FileText, FileVideo2, FolderOpen, Home, Link2, LogOut, Megaphone, MessageCircle, Plus, Search, Send, ShieldCheck,
   Trash2, UserPlus, X, Youtube,
 } from "lucide-react";
 import "./TeacherDashboard.css";
@@ -68,7 +68,6 @@ export default function TeacherMaterials() {
   const [form, setForm] = useState<EditForm>(blankForm);
   const [errorMessage, setErrorMessage] = useState("");
   const [notice, setNotice] = useState("");
-  const [mobileMenu, setMobileMenu] = useState(false);
   const [resourceUploadRequested, setResourceUploadRequested] = useState(false);
   const [communityKind, setCommunityKind] = useState<CommunityPostInput["kind"]>("announcement");
   const [communityTitle, setCommunityTitle] = useState("");
@@ -134,6 +133,11 @@ export default function TeacherMaterials() {
   const draftCount = lessons.filter(lesson => lesson.status === "Draft").length;
   const recentLessons = [...lessons].sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated)).slice(0, 3);
   const openStudentPreview = () => window.open(`${import.meta.env.BASE_URL}learn`, "_blank", "noopener,noreferrer");
+  const navigateToPage = (nextPage: typeof page) => {
+    setPage(nextPage);
+    if (nextPage === "live") setOpenLiveOnEntry(false);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  };
   const submitCommunityPost = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data: CommunityPostInput = { courseId, kind: communityKind, title: communityTitle.trim(), body: communityBody.trim() };
@@ -155,11 +159,10 @@ export default function TeacherMaterials() {
 
   return <main className="si-app">
     <div className="si-shell">
-      <aside className={`si-sidebar ${mobileMenu ? "is-open" : ""}`} aria-label="Teacher workspace navigation">
+      <aside className="si-sidebar" aria-label="Teacher workspace navigation">
         <div className="si-brand">
           <span className="si-brand-mark">AR</span>
           <span className="si-brand-type"><strong>AL-RAAJIH</strong><small>TEACHER STUDIO</small></span>
-          <button type="button" className="si-icon-button si-mobile-close" onClick={() => setMobileMenu(false)} aria-label="Close navigation" data-testid="button-close-navigation"><X size={18} /></button>
         </div>
         <div className="si-side-label">YOUR COURSE</div>
         <section className="si-sidebar-course" aria-label="Tuhfatul Atfaal course">
@@ -169,25 +172,25 @@ export default function TeacherMaterials() {
         </section>
         <div className="si-side-label si-workspace-label">WORKSPACE</div>
         <nav className="si-nav" aria-label="Teacher pages">
-          <button type="button" className={page === "overview" ? "active" : ""} aria-current={page === "overview" ? "page" : undefined} onClick={() => { setPage("overview"); setMobileMenu(false); }} data-testid="nav-course-overview">
+          <button type="button" className={page === "overview" ? "active" : ""} aria-current={page === "overview" ? "page" : undefined} onClick={() => navigateToPage("overview")} data-testid="nav-course-overview">
             <Home size={17} /><span>Course overview</span>
           </button>
-          <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => { setPage("library"); setMobileMenu(false); }} data-testid="nav-lesson-library">
+          <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => navigateToPage("library")} data-testid="nav-lesson-library">
             <BookOpen size={17} /><span>Lesson library</span><i>{String(lessons.length).padStart(2, "0")}</i>
           </button>
-          <button type="button" className={page === "live" ? "active" : ""} aria-current={page === "live" ? "page" : undefined} onClick={() => { setPage("live"); setOpenLiveOnEntry(false); setMobileMenu(false); }} data-testid="nav-live-classes">
+          <button type="button" className={page === "live" ? "active" : ""} aria-current={page === "live" ? "page" : undefined} onClick={() => navigateToPage("live")} data-testid="nav-live-classes">
             <CalendarDays size={17} /><span>Live classes</span>
           </button>
-          <button type="button" className={page === "resources" ? "active" : ""} aria-current={page === "resources" ? "page" : undefined} onClick={() => { setPage("resources"); setMobileMenu(false); }} data-testid="nav-course-resources">
+          <button type="button" className={page === "resources" ? "active" : ""} aria-current={page === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="nav-course-resources">
             <FolderOpen size={17} /><span>Course resources</span>
           </button>
-          <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => { setPage("community"); setMobileMenu(false); }} data-testid="nav-course-announcements">
+          <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => navigateToPage("community")} data-testid="nav-course-announcements">
             <MessageCircle size={17} /><span>Discussions &amp; updates</span>
           </button>
         </nav>
         <div className="si-side-label si-links-label">COURSE LINKS</div>
         <nav className="si-nav si-link-nav" aria-label="Course actions">
-          <button type="button" onClick={() => { openStudentPreview(); setMobileMenu(false); }} data-testid="link-student-preview"><Eye size={17} /><span>Student preview</span><ArrowUpRight size={14} /></button>
+          <button type="button" onClick={openStudentPreview} data-testid="link-student-preview"><Eye size={17} /><span>Student preview</span><ArrowUpRight size={14} /></button>
           <button type="button" onClick={() => void signOut()} data-testid="button-sign-out"><LogOut size={17} /><span>Sign out</span></button>
         </nav>
         <div className="si-sidebar-bottom">
@@ -196,17 +199,15 @@ export default function TeacherMaterials() {
           <span className="si-online-dot" aria-hidden="true" />
         </div>
       </aside>
-      {mobileMenu && <button type="button" className="si-scrim" aria-label="Close navigation" onClick={() => setMobileMenu(false)} data-testid="button-navigation-scrim" />}
 
       <section className="si-main">
         <header className="si-topbar">
           <div className="si-breadcrumb">
-            <button type="button" className="si-icon-button si-mobile-menu" onClick={() => setMobileMenu(true)} aria-label="Open navigation" data-testid="button-open-navigation"><Menu size={19} /></button>
             <span>My courses</span><ChevronRight size={14} /><strong>Tuhfatul Atfaal</strong>
           </div>
           <div className="si-topbar-right">
             <span className="si-ready"><i /> {busy ? "Saving changes…" : "Studio ready"}</span>
-            <button type="button" className="si-signout" onClick={() => void signOut()} data-testid="button-sign-out-top"><LogOut size={14} /><span>Sign out</span></button>
+            <button type="button" className="si-signout" aria-label="Sign out" onClick={() => void signOut()} data-testid="button-sign-out-top"><LogOut size={14} /><span>Sign out</span></button>
           </div>
         </header>
 
@@ -337,6 +338,14 @@ export default function TeacherMaterials() {
         </div>
       </section>
     </div>
+
+    <nav className="si-mobile-nav" aria-label="Teacher workspace navigation">
+      <button type="button" aria-current={page === "overview" ? "page" : undefined} onClick={() => navigateToPage("overview")} data-testid="mobile-nav-overview"><Home size={18} /><span>Overview</span></button>
+      <button type="button" aria-current={page === "library" ? "page" : undefined} onClick={() => navigateToPage("library")} data-testid="mobile-nav-lessons"><BookOpen size={18} /><span>Lessons</span></button>
+      <button type="button" aria-current={page === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="mobile-nav-resources"><FolderOpen size={18} /><span>Resources</span></button>
+      <button type="button" aria-current={page === "community" ? "page" : undefined} onClick={() => navigateToPage("community")} data-testid="mobile-nav-updates"><Megaphone size={18} /><span>Updates</span></button>
+      <button type="button" aria-label="Live classes" aria-current={page === "live" ? "page" : undefined} onClick={() => navigateToPage("live")} data-testid="mobile-nav-live"><CalendarDays size={18} /><span>Live</span></button>
+    </nav>
 
     {modal && <div className="si-overlay" onMouseDown={event => { if (!busy && event.target === event.currentTarget) setModal(false); }} data-testid="dialog-overlay-lesson">
       <form className="si-dialog" onSubmit={event => { event.preventDefault(); void submitLesson("Draft"); }} role="dialog" aria-modal="true" aria-labelledby="si-editor-title" data-testid="dialog-edit-lesson">
