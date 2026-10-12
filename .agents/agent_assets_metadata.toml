@@ -154,3 +154,31 @@ mtime_ms = 1791206569746
 storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:7cea61c5-c055-42b3-83a1-f73f04423e24/a6833e31-7385-4de8-9d5b-d0d272893756/a7afd1de-95f6-4b7f-81fa-1e51f42a804d"
 storage_version_token = "1791206587094217"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "asCjPWwsQzvmVkMXz09bw"
+uri = "file://generated-artifacts/tuhfatul-atfaal-poster.png"
+type = "image"
+title = "Tuhfatul Atfaal course poster · PNG"
+description = "1080 × 1350 portrait image, ready to share by WhatsApp or social message."
+logical_id = "e7e1e931-00b4-424a-842e-73ca23d454a6"
+content_hash = "sha256:301a259b6dcf8bcb749fe89cba56f0f790ffffd9db64813492a02b0c3487ed29"
+size = 492596
+mtime_ms = 1791815839080
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:e9a1ed66-1636-4f00-b71b-9ab013a5adab/e7e1e931-00b4-424a-842e-73ca23d454a6/07549322-9f65-4f33-8e22-85f38dfabae7"
+storage_version_token = "1791815895777880"
+content_type = "image/png"
+
+[[outputs]]
+id = "FNMxjBv79WvZhuWG2H-Wl"
+uri = "file://generated-artifacts/tuhfatul-atfaal-poster.pdf"
+type = "pdf"
+title = "Tuhfatul Atfaal course poster · PDF"
+description = "Single-page poster PDF with a clickable WhatsApp contact."
+logical_id = "1b3f7b4a-e666-42a6-9641-ddcf388407d6"
+content_hash = "sha256:79928c0b625562f1a04b14eea32722324f74eae5f8c337f08e4eeaf0dcd079bc"
+size = 274594
+mtime_ms = 1791815841672
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:e9a1ed66-1636-4f00-b71b-9ab013a5adab/1b3f7b4a-e666-42a6-9641-ddcf388407d6/609c7053-43a5-4e46-b88c-a494ad0cf86a"
+storage_version_token = "1791815896494355"
+content_type = "application/pdf"
