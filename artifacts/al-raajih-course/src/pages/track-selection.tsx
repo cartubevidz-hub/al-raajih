@@ -57,7 +57,11 @@ export default function TrackSelectionPage() {
             </div>
             <div className="rr-path-foot">
               <span>Explore Qur’an studies</span>
-              <span className="rr-arrow" aria-hidden="true">↗</span>
+              <span className="rr-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </span>
             </div>
           </Link>
 
@@ -72,7 +76,11 @@ export default function TrackSelectionPage() {
             </div>
             <div className="rr-path-foot">
               <span>Explore Arabic studies</span>
-              <span className="rr-arrow" aria-hidden="true">↗</span>
+              <span className="rr-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </span>
             </div>
           </Link>
         </nav>

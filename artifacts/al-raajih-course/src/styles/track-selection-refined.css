@@ -535,3 +535,73 @@
     margin-top: 13px;
   }
 }
+
+/* Reduce decorative layers and use a platform-independent arrow drawing. */
+.rr-path {
+  border-color: rgba(196, 173, 124, 0.22);
+  border-radius: 18px;
+  background: rgba(24, 24, 19, 0.76);
+  box-shadow: none;
+}
+
+.rr-path::before,
+.rr-path::after {
+  display: none;
+}
+
+.rr-path-watermark {
+  color: rgba(196, 173, 124, 0.025);
+}
+
+.rr-index,
+.rr-arabic {
+  border-color: rgba(196, 173, 124, 0.12);
+  background: transparent;
+}
+
+.rr-arrow {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 0;
+  background: transparent;
+  color: var(--rr-gold);
+  transition: transform 0.25s ease;
+}
+
+.rr-arrow svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.rr-path:hover,
+.rr-path:focus-visible {
+  border-color: rgba(218, 194, 140, 0.48);
+  background: rgba(34, 32, 25, 0.88);
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.rr-path:hover .rr-arrow,
+.rr-path:focus-visible .rr-arrow {
+  border: 0;
+  background: transparent;
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 700px) {
+  .rr-path {
+    border-radius: 16px;
+  }
+
+  .rr-arrow {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+}
