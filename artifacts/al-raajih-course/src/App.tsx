@@ -15,6 +15,7 @@ import {
 import CoursePage from "@/pages/course";
 import CourseHubPage from "@/pages/course-hub";
 import CourseAnnouncement from "@/pages/course-announcement";
+import TrackSelectionPage, { ArabicComingSoonPage } from "@/pages/track-selection";
 import NotFound from "@/pages/not-found";
 import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from "wouter";
 import {
@@ -34,7 +35,7 @@ function HomeRedirect() {
   const { user, isLoading } = useAppAuth();
   if (user) return <Redirect to="/portal" />;
   if (isLoading) return <div className="course-auth-loading">Checking your account…</div>;
-  return <CourseHubPage />;
+  return <TrackSelectionPage />;
 }
 
 function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" | "/teacher" | "/admin" }) {
@@ -131,6 +132,7 @@ function AppRoutes() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={HomeRedirect} />
+        <Route path="/courses/arabic" component={ArabicComingSoonPage} />
         <Route path="/courses" component={CourseHubPage} />
         <Route path="/courses/tuhfatul-atfaal" component={CoursePage} />
         <Route path="/courses/jazariyyah">

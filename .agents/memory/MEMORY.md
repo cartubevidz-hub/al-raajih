@@ -1,5 +1,5 @@
 - [Course video home](course-video-home.md) — Tuhfatul Atfaal videos belong in this institute-branded, authenticated learning space.
-- [Course typography and palette](course-hero-style.md) — use Tuhfa’s type treatment across public course pages and a distinct, restrained palette for each course.
+- [Course typography and palette](course-hero-style.md) — keep course pages light; reserve the dark-and-gold palette for the track gateway only.
 - [Tuhfatul Atfaal schedule](tuhfatul-atfaal-schedule.md) — weekly lessons begin 17 October; use this revised schedule in public course details.
 - [Student, teacher, and auth style](student-dashboard-style.md) — course screens share the warm study palette; keep separate admin spaces dark and auth minimal.
 - [Manual bank-transfer enrolment](manual-bank-transfer-enrolment.md) — learners request bank details in WhatsApp; confirm enrolment only after staff verifies the transfer.
