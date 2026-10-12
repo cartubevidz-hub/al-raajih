@@ -69,6 +69,7 @@ export default function TeacherMaterials() {
   const [errorMessage, setErrorMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [resourceUploadRequested, setResourceUploadRequested] = useState(false);
   const [communityKind, setCommunityKind] = useState<CommunityPostInput["kind"]>("announcement");
   const [communityTitle, setCommunityTitle] = useState("");
   const [communityBody, setCommunityBody] = useState("");
@@ -85,6 +86,8 @@ export default function TeacherMaterials() {
   const flash = (text: string) => { setNotice(text); window.setTimeout(() => setNotice(""), 3000); };
   const openCreate = () => { setEditing(null); setForm(blankForm()); setErrorMessage(""); setModal(true); };
   const openLiveClassSetup = () => { setOpenLiveOnEntry(true); setPage("live"); };
+  const openResourceUpload = () => { setResourceUploadRequested(true); setPage("resources"); };
+  const openDiscussion = () => { setCommunityKind("discussion"); setPage("community"); };
   const openEdit = (lesson: TeacherLesson) => { setEditing(lesson); setForm(formFromLesson(lesson)); setErrorMessage(""); setModal(true); };
   const mutateStatus = async (lesson: TeacherLesson) => {
     const data: LessonInput = { courseId, title: lesson.title, unit: lesson.unit as LessonInput["unit"], duration: lesson.duration, url: lesson.url, type: lesson.type, content: lesson.content, status: lesson.status === "Published" ? "Draft" : "Published" };
@@ -179,7 +182,7 @@ export default function TeacherMaterials() {
             <FolderOpen size={17} /><span>Course resources</span>
           </button>
           <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => { setPage("community"); setMobileMenu(false); }} data-testid="nav-course-announcements">
-            <Megaphone size={17} /><span>Announcements</span>
+            <MessageCircle size={17} /><span>Discussions &amp; updates</span>
           </button>
         </nav>
         <div className="si-side-label si-links-label">COURSE LINKS</div>
@@ -212,39 +215,50 @@ export default function TeacherMaterials() {
           <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
-              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : <>Course <em>announcements.</em></>}</h1>
-              <p>{page === "overview" ? "Shape the next clear step in your students’ study." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : "Share updates and start conversations with your learners."}</p>
+              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
+              <p>{page === "overview" ? "Choose a teaching task to get started." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : "Post a course update or start a discussion with your learners."}</p>
             </div>
             <div className="si-welcome-actions">
-              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "resources" || page === "live" ? null : <>
-                <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button>
-                <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>
-              </>}
+              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "overview" ? <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button> : page === "resources" || page === "live" ? null : <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>}
             </div>
           </section>
 
           {page === "overview" ? (
             <div className="si-dashboard-grid">
               <div className="si-primary-column">
-                <section className="si-feature-card" aria-label="Featured course">
-                  <div className="si-feature-media">
-                    <img src={courseArt} alt="Open Arabic manuscript on a teacher’s reading desk" />
-                    <div className="si-media-wash" />
-                    <span className="si-media-tag"><i /> YOUR FEATURED COURSE</span>
-                    <span className="si-arabic-title" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</span>
-                    <span className="si-media-caption">A GUIDED STUDY IN TAJWEED</span>
+                <section className="si-task-panel" aria-labelledby="si-task-title">
+                  <div className="si-task-heading">
+                    <span className="si-eyebrow">YOUR MOST-USED TASKS</span>
+                    <h2 id="si-task-title">What would you like to do?</h2>
+                    <p>Choose a task to add course material, meet learners, or start a conversation.</p>
                   </div>
-                  <div className="si-feature-copy">
-                    <span className="si-feature-kicker"><BookOpen size={13} /> COURSE OVERVIEW</span>
-                    <h2>Tuhfatul Atfaal</h2>
-                    <p>Give students a thoughtful path through tajweed, one lesson at a time.</p>
-                    <button type="button" className="si-text-link" onClick={openStudentPreview} data-testid="button-preview-student-space">Preview the student space <ArrowUpRight size={15} /></button>
+                  <div className="si-task-grid">
+                    <button type="button" className="si-task-card is-featured" onClick={openCreate} data-testid="button-add-video-lesson">
+                      <span className="si-task-icon"><FileVideo2 size={19} /></span>
+                      <span className="si-task-copy"><strong>Add a video lesson</strong><small>Add a recorded lesson with its YouTube link.</small></span>
+                      <ArrowRight className="si-task-arrow" size={17} />
+                    </button>
+                    <button type="button" className="si-task-card" onClick={openResourceUpload} data-testid="button-upload-course-resource">
+                      <span className="si-task-icon"><FolderOpen size={19} /></span>
+                      <span className="si-task-copy"><strong>Upload a course resource</strong><small>Share a PDF, Office file, spreadsheet, or image.</small></span>
+                      <ArrowRight className="si-task-arrow" size={17} />
+                    </button>
+                    <button type="button" className="si-task-card" onClick={openLiveClassSetup} data-testid="button-schedule-live-class-quick">
+                      <span className="si-task-icon"><CalendarDays size={19} /></span>
+                      <span className="si-task-copy"><strong>Share a live-class link</strong><small>Set up a Google Meet or Zoom session.</small></span>
+                      <ArrowRight className="si-task-arrow" size={17} />
+                    </button>
+                    <button type="button" className="si-task-card" onClick={openDiscussion} data-testid="button-start-discussion">
+                      <span className="si-task-icon"><MessageCircle size={19} /></span>
+                      <span className="si-task-copy"><strong>Start a discussion</strong><small>Post a question or topic for your learners.</small></span>
+                      <ArrowRight className="si-task-arrow" size={17} />
+                    </button>
                   </div>
                 </section>
 
                 <section className="si-lessons-panel" aria-labelledby="si-recent-title">
                   <div className="si-section-heading">
-                    <div><span className="si-eyebrow">RECENTLY TOUCHED</span><h2 id="si-recent-title">Lessons in progress <span>{String(lessons.length).padStart(2, "0")}</span></h2></div>
+                    <div><span className="si-eyebrow">RECENT COURSE CONTENT</span><h2 id="si-recent-title">Recent lessons <span>{String(lessons.length).padStart(2, "0")}</span></h2></div>
                     <button type="button" className="si-view-all" onClick={() => setPage("library")} data-testid="button-open-lesson-library">Open lesson library <ArrowRight size={15} /></button>
                   </div>
                   <LessonRows lessons={recentLessons} onEdit={openEdit} onPublish={mutateStatus} onDelete={deleteLesson} emptyText="Your lesson library is ready." />
@@ -253,7 +267,7 @@ export default function TeacherMaterials() {
 
               <aside className="si-aside" aria-label="Course summary">
                 <section className="si-status-card">
-                  <div className="si-card-heading"><div><span className="si-eyebrow">COURSE STATUS</span><h2>A clear path.</h2></div><span className="si-course-pill">TAJWEED</span></div>
+                  <div className="si-card-heading"><div><span className="si-eyebrow">COURSE STATUS</span><h2>Lesson status</h2></div><span className="si-course-pill">TAJWEED</span></div>
                   <div className="si-status-summary">
                     <div className="si-count-ring" aria-label={`${publishedCount} published lessons`} data-testid="status-published-count" style={{ background: `conic-gradient(var(--si-olive) 0deg ${lessons.length ? (publishedCount / lessons.length) * 360 : 0}deg, #e7e8de ${lessons.length ? (publishedCount / lessons.length) * 360 : 0}deg 360deg)` }}><span>{String(publishedCount).padStart(2, "0")}</span></div>
                     <div><strong>Live for students</strong><span>published lessons</span><small>Only published lessons appear in the learning space.</small></div>
@@ -262,27 +276,6 @@ export default function TeacherMaterials() {
                   <div className="si-status-foot"><span><ShieldCheck size={14} /> {draftCount} kept in drafts</span><strong>{lessons.length} total</strong></div>
                 </section>
 
-                <section className="si-course-card">
-                  <div className="si-course-card-top">
-                    <div><span className="si-eyebrow">YOUR COURSE</span><h2>Tuhfatul<br />Atfaal</h2></div>
-                    <span className="si-monogram" lang="ar" dir="rtl">ط</span>
-                  </div>
-                  <p>A focused study in the foundations of tajweed.</p>
-                  <div className="si-course-stats">
-                    <span><BookOpen size={14} /> {lessons.length} authored lessons</span>
-                    <span><FileText size={14} /> {unitNames.length} course units</span>
-                  </div>
-                  {unitNames.map((unit, index) => {
-                    const unitLessonCount = lessons.filter(lesson => lesson.unit === unit).length;
-                    return <div className="si-course-unit" key={unit}><span>{String(index + 1).padStart(2, "0")}</span><strong>{unit}</strong><small>{unitLessonCount} {unitLessonCount === 1 ? "lesson" : "lessons"}</small></div>;
-                  })}
-                </section>
-
-                <section className="si-help-card">
-                  <span className="si-help-icon"><CalendarDays size={17} /></span>
-                  <div><span className="si-eyebrow">LIVE TEACHING</span><strong>Schedule a live class</strong><p>Share a Zoom or Google Meet link with your students.</p></div>
-                  <button type="button" aria-label="Schedule a live class" onClick={openLiveClassSetup} data-testid="button-schedule-live-class-quick"><Plus size={17} /></button>
-                </section>
               </aside>
             </div>
           ) : page === "library" ? (
@@ -309,7 +302,7 @@ export default function TeacherMaterials() {
               <LiveSessionManager courseId={courseId} onNotice={flash} openOnMount={openLiveOnEntry} />
             </div>
           ) : page === "resources" ? (
-            <ResourceLibrary mode="teacher" courseId={courseId} courseTitle="Tuhfatul Atfaal" />
+            <ResourceLibrary mode="teacher" courseId={courseId} courseTitle="Tuhfatul Atfaal" autoOpenUpload={resourceUploadRequested} onAutoOpenUpload={() => setResourceUploadRequested(false)} />
           ) : (
             <section className="si-community" aria-labelledby="si-community-title">
               <div className="si-community-head">

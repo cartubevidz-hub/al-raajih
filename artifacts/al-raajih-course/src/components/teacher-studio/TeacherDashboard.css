@@ -86,6 +86,23 @@
 .si-primary-button:disabled, .si-secondary-button:disabled { opacity: .55; cursor: not-allowed; }
 .si-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(258px, .78fr); align-items: start; gap: 18px; }
 .si-primary-column, .si-aside { display: flex; min-width: 0; flex-direction: column; gap: 16px; }
+.si-task-panel, .si-lessons-panel, .si-status-card, .si-library { border: 1px solid rgba(223, 220, 208, .96); border-radius: 21px; background: var(--si-surface); box-shadow: 0 9px 28px rgba(42, 53, 42, .045); }
+.si-task-panel { padding: 21px; }
+.si-task-heading h2 { margin: 6px 0 4px; color: #354539; font: 500 21px "Lora", serif; }
+.si-task-heading p { margin: 0; color: var(--si-muted); font-size: 10px; line-height: 1.6; }
+.si-task-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 17px; }
+.si-task-card { display: flex; min-width: 0; min-height: 86px; align-items: center; gap: 12px; padding: 13px; border: 1px solid #e8e5da; border-radius: 15px; background: #faf9f3; text-align: left; cursor: pointer; transition: transform .16s, border-color .16s, background .16s, box-shadow .16s; }
+.si-task-card:hover { transform: translateY(-2px); border-color: #cfd7c7; background: #f5f6ef; box-shadow: 0 7px 18px rgba(42, 53, 42, .06); }
+.si-task-card.is-featured { border-color: #d7dfd0; background: #edf1e9; }
+.si-task-card.is-featured:hover { background: #e7ede2; }
+.si-task-icon { width: 39px; height: 39px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #dfe3d7; border-radius: 12px; background: #fcfbf6; color: var(--si-olive); }
+.si-task-card.is-featured .si-task-icon { border-color: #d6decd; background: #f6f8f2; color: var(--si-olive-dark); }
+.si-task-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.si-task-copy strong { color: #354539; font: 600 12px "Lora", serif; }
+.si-task-copy small { color: #798174; font-size: 9px; line-height: 1.45; }
+.si-task-arrow { flex: 0 0 auto; color: #89917f; transition: transform .16s, color .16s; }
+.si-task-card:hover .si-task-arrow { transform: translateX(2px); color: var(--si-olive-dark); }
+.si-task-card:focus-visible { outline: 3px solid #84947a; outline-offset: 3px; }
 .si-feature-card, .si-lessons-panel, .si-status-card, .si-course-card, .si-help-card, .si-library { border: 1px solid rgba(223, 220, 208, .96); border-radius: 21px; background: var(--si-surface); box-shadow: 0 9px 28px rgba(42, 53, 42, .045); }
 .si-feature-card { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(240px, .98fr); overflow: hidden; }
 .si-feature-media { position: relative; min-height: 249px; overflow: hidden; background: #354438; }
@@ -357,6 +374,13 @@
   .si-welcome-actions>button { flex: 1; padding: 0 8px; font-size: 9px; }
   .si-dashboard-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   .si-primary-column, .si-aside { display: contents; }
+  .si-task-panel { grid-row: 1; padding: 16px 12px; border-radius: 18px; }
+  .si-task-heading h2 { font-size: 19px; }
+  .si-task-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-top: 13px; }
+  .si-task-card { min-height: 75px; gap: 10px; padding: 10px; }
+  .si-task-copy strong { font-size: 12px; }
+  .si-task-copy small { font-size: 8px; }
+  .si-task-icon { width: 36px; height: 36px; }
   .si-feature-card { grid-row: 1; grid-template-columns: minmax(0, 1fr); border-radius: 21px; }
   .si-feature-media { min-height: clamp(205px, 58vw, 270px); }
   .si-arabic-title { top: 63px; right: 17px; font-size: 23px; }

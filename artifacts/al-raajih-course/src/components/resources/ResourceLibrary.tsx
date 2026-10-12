@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getGetCourseResourceFileUrl,
@@ -12,7 +12,13 @@ import {
 import { AlertCircle, BookOpen, ExternalLink, FileText, FileUp, Image, LoaderCircle, Search, ShieldCheck, Trash2, X } from "lucide-react";
 import "./ResourceLibrary.css";
 
-type ResourceLibraryProps = { mode: "student" | "teacher"; courseId?: CourseId; courseTitle?: string };
+type ResourceLibraryProps = {
+  mode: "student" | "teacher";
+  courseId?: CourseId;
+  courseTitle?: string;
+  autoOpenUpload?: boolean;
+  onAutoOpenUpload?: () => void;
+};
 type UploadStage = "idle" | "signing" | "uploading" | "saving";
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
@@ -34,7 +40,13 @@ const uploadStageText: Record<Exclude<UploadStage, "idle">, string> = {
   saving: "Adding it to the library…",
 };
 
-export default function ResourceLibrary({ mode, courseId = "tuhfatul-atfaal", courseTitle = "Tuhfatul Atfaal" }: ResourceLibraryProps) {
+export default function ResourceLibrary({
+  mode,
+  courseId = "tuhfatul-atfaal",
+  courseTitle = "Tuhfatul Atfaal",
+  autoOpenUpload = false,
+  onAutoOpenUpload,
+}: ResourceLibraryProps) {
   const queryClient = useQueryClient();
   const params = { courseId };
   const list = useListCourseResources(params, {
@@ -59,6 +71,12 @@ export default function ResourceLibrary({ mode, courseId = "tuhfatul-atfaal", co
     return resources.filter(resource => `${resource.title} ${resource.description} ${resource.fileName}`.toLowerCase().includes(term));
   }, [resources, search]);
   const busy = stage !== "idle";
+
+  useEffect(() => {
+    if (!autoOpenUpload) return;
+    setUploadOpen(true);
+    onAutoOpenUpload?.();
+  }, [autoOpenUpload, onAutoOpenUpload]);
 
   const resetUpload = () => {
     setSelectedFile(null);
