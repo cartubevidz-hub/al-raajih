@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { Link } from "wouter";
 import "@/styles/track-selection.css";
+import "@/styles/track-selection-refined.css";
 
 const instituteLogo = `${import.meta.env.BASE_URL}images/al-raajih-logo.png`;
 
@@ -24,45 +25,64 @@ function GatewayFrame({ children }: { children: ReactNode }) {
 
 export default function TrackSelectionPage() {
   return (
-    <GatewayFrame>
-      <main className="raajih-gateway__main">
-        <section className="raajih-gateway__intro" aria-labelledby="track-selection-title">
-          <p className="raajih-gateway__eyebrow">Your studies begin here</p>
-          <h1 className="raajih-gateway__title" id="track-selection-title">
-            Choose a <em>path</em>
-          </h1>
-          <p className="raajih-gateway__description">
-            Begin with the area of study you would like to explore.
-          </p>
+    <div className="rr-gateway">
+      <div className="rr-grain" aria-hidden="true" />
+      <header className="rr-header">
+        <Link className="rr-brand" href="/" aria-label="Al-Raajih Institute home">
+          <img src={instituteLogo} alt="Al-Raajih Institute" />
+        </Link>
+        <div className="rr-header-note">
+          <span className="rr-note-rule" aria-hidden="true" />
+          <span>A place to begin</span>
+        </div>
+      </header>
+
+      <main className="rr-main">
+        <section className="rr-intro" aria-labelledby="rr-title">
+          <p className="rr-kicker">Your studies begin here</p>
+          <h1 className="rr-title" id="rr-title">Choose a<br /><em>path</em></h1>
+          <p className="rr-description">Begin with the area of study you would like to explore.</p>
+          <div className="rr-divider" aria-hidden="true"><span /><i /><span /></div>
         </section>
 
-        <nav className="raajih-gateway__tracks" aria-label="Choose a study track">
-          <Link className="raajih-gateway__track" href="/courses" aria-label="Explore Qur’an studies">
-            <div className="raajih-gateway__track-top">
-              <span className="raajih-gateway__track-index">01 / STUDY PATH</span>
-              <span className="raajih-gateway__track-mark" aria-hidden="true">القرآن</span>
+        <nav className="rr-pathways" aria-label="Choose a study track">
+          <Link className="rr-path rr-path--quran" href="/courses" aria-label="Explore Qur’an studies">
+            <span className="rr-path-watermark" aria-hidden="true">۞</span>
+            <div className="rr-path-head">
+              <span className="rr-index">01 <span>/</span> STUDY PATH</span>
+              <span className="rr-arabic" lang="ar" dir="rtl">القرآن</span>
             </div>
-            <h2 className="raajih-gateway__track-name">Qur’an</h2>
-            <div className="raajih-gateway__track-bottom">
+            <div className="rr-path-body">
+              <h2>Qur’an</h2>
+            </div>
+            <div className="rr-path-foot">
               <span>Explore Qur’an studies</span>
-              <span className="raajih-gateway__arrow" aria-hidden="true">↗</span>
+              <span className="rr-arrow" aria-hidden="true">↗</span>
             </div>
           </Link>
 
-          <Link className="raajih-gateway__track" href="/courses/arabic" aria-label="Explore Arabic studies">
-            <div className="raajih-gateway__track-top">
-              <span className="raajih-gateway__track-index">02 / STUDY PATH</span>
-              <span className="raajih-gateway__track-mark" aria-hidden="true">العربية</span>
+          <Link className="rr-path rr-path--arabic" href="/courses/arabic" aria-label="Explore Arabic studies">
+            <span className="rr-path-watermark" aria-hidden="true">۞</span>
+            <div className="rr-path-head">
+              <span className="rr-index">02 <span>/</span> STUDY PATH</span>
+              <span className="rr-arabic" lang="ar" dir="rtl">العربية</span>
             </div>
-            <h2 className="raajih-gateway__track-name">Arabic</h2>
-            <div className="raajih-gateway__track-bottom">
+            <div className="rr-path-body">
+              <h2>Arabic</h2>
+            </div>
+            <div className="rr-path-foot">
               <span>Explore Arabic studies</span>
-              <span className="raajih-gateway__arrow" aria-hidden="true">↗</span>
+              <span className="rr-arrow" aria-hidden="true">↗</span>
             </div>
           </Link>
         </nav>
       </main>
-    </GatewayFrame>
+
+      <footer className="rr-footer">
+        <span>Al-Raajih Institute</span>
+        <span>Learning pathways</span>
+      </footer>
+    </div>
   );
 }
 
