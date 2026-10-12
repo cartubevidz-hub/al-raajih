@@ -9,3 +9,11 @@ The student track gateway is the one page-only exception: near-black with a mute
 **Why:** The page and poster have different intended palettes. The user explicitly asked to restore the poster’s near-black and brass treatment after a light-palette version was made, while keeping the course page’s warm light palette. On 11 October 2026, the user asked for an umbrella course page and new course pages with one shared aesthetic and different course colors. The user also rejected the hub’s separate typography and asked to keep it like the Tuhfatul Atfaal page. The Tuhfatul Atfaal page uses Playfair Display; use that exact display font across public course pages. The user later requested a near-black/gold student track selector, explicitly limited to that gateway.
 
 **How to apply:** Keep one coherent Al-Raajih feel across course pages, but distinguish Tuhfatul Atfaal with warm paper/forest/olive/brass, Jazariyyah with slate blue, and Shatibiyya + Durrah with sage. Use Playfair Display for display headings on the public course hub and course detail pages, matching Tuhfatul Atfaal. Use near-black/gold only on the track gateway and its matching coming-soon destination. Keep the poster near-black with cream text and brass accents. Do not reintroduce berry/burgundy. Keep the poster title area free of circular marks and decorative flourishes, use only verified course facts, and print +44 7300 031267 prominently with a clickable WhatsApp destination. Preserve the manual bank-transfer enrolment flow on the public page.
+
+### Track gateway pathways
+
+Keep the two study choices open and editorial rather than boxed. Avoid repeated “study path” labels and decorative card watermarks; distinguish the choices with their names, Arabic labels, and restrained separation.
+
+**Why:** On 12 October 2026, the user said the box designs felt congested because the screen presents only two pathways and asked for a redesign.
+
+**How to apply:** Prefer simple rows on mobile and two open columns on desktop, with no enclosing card borders or repeated category copy.

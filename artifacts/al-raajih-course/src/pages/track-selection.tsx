@@ -46,9 +46,8 @@ export default function TrackSelectionPage() {
 
         <nav className="rr-pathways" aria-label="Choose a study track">
           <Link className="rr-path rr-path--quran" href="/courses" aria-label="Explore Qur’an studies">
-            <span className="rr-path-watermark" aria-hidden="true">۞</span>
             <div className="rr-path-head">
-              <span className="rr-index">01 <span>/</span> STUDY PATH</span>
+              <span className="rr-index">01</span>
               <span className="rr-arabic" lang="ar" dir="rtl">القرآن</span>
             </div>
             <div className="rr-path-body">
@@ -65,9 +64,8 @@ export default function TrackSelectionPage() {
           </Link>
 
           <Link className="rr-path rr-path--arabic" href="/courses/arabic" aria-label="Explore Arabic studies">
-            <span className="rr-path-watermark" aria-hidden="true">۞</span>
             <div className="rr-path-head">
-              <span className="rr-index">02 <span>/</span> STUDY PATH</span>
+              <span className="rr-index">02</span>
               <span className="rr-arabic" lang="ar" dir="rtl">العربية</span>
             </div>
             <div className="rr-path-body">

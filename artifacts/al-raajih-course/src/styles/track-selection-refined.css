@@ -610,22 +610,24 @@
 .rr-gateway--path-redesign .rr-pathways {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 0;
   width: 100%;
-  max-width: 1000px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
 .rr-gateway--path-redesign .rr-path {
-  min-height: 256px;
-  padding: 23px 25px 19px;
-  border: 1px solid rgba(196, 173, 124, 0.2);
-  border-radius: 4px;
-  background:
-    linear-gradient(135deg, rgba(196, 173, 124, 0.055), transparent 62%),
-    rgba(24, 24, 19, 0.42);
+  min-height: 218px;
+  padding: 24px clamp(20px, 3vw, 40px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  transition: color 0.25s ease;
+}
+
+.rr-gateway--path-redesign .rr-path + .rr-path {
+  border-left: 1px solid rgba(196, 173, 124, 0.2);
 }
 
 .rr-gateway--path-redesign .rr-path::before,
@@ -635,7 +637,7 @@
 }
 
 .rr-gateway--path-redesign .rr-path-head {
-  min-height: 30px;
+  min-height: 26px;
 }
 
 .rr-gateway--path-redesign .rr-index {
@@ -644,8 +646,8 @@
   border-radius: 0;
   background: transparent;
   color: #b29d70;
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  letter-spacing: 0.16em;
 }
 
 .rr-gateway--path-redesign .rr-arabic {
@@ -656,52 +658,59 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  font-size: 26px;
+  font-size: 24px;
 }
 
 .rr-gateway--path-redesign .rr-path-body {
-  align-items: flex-end;
-  padding: 18px 0 22px;
+  align-items: flex-start;
+  padding: 17px 0 13px;
 }
 
 .rr-gateway--path-redesign .rr-path h2 {
-  font-size: clamp(48px, 5vw, 68px);
+  font-size: clamp(50px, 5.2vw, 68px);
 }
 
 .rr-gateway--path-redesign .rr-path-foot {
-  min-height: 44px;
-  padding-top: 10px;
-  border-top-color: rgba(196, 173, 124, 0.12);
+  min-height: 40px;
+  padding: 0;
+  border: 0;
   color: #b8b09f;
 }
 
 .rr-gateway--path-redesign .rr-arrow {
-  width: 42px;
-  height: 42px;
-  flex-basis: 42px;
-  border: 1px solid rgba(196, 173, 124, 0.33);
-  border-radius: 50%;
-  background: rgba(196, 173, 124, 0.045);
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .rr-gateway--path-redesign .rr-arrow svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .rr-gateway--path-redesign .rr-path:hover,
 .rr-gateway--path-redesign .rr-path:focus-visible {
-  border-color: rgba(218, 194, 140, 0.48);
-  background-color: rgba(34, 32, 25, 0.86);
+  background: transparent;
   box-shadow: none;
-  transform: translateY(-2px);
+  transform: none;
+}
+
+.rr-gateway--path-redesign .rr-path:focus-visible {
+  outline: 2px solid rgba(218, 194, 140, 0.72);
+  outline-offset: 4px;
+}
+
+.rr-gateway--path-redesign .rr-path:hover h2,
+.rr-gateway--path-redesign .rr-path:focus-visible h2 {
+  color: var(--rr-gold);
 }
 
 .rr-gateway--path-redesign .rr-path:hover .rr-arrow,
 .rr-gateway--path-redesign .rr-path:focus-visible .rr-arrow {
-  border-color: rgba(218, 194, 140, 0.64);
-  background: rgba(196, 173, 124, 0.1);
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
 }
 
 @media (max-width: 700px) {
@@ -709,42 +718,42 @@
     grid-template-columns: 1fr;
     gap: 0;
     max-width: 600px;
-    border-top: 1px solid rgba(196, 173, 124, 0.18);
   }
 
   .rr-gateway--path-redesign .rr-path {
-    display: grid;
-    min-height: 144px;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    padding: 12px 0 11px;
+    min-height: 140px;
+    padding: 14px 3px;
     border: 0;
-    border-bottom: 1px solid rgba(196, 173, 124, 0.18);
     border-radius: 0;
     background: transparent;
     transform: none;
   }
 
+  .rr-gateway--path-redesign .rr-path + .rr-path {
+    border-top: 1px solid rgba(196, 173, 124, 0.2);
+    border-left: 0;
+  }
+
   .rr-gateway--path-redesign .rr-path-head {
-    min-height: 23px;
+    min-height: 22px;
   }
 
   .rr-gateway--path-redesign .rr-intro {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .rr-gateway--path-redesign .rr-path-body {
-    padding: 4px 0 0;
+    padding: 7px 0 7px;
   }
 
   .rr-gateway--path-redesign .rr-path h2 {
-    font-size: clamp(42px, 12vw, 50px);
+    font-size: clamp(42px, 11vw, 49px);
     line-height: 1.02;
   }
 
   .rr-gateway--path-redesign .rr-path-foot {
-    min-height: 44px;
-    padding-top: 2px;
+    min-height: 40px;
+    padding: 0;
     border: 0;
     font-size: 10px;
   }
@@ -753,13 +762,11 @@
     width: 44px;
     height: 44px;
     flex-basis: 44px;
-    border-color: rgba(196, 173, 124, 0.38);
-    background: rgba(196, 173, 124, 0.055);
   }
 
   .rr-gateway--path-redesign .rr-path:hover,
   .rr-gateway--path-redesign .rr-path:focus-visible {
-    background-color: rgba(196, 173, 124, 0.035);
+    background: transparent;
     transform: none;
   }
 }

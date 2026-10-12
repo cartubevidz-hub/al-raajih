@@ -32,9 +32,8 @@ export function Redesigned() {
 
         <nav className="rr-pathways" aria-label="Choose a study track">
           <a className="rr-path rr-path--quran" href="#quran" aria-label="Explore Qur’an studies">
-            <span className="rr-path-watermark" aria-hidden="true">۞</span>
             <div className="rr-path-head">
-              <span className="rr-index">01 <span>/</span> STUDY PATH</span>
+              <span className="rr-index">01</span>
               <span className="rr-arabic" lang="ar" dir="rtl">القرآن</span>
             </div>
             <div className="rr-path-body">
@@ -51,9 +50,8 @@ export function Redesigned() {
           </a>
 
           <a className="rr-path rr-path--arabic" href="#arabic" aria-label="Explore Arabic studies">
-            <span className="rr-path-watermark" aria-hidden="true">۞</span>
             <div className="rr-path-head">
-              <span className="rr-index">02 <span>/</span> STUDY PATH</span>
+              <span className="rr-index">02</span>
               <span className="rr-arabic" lang="ar" dir="rtl">العربية</span>
             </div>
             <div className="rr-path-body">
