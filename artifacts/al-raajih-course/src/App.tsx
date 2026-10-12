@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { AuthProvider, useAppAuth } from "@/hooks/auth-context";
-import CoursePlatform from "@/components/course-platform/LearningSpace";
+import { LearnerArea } from "@/components/course-aware/CourseAware";
 import TeacherStudio from "@/components/teacher-studio/TeacherMaterials";
 import AdminPortal from "@/components/admin/AdminPortal";
 import { Toaster } from "@/components/ui/toaster";
@@ -40,6 +40,7 @@ function HomeRedirect() {
 
 function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" | "/teacher" | "/admin" }) {
   const { user, isLoading: isAuthLoading } = useAppAuth();
+  const [location] = useLocation();
   const { data, isLoading, error, refetch } = useGetPortalAccess({
     query: {
       queryKey: getGetPortalAccessQueryKey(),
@@ -49,7 +50,7 @@ function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" |
   });
 
   if (isAuthLoading) return <div className="course-auth-loading">Checking your account…</div>;
-  if (!user) return <Redirect to="/sign-in" />;
+  if (!user) return <Redirect to={`/sign-in?returnTo=${encodeURIComponent(location)}`} />;
   if (isLoading) return <div className="course-auth-loading">Opening your portal…</div>;
   if (error) {
     return (
@@ -75,7 +76,7 @@ function PortalSpace({ expectedDestination }: { expectedDestination?: "/learn" |
   if (data.destination === "/teacher") {
     return <TeacherStudio key={user.id} />;
   }
-  return <CoursePlatform key={user.id} userId={user.id} />;
+  return <LearnerArea key={user.id} />;
 }
 
 function PortalRedirect() {
@@ -102,7 +103,8 @@ function AuthenticatedSignIn() {
     if (!sessionUser) {
       throw new Error("Your sign-in succeeded, but we could not confirm the session. Please try again.");
     }
-    setLocation("/portal");
+    const returnTo = new URLSearchParams(window.location.search).get("returnTo");
+    setLocation(returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/portal");
   };
   if (auth.isLoading) return <div className="course-auth-loading">Checking your account…</div>;
   if (auth.user) return <Redirect to="/portal" />;
@@ -148,6 +150,7 @@ function AppRoutes() {
         <Route path="/forgot-password" component={ForgotPasswordPage} />
         <Route path="/reset-password" component={ResetPasswordPage} />
         <Route path="/learn" component={LearningSpace} />
+        <Route path="/learn/:courseId" component={LearningSpace} />
         <Route path="/teacher" component={TeacherSpace} />
         <Route path="/admin" component={AdminSpace} />
         <Route component={NotFound} />

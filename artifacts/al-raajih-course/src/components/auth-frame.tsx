@@ -8,9 +8,11 @@ const HADITH_ROTATION_MS = 9000;
 export function AuthFrame({
   children,
   title,
+  courseTitle,
 }: {
   children: ReactNode;
   title: string;
+  courseTitle?: string;
 }) {
   const [activeHadithIndex, setActiveHadithIndex] = useState(0);
   const hadith = AUTH_HADITHS[activeHadithIndex];
@@ -68,13 +70,15 @@ export function AuthFrame({
           <div className="auth-introduction">
             <h1 id="auth-title">{title}</h1>
             <p className="auth-copy">
-              A quiet place to continue your guided reading of Tuhfatul Atfaal with Ustadh Ibrahim.
+              {courseTitle
+                ? `A quiet place to continue your guided study of ${courseTitle}.`
+                : "A quiet place for your learning at Al-Raajih Institute."}
             </p>
           </div>
           <div className="auth-form-wrap">{children}</div>
         </div>
       </section>
-      <footer className="auth-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>A GUIDED STUDY · TUHFATUL ATFAAL</span></footer>
+      <footer className="auth-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>{courseTitle ? `A GUIDED STUDY · ${courseTitle.toUpperCase()}` : "YOUR AL-RAAJIH LEARNING SPACE"}</span></footer>
     </main>
   );
 }

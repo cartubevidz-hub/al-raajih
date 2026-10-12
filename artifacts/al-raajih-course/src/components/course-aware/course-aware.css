@@ -1,6 +1,6 @@
 .ca {
-  --ca-ink: #263a35; --ca-muted: #748079; --ca-paper: #f4f2e9; --ca-card: #fffef9;
-  --ca-line: #dddccf; --ca-green: #31594c; --ca-ochre: #bd8d4c; --ca-soft: #e7ece3;
+  --ca-ink: #26382d; --ca-muted: #798174; --ca-paper: #f2efe7; --ca-card: #fcfaf4;
+  --ca-line: #e2dfd5; --ca-green: #596f4e; --ca-ochre: #a4895d; --ca-soft: #e9ede4;
   min-height: 100dvh; color: var(--ca-ink); background: var(--ca-paper);
   font-family: "DM Sans", sans-serif;
 }
@@ -106,6 +106,7 @@
 .ca-reply { border-top:1px solid var(--ca-line);padding-top:12px;margin-top:14px; }
 .ca-reply textarea { width:100%;background:var(--ca-paper);border:1px solid var(--ca-line);padding:10px; }
 .ca-reply button { margin-top:7px; }
+.ca .ca-seal,.ca .ca-hero h1,.ca .ca-course h2,.ca .ca-state h2,.ca .ca-detail-title h1,.ca .ca-instructor strong,.ca .ca-panel-title h2,.ca .ca-feature h2,.ca .ca-stat-card strong,.ca .ca-lesson-info strong,.ca .ca-reading h2,.ca .ca-resource h3,.ca .ca-live h3,.ca .ca-lesson-view h2,.ca .ca-community-post h3 { font-family:"Playfair Display",Georgia,serif; }
 @media(max-width:760px) {
  .ca-shell { padding:0 18px; }.ca-top {height:66px}.ca-hero {padding:40px 0 22px;display:block}.ca-count{padding-top:18px}
  .ca-detail-title {display:block}.ca-instructor {margin-top:22px}.ca-lesson-layout {grid-template-columns:1fr}.ca-form-row {grid-template-columns:1fr}

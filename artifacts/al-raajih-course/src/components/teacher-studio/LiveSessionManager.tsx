@@ -8,6 +8,7 @@ import {
   useUpdateLiveSession,
   type LiveSession,
   type LiveSessionInput,
+  type CourseId,
 } from "@workspace/api-client-react";
 import { CalendarDays, Clock3, Edit3, ExternalLink, Link2, Plus, Radio, Trash2, Video, X } from "lucide-react";
 import { getMeetingProvider, meetingProviderName, type MeetingProvider } from "@/lib/meeting-provider";
@@ -26,6 +27,7 @@ type SessionForm = {
 type Props = {
   onNotice: (message: string) => void;
   openOnMount?: boolean;
+  courseId?: CourseId;
 };
 
 function localDateTimeValue(date: Date, timeZone: string): string {
@@ -109,13 +111,15 @@ function sessionState(session: LiveSession, now: number): "live" | "upcoming" | 
   return start > now ? "upcoming" : "ended";
 }
 
-export default function LiveSessionManager({ onNotice, openOnMount = false }: Props) {
+export default function LiveSessionManager({ onNotice, openOnMount = false, courseId = "tuhfatul-atfaal" }: Props) {
   const queryClient = useQueryClient();
   const createSession = useCreateLiveSession();
   const updateSession = useUpdateLiveSession();
   const deleteSession = useDeleteLiveSession();
-  const sessionsQuery = useListTeacherLiveSessions({
-    query: { queryKey: getListTeacherLiveSessionsQueryKey(), refetchInterval: 60_000, staleTime: 0 },
+  const params = { courseId };
+  const queryKey = getListTeacherLiveSessionsQueryKey(params);
+  const sessionsQuery = useListTeacherLiveSessions(params, {
+    query: { queryKey, refetchInterval: 60_000, staleTime: 0 },
   });
   const [dialogOpen, setDialogOpen] = useState(openOnMount);
   const [editing, setEditing] = useState<LiveSession | null>(null);
@@ -168,6 +172,7 @@ export default function LiveSessionManager({ onNotice, openOnMount = false }: Pr
     setError("");
     try {
       const data: LiveSessionInput = {
+        courseId,
         title: form.title.trim(),
         ...(form.details.trim() ? { details: form.details.trim() } : {}),
         meetingUrl: form.meetingUrl.trim(),
@@ -178,7 +183,7 @@ export default function LiveSessionManager({ onNotice, openOnMount = false }: Pr
       };
       if (editing) await updateSession.mutateAsync({ id: editing.id, data });
       else await createSession.mutateAsync({ data });
-      await queryClient.invalidateQueries({ queryKey: getListTeacherLiveSessionsQueryKey() });
+      await queryClient.invalidateQueries({ queryKey });
       await sessionsQuery.refetch();
       setDialogOpen(false);
       onNotice(editing ? "Live class details updated." : "Live class shared with students.");
@@ -191,7 +196,7 @@ export default function LiveSessionManager({ onNotice, openOnMount = false }: Pr
     setError("");
     try {
       await deleteSession.mutateAsync({ id: session.id });
-      await queryClient.invalidateQueries({ queryKey: getListTeacherLiveSessionsQueryKey() });
+      await queryClient.invalidateQueries({ queryKey });
       await sessionsQuery.refetch();
       onNotice("Live class removed from the student dashboard.");
     } catch (removeError) {

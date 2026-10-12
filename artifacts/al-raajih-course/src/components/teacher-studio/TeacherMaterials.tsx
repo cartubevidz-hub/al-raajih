@@ -4,7 +4,7 @@ import {
   getListTeacherLessonsQueryKey, getListCommunityPostsQueryKey, useListCommunityPosts, useCreateCommunityPost,
   useListTeacherLessons, useCreateLesson, useUpdateLesson,
   useDeleteLesson, useCreateTeacherInvitation,
-  type LessonInput, type TeacherLesson, type TeacherQuizQuestion, type LessonType, type CommunityPostInput,
+  type LessonInput, type TeacherLesson, type TeacherQuizQuestion, type LessonType, type CommunityPostInput, type CourseId,
 } from "@workspace/api-client-react";
 import { useAppAuth } from "@/hooks/auth-context";
 import {
@@ -45,12 +45,15 @@ const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
 export default function TeacherMaterials() {
   const queryClient = useQueryClient();
   const { user, signOut } = useAppAuth();
-  const list = useListTeacherLessons();
+  const courseId: CourseId = "tuhfatul-atfaal";
+  const courseParams = { courseId };
+  const list = useListTeacherLessons(courseParams, { query: { queryKey: getListTeacherLessonsQueryKey(courseParams) } });
   const create = useCreateLesson();
   const update = useUpdateLesson();
   const remove = useDeleteLesson();
   const invite = useCreateTeacherInvitation();
-  const community = useListCommunityPosts({ query: { queryKey: getListCommunityPostsQueryKey(), refetchInterval: 30_000, refetchOnWindowFocus: true } });
+  const communityParams = { courseId };
+  const community = useListCommunityPosts(communityParams, { query: { queryKey: getListCommunityPostsQueryKey(communityParams), refetchInterval: 30_000, refetchOnWindowFocus: true } });
   const createCommunityPost = useCreateCommunityPost();
   const lessons = list.data ?? [];
   const [page, setPage] = useState<"overview" | "library" | "resources" | "community" | "live">("overview");
@@ -78,13 +81,13 @@ export default function TeacherMaterials() {
     (filter === "All lessons" || lesson.status === filter) &&
     `${lesson.title} ${lesson.unit} ${lesson.type}`.toLowerCase().includes(query.toLowerCase()),
   ).sort((a, b) => sortOldest ? Date.parse(a.updated) - Date.parse(b.updated) : Date.parse(b.updated) - Date.parse(a.updated)), [lessons, filter, query, sortOldest]);
-  const refresh = () => queryClient.invalidateQueries({ queryKey: getListTeacherLessonsQueryKey() });
+  const refresh = () => queryClient.invalidateQueries({ queryKey: getListTeacherLessonsQueryKey(courseParams) });
   const flash = (text: string) => { setNotice(text); window.setTimeout(() => setNotice(""), 3000); };
   const openCreate = () => { setEditing(null); setForm(blankForm()); setErrorMessage(""); setModal(true); };
   const openLiveClassSetup = () => { setOpenLiveOnEntry(true); setPage("live"); };
   const openEdit = (lesson: TeacherLesson) => { setEditing(lesson); setForm(formFromLesson(lesson)); setErrorMessage(""); setModal(true); };
   const mutateStatus = async (lesson: TeacherLesson) => {
-    const data: LessonInput = { title: lesson.title, unit: lesson.unit as LessonInput["unit"], duration: lesson.duration, url: lesson.url, type: lesson.type, content: lesson.content, status: lesson.status === "Published" ? "Draft" : "Published" };
+    const data: LessonInput = { courseId, title: lesson.title, unit: lesson.unit as LessonInput["unit"], duration: lesson.duration, url: lesson.url, type: lesson.type, content: lesson.content, status: lesson.status === "Published" ? "Draft" : "Published" };
     try { await update.mutateAsync({ id: lesson.id, data }); await refresh(); flash(data.status === "Published" ? "Lesson is live for students." : "Lesson returned to drafts."); }
     catch (error) { setErrorMessage(error instanceof Error ? error.message : "Unable to update lesson."); }
   };
@@ -98,6 +101,7 @@ export default function TeacherMaterials() {
       ? { id: question.id, type: question.type, prompt: question.prompt.trim(), options: question.options.map(option => option.trim()).filter(Boolean), correctOptionIndex: question.correctOptionIndex, ...(question.explanation.trim() ? { explanation: question.explanation.trim() } : {}) }
       : { id: question.id, type: question.type, prompt: question.prompt.trim(), acceptedAnswers: question.acceptedAnswers.split("\n").map(answer => answer.trim()).filter(Boolean), ...(question.explanation.trim() ? { explanation: question.explanation.trim() } : {}) });
     const data: LessonInput = {
+      courseId,
       title: form.title.trim(), unit: form.unit, duration: form.duration.trim(), url: form.url.trim(), type: form.type,
       status, content: {
         ...(form.body.trim() ? { body: form.body.trim() } : {}),
@@ -129,14 +133,14 @@ export default function TeacherMaterials() {
   const openStudentPreview = () => window.open(`${import.meta.env.BASE_URL}learn`, "_blank", "noopener,noreferrer");
   const submitCommunityPost = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data: CommunityPostInput = { kind: communityKind, title: communityTitle.trim(), body: communityBody.trim() };
+    const data: CommunityPostInput = { courseId, kind: communityKind, title: communityTitle.trim(), body: communityBody.trim() };
     if (!data.title || !data.body) { setCommunityError("Add both a title and post text before publishing."); return; }
     setCommunityError("");
     try {
       await createCommunityPost.mutateAsync({ data });
       setCommunityTitle("");
       setCommunityBody("");
-      await queryClient.invalidateQueries({ queryKey: getListCommunityPostsQueryKey() });
+      await queryClient.invalidateQueries({ queryKey: getListCommunityPostsQueryKey(communityParams) });
       flash(data.kind === "announcement" ? "Announcement shared with students." : "Discussion started for students.");
     } catch (error) {
       setCommunityError(error instanceof Error ? error.message : "Could not publish this post. Please try again.");
@@ -302,10 +306,10 @@ export default function TeacherMaterials() {
                 <span className="si-live-intro-icon"><CalendarDays size={17} /></span>
                 <div><strong>Scheduled teaching, kept separate.</strong><p>Recorded lessons stay in your lesson library. Live meetings are shared with learners here and on their learning home.</p></div>
               </div>
-              <LiveSessionManager onNotice={flash} openOnMount={openLiveOnEntry} />
+              <LiveSessionManager courseId={courseId} onNotice={flash} openOnMount={openLiveOnEntry} />
             </div>
           ) : page === "resources" ? (
-            <ResourceLibrary mode="teacher" />
+            <ResourceLibrary mode="teacher" courseId={courseId} courseTitle="Tuhfatul Atfaal" />
           ) : (
             <section className="si-community" aria-labelledby="si-community-title">
               <div className="si-community-head">

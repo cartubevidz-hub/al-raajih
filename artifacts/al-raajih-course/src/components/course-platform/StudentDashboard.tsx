@@ -3,14 +3,13 @@ import {
   ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink, LibraryBig,
   FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Settings2, Video, X,
 } from "lucide-react";
-import type { CourseLesson, LiveSession } from "@workspace/api-client-react";
+import type { CourseId, CourseLesson, LiveSession } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import CommunityFeed from "./CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import { getMeetingProvider, meetingProviderDomain, meetingProviderName } from "@/lib/meeting-provider";
 import "./StudentDashboard.css";
 
-const courseArt = `${import.meta.env.BASE_URL}images/course-lesson-still.png`;
 type LessonFilter = "all" | "in-progress" | "completed";
 type LessonUnit = [string, CourseLesson[]];
 export type StudentDashboardPage = "study" | "lessons" | "resources" | "progress" | "announcements";
@@ -36,6 +35,12 @@ type StudentDashboardProps = {
   liveSessionsLoading: boolean;
   liveSessionsError: string | null;
   onRetryLiveSessions: () => void;
+  courseId: CourseId;
+  courseTitle: string;
+  courseDescription: string;
+  instructorName: string;
+  courseArt: string;
+  courseMark: string;
 };
 
 const filters: { value: LessonFilter; label: string }[] = [
@@ -65,6 +70,12 @@ export default function StudentDashboard({
   liveSessionsLoading,
   liveSessionsError,
   onRetryLiveSessions,
+  courseId,
+  courseTitle,
+  courseDescription,
+  instructorName,
+  courseArt,
+  courseMark,
 }: StudentDashboardProps) {
   const [filter, setFilter] = useState<LessonFilter>("all");
   const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : activePage === "resources" ? "Resources" : activePage === "progress" ? "Progress" : "Announcements";
@@ -128,15 +139,15 @@ export default function StudentDashboard({
 
           <div className="sw-side-label sw-course-label">CURRENT COURSE</div>
           <button className="sw-sidebar-course" type="button" onClick={() => navigateToPage("lessons")} data-testid="link-sidebar-course">
-            <div className="sw-sidebar-cover"><img src={courseArt} alt="" /><span lang="ar" dir="rtl">ط</span></div>
-            <span className="sw-sidebar-course-copy"><strong>Tuhfatul Atfaal</strong><span>Foundations of tajweed</span></span>
+            <div className="sw-sidebar-cover"><img src={courseArt} alt="" /><span lang="ar" dir="rtl">{courseMark}</span></div>
+            <span className="sw-sidebar-course-copy"><strong>{courseTitle}</strong><span>{courseDescription}</span></span>
             <span className="sw-mini-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></span>
             <span className="sw-mini-progress-caption"><span>{progress}% complete</span><span>{String(completedCount).padStart(2, "0")} / {String(lessons.length).padStart(2, "0")}</span></span>
           </button>
 
           <div className="sw-sidebar-bottom">
-            <div className="sw-teacher-avatar" aria-hidden="true">I</div>
-            <div><small>YOUR INSTRUCTOR</small><strong>Ustadh Ibrahim</strong></div>
+            <div className="sw-teacher-avatar" aria-hidden="true">{instructorName.trim().charAt(0).toUpperCase()}</div>
+            <div><small>YOUR INSTRUCTOR</small><strong>{instructorName}</strong></div>
             <span className="sw-online-dot" aria-hidden="true" />
           </div>
         </aside>
@@ -145,8 +156,8 @@ export default function StudentDashboard({
           <header className="sw-topbar">
             <div className="sw-breadcrumb"><span>Student space</span><ChevronRight size={14} /><strong>{activePageLabel}</strong></div>
             <div className="sw-topbar-actions">
-              <Link className="sw-course-library-link" href="/courses" data-testid="link-all-courses-student">
-                <LibraryBig size={15} aria-hidden="true" /><span>All courses</span>
+              <Link className="sw-course-library-link" href="/learn" data-testid="link-my-courses-student">
+                <LibraryBig size={15} aria-hidden="true" /><span>My courses</span>
               </Link>
               <div className="sw-settings-wrap">
                 <button className="sw-settings-button" type="button" aria-label="Course settings" aria-expanded={settingsOpen} aria-controls="sw-settings-menu" onClick={onSettingsToggle} data-testid="button-course-settings">
@@ -168,11 +179,11 @@ export default function StudentDashboard({
                 <div>
                   <div className="sw-eyebrow"><span /> YOUR LEARNING HOME</div>
                   <h1>Good to see you <em>back.</em></h1>
-                  <p>Your Tuhfatul Atfaal study, all in one place.</p>
+                  <p>Your {courseTitle} study, all in one place.</p>
                 </div>
                 <a className="sw-instructor-chip" href="#instructor" data-testid="link-instructor">
-                  <span className="sw-instructor-initial" aria-hidden="true">I</span>
-                  <span><small>LEARNING WITH</small><strong>Ustadh Ibrahim</strong></span>
+                  <span className="sw-instructor-initial" aria-hidden="true">{instructorName.trim().charAt(0).toUpperCase()}</span>
+                  <span><small>LEARNING WITH</small><strong>{instructorName}</strong></span>
                   <ChevronRight size={16} />
                 </a>
               </section>
@@ -181,7 +192,7 @@ export default function StudentDashboard({
                 <div className="sw-primary-column">
                   <section className="sw-feature-card" aria-labelledby="sw-feature-title">
                     <div className="sw-media">
-                      <img src={courseArt} alt="Open Arabic manuscript on a teacher’s reading desk" />
+                      <img src={courseArt} alt={`${courseTitle} course cover`} />
                       <div className="sw-media-top">
                         <span><i /> {nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "RETURN TO YOUR STUDY" : "NEXT IN YOUR STUDY" : "YOUR COURSE"}</span>
                         {nextStudyLesson && <span className="sw-media-unit">{nextStudyLesson.unit}</span>}
@@ -200,7 +211,7 @@ export default function StudentDashboard({
                       <h2 id="sw-feature-title">{nextStudyLesson?.title ?? "Your study space is ready."}</h2>
                       <p>{nextStudyLesson
                         ? <>{nextStudyLesson.unit} <span>·</span> {completed.includes(nextStudyLesson.id) ? "Revisit this lesson at your own pace." : "Continue with the next published lesson."}</>
-                        : "Published lessons from Ustadh Ibrahim will appear here as they become available."}</p>
+                        : `Published lessons from ${instructorName} will appear here as they become available.`}</p>
                       <div className="sw-feature-actions">
                         {nextStudyLesson && <button className="sw-continue" type="button" onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-continue-lesson">
                           {resumeLabel}<ArrowRight size={16} />
@@ -249,7 +260,7 @@ export default function StudentDashboard({
                   </section>
                   <section className="sw-guide-card" id="instructor" aria-label="Your instructor">
                     <div className="sw-guide-avatar" aria-hidden="true">I</div>
-                    <div><span className="sw-eyebrow">YOUR INSTRUCTOR</span><strong>Ustadh Ibrahim</strong><p>Guidance for your Tuhfatul Atfaal study.</p></div>
+                    <div><span className="sw-eyebrow">YOUR INSTRUCTOR</span><strong>{instructorName}</strong><p>Guidance for your {courseTitle} study.</p></div>
                   </section>
                 </aside>
               </div>
@@ -298,7 +309,7 @@ export default function StudentDashboard({
               <header className="sw-page-intro">
                 <span className="sw-eyebrow">YOUR JOURNEY</span>
                 <h1>Progress</h1>
-                <p>See how your Tuhfatul Atfaal study is taking shape.</p>
+                <p>See how your {courseTitle} study is taking shape.</p>
               </header>
               <div className="sw-progress-grid" id="progress">
                 <section className="sw-progress-card" aria-labelledby="sw-progress-title">
@@ -313,10 +324,10 @@ export default function StudentDashboard({
 
                 <section className="sw-course-card" aria-labelledby="sw-course-title">
                   <div className="sw-course-card-top">
-                    <div><span className="sw-eyebrow">YOUR COURSE</span><h2 id="sw-course-title">Tuhfatul<br />Atfaal</h2></div>
-                    <span className="sw-course-monogram" lang="ar" dir="rtl" aria-hidden="true">ط</span>
+                    <div><span className="sw-eyebrow">YOUR COURSE</span><h2 id="sw-course-title">{courseTitle}</h2></div>
+                    <span className="sw-course-monogram" lang="ar" dir="rtl" aria-hidden="true">{courseMark}</span>
                   </div>
-                  <p>A guided study of the foundations of tajweed.</p>
+                  <p>{courseDescription}</p>
                   <div className="sw-course-stats"><span><BookOpen size={15} /> {lessons.length} {lessons.length === 1 ? "lesson" : "lessons"}</span><span><FileText size={15} /> {units.length} {units.length === 1 ? "unit" : "units"}</span></div>
                   {units.length > 0 && <div className="sw-unit-list">{units.slice(0, 3).map(([unit, unitLessons], index) => {
                     const unitCompleted = unitLessons.filter(lesson => completed.includes(lesson.id)).length;
@@ -327,10 +338,10 @@ export default function StudentDashboard({
               </div>
             </>}
 
-            {activePage === "announcements" && <CommunityFeed />}
-            {activePage === "resources" && <ResourceLibrary mode="student" />}
+            {activePage === "announcements" && <CommunityFeed courseId={courseId} courseTitle={courseTitle} />}
+            {activePage === "resources" && <ResourceLibrary mode="student" courseId={courseId} courseTitle={courseTitle} />}
 
-            <footer className="sw-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>TUHFATUL ATFAAL · STUDENT SPACE</span></footer>
+            <footer className="sw-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>{courseTitle.toUpperCase()} · STUDENT SPACE</span></footer>
           </div>
         </section>
 

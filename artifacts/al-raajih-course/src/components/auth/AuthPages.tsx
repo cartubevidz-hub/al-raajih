@@ -16,6 +16,18 @@ import "./auth-pages.css";
 
 type AuthPageProps = { onAuthenticated?: (user: CourseUser) => void | Promise<void> };
 
+const COURSE_TITLES: Record<string, string> = {
+  "tuhfatul-atfaal": "Tuhfatul Atfaal",
+  jazariyyah: "Jazariyyah",
+  "shatibiyya-durrah": "Shatibiyya + Durrah",
+};
+
+function requestedCourseTitle() {
+  const returnTo = new URLSearchParams(window.location.search).get("returnTo") ?? "";
+  const courseId = returnTo.match(/^\/learn\/([^/?#]+)\/?$/)?.[1];
+  return courseId ? COURSE_TITLES[courseId] : undefined;
+}
+
 function queryToken(...keys: string[]) {
   const query = new URLSearchParams(window.location.search);
   for (const key of keys) {
@@ -72,6 +84,7 @@ function SubmitButton({ children, pending, disabled = false, testId }: { childre
 }
 
 export function SignInPage({ onAuthenticated }: AuthPageProps) {
+  const courseTitle = requestedCourseTitle();
   const signIn = useSignIn();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -103,7 +116,7 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
   }
 
   return (
-    <AuthFrame title="Welcome back.">
+    <AuthFrame title="Welcome back." courseTitle={courseTitle}>
       <div className="auth-card">
         <p className="auth-card-intro">Sign in to pick up where your recitation study left off.</p>
         <form className="auth-form" onSubmit={submit} noValidate>

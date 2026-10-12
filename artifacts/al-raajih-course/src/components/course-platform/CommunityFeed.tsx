@@ -8,7 +8,7 @@ import {
   getListCommunityPostsQueryKey,
   useCreateCommunityReply,
   useListCommunityPosts,
-  type CommunityPost,
+  type CommunityPost, type CourseId,
 } from "@workspace/api-client-react";
 
 type FeedFilter = "all" | "announcement" | "discussion";
@@ -29,10 +29,12 @@ function errorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
 
-export default function CommunityFeed() {
+export default function CommunityFeed({ courseId = "tuhfatul-atfaal", courseTitle = "Tuhfatul Atfaal" }: { courseId?: CourseId; courseTitle?: string }) {
   const queryClient = useQueryClient();
-  const postsQuery = useListCommunityPosts({
-    query: { queryKey: getListCommunityPostsQueryKey(), refetchInterval: 30_000, refetchOnWindowFocus: true },
+  const params = { courseId };
+  const queryKey = getListCommunityPostsQueryKey(params);
+  const postsQuery = useListCommunityPosts(params, {
+    query: { queryKey, refetchInterval: 30_000, refetchOnWindowFocus: true },
   });
   const replyMutation = useCreateCommunityReply();
   const [filter, setFilter] = useState<FeedFilter>("all");
@@ -53,13 +55,13 @@ export default function CommunityFeed() {
     setReplyErrors(current => ({ ...current, [post.id]: "" }));
     try {
       const reply = await replyMutation.mutateAsync({ id: post.id, data: { body } });
-      queryClient.setQueryData<CommunityPost[]>(getListCommunityPostsQueryKey(), current =>
+      queryClient.setQueryData<CommunityPost[]>(queryKey, current =>
         current?.map(item => item.id === post.id
           ? { ...item, replies: [...item.replies.filter(existing => existing.id !== reply.id), reply] }
           : item),
       );
       setDrafts(current => ({ ...current, [post.id]: "" }));
-      void queryClient.invalidateQueries({ queryKey: getListCommunityPostsQueryKey() });
+      void queryClient.invalidateQueries({ queryKey });
     } catch (error) {
       setReplyErrors(current => ({
         ...current,
@@ -72,7 +74,7 @@ export default function CommunityFeed() {
     <section className="sw-community" aria-labelledby="sw-community-title">
       <header className="sw-community-heading">
         <div>
-          <span className="sw-eyebrow">COURSE COMMUNITY</span>
+          <span className="sw-eyebrow">{courseTitle.toUpperCase()} · COMMUNITY</span>
           <h1 id="sw-community-title">Announcements <em>&amp; discussions</em></h1>
           <p>Course updates and conversations shared by your teacher and fellow learners.</p>
         </div>

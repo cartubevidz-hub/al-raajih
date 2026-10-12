@@ -7,12 +7,12 @@ import {
   useDeleteCourseResource,
   useListCourseResources,
   useRequestCourseResourceUploadUrl,
-  type CourseResource,
+  type CourseId, type CourseResource,
 } from "@workspace/api-client-react";
 import { AlertCircle, BookOpen, ExternalLink, FileText, FileUp, Image, LoaderCircle, Search, ShieldCheck, Trash2, X } from "lucide-react";
 import "./ResourceLibrary.css";
 
-type ResourceLibraryProps = { mode: "student" | "teacher" };
+type ResourceLibraryProps = { mode: "student" | "teacher"; courseId?: CourseId; courseTitle?: string };
 type UploadStage = "idle" | "signing" | "uploading" | "saving";
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
@@ -34,10 +34,11 @@ const uploadStageText: Record<Exclude<UploadStage, "idle">, string> = {
   saving: "Adding it to the library…",
 };
 
-export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
+export default function ResourceLibrary({ mode, courseId = "tuhfatul-atfaal", courseTitle = "Tuhfatul Atfaal" }: ResourceLibraryProps) {
   const queryClient = useQueryClient();
-  const list = useListCourseResources({
-    query: { queryKey: getListCourseResourcesQueryKey(), refetchInterval: 30_000, refetchOnWindowFocus: true },
+  const params = { courseId };
+  const list = useListCourseResources(params, {
+    query: { queryKey: getListCourseResourcesQueryKey(params), refetchInterval: 30_000, refetchOnWindowFocus: true },
   });
   const requestUpload = useRequestCourseResourceUploadUrl();
   const createResource = useCreateCourseResource();
@@ -110,7 +111,7 @@ export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
     setUploadError("");
     try {
       setStage("signing");
-      const signed = await requestUpload.mutateAsync({ data: { kind: "resource", fileName: selectedFile.name, size: selectedFile.size } });
+      const signed = await requestUpload.mutateAsync({ data: { courseId, kind: "resource", fileName: selectedFile.name, size: selectedFile.size } });
       setStage("uploading");
       const response = await fetch(signed.uploadURL, {
         method: "PUT",
@@ -125,6 +126,7 @@ export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
       setStage("saving");
       await createResource.mutateAsync({
         data: {
+          courseId,
           kind: "resource",
           title: cleanTitle,
           description: description.trim(),
@@ -133,7 +135,7 @@ export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
           objectPath: signed.objectPath,
         },
       });
-      await queryClient.invalidateQueries({ queryKey: getListCourseResourcesQueryKey() });
+      await queryClient.invalidateQueries({ queryKey: getListCourseResourcesQueryKey(params) });
       resetUpload();
       setUploadOpen(false);
     } catch (error) {
@@ -148,7 +150,7 @@ export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
     setActionError("");
     try {
       await deleteResource.mutateAsync({ id: resource.id });
-      await queryClient.invalidateQueries({ queryKey: getListCourseResourcesQueryKey() });
+      await queryClient.invalidateQueries({ queryKey: getListCourseResourcesQueryKey(params) });
     } catch (error) {
       setActionError(getErrorMessage(error, "This resource could not be removed. Please try again."));
     }
@@ -165,9 +167,9 @@ export default function ResourceLibrary({ mode }: ResourceLibraryProps) {
       <div className="rl-wrap">
         <header className="rl-intro">
           <div className="rl-intro-copy">
-            <span className="rl-eyebrow">TUHFATUL ATFAAL · COURSE CONTENT</span>
+            <span className="rl-eyebrow">{courseTitle.toUpperCase()} · COURSE CONTENT</span>
             <h1>{mode === "teacher" ? <>Course <em>resources.</em></> : <>Study <em>resources.</em></>}</h1>
-            <p>{mode === "teacher" ? "Manage the files shared with your Tuhfatul Atfaal students." : "A quiet shelf for the notes, references, and study files that support your tajweed learning."}</p>
+            <p>{mode === "teacher" ? `Manage the files shared with your ${courseTitle} students.` : `A quiet shelf for the notes, references, and study files that support your ${courseTitle} learning.`}</p>
           </div>
           <span className="rl-intro-mark" lang="ar" dir="rtl" aria-hidden="true">ط</span>
         </header>

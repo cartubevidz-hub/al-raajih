@@ -8,7 +8,7 @@ import {
 import type { CourseId } from "@workspace/api-zod";
 import { COURSE_CATALOG, isCourseId } from "./course-catalog";
 
-type CourseUser = typeof authUsersTable.$inferSelect;
+type CourseUser = Pick<typeof authUsersTable.$inferSelect, "id" | "role" | "courseAccessConfiguredAt">;
 type AccessKind = "student" | "teacher";
 
 export async function getAssignedCourseIds(user: CourseUser, accessKind: AccessKind): Promise<CourseId[]> {

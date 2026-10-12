@@ -20,7 +20,7 @@ export type CourseUser = {
   role: "student" | "teacher" | "admin";
 };
 
-type SessionUser = CourseUser;
+type SessionUser = CourseUser & { courseAccessConfiguredAt: Date | null };
 
 export function isEmailVerificationBypassed(): boolean {
   return process.env.NODE_ENV === "development" && process.env.AUTH_EMAIL_BYPASS === "true";
@@ -103,6 +103,7 @@ export async function getAuthenticatedUser(request: Request): Promise<SessionUse
       email: authUsersTable.email,
       fullName: authUsersTable.fullName,
       role: authUsersTable.role,
+      courseAccessConfiguredAt: authUsersTable.courseAccessConfiguredAt,
     })
     .from(authSessionsTable)
     .innerJoin(authUsersTable, eq(authSessionsTable.userId, authUsersTable.id))

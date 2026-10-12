@@ -2,15 +2,18 @@ import { useMemo, useState, type FormEvent } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  getListLessonsQueryKey, getListTeacherLessonsQueryKey, useListStudentCourses, useListTeacherCourses,
+  getListLessonsQueryKey, getListTeacherLessonsQueryKey, getListUpcomingLiveSessionsQueryKey, getListCommunityPostsQueryKey,
+  useListStudentCourses, useListTeacherCourses, useListUpcomingLiveSessions,
   useListLessons, useListTeacherLessons, useCreateLesson, useUpdateLesson, useDeleteLesson,
-  type Course, type CourseId, type CourseLesson, type LessonInput, type TeacherLesson,
+  useListCommunityPosts, useCreateCommunityPost,
+  type Course, type CourseId, type CourseLesson, type LessonInput, type TeacherLesson, type LiveSession,
 } from "@workspace/api-client-react";
 import { ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, FileText, FolderOpen, LogOut, MessageCircle, Plus, Radio, Search, Video } from "lucide-react";
 import { useAppAuth } from "@/hooks/auth-context";
 import CommunityFeed from "../course-platform/CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import LiveSessionManager from "../teacher-studio/LiveSessionManager";
+import LearningSpace from "../course-platform/LearningSpace";
 import "./course-aware.css";
 
 type AreaProps = { userId?: string };
@@ -37,10 +40,9 @@ function CourseCards({ courses, area }: { courses: Course[]; area: "learn" | "te
 }
 
 export function LearnerArea(_props: AreaProps) {
+  const { user } = useAppAuth();
   const params = useParams<{ courseId?: string }>();
   const courseId = params.courseId as CourseId | undefined;
-  const [tab, setTab] = useState<Tab>("overview");
-  const [activeLesson, setActiveLesson] = useState<CourseLesson | null>(null);
   const coursesQuery = useListStudentCourses();
   const courses = coursesQuery.data ?? [];
   const selected = courses.find(course => course.id === courseId);
@@ -50,13 +52,22 @@ export function LearnerArea(_props: AreaProps) {
     {courses.length ? <CourseCards courses={courses} area="learn" /> : <div className="ca-state"><span className="ca-eyebrow">NO COURSE ACCESS</span><h2>Your study space is ready.</h2><p>No courses have been assigned to this account yet. Please contact the institute team to ask about access. Course access is assigned by institute staff after payment has been verified.</p><Link href="/courses" className="ca-primary">Explore institute courses</Link></div>}
   </Frame>;
   if (!selected) return <StatePage title="Course access is not available" copy="This course is not assigned to your learner account. Contact the institute if you believe this is a mistake." />;
-  return <LearnerCourse key={selected.id} course={selected} tab={tab} setTab={setTab} activeLesson={activeLesson} setActiveLesson={setActiveLesson} />;
+  return <LearningSpace
+    key={selected.id}
+    userId={user?.id ?? ""}
+    courseId={selected.id}
+    courseTitle={selected.title}
+    courseDescription={selected.description}
+    instructorName={selected.instructorName}
+  />;
 }
 
-function LearnerCourse({ course, tab, setTab, activeLesson, setActiveLesson }: { course: Course; tab: Tab; setTab: (tab: Tab) => void; activeLesson: CourseLesson | null; setActiveLesson: (lesson: CourseLesson | null) => void }) {
+function LearnerCourse({ course }: { course: Course }) {
+  const [tab, setTab] = useState<Tab>("overview");
+  const [activeLesson, setActiveLesson] = useState<CourseLesson | null>(null);
   const params = { courseId: course.id };
   const lessonsQuery = useListLessons(params, { query: { queryKey: getListLessonsQueryKey(params) } });
-  const liveQuery = useListUpcomingLiveSessions(params, { query: { queryKey: ["/api/live-sessions", params], refetchInterval: 60_000 } });
+  const liveQuery = useListUpcomingLiveSessions(params, { query: { queryKey: getListUpcomingLiveSessionsQueryKey(params), refetchInterval: 60_000, refetchOnWindowFocus: true } });
   const lessons = lessonsQuery.data ?? [];
   const completedKey = `al-raajih:progress:${course.id}`;
   const [completed, setCompleted] = useState<number[]>(() => { try { return JSON.parse(localStorage.getItem(completedKey) || "[]"); } catch { return []; } });
@@ -86,7 +97,7 @@ function LearnerCourse({ course, tab, setTab, activeLesson, setActiveLesson }: {
         <div className="ca-panel-title" style={{ marginTop: 34 }}><div><span className="ca-eyebrow">COURSE CONTENT</span><h2>Lessons by unit</h2></div><small>{lessons.length} PUBLISHED</small></div><LessonUnits lessons={lessons} units={units} onOpen={setActiveLesson} completed={completed} />
       </> :
       tab === "lessons" ? <><div className="ca-panel-title"><div><span className="ca-eyebrow">COURSE CONTENT</span><h2>Lessons by unit</h2></div><small>{lessons.length} PUBLISHED</small></div><LessonUnits lessons={lessons} units={units} onOpen={setActiveLesson} completed={completed} /></> :
-      tab === "resources" ? <ResourceLibrary mode="student" courseId={course.id} course={course} /> :
+      tab === "resources" ? <ResourceLibrary mode="student" courseId={course.id} courseTitle={course.title} /> :
       tab === "community" ? <CommunityFeed courseId={course.id} courseTitle={course.title} /> :
       <LiveClasses course={course} loading={liveQuery.isLoading} error={liveQuery.error?.message ?? ""} sessions={liveQuery.data ?? []} retry={() => void liveQuery.refetch()} />}
     </div>
@@ -103,7 +114,7 @@ function LessonUnits({ lessons, units, onOpen, completed }: { lessons: CourseLes
   })}</div>;
 }
 
-function LiveClasses({ course, loading, error, sessions, retry }: { course: Course; loading: boolean; error: string; sessions: any[]; retry: () => void }) {
+function LiveClasses({ course, loading, error, sessions, retry }: { course: Course; loading: boolean; error: string; sessions: LiveSession[]; retry: () => void }) {
   return <><div className="ca-panel-title"><div><span className="ca-eyebrow">MEET YOUR TEACHER</span><h2>Live classes</h2></div></div>
     {loading ? <div className="ca-empty">Checking the course schedule…</div> : error ? <div className="ca-empty" role="alert">{error}<button onClick={retry}>Try again</button></div> : !sessions.length ? <div className="ca-empty">There are no live classes scheduled for {course.title} right now. New sessions will appear here when {course.instructorName} shares them.</div> :
       <div className="ca-live-grid">{sessions.map(session => <article className="ca-live" key={session.id}><span className="ca-eyebrow"><Radio size={13} /> LIVE TEACHING</span><h3>{session.title}</h3><p><CalendarDays size={14} /> {new Intl.DateTimeFormat(undefined, { dateStyle: "full", timeStyle: "short", timeZone: session.timeZone }).format(new Date(session.startsAt))}</p><p>{session.details}</p><p>With {session.teacherName} · {session.durationMinutes} minutes</p><a href={session.meetingUrl} target="_blank" rel="noreferrer">Join live class <Video size={14} /></a></article>)}</div>}
@@ -180,7 +191,7 @@ function TeacherCourse({ course }: { course: Course }) {
         {query.isLoading ? <div className="ca-empty">Loading your lesson library…</div> : query.error ? <div className="ca-empty" role="alert">{query.error.message}<button onClick={()=>void query.refetch()}>Try again</button></div> : filtered.length ? <div className="ca-list">{units.filter(u=>filtered.some(l=>l.unit===u)).map((u,i)=><section className="ca-unit" key={u}><div className="ca-unit-head"><span>{String(i+1).padStart(2,"0")} / {u}</span><span>{filtered.filter(l=>l.unit===u).length} LESSONS</span></div>{filtered.filter(l=>l.unit===u).map(lesson=><div className="ca-lesson" key={lesson.id}><span className="ca-lesson-no"><FileText size={15}/></span><span className="ca-lesson-info"><strong>{lesson.title}</strong><small>{lesson.type.toUpperCase()} · {lesson.status}{lesson.duration?` · ${lesson.duration}`:""}</small></span><button onClick={()=>void toggle(lesson)}>{lesson.status==="Published"?"Unpublish":"Publish"}</button><button onClick={()=>edit(lesson)}>Edit</button><button onClick={()=>void deleteLesson(lesson)}>Remove</button></div>)}</section>)}</div> : <div className="ca-empty">{search ? "No lessons match that search." : "This course has no lessons yet. Add a lesson and write your own unit name to begin."}</div>}
       </>}
       {tab === "live" && <LiveSessionManager courseId={course.id} onNotice={() => void query.refetch()} />}
-      {tab === "resources" && <ResourceLibrary mode="teacher" courseId={course.id} course={course} />}
+      {tab === "resources" && <ResourceLibrary mode="teacher" courseId={course.id} courseTitle={course.title} />}
       {tab === "community" && <TeacherCommunity course={course} />}
     </div>
   </Frame>;
@@ -188,10 +199,12 @@ function TeacherCourse({ course }: { course: Course }) {
 
 function TeacherCommunity({ course }: { course: Course }) {
   const qc = useQueryClient();
-  const postsQuery = useListCommunityPosts({ courseId: course.id }, { query: { queryKey: ["/api/community/posts", { courseId: course.id }] } });
+  const params = { courseId: course.id };
+  const postsKey = getListCommunityPostsQueryKey(params);
+  const postsQuery = useListCommunityPosts(params, { query: { queryKey: postsKey } });
   const createPost = useCreateCommunityPost();
   const [kind,setKind]=useState<"announcement"|"discussion">("announcement");const [title,setTitle]=useState("");const [body,setBody]=useState("");const [error,setError]=useState("");
-  async function submit(event: FormEvent) { event.preventDefault(); try { await createPost.mutateAsync({data:{courseId:course.id,kind,title:title.trim(),body:body.trim()}});setTitle("");setBody("");await qc.invalidateQueries({queryKey:["/api/community/posts",{courseId:course.id}]}); } catch(e){setError(e instanceof Error?e.message:"Could not publish this post.");} }
+  async function submit(event: FormEvent) { event.preventDefault(); try { await createPost.mutateAsync({data:{courseId:course.id,kind,title:title.trim(),body:body.trim()}});setTitle("");setBody("");await qc.invalidateQueries({queryKey:postsKey}); } catch(e){setError(e instanceof Error?e.message:"Could not publish this post.");} }
   return <><div className="ca-panel-title"><div><span className="ca-eyebrow">{course.title} · COMMUNITY</span><h2>Share with your learners</h2></div></div><form className="ca-form" onSubmit={event=>void submit(event)}><div className="ca-form-row"><label>Post type<select value={kind} onChange={e=>setKind(e.target.value as typeof kind)}><option value="announcement">Announcement</option><option value="discussion">Discussion</option></select></label><label>Title<input required maxLength={120} value={title} onChange={e=>setTitle(e.target.value)}/></label></div><label>Message<textarea required maxLength={5000} value={body} onChange={e=>setBody(e.target.value)}/></label>{error&&<p role="alert">{error}</p>}<button className="ca-primary" disabled={createPost.isPending}>{createPost.isPending?"Publishing…":"Publish to course"}</button></form><CommunityFeed courseId={course.id} courseTitle={course.title}/></>;
 }
 
