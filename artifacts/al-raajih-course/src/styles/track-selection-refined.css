@@ -479,3 +479,59 @@
     height: 36px;
   }
 }
+
+/* Keep the track-selection introduction concise and balanced at every width. */
+.rr-intro {
+  margin-bottom: clamp(24px, 4vh, 42px);
+}
+
+.rr-kicker {
+  margin-bottom: 12px;
+}
+
+.rr-title {
+  font-size: clamp(42px, 6.8vw, 76px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rr-description {
+  max-width: 34ch;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.rr-divider {
+  margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .rr-main {
+    padding-top: clamp(28px, 5vh, 42px);
+    padding-bottom: clamp(24px, 4vh, 34px);
+  }
+
+  .rr-intro {
+    margin-bottom: 24px;
+  }
+
+  .rr-kicker {
+    margin-bottom: 10px;
+    font-size: 7px;
+  }
+
+  .rr-title {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .rr-description {
+    max-width: 29ch;
+    margin-top: 11px;
+    font-size: 12px;
+  }
+
+  .rr-divider {
+    margin-top: 13px;
+  }
+}
