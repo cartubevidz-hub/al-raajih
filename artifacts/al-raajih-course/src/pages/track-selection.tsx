@@ -25,7 +25,7 @@ function GatewayFrame({ children }: { children: ReactNode }) {
 
 export default function TrackSelectionPage() {
   return (
-    <div className="rr-gateway">
+    <div className="rr-gateway rr-gateway--path-redesign">
       <div className="rr-grain" aria-hidden="true" />
       <header className="rr-header">
         <Link className="rr-brand" href="/" aria-label="Al-Raajih Institute home">
