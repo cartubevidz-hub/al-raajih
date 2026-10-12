@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { AdminUserRole } from './adminUserRole';
+import type { CourseId } from './courseId';
 
 export interface AdminUser {
   /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
@@ -22,4 +23,6 @@ export interface AdminUser {
   /** @nullable */
   deactivatedAt: Date | null;
   createdAt: Date;
+  courseIds: CourseId[];
+  teachingCourseIds: CourseId[];
 }

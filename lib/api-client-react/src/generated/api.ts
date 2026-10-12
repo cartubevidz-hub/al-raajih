@@ -20,6 +20,8 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AdminCourseAccess,
+  AdminCourseAccessInput,
   AdminUser,
   AdminUserUpdate,
   AuthNotice,
@@ -27,6 +29,7 @@ import type {
   CommunityPostInput,
   CommunityReply,
   CommunityReplyInput,
+  Course,
   CourseEnquiryInput,
   CourseEnquiryReceipt,
   CourseLesson,
@@ -42,6 +45,12 @@ import type {
   LessonInput,
   LessonQuizAnswerInput,
   LessonQuizAnswerResult,
+  ListCommunityPostsParams,
+  ListCourseResourcesParams,
+  ListLessonsParams,
+  ListTeacherLessonsParams,
+  ListTeacherLiveSessionsParams,
+  ListUpcomingLiveSessionsParams,
   LiveSession,
   LiveSessionInput,
   OneTimeTokenInput,
@@ -816,6 +825,237 @@ export function useGetPortalAccess<TData = Awaited<ReturnType<typeof getPortalAc
 
 
 
+export const getListCoursesUrl = () => {
+
+
+
+
+  return `/api/courses`
+}
+
+/**
+ * @summary List the institute's learning courses
+ */
+export const listCourses = async ( options?: RequestInit): Promise<Course[]> => {
+
+  return customFetch<Course[]>(getListCoursesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCoursesQueryKey = () => {
+    return [
+    `/api/courses`
+    ] as const;
+    }
+
+
+export const getListCoursesQueryOptions = <TData = Awaited<ReturnType<typeof listCourses>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCoursesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCourses>>> = ({ signal }) => listCourses({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCourses>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCoursesQueryResult = NonNullable<Awaited<ReturnType<typeof listCourses>>>
+export type ListCoursesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List the institute's learning courses
+ */
+
+export function useListCourses<TData = Awaited<ReturnType<typeof listCourses>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCoursesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListStudentCoursesUrl = () => {
+
+
+
+
+  return `/api/student/courses`
+}
+
+/**
+ * @summary List courses assigned to the signed-in learner
+ */
+export const listStudentCourses = async ( options?: RequestInit): Promise<Course[]> => {
+
+  return customFetch<Course[]>(getListStudentCoursesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListStudentCoursesQueryKey = () => {
+    return [
+    `/api/student/courses`
+    ] as const;
+    }
+
+
+export const getListStudentCoursesQueryOptions = <TData = Awaited<ReturnType<typeof listStudentCourses>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listStudentCourses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListStudentCoursesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStudentCourses>>> = ({ signal }) => listStudentCourses({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStudentCourses>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListStudentCoursesQueryResult = NonNullable<Awaited<ReturnType<typeof listStudentCourses>>>
+export type ListStudentCoursesQueryError = ErrorType<void>
+
+
+/**
+ * @summary List courses assigned to the signed-in learner
+ */
+
+export function useListStudentCourses<TData = Awaited<ReturnType<typeof listStudentCourses>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listStudentCourses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListStudentCoursesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListTeacherCoursesUrl = () => {
+
+
+
+
+  return `/api/teacher/courses`
+}
+
+/**
+ * @summary List courses assigned to the signed-in teacher
+ */
+export const listTeacherCourses = async ( options?: RequestInit): Promise<Course[]> => {
+
+  return customFetch<Course[]>(getListTeacherCoursesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTeacherCoursesQueryKey = () => {
+    return [
+    `/api/teacher/courses`
+    ] as const;
+    }
+
+
+export const getListTeacherCoursesQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherCourses>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherCourses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTeacherCoursesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherCourses>>> = ({ signal }) => listTeacherCourses({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTeacherCourses>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTeacherCoursesQueryResult = NonNullable<Awaited<ReturnType<typeof listTeacherCourses>>>
+export type ListTeacherCoursesQueryError = ErrorType<void>
+
+
+/**
+ * @summary List courses assigned to the signed-in teacher
+ */
+
+export function useListTeacherCourses<TData = Awaited<ReturnType<typeof listTeacherCourses>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherCourses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTeacherCoursesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export const getListAdminUsersUrl = () => {
 
 
@@ -965,17 +1205,96 @@ export const useUpdateAdminUser = <TError = ErrorType<void>,
       return useMutation(getUpdateAdminUserMutationOptions(options));
     }
 
-export const getListLessonsUrl = () => {
+export const getUpdateAdminUserCourseAccessUrl = (id: string,) => {
 
 
 
 
-  return `/api/lessons`
+  return `/api/admin/users/${id}/course-access`
 }
 
-export const listLessons = async ( options?: RequestInit): Promise<CourseLesson[]> => {
+/**
+ * @summary Assign verified course access to a learner or teaching access to a teacher
+ */
+export const updateAdminUserCourseAccess = async (id: string,
+    adminCourseAccessInput: AdminCourseAccessInput, options?: RequestInit): Promise<AdminCourseAccess> => {
 
-  return customFetch<CourseLesson[]>(getListLessonsUrl(),
+  return customFetch<AdminCourseAccess>(getUpdateAdminUserCourseAccessUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(adminCourseAccessInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminUserCourseAccessMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserCourseAccess>>, TError,{id: string;data: BodyType<AdminCourseAccessInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserCourseAccess>>, TError,{id: string;data: BodyType<AdminCourseAccessInput>}, TContext> => {
+
+const mutationKey = ['updateAdminUserCourseAccess'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminUserCourseAccess>>, {id: string;data: BodyType<AdminCourseAccessInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateAdminUserCourseAccess(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminUserCourseAccessMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminUserCourseAccess>>>
+    export type UpdateAdminUserCourseAccessMutationBody = BodyType<AdminCourseAccessInput>
+    export type UpdateAdminUserCourseAccessMutationError = ErrorType<void>
+
+    /**
+ * @summary Assign verified course access to a learner or teaching access to a teacher
+ */
+export const useUpdateAdminUserCourseAccess = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserCourseAccess>>, TError,{id: string;data: BodyType<AdminCourseAccessInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminUserCourseAccess>>,
+        TError,
+        {id: string;data: BodyType<AdminCourseAccessInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateAdminUserCourseAccessMutationOptions(options));
+    }
+
+export const getListLessonsUrl = (params: ListLessonsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/lessons?${stringifiedParams}` : `/api/lessons`
+}
+
+export const listLessons = async (params: ListLessonsParams, options?: RequestInit): Promise<CourseLesson[]> => {
+
+  return customFetch<CourseLesson[]>(getListLessonsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -988,23 +1307,23 @@ export const listLessons = async ( options?: RequestInit): Promise<CourseLesson[
 
 
 
-export const getListLessonsQueryKey = () => {
+export const getListLessonsQueryKey = (params?: ListLessonsParams,) => {
     return [
-    `/api/lessons`
+    `/api/lessons`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getListLessonsQueryOptions = <TData = Awaited<ReturnType<typeof listLessons>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getListLessonsQueryOptions = <TData = Awaited<ReturnType<typeof listLessons>>, TError = ErrorType<unknown>>(params: ListLessonsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListLessonsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getListLessonsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLessons>>> = ({ signal }) => listLessons({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLessons>>> = ({ signal }) => listLessons(params, { signal, ...requestOptions });
 
 
 
@@ -1019,11 +1338,11 @@ export type ListLessonsQueryError = ErrorType<unknown>
 
 
 export function useListLessons<TData = Awaited<ReturnType<typeof listLessons>>, TError = ErrorType<unknown>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params: ListLessonsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getListLessonsQueryOptions(options)
+  const queryOptions = getListLessonsQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
@@ -1102,17 +1421,24 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getCheckLessonQuizAnswerMutationOptions(options));
     }
 
-export const getListTeacherLessonsUrl = () => {
+export const getListTeacherLessonsUrl = (params: ListTeacherLessonsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/teacher/lessons`
+  return stringifiedParams.length > 0 ? `/api/teacher/lessons?${stringifiedParams}` : `/api/teacher/lessons`
 }
 
-export const listTeacherLessons = async ( options?: RequestInit): Promise<TeacherLesson[]> => {
+export const listTeacherLessons = async (params: ListTeacherLessonsParams, options?: RequestInit): Promise<TeacherLesson[]> => {
 
-  return customFetch<TeacherLesson[]>(getListTeacherLessonsUrl(),
+  return customFetch<TeacherLesson[]>(getListTeacherLessonsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1125,23 +1451,23 @@ export const listTeacherLessons = async ( options?: RequestInit): Promise<Teache
 
 
 
-export const getListTeacherLessonsQueryKey = () => {
+export const getListTeacherLessonsQueryKey = (params?: ListTeacherLessonsParams,) => {
     return [
-    `/api/teacher/lessons`
+    `/api/teacher/lessons`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getListTeacherLessonsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherLessons>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getListTeacherLessonsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherLessons>>, TError = ErrorType<unknown>>(params: ListTeacherLessonsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListTeacherLessonsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getListTeacherLessonsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherLessons>>> = ({ signal }) => listTeacherLessons({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherLessons>>> = ({ signal }) => listTeacherLessons(params, { signal, ...requestOptions });
 
 
 
@@ -1156,11 +1482,11 @@ export type ListTeacherLessonsQueryError = ErrorType<unknown>
 
 
 export function useListTeacherLessons<TData = Awaited<ReturnType<typeof listTeacherLessons>>, TError = ErrorType<unknown>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params: ListTeacherLessonsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getListTeacherLessonsQueryOptions(options)
+  const queryOptions = getListTeacherLessonsQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
@@ -1511,20 +1837,27 @@ export const useCreateCourseEnquiry = <TError = ErrorType<void>,
       return useMutation(getCreateCourseEnquiryMutationOptions(options));
     }
 
-export const getListCommunityPostsUrl = () => {
+export const getListCommunityPostsUrl = (params: ListCommunityPostsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/community/posts`
+  return stringifiedParams.length > 0 ? `/api/community/posts?${stringifiedParams}` : `/api/community/posts`
 }
 
 /**
  * @summary List course announcements and discussions
  */
-export const listCommunityPosts = async ( options?: RequestInit): Promise<CommunityPost[]> => {
+export const listCommunityPosts = async (params: ListCommunityPostsParams, options?: RequestInit): Promise<CommunityPost[]> => {
 
-  return customFetch<CommunityPost[]>(getListCommunityPostsUrl(),
+  return customFetch<CommunityPost[]>(getListCommunityPostsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1537,23 +1870,23 @@ export const listCommunityPosts = async ( options?: RequestInit): Promise<Commun
 
 
 
-export const getListCommunityPostsQueryKey = () => {
+export const getListCommunityPostsQueryKey = (params?: ListCommunityPostsParams,) => {
     return [
-    `/api/community/posts`
+    `/api/community/posts`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getListCommunityPostsQueryOptions = <TData = Awaited<ReturnType<typeof listCommunityPosts>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCommunityPosts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getListCommunityPostsQueryOptions = <TData = Awaited<ReturnType<typeof listCommunityPosts>>, TError = ErrorType<void>>(params: ListCommunityPostsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCommunityPosts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListCommunityPostsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getListCommunityPostsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCommunityPosts>>> = ({ signal }) => listCommunityPosts({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCommunityPosts>>> = ({ signal }) => listCommunityPosts(params, { signal, ...requestOptions });
 
 
 
@@ -1571,11 +1904,11 @@ export type ListCommunityPostsQueryError = ErrorType<void>
  */
 
 export function useListCommunityPosts<TData = Awaited<ReturnType<typeof listCommunityPosts>>, TError = ErrorType<void>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCommunityPosts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params: ListCommunityPostsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCommunityPosts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getListCommunityPostsQueryOptions(options)
+  const queryOptions = getListCommunityPostsQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
@@ -1731,20 +2064,27 @@ export const useCreateCommunityReply = <TError = ErrorType<void>,
       return useMutation(getCreateCommunityReplyMutationOptions(options));
     }
 
-export const getListUpcomingLiveSessionsUrl = () => {
+export const getListUpcomingLiveSessionsUrl = (params: ListUpcomingLiveSessionsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/live-sessions`
+  return stringifiedParams.length > 0 ? `/api/live-sessions?${stringifiedParams}` : `/api/live-sessions`
 }
 
 /**
  * @summary List active and upcoming course live sessions
  */
-export const listUpcomingLiveSessions = async ( options?: RequestInit): Promise<LiveSession[]> => {
+export const listUpcomingLiveSessions = async (params: ListUpcomingLiveSessionsParams, options?: RequestInit): Promise<LiveSession[]> => {
 
-  return customFetch<LiveSession[]>(getListUpcomingLiveSessionsUrl(),
+  return customFetch<LiveSession[]>(getListUpcomingLiveSessionsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1757,23 +2097,23 @@ export const listUpcomingLiveSessions = async ( options?: RequestInit): Promise<
 
 
 
-export const getListUpcomingLiveSessionsQueryKey = () => {
+export const getListUpcomingLiveSessionsQueryKey = (params?: ListUpcomingLiveSessionsParams,) => {
     return [
-    `/api/live-sessions`
+    `/api/live-sessions`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getListUpcomingLiveSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getListUpcomingLiveSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError = ErrorType<void>>(params: ListUpcomingLiveSessionsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListUpcomingLiveSessionsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getListUpcomingLiveSessionsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listUpcomingLiveSessions>>> = ({ signal }) => listUpcomingLiveSessions({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listUpcomingLiveSessions>>> = ({ signal }) => listUpcomingLiveSessions(params, { signal, ...requestOptions });
 
 
 
@@ -1791,11 +2131,11 @@ export type ListUpcomingLiveSessionsQueryError = ErrorType<void>
  */
 
 export function useListUpcomingLiveSessions<TData = Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError = ErrorType<void>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params: ListUpcomingLiveSessionsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listUpcomingLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getListUpcomingLiveSessionsQueryOptions(options)
+  const queryOptions = getListUpcomingLiveSessionsQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
@@ -1808,20 +2148,27 @@ export function useListUpcomingLiveSessions<TData = Awaited<ReturnType<typeof li
 
 
 
-export const getListTeacherLiveSessionsUrl = () => {
+export const getListTeacherLiveSessionsUrl = (params: ListTeacherLiveSessionsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/teacher/live-sessions`
+  return stringifiedParams.length > 0 ? `/api/teacher/live-sessions?${stringifiedParams}` : `/api/teacher/live-sessions`
 }
 
 /**
  * @summary List course live sessions for teachers
  */
-export const listTeacherLiveSessions = async ( options?: RequestInit): Promise<LiveSession[]> => {
+export const listTeacherLiveSessions = async (params: ListTeacherLiveSessionsParams, options?: RequestInit): Promise<LiveSession[]> => {
 
-  return customFetch<LiveSession[]>(getListTeacherLiveSessionsUrl(),
+  return customFetch<LiveSession[]>(getListTeacherLiveSessionsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1834,23 +2181,23 @@ export const listTeacherLiveSessions = async ( options?: RequestInit): Promise<L
 
 
 
-export const getListTeacherLiveSessionsQueryKey = () => {
+export const getListTeacherLiveSessionsQueryKey = (params?: ListTeacherLiveSessionsParams,) => {
     return [
-    `/api/teacher/live-sessions`
+    `/api/teacher/live-sessions`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getListTeacherLiveSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getListTeacherLiveSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError = ErrorType<void>>(params: ListTeacherLiveSessionsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListTeacherLiveSessionsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getListTeacherLiveSessionsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherLiveSessions>>> = ({ signal }) => listTeacherLiveSessions({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherLiveSessions>>> = ({ signal }) => listTeacherLiveSessions(params, { signal, ...requestOptions });
 
 
 
@@ -1868,11 +2215,11 @@ export type ListTeacherLiveSessionsQueryError = ErrorType<void>
  */
 
 export function useListTeacherLiveSessions<TData = Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError = ErrorType<void>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params: ListTeacherLiveSessionsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherLiveSessions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getListTeacherLiveSessionsQueryOptions(options)
+  const queryOptions = getListTeacherLiveSessionsQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
@@ -2170,20 +2517,27 @@ export const useRequestCourseResourceUploadUrl = <TError = ErrorType<void>,
       return useMutation(getRequestCourseResourceUploadUrlMutationOptions(options));
     }
 
-export const getListCourseResourcesUrl = () => {
+export const getListCourseResourcesUrl = (params: ListCourseResourcesParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/resources`
+  return stringifiedParams.length > 0 ? `/api/resources?${stringifiedParams}` : `/api/resources`
 }
 
 /**
  * @summary List available course resources
  */
-export const listCourseResources = async ( options?: RequestInit): Promise<CourseResource[]> => {
+export const listCourseResources = async (params: ListCourseResourcesParams, options?: RequestInit): Promise<CourseResource[]> => {
 
-  return customFetch<CourseResource[]>(getListCourseResourcesUrl(),
+  return customFetch<CourseResource[]>(getListCourseResourcesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -2196,23 +2550,23 @@ export const listCourseResources = async ( options?: RequestInit): Promise<Cours
 
 
 
-export const getListCourseResourcesQueryKey = () => {
+export const getListCourseResourcesQueryKey = (params?: ListCourseResourcesParams,) => {
     return [
-    `/api/resources`
+    `/api/resources`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getListCourseResourcesQueryOptions = <TData = Awaited<ReturnType<typeof listCourseResources>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourseResources>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getListCourseResourcesQueryOptions = <TData = Awaited<ReturnType<typeof listCourseResources>>, TError = ErrorType<void>>(params: ListCourseResourcesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourseResources>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListCourseResourcesQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getListCourseResourcesQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCourseResources>>> = ({ signal }) => listCourseResources({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCourseResources>>> = ({ signal }) => listCourseResources(params, { signal, ...requestOptions });
 
 
 
@@ -2230,11 +2584,11 @@ export type ListCourseResourcesQueryError = ErrorType<void>
  */
 
 export function useListCourseResources<TData = Awaited<ReturnType<typeof listCourseResources>>, TError = ErrorType<void>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourseResources>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params: ListCourseResourcesParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCourseResources>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getListCourseResourcesQueryOptions(options)
+  const queryOptions = getListCourseResourcesQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

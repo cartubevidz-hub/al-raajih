@@ -9,6 +9,7 @@ export const courseResourcesTable = pgTable(
   "course_resources",
   {
     id: serial("id").primaryKey(),
+    courseId: text("course_id").notNull().default("tuhfatul-atfaal"),
     kind: courseResourceKind("kind").notNull().default("resource"),
     title: text("title").notNull(),
     description: text("description").notNull().default(""),
@@ -21,7 +22,10 @@ export const courseResourcesTable = pgTable(
       .references(() => authUsersTable.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [index("course_resources_created_at_idx").on(table.createdAt)],
+  (table) => [
+    index("course_resources_created_at_idx").on(table.createdAt),
+    index("course_resources_course_id_idx").on(table.courseId),
+  ],
 );
 
 export const insertCourseResourceSchema = createInsertSchema(courseResourcesTable).omit({

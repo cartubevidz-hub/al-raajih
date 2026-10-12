@@ -22,4 +22,5 @@ export * from "./auth";
 export * from "./community-posts";
 export * from "./community-replies";
 export * from "./course-resources";
+export * from "./course-access";
 export * from "./live-sessions";

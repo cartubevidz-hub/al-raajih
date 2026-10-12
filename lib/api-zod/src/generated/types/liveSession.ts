@@ -5,9 +5,11 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CourseId } from './courseId';
 
 export interface LiveSession {
   id: number;
+  courseId: CourseId;
   title: string;
   details: string;
   /** @pattern ^https:// */

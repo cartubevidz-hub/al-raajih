@@ -8,9 +8,11 @@
 import type { CommunityAuthor } from './communityAuthor';
 import type { CommunityPostKind } from './communityPostKind';
 import type { CommunityReply } from './communityReply';
+import type { CourseId } from './courseId';
 
 export interface CommunityPost {
   id: number;
+  courseId: CourseId;
   kind: CommunityPostKind;
   title: string;
   body: string;

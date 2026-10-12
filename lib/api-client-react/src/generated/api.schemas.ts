@@ -35,6 +35,15 @@ export const AdminUserRole = {
   admin: 'admin',
 } as const;
 
+export type CourseId = typeof CourseId[keyof typeof CourseId];
+
+
+export const CourseId = {
+  'tuhfatul-atfaal': 'tuhfatul-atfaal',
+  jazariyyah: 'jazariyyah',
+  'shatibiyya-durrah': 'shatibiyya-durrah',
+} as const;
+
 export interface AdminUser {
   /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
   id: string;
@@ -50,6 +59,8 @@ export interface AdminUser {
   /** @nullable */
   deactivatedAt: string | null;
   createdAt: string;
+  courseIds: CourseId[];
+  teachingCourseIds: CourseId[];
 }
 
 export type AdminUserUpdateRole = typeof AdminUserUpdateRole[keyof typeof AdminUserUpdateRole];
@@ -153,6 +164,23 @@ export const PortalAccessDestination = {
 
 export interface PortalAccess {
   destination: PortalAccessDestination;
+}
+
+export interface Course {
+  id: CourseId;
+  slug: string;
+  title: string;
+  description: string;
+  instructorName: string;
+}
+
+export interface AdminCourseAccessInput {
+  /** @maxItems 3 */
+  courseIds: CourseId[];
+}
+
+export interface AdminCourseAccess {
+  courseIds: CourseId[];
 }
 
 export interface TeacherInvitationInput {
@@ -268,16 +296,6 @@ export interface LessonQuizAnswerResult {
   expectedAnswer: string | null;
 }
 
-export type LessonInputUnit = typeof LessonInputUnit[keyof typeof LessonInputUnit];
-
-
-export const LessonInputUnit = {
-  Begin_here: 'Begin here',
-  'Nūn_sākinah_&_tanwīn': 'Nūn sākinah & tanwīn',
-  Mīm_sākinah: 'Mīm sākinah',
-  'Madd_&_completion': 'Madd & completion',
-} as const;
-
 export type LessonInputStatus = typeof LessonInputStatus[keyof typeof LessonInputStatus];
 
 
@@ -287,12 +305,17 @@ export const LessonInputStatus = {
 } as const;
 
 export interface LessonInput {
+  courseId: CourseId;
   /**
      * @minLength 1
      * @maxLength 200
      */
   title: string;
-  unit: LessonInputUnit;
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  unit: string;
   /** @maxLength 20 */
   duration: string;
   /** @maxLength 2048 */
@@ -311,6 +334,7 @@ export const CourseLessonStatus = {
 
 export interface CourseLesson {
   id: number;
+  courseId: CourseId;
   title: string;
   unit: string;
   duration: string;
@@ -386,6 +410,7 @@ export const CommunityPostKind = {
 
 export interface CommunityPost {
   id: number;
+  courseId: CourseId;
   kind: CommunityPostKind;
   title: string;
   body: string;
@@ -403,6 +428,7 @@ export const CommunityPostInputKind = {
 } as const;
 
 export interface CommunityPostInput {
+  courseId: CourseId;
   kind: CommunityPostInputKind;
   /**
      * @minLength 1
@@ -433,6 +459,7 @@ export const CourseResourceUploadRequestKind = {
 } as const;
 
 export interface CourseResourceUploadRequest {
+  courseId: CourseId;
   kind: CourseResourceUploadRequestKind;
   /**
      * @minLength 1
@@ -456,6 +483,7 @@ export const CourseResourceUploadResponseKind = {
 
 export interface CourseResourceUploadResponse {
   uploadURL: string;
+  courseId: CourseId;
   /**
      * @minLength 1
      * @maxLength 1024
@@ -476,6 +504,7 @@ export const CourseResourceInputKind = {
 } as const;
 
 export interface CourseResourceInput {
+  courseId: CourseId;
   kind: CourseResourceInputKind;
   /**
      * @minLength 1
@@ -511,6 +540,7 @@ export const CourseResourceKind = {
 
 export interface CourseResource {
   id: number;
+  courseId: CourseId;
   kind: CourseResourceKind;
   title: string;
   description: string;
@@ -522,6 +552,7 @@ export interface CourseResource {
 }
 
 export interface LiveSessionInput {
+  courseId: CourseId;
   /**
      * @minLength 1
      * @maxLength 160
@@ -551,6 +582,7 @@ export interface LiveSessionInput {
 
 export interface LiveSession {
   id: number;
+  courseId: CourseId;
   title: string;
   details: string;
   /** @pattern ^https:// */
@@ -573,5 +605,29 @@ export type GetTeacherInvitationParams = {
  * @maxLength 256
  */
 token: string;
+};
+
+export type ListLessonsParams = {
+courseId: CourseId;
+};
+
+export type ListTeacherLessonsParams = {
+courseId: CourseId;
+};
+
+export type ListCommunityPostsParams = {
+courseId: CourseId;
+};
+
+export type ListUpcomingLiveSessionsParams = {
+courseId: CourseId;
+};
+
+export type ListTeacherLiveSessionsParams = {
+courseId: CourseId;
+};
+
+export type ListCourseResourcesParams = {
+courseId: CourseId;
 };
 

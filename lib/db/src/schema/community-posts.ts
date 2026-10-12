@@ -12,6 +12,7 @@ export const communityPostsTable = pgTable(
   "course_community_posts",
   {
     id: serial("id").primaryKey(),
+    courseId: text("course_id").notNull().default("tuhfatul-atfaal"),
     kind: communityPostKind("kind").notNull(),
     title: text("title").notNull(),
     body: text("body").notNull(),
@@ -20,7 +21,10 @@ export const communityPostsTable = pgTable(
       .references(() => authUsersTable.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [index("course_community_posts_created_at_idx").on(table.createdAt)],
+  (table) => [
+    index("course_community_posts_created_at_idx").on(table.createdAt),
+    index("course_community_posts_course_id_idx").on(table.courseId),
+  ],
 );
 
 export const insertCommunityPostSchema = createInsertSchema(communityPostsTable).omit({

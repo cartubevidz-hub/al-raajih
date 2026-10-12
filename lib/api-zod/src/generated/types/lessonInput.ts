@@ -5,18 +5,23 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CourseId } from './courseId';
 import type { LessonInputStatus } from './lessonInputStatus';
-import type { LessonInputUnit } from './lessonInputUnit';
 import type { LessonType } from './lessonType';
 import type { TeacherLessonContent } from './teacherLessonContent';
 
 export interface LessonInput {
+  courseId: CourseId;
   /**
      * @minLength 1
      * @maxLength 200
      */
   title: string;
-  unit: LessonInputUnit;
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  unit: string;
   /** @maxLength 20 */
   duration: string;
   /** @maxLength 2048 */

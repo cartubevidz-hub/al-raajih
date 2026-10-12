@@ -205,6 +205,53 @@ paths:
                 $ref: "#/components/schemas/PortalAccess"
         "401":
           description: Sign in to access the course
+  /courses:
+    get:
+      operationId: listCourses
+      summary: List the institute's learning courses
+      responses:
+        "200":
+          description: Course catalogue
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+  /student/courses:
+    get:
+      operationId: listStudentCourses
+      summary: List courses assigned to the signed-in learner
+      responses:
+        "200":
+          description: Learner course access
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+        "401":
+          description: Sign in to access your courses
+        "403":
+          description: Learner access required
+  /teacher/courses:
+    get:
+      operationId: listTeacherCourses
+      summary: List courses assigned to the signed-in teacher
+      responses:
+        "200":
+          description: Teacher course access
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+        "401":
+          description: Sign in to access your courses
+        "403":
+          description: Teacher access required
   /admin/users:
     get:
       operationId: listAdminUsers
@@ -258,9 +305,50 @@ paths:
           description: Account not found
         "409":
           description: The requested change is not allowed
+  /admin/users/{id}/course-access:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    put:
+      operationId: updateAdminUserCourseAccess
+      tags: [admin]
+      summary: Assign verified course access to a learner or teaching access to a teacher
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminCourseAccessInput"
+      responses:
+        "200":
+          description: Updated course assignments
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCourseAccess"
+        "400":
+          description: Invalid course assignment
+        "401":
+          description: Sign in to access the course
+        "403":
+          description: Administrator access required
+        "404":
+          description: Account not found
+        "409":
+          description: Only student and teacher accounts can be assigned courses
   /lessons:
     get:
       operationId: listLessons
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
       responses:
         "200":
           description: Published course lessons
@@ -299,6 +387,12 @@ paths:
   /teacher/lessons:
     get:
       operationId: listTeacherLessons
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
       responses:
         "200":
           description: Teacher lesson library
@@ -403,6 +497,12 @@ paths:
       operationId: listCommunityPosts
       tags: [community]
       summary: List course announcements and discussions
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
       responses:
         "200":
           description: Course community posts with replies
@@ -474,6 +574,12 @@ paths:
       operationId: listUpcomingLiveSessions
       tags: [live sessions]
       summary: List active and upcoming course live sessions
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
       responses:
         "200":
           description: Active and upcoming live sessions
@@ -490,6 +596,12 @@ paths:
       operationId: listTeacherLiveSessions
       tags: [live sessions]
       summary: List course live sessions for teachers
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
       responses:
         "200":
           description: Course live sessions
@@ -603,6 +715,12 @@ paths:
       operationId: listCourseResources
       tags: [course resources]
       summary: List available course resources
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
       responses:
         "200":
           description: Resources available to course learners
@@ -718,7 +836,7 @@ components:
           enum: [student, teacher, admin]
     AdminUser:
       type: object
-      required: [id, email, fullName, role, emailVerifiedAt, deactivatedAt, createdAt]
+      required: [id, email, fullName, role, emailVerifiedAt, deactivatedAt, createdAt, courseIds, teachingCourseIds]
       properties:
         id:
           type: string
@@ -741,6 +859,14 @@ components:
         createdAt:
           type: string
           format: date-time
+        courseIds:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseId"
+        teachingCourseIds:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseId"
     AdminUserUpdate:
       type: object
       properties:
@@ -831,6 +957,42 @@ components:
         destination:
           type: string
           enum: [/learn, /teacher, /admin]
+    CourseId:
+      type: string
+      enum: [tuhfatul-atfaal, jazariyyah, shatibiyya-durrah]
+    Course:
+      type: object
+      required: [id, title, slug, description, instructorName]
+      properties:
+        id:
+          $ref: "#/components/schemas/CourseId"
+        slug:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        instructorName:
+          type: string
+    AdminCourseAccessInput:
+      type: object
+      required: [courseIds]
+      properties:
+        courseIds:
+          type: array
+          uniqueItems: true
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/CourseId"
+      additionalProperties: false
+    AdminCourseAccess:
+      type: object
+      required: [courseIds]
+      properties:
+        courseIds:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseId"
     TeacherInvitationInput:
       type: object
       required: [email]
@@ -959,15 +1121,18 @@ components:
           type: ["string", "null"]
     LessonInput:
       type: object
-      required: [title, unit, duration, url, status, type, content]
+      required: [courseId, title, unit, duration, url, status, type, content]
       properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         title:
           type: string
           minLength: 1
           maxLength: 200
         unit:
           type: string
-          enum: [Begin here, Nūn sākinah & tanwīn, Mīm sākinah, Madd & completion]
+          minLength: 1
+          maxLength: 160
         duration:
           type: string
           maxLength: 20
@@ -983,10 +1148,12 @@ components:
           $ref: "#/components/schemas/TeacherLessonContent"
     CourseLesson:
       type: object
-      required: [id, title, unit, duration, url, status, type, content, updated]
+      required: [id, courseId, title, unit, duration, url, status, type, content, updated]
       properties:
         id:
           type: integer
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         title:
           type: string
         unit:
@@ -1073,10 +1240,12 @@ components:
           format: date-time
     CommunityPost:
       type: object
-      required: [id, kind, title, body, author, createdAt, replies]
+      required: [id, courseId, kind, title, body, author, createdAt, replies]
       properties:
         id:
           type: integer
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         kind:
           type: string
           enum: [announcement, discussion]
@@ -1095,8 +1264,10 @@ components:
             $ref: "#/components/schemas/CommunityReply"
     CommunityPostInput:
       type: object
-      required: [kind, title, body]
+      required: [courseId, kind, title, body]
       properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         kind:
           type: string
           enum: [announcement, discussion]
@@ -1118,8 +1289,10 @@ components:
           maxLength: 2000
     CourseResourceUploadRequest:
       type: object
-      required: [kind, fileName, size]
+      required: [courseId, kind, fileName, size]
       properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         kind:
           type: string
           enum: [resource, recording]
@@ -1133,10 +1306,12 @@ components:
           maximum: 1073741824
     CourseResourceUploadResponse:
       type: object
-      required: [uploadURL, objectPath, kind, fileName, size, contentType]
+      required: [uploadURL, objectPath, courseId, kind, fileName, size, contentType]
       properties:
         uploadURL:
           type: string
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         objectPath:
           type: string
           minLength: 1
@@ -1152,8 +1327,10 @@ components:
           type: string
     CourseResourceInput:
       type: object
-      required: [kind, title, description, fileName, size, objectPath]
+      required: [courseId, kind, title, description, fileName, size, objectPath]
       properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         kind:
           type: string
           enum: [resource, recording]
@@ -1178,10 +1355,12 @@ components:
           maxLength: 1024
     CourseResource:
       type: object
-      required: [id, kind, title, description, fileName, contentType, size, createdAt, uploaderName]
+      required: [id, courseId, kind, title, description, fileName, contentType, size, createdAt, uploaderName]
       properties:
         id:
           type: integer
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         kind:
           type: string
           enum: [resource, recording]
@@ -1202,8 +1381,10 @@ components:
           type: string
     LiveSessionInput:
       type: object
-      required: [title, meetingUrl, startsAt, timeZone, durationMinutes]
+      required: [courseId, title, meetingUrl, startsAt, timeZone, durationMinutes]
       properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         title:
           type: string
           minLength: 1
@@ -1231,10 +1412,12 @@ components:
           maxLength: 500
     LiveSession:
       type: object
-      required: [id, title, details, meetingUrl, startsAt, timeZone, durationMinutes, accessDetails, teacherName, createdAt]
+      required: [id, courseId, title, details, meetingUrl, startsAt, timeZone, durationMinutes, accessDetails, teacherName, createdAt]
       properties:
         id:
           type: integer
+        courseId:
+          $ref: "#/components/schemas/CourseId"
         title:
           type: string
         details:

@@ -5,9 +5,11 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CourseId } from './courseId';
 import type { CourseResourceInputKind } from './courseResourceInputKind';
 
 export interface CourseResourceInput {
+  courseId: CourseId;
   kind: CourseResourceInputKind;
   /**
      * @minLength 1

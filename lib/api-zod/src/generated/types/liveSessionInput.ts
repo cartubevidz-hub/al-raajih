@@ -5,8 +5,10 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CourseId } from './courseId';
 
 export interface LiveSessionInput {
+  courseId: CourseId;
   /**
      * @minLength 1
      * @maxLength 160

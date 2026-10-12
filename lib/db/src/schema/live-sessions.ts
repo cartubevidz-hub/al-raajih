@@ -7,6 +7,7 @@ export const courseLiveSessionsTable = pgTable(
   "course_live_sessions",
   {
     id: serial("id").primaryKey(),
+    courseId: text("course_id").notNull().default("tuhfatul-atfaal"),
     title: text("title").notNull(),
     details: text("details").notNull().default(""),
     meetingUrl: text("meeting_url").notNull(),
@@ -23,6 +24,7 @@ export const courseLiveSessionsTable = pgTable(
   (table) => [
     index("course_live_sessions_starts_at_idx").on(table.startsAt),
     index("course_live_sessions_created_at_idx").on(table.createdAt),
+    index("course_live_sessions_course_id_idx").on(table.courseId),
   ],
 );
 

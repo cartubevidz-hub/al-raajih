@@ -6,8 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { CommunityPostInputKind } from './communityPostInputKind';
+import type { CourseId } from './courseId';
 
 export interface CommunityPostInput {
+  courseId: CourseId;
   kind: CommunityPostInputKind;
   /**
      * @minLength 1

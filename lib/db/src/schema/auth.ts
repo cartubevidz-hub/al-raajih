@@ -19,6 +19,7 @@ export const authUsersTable = pgTable("auth_users", {
   role: courseUserRole("role").notNull().default("student"),
   emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
   deactivatedAt: timestamp("deactivated_at", { withTimezone: true }),
+  courseAccessConfiguredAt: timestamp("course_access_configured_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
