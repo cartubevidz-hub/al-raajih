@@ -10,6 +10,7 @@ import {
 } from "@workspace/api-client-react";
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronRight, FileText, FolderOpen, LogOut, MessageCircle, Plus, Radio, Search, Video } from "lucide-react";
 import { useAppAuth } from "@/hooks/auth-context";
+import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import CommunityFeed from "../course-platform/CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import LiveSessionManager from "../teacher-studio/LiveSessionManager";
@@ -24,7 +25,10 @@ const courseTitle = (course: Course) => course.title;
 function Frame({ children, area, learnerHome = false }: { children: React.ReactNode; area: "LEARNING SPACE" | "TEACHER STUDIO"; learnerHome?: boolean }) {
   const { signOut } = useAppAuth();
   return <main className={`ca${learnerHome ? " lrh" : ""}`}><div className="ca-shell">
-    <header className="ca-top"><Link href="/learn" className="ca-brand"><span className="ca-seal">ر</span><span><b>AL-RAAJIH INSTITUTE</b><small>{area}</small></span></Link>
+    <header className="ca-top"><Link href="/learn" className="ca-brand">{learnerHome ? <>
+      <img className="lrh-brand-logo" src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
+      <span className="lrh-brand-area">{area}</span>
+    </> : <><span className="ca-seal">ر</span><span><b>AL-RAAJIH INSTITUTE</b><small>{area}</small></span></>}</Link>
       <div className="ca-top-actions"><Link href="/courses">Institute courses</Link><button type="button" onClick={() => void signOut()}><LogOut size={14} /> Sign out</button></div>
     </header>{children}
     <footer className="ca-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>LEARN WITH CARE · TEACH WITH CLARITY</span></footer>

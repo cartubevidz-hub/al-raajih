@@ -9,7 +9,7 @@
   --lrh-soft: #e8e9df;
   color: var(--lrh-ink);
   background:
-    radial-gradient(ellipse at 76% 14%, rgba(215, 210, 191, .20), transparent 32rem),
+    radial-gradient(ellipse at 76% 14%, rgba(215, 210, 191, .10), transparent 32rem),
     var(--lrh-paper);
   font-family: "DM Sans", sans-serif;
 }
@@ -32,34 +32,21 @@
   border-color: var(--lrh-line);
 }
 .lrh .ca-brand { gap: 13px; }
-.lrh .ca-seal {
-  position: relative;
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border: 1px solid var(--lrh-brass);
-  border-radius: 50%;
-  color: var(--lrh-olive);
-  font: 22px "Playfair Display", Georgia, serif;
+.lrh-brand-logo {
+  display: block;
+  width: clamp(160px, 17vw, 188px);
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(.38) sepia(.15) saturate(.8);
 }
-.lrh .ca-seal::after {
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(164, 135, 88, .32);
-  border-radius: 50%;
-  content: "";
-}
-.lrh .ca-brand b {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .17em;
-}
-.lrh .ca-brand small {
-  margin-top: 5px;
+.lrh-brand-area {
+  border-left: 1px solid rgba(164, 135, 88, .35);
+  padding: 5px 0 5px 12px;
   color: var(--lrh-muted);
   font: 9px "IBM Plex Mono", monospace;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
+  white-space: nowrap;
 }
 .lrh .ca-top-actions { gap: 10px; }
 .lrh .ca-top-actions a,
@@ -94,13 +81,14 @@
 }
 .lrh-welcome::after {
   position: absolute;
-  top: 40px;
-  right: 7%;
-  width: 180px;
-  height: 180px;
-  border: 1px solid rgba(164, 135, 88, .16);
+  top: 52px;
+  right: 9%;
+  width: 148px;
+  height: 148px;
+  border: 1px solid rgba(164, 135, 88, .055);
   border-radius: 50%;
-  box-shadow: 0 0 0 22px rgba(164, 135, 88, .035), 0 0 0 46px rgba(164, 135, 88, .025);
+  box-shadow: 0 0 0 12px rgba(164, 135, 88, .012);
+  opacity: .7;
   content: "";
   pointer-events: none;
 }
@@ -325,18 +313,18 @@
   .lrh .ca-shell { width: calc(100% - 36px); }
   .lrh .ca-top { min-height: 72px; }
   .lrh .ca-brand { gap: 10px; }
-  .lrh .ca-seal { width: 35px; height: 35px; font-size: 19px; }
-  .lrh .ca-brand b { font-size: 9px; letter-spacing: .13em; }
-  .lrh .ca-brand small { font-size: 8px; }
+  .lrh-brand-logo { width: clamp(128px, 37vw, 154px); }
+  .lrh-brand-area { padding-left: 9px; font-size: 8px; letter-spacing: .08em; }
   .lrh .ca-top-actions a { display: none; }
   .lrh .ca-top-actions button { min-height: 36px; padding: 9px 10px; font-size: 11px; }
   .lrh-welcome { display: block; padding: 53px 0 39px; }
   .lrh-welcome::after {
-    top: 30px;
+    top: 34px;
     right: 3%;
-    width: 105px;
-    height: 105px;
-    box-shadow: 0 0 0 15px rgba(164, 135, 88, .035), 0 0 0 30px rgba(164, 135, 88, .025);
+    width: 82px;
+    height: 82px;
+    box-shadow: 0 0 0 8px rgba(164, 135, 88, .01);
+    opacity: .45;
   }
   .lrh-welcome h1 { font-size: clamp(57px, 16vw, 78px); }
   .lrh-welcome p { max-width: 440px; font-size: 13px; }

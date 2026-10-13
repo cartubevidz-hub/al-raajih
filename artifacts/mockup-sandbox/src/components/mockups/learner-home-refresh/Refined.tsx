@@ -23,12 +23,9 @@ function Frame({ children }: { children: React.ReactNode }) {
     <main className="lrh">
       <div className="lrh-shell">
         <header className="lrh-top">
-          <a href="#" className="lrh-brand" aria-label="Al-Raajih Institute learning space">
-            <span className="lrh-seal" aria-hidden="true">ر</span>
-            <span className="lrh-brand-copy">
-              <b>AL-RAAJIH INSTITUTE</b>
-              <small>LEARNING SPACE</small>
-            </span>
+          <a href="#" className="lrh-brand">
+            <img className="lrh-brand-logo" src="/__mockup/images/al-raajih-logo.png" alt="Al-Raajih Institute" />
+            <span className="lrh-brand-area">LEARNING SPACE</span>
           </a>
           <nav className="lrh-actions" aria-label="Account and institute">
             <a className="lrh-institute-link" href="#">Institute courses <ArrowUpRight size={14} /></a>
