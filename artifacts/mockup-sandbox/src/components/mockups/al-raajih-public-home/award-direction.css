@@ -410,13 +410,39 @@
 .award-scholars h2 { margin-top: 22px; font-size: clamp(43px, 5.2vw, 67px); }
 .award-scholars-intro > p:not(.award-kicker) { margin: 19px 0 13px; color: var(--award-muted); font-size: 11px; line-height: 1.85; }
 .award-scholar-list { border-top: 1px solid rgba(41, 61, 50, .22); }
-.award-scholar { display: grid; grid-template-columns: 84px 1fr; gap: 19px; padding: 22px 0; border-bottom: 1px solid rgba(41, 61, 50, .2); }
+.award-scholar {
+  display: grid;
+  grid-template-columns: 55px 142px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(41, 61, 50, .2);
+}
 .award-scholar-index { display: flex; flex-direction: column; gap: 8px; color: var(--award-brass); font-family: "IBM Plex Mono", monospace; font-size: 12px; }
-.award-scholar-index span { color: #88836e; font-family: "DM Sans", sans-serif; font-size: 7px; letter-spacing: .09em; line-height: 1.6; }
+.award-scholar-index span { color: #88836e; font-family: "DM Sans", sans-serif; font-size: 8px; letter-spacing: .09em; line-height: 1.6; }
+.award-scholar-portrait {
+  position: relative;
+  width: 142px;
+  height: 166px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(41, 61, 50, .2);
+  background: #d8d4c7;
+  box-shadow: 5px 5px 0 rgba(41, 61, 50, .07);
+}
+.award-scholar-portrait::after {
+  position: absolute;
+  inset: 0;
+  border: 5px solid rgba(248, 246, 239, .18);
+  content: "";
+  pointer-events: none;
+}
+.award-scholar-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.award-scholar-content { min-width: 0; }
 .award-scholar-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 18px; }
 .award-scholar-name h3 { margin: 0; color: var(--award-forest); font-family: "Playfair Display", Georgia, serif; font-size: clamp(20px, 2.5vw, 29px); font-weight: 400; }
 .award-scholar-name p { margin: 0; color: #6f705f; font-family: "Noto Naskh Arabic", Georgia, serif; font-size: 17px; }
-.award-scholar-description { max-width: 630px; margin: 9px 0 0; color: #686c61; font-size: 10px; line-height: 1.85; }
+.award-scholar-description { max-width: 630px; margin: 11px 0 0; color: #686c61; font-size: 12px; line-height: 1.8; }
 
 .award-course { display: grid; grid-template-columns: .82fr 1.18fr; background: var(--award-forest-deep); color: #f0ecdf; }
 .award-course-side { display: flex; min-height: 510px; flex-direction: column; align-items: flex-start; justify-content: center; padding: 60px clamp(26px, 7vw, 100px); }
@@ -536,11 +562,13 @@
   .award-full-roadmap { margin-top: 11px; }
   .award-scholars { grid-template-columns: 1fr; gap: 30px; padding: 67px 22px 72px; }
   .award-scholars h2 { font-size: 51px; }
-  .award-scholar { grid-template-columns: 42px 1fr; gap: 10px; padding: 19px 0; }
-  .award-scholar-index span { font-size: 6px; }
+  .award-scholar { grid-template-columns: 32px 92px minmax(0, 1fr); align-items: start; gap: 10px; padding: 20px 0; }
+  .award-scholar-index span { font-size: 7px; }
+  .award-scholar-portrait { width: 92px; height: 124px; }
   .award-scholar-name { align-items: flex-start; flex-direction: column; gap: 4px; }
-  .award-scholar-name h3 { font-size: 23px; }
-  .award-scholar-description { font-size: 10px; }
+  .award-scholar-name h3 { font-size: clamp(19px, 5vw, 23px); line-height: 1.13; }
+  .award-scholar-name p { font-size: 16px; }
+  .award-scholar-description { font-size: 11px; line-height: 1.7; }
   .award-course { grid-template-columns: 1fr; }
   .award-course-side { min-height: 390px; padding: 45px 24px; }
   .award-course-class { margin-top: 26px; }
@@ -561,6 +589,10 @@
   .award-manuscript { margin-left: 7vw; }
   .award-footer { grid-template-columns: 1fr; }
   .award-copyright { justify-self: start; }
+  .award-scholar { grid-template-columns: 26px 78px minmax(0, 1fr); gap: 8px; }
+  .award-scholar-portrait { width: 78px; height: 108px; }
+  .award-scholar-name h3 { font-size: 18px; }
+  .award-scholar-description { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .award-home *,

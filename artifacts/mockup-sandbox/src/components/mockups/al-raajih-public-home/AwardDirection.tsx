@@ -19,6 +19,7 @@ const scholars = [
     field: "QUR’ANIC SCIENCES",
     name: "Sheikh Mustafa Al-Asaar",
     arabic: "الشيخ د. مصطفى الأعصر",
+    image: "https://al-raajih.com/images/1-restore.png",
     description:
       "Professor at Al-Azhar University in Tanta, specialising in Qur’anic and Islamic sciences and Arabic. He holds ijazah in the minor and major ways, supervises postgraduate research, and is an author.",
   },
@@ -27,6 +28,7 @@ const scholars = [
     field: "QIRAA’AAT",
     name: "Sheikh Muhammad Yunus Al-Ghalban",
     arabic: "الشيخ محمد يونس غلبان الدسوقي",
+    image: "https://al-raajih.com/images/2--restore.png",
     description:
       "Known for a short chain of transmission, ijazah in seven qira’at and a high isnad. A student of Sheikh Al-Fadili Abu Layla, he has granted ijazah to notable reciters.",
   },
@@ -35,6 +37,7 @@ const scholars = [
     field: "ARABIC & BALAGHAH",
     name: "Sheikh Abdulrahman Fooda",
     arabic: "الشيخ د. عبدالرحمن فودة",
+    image: "https://al-raajih.com/images/3---restore.png",
     description:
       "A scholar of Qur’anic and general balaghah, and professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University. He authored Bustan El Huda and an index to Fath Al-Bari.",
   },
@@ -181,6 +184,9 @@ export function AwardDirection() {
             {scholars.map((scholar) => (
               <article className="award-scholar" key={scholar.index}>
                 <div className="award-scholar-index">{scholar.index}<span>{scholar.field}</span></div>
+                <figure className="award-scholar-portrait">
+                  <img src={scholar.image} alt={`Portrait of ${scholar.name}`} loading="lazy" />
+                </figure>
                 <div className="award-scholar-content">
                   <div className="award-scholar-name">
                     <h3>{scholar.name}</h3>
