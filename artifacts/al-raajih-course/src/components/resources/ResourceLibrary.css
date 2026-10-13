@@ -354,16 +354,16 @@
 
 /* Learner-only palette override. Teacher libraries retain their existing theme. */
 .sw-app .rl-library {
-  --rl-paper: #f2f6f5;
-  --rl-surface: #fbfcfb;
-  --rl-soft: #e7efed;
-  --rl-ink: #2c3a45;
-  --rl-olive: #516e72;
-  --rl-olive-dark: #405b60;
-  --rl-brass: #688789;
-  --rl-muted: #5e727c;
-  --rl-line: #dbe4e4;
-  color: #2c3a45;
+  --rl-paper: #f3f0e7;
+  --rl-surface: #fcfaf4;
+  --rl-soft: #f7f5ed;
+  --rl-ink: #29382d;
+  --rl-olive: #5d724d;
+  --rl-olive-dark: #344837;
+  --rl-brass: #ad8e56;
+  --rl-muted: #74796f;
+  --rl-line: #dfd9ca;
+  color: #29382d;
 }
 .sw-app .rl-library a:focus-visible,
 .sw-app .rl-library button:focus-visible,
@@ -482,3 +482,8 @@
   background-size: 220% 100%;
 }
 .sw-app .rl-library .rl-footnote svg { color: #516e72; }
+.sw-app .rl-library .rl-intro {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(194, 174, 125, .2), transparent 34%),
+    linear-gradient(118deg, #fcfaf4 4%, #f2efe6 100%);
+}
