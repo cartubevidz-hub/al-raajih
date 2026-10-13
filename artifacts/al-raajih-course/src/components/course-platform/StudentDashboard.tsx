@@ -7,7 +7,6 @@ import type { CourseId, CourseLesson, LiveSession } from "@workspace/api-client-
 import { Link } from "wouter";
 import CommunityFeed from "./CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
-import { getMeetingProvider, meetingProviderName } from "@/lib/meeting-provider";
 import "./StudentDashboard.css";
 
 type LessonFilter = "all" | "in-progress" | "completed";
@@ -181,12 +180,11 @@ export default function StudentDashboard({
                       </div>
                         : nextLiveClass ? <>
                           <div className="sw-session-copy">
-                            <h3>{nextLiveClass.title}</h3>
                             <p className="sw-live-time"><CalendarDays size={15} /> {liveClassTime} <span>· {nextLiveClass.durationMinutes} min</span></p>
-                            {getMeetingProvider(nextLiveClass.meetingUrl) && <div className="sw-live-platform">
-                              <span className="sw-live-platform-icon"><Video size={16} /></span>
-                              <span><strong>{meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!)}</strong></span>
-                            </div>}
+                            <div className="sw-live-class-title">
+                              <span className="sw-live-class-title-icon"><Video size={16} aria-hidden="true" /></span>
+                              <strong>{nextLiveClass.title}</strong>
+                            </div>
                             {nextLiveClass.details && <p className="sw-live-details">{nextLiveClass.details}</p>}
                             {nextLiveClass.accessDetails && <p className="sw-live-access">{nextLiveClass.accessDetails}</p>}
                           </div>
