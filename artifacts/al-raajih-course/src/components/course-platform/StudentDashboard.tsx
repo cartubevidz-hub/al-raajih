@@ -138,7 +138,7 @@ export default function StudentDashboard({
             {lessons.length > 0 ? <>
               <span className="sw-mini-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></span>
               <span className="sw-mini-progress-caption"><span>{progress}% complete</span><span>{String(completedCount).padStart(2, "0")} / {String(lessons.length).padStart(2, "0")}</span></span>
-            </> : <span className="sw-course-first-run"><Radio size={12} aria-hidden="true" /> LIVE-FIRST COURSE</span>}
+            </> : <span className="sw-course-live-label"><Radio size={12} aria-hidden="true" /> LIVE COURSE</span>}
           </button>
 
           <div className="sw-sidebar-bottom">
@@ -172,9 +172,8 @@ export default function StudentDashboard({
             {activePage === "study" && <>
               <section className="sw-live-welcome" id="overview">
                 <div>
-                  <div className="sw-eyebrow"><span /> FIRST RUN · LIVE TEACHING</div>
-                  <h1>Your first run is <em>live.</em></h1>
-                  <p>This {courseTitle} course is taught live. Check here for your next session and joining details.</p>
+                  <h1>Course <em>overview</em></h1>
+                  <p>Upcoming sessions, published lessons and resources for {courseTitle}.</p>
                 </div>
               </section>
 
@@ -230,24 +229,23 @@ export default function StudentDashboard({
                 </div>
 
                 <aside className="sw-live-first-aside" aria-label="Course information and links">
-                  <section className="sw-first-run-note" aria-labelledby="sw-first-run-note-title">
+                  <section className="sw-live-format-note" aria-labelledby="sw-live-format-title">
                     <span className="sw-note-icon"><Radio size={18} /></span>
-                    <span className="sw-eyebrow">ABOUT THIS FIRST RUN</span>
-                    <h2 id="sw-first-run-note-title">Live teaching comes first.</h2>
-                    <p>There are no pre-recorded videos for this {courseTitle} run at this stage. The institute will discuss recordings specifically for this programme before making any available.</p>
+                    <h2 id="sw-live-format-title">Course format</h2>
+                    <p>Teaching is live. Pre-recorded lessons are not currently available.</p>
                   </section>
 
                   <section className="sw-course-shortcuts" aria-labelledby="sw-course-shortcuts-title">
-                    <div><span className="sw-eyebrow">YOUR STUDY SPACE</span><h2 id="sw-course-shortcuts-title">Find course materials</h2></div>
+                    <div><h2 id="sw-course-shortcuts-title">Course links</h2></div>
                     <div className="sw-course-shortcut-list">
                       <button type="button" onClick={() => navigateToPage("lessons")} data-testid="link-browse-lessons">
-                        <BookOpen size={17} /><span><strong>Course lessons</strong><small>{lessons.length ? "Open your published lessons." : "Published lessons will appear here."}</small></span><ChevronRight size={16} />
+                        <BookOpen size={17} /><span><strong>Course lessons</strong><small>{lessons.length ? `${lessons.length} published ${lessons.length === 1 ? "lesson" : "lessons"}.` : "No published lessons yet."}</small></span><ChevronRight size={16} />
                       </button>
                       <button type="button" onClick={() => navigateToPage("resources")} data-testid="link-course-resources-home">
-                        <FolderOpen size={17} /><span><strong>Resources</strong><small>Files and study materials shared by the institute.</small></span><ChevronRight size={16} />
+                        <FolderOpen size={17} /><span><strong>Resources</strong><small>Study files shared by your teacher.</small></span><ChevronRight size={16} />
                       </button>
                       <button type="button" onClick={() => navigateToPage("announcements")} data-testid="link-course-announcements-home">
-                        <Megaphone size={17} /><span><strong>Announcements</strong><small>Updates and information for your course.</small></span><ChevronRight size={16} />
+                        <Megaphone size={17} /><span><strong>Announcements</strong><small>Course updates from your teacher.</small></span><ChevronRight size={16} />
                       </button>
                     </div>
                   </section>

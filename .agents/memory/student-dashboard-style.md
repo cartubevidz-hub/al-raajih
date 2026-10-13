@@ -26,3 +26,9 @@ The user says the Teacher Studio feels crowded and the live-class link is hard t
 **Why:** on 10 October 2026, the user described this specific friction while using the teacher dashboard.
 
 **How to apply:** when reorganizing the Teacher Studio, move management views into their own relevant tabs and make adding a live-class link clear without removing existing capabilities.
+
+Keep student-facing dashboard copy concise, practical, and professional. Avoid promotional “first run” language and filler; prioritize what students need to study and join their sessions.
+
+**Why:** on 13 October 2026, the user asked to replace the “Your first run is live” message and surrounding fluff with minimal student-focused wording.
+
+**How to apply:** use plain course-overview language and short descriptions of lessons, resources, announcements, and live-session information.
