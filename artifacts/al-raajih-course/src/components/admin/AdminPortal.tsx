@@ -210,13 +210,12 @@ export default function AdminPortal() {
         <section className="admin-main">
           <div className="admin-heading-row">
             <div>
-              <p className="admin-eyebrow">INSTITUTE OPERATIONS <span>/</span> {activePage === "accounts" ? "PEOPLE & ACCESS" : "INVITATIONS"}</p>
-              <h1>{activePage === "accounts" ? <>People & access<span className="title-period">.</span></> : <>Invite <span className="title-period">people.</span></>}</h1>
+              <p className="admin-eyebrow">ADMIN <span>/</span> {activePage === "accounts" ? "PEOPLE & ACCESS" : "INVITATIONS"}</p>
+              <h1>{activePage === "accounts" ? "People & access" : "Invite people"}</h1>
               <p className="admin-intro">{activePage === "accounts"
-                ? "Manage who learns, who teaches, and where each person belongs."
-                : "Welcome new teachers and learners into the right course."}</p>
+                ? "Manage student and teacher accounts, roles, and course access."
+                : "Create course invitations and assign the right role and courses."}</p>
             </div>
-            <div className="admin-heading-aside"><span className="heading-aside-icon"><ShieldCheck size={17} /></span><span><small>ACCESS CONTROL</small><strong>Thoughtful by design</strong></span></div>
           </div>
 
           <div className="admin-overview" aria-label="Account totals">
@@ -311,7 +310,7 @@ export default function AdminPortal() {
               </aside>
             </div>
           )}
-          <footer className="admin-footer"><span>AL-RAAJIH INSTITUTE</span><span>Learn with care. Teach with clarity.</span><span>TAHFATUL ATFAAL · ADMIN</span></footer>
+          <footer className="admin-footer"><span>AL-RAAJIH INSTITUTE</span><span>ADMIN · TUHFATUL ATFAAL</span></footer>
         </section>
       </div>
 
