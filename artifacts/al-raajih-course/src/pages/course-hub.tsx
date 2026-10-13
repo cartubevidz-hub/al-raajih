@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { ArrowUpRight, BookOpen, LibraryBig } from "lucide-react";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
+import { usePublicPageMeta } from "@/components/public-site-shell";
 import "@/styles/course-hub.css";
 
 const courseCover = (fileName: string) =>
@@ -43,6 +44,7 @@ const courses = [
 ];
 
 export default function CourseHubPage() {
+  usePublicPageMeta("Qur’an Courses", "Explore current Qur’anic studies courses at Al-Raajih Institute, meet the teachers and review the confirmed course information.");
   return (
     <div className="course-hub" id="course-hub-app">
       <aside className="hub-app-rail" aria-label="Al-Raajih Institute learning navigation">
@@ -55,6 +57,14 @@ export default function CourseHubPage() {
             <LibraryBig size={18} strokeWidth={1.8} aria-hidden="true" />
             <span>Course library</span>
           </Link>
+        </nav>
+        <p className="hub-app-section-label">Institute</p>
+        <nav className="hub-app-course-nav" aria-label="Institute pages">
+          <Link className="hub-app-nav-link" href="/"><span>Institute home</span></Link>
+          <Link className="hub-app-nav-link" href="/about"><span>About</span></Link>
+          <Link className="hub-app-nav-link" href="/roadmap"><span>Study roadmap</span></Link>
+          <Link className="hub-app-nav-link" href="/plans"><span>Plans & fees</span></Link>
+          <Link className="hub-app-nav-link" href="/contact"><span>Contact</span></Link>
         </nav>
         <p className="hub-app-section-label">Explore courses</p>
         <nav className="hub-app-course-nav" aria-label="Course pages">
@@ -84,10 +94,15 @@ export default function CourseHubPage() {
             </Link>
           </header>
           <nav className="hub-app-mobile-nav" aria-label="Course pages">
+            <Link href="/">Institute</Link>
+            <Link href="/about">About</Link>
+            <Link href="/roadmap">Roadmap</Link>
             <Link className="is-active" href="/courses" aria-current="page">All courses</Link>
             {courses.map((course) => (
               <Link href={course.href} key={course.href}>{course.title}</Link>
             ))}
+            <Link href="/plans">Plans</Link>
+            <Link href="/contact">Contact</Link>
           </nav>
         </div>
 
@@ -145,7 +160,13 @@ export default function CourseHubPage() {
         </main>
         <footer className="hub-footer">
           <span>Al-Raajih Institute</span>
-          <span>Course discovery</span>
+          <nav className="hub-footer-site-links" aria-label="Institute footer navigation">
+            <Link href="/">Home</Link>
+            <Link href="/about">About</Link>
+            <Link href="/roadmap">Roadmap</Link>
+            <Link href="/plans">Plans</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
           <Link href="/sign-in" data-testid="link-footer-portal">Learner portal <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </footer>
       </div>

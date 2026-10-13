@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import { Link } from "wouter";
 import "@/styles/track-selection.css";
 import "@/styles/track-selection-refined.css";
+import { usePublicPageMeta } from "@/components/public-site-shell";
 
 const instituteLogo = `${import.meta.env.BASE_URL}images/al-raajih-logo.png`;
 
@@ -24,6 +25,7 @@ function GatewayFrame({ children }: { children: ReactNode }) {
 }
 
 export default function TrackSelectionPage() {
+  usePublicPageMeta("Choose a Study Path", "Choose a Qur’an or Arabic study pathway at Al-Raajih Institute and explore the available areas of learning.");
   return (
     <div className="rr-gateway rr-gateway--path-redesign">
       <div className="rr-grain" aria-hidden="true" />
@@ -92,6 +94,7 @@ export default function TrackSelectionPage() {
 }
 
 export function ArabicComingSoonPage() {
+  usePublicPageMeta("Arabic Courses", "Arabic courses are coming soon at Al-Raajih Institute. Contact us to learn about the Arabic study pathway.");
   return (
     <GatewayFrame>
       <main className="raajih-gateway__main">

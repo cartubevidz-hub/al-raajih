@@ -6,10 +6,12 @@ import "@/styles/course-home-polished.css";
 import "@/styles/course-home-light-editorial.css";
 import "@/styles/course-study-section.css";
 import { PublicCourseNav } from "@/components/public-course-nav";
+import { PublicSiteFooter, usePublicPageMeta } from "@/components/public-site-shell";
 
 const IMG = `${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`;
 
 export default function CoursePage() {
+  usePublicPageMeta("Tuhfatul Atfaal Course", "Study the core tajwīd rules of Tuhfatul Atfaal in a guided sharḥ with Ustadh Ibrahim. Weekly lessons begin 17 October. Fee £45.");
   return (
     <div className="polished-course">
       <div className="raajih-page">
@@ -109,6 +111,7 @@ export default function CoursePage() {
 
         <EnrollmentSection />
       </main>
+      <PublicSiteFooter tone="light" />
       </div>
     </div>
   );

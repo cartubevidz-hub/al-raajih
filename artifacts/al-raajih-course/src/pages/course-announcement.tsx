@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, MessageCircle, UserRound } from "luc
 import { PublicCourseNav } from "@/components/public-course-nav";
 import { COURSE_WHATSAPP_NUMBER } from "@/lib/course-contact";
 import "@/styles/course-announcement.css";
+import { PublicSiteFooter, usePublicPageMeta } from "@/components/public-site-shell";
 
 type CourseAnnouncementProps = {
   title: string;
@@ -12,6 +13,7 @@ type CourseAnnouncementProps = {
 };
 
 export default function CourseAnnouncement({ title, teacher, slug, accent }: CourseAnnouncementProps) {
+  usePublicPageMeta(`${title} Course Information`, `${title} with ${teacher} at Al-Raajih Institute. Further course details are forthcoming; contact the institute for updates.`);
   const message = `Assalamu alaikum, I would like to enquire about the ${title} course with Al-Raajih Institute. Please share details when available.`;
   const contactHref = `https://wa.me/${COURSE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
@@ -152,7 +154,7 @@ export default function CourseAnnouncement({ title, teacher, slug, accent }: Cou
           </div>
         )}
       </main>
-      <footer className="announcement-footer"><Link href="/courses" data-testid={`link-institute-footer-${slug}`}>Al-Raajih Institute</Link><span>Course information</span><Link href="/sign-in" data-testid={`link-portal-footer-${slug}`}>Learner portal <ArrowUpRight size={14} aria-hidden="true" /></Link></footer>
+      <PublicSiteFooter tone="light" />
     </div>
   );
 }

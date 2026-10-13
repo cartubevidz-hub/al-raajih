@@ -73,6 +73,43 @@
   background: #40583b;
 }
 
+.course-public-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(11px, 1.8vw, 26px);
+  margin-left: auto;
+}
+
+.course-public-navigation a {
+  color: #596258;
+  font-size: 10px;
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+.course-public-navigation a:hover {
+  color: #526a48;
+}
+
+.course-public-menu-button {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(38, 55, 45, .2);
+  background: transparent;
+  color: #344a3a;
+  cursor: pointer;
+}
+
+.public-course-header .course-public-navigation a:focus-visible,
+.public-course-header .course-public-menu-button:focus-visible {
+  outline: 2px solid #a58a5e;
+  outline-offset: 3px;
+}
+
 .public-course-header a:focus-visible,
 .course-hub a:focus-visible {
   outline: 2px solid var(--hub-brass);
@@ -391,6 +428,10 @@
     padding-inline: 34px;
   }
 
+  .course-public-navigation {
+    gap: 10px;
+  }
+
   .public-course-brand img {
     width: 166px;
   }
@@ -470,10 +511,11 @@
 
 @media (max-width: 620px) {
   .public-course-header {
+    position: sticky;
     min-height: 66px;
     justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 0;
+    flex-wrap: wrap;
+    gap: 0 10px;
     padding: 0 22px;
   }
 
@@ -489,6 +531,38 @@
   .public-portal-link {
     min-height: 38px;
     padding-inline: 11px;
+  }
+
+  .course-public-menu-button {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .course-public-navigation {
+    position: absolute;
+    top: calc(100% - 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 7px 22px 13px;
+    border-bottom: 1px solid rgba(38, 55, 45, .12);
+    background: #f8f5ed;
+  }
+
+  .course-public-navigation.is-open {
+    display: flex;
+  }
+
+  .course-public-navigation a {
+    display: flex;
+    min-height: 41px;
+    align-items: center;
+    border-bottom: 1px solid rgba(38, 55, 45, .08);
+    font-size: 11px;
   }
 
   .catalog-heading {
