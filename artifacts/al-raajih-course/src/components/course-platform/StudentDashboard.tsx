@@ -180,11 +180,6 @@ export default function StudentDashboard({
                   <h1>Good to see you <em>back.</em></h1>
                   <p>Your {courseTitle} study, all in one place.</p>
                 </div>
-                <a className="sw-instructor-chip" href="#instructor" data-testid="link-instructor">
-                  <span className="sw-instructor-initial" aria-hidden="true">{instructorName.trim().charAt(0).toUpperCase()}</span>
-                  <span><small>LEARNING WITH</small><strong>{instructorName}</strong></span>
-                  <ChevronRight size={16} />
-                </a>
               </section>
 
               <div className="sw-dashboard-grid">

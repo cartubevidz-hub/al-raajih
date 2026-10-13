@@ -67,14 +67,14 @@
 .sw-mini-progress>span { display: block; height: 100%; border-radius: inherit; background: var(--sw-olive); transition: width .25s; }
 .sw-mini-progress-caption { display: flex; justify-content: space-between; margin-top: 6px; color: #898b7e; font: 8px "IBM Plex Mono", monospace; }
 .sw-sidebar-bottom { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 14px 7px 2px; border-top: 1px solid var(--sw-line); }
-.sw-teacher-avatar, .sw-guide-avatar, .sw-instructor-initial {
+.sw-teacher-avatar, .sw-guide-avatar {
   display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #d8cfb2;
   border-radius: 50%; background: #f4f0e4; color: var(--sw-olive-dark); font: italic 19px "Lora", serif;
 }
 .sw-teacher-avatar { width: 35px; height: 35px; }
 .sw-sidebar-bottom>div:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
-.sw-sidebar-bottom small, .sw-instructor-chip small { color: #969587; font-size: 7px; font-weight: 800; letter-spacing: .75px; }
-.sw-sidebar-bottom strong, .sw-instructor-chip strong { font: 600 13px "Lora", serif; }
+.sw-sidebar-bottom small { color: #969587; font-size: 7px; font-weight: 800; letter-spacing: .75px; }
+.sw-sidebar-bottom strong { font: 600 13px "Lora", serif; }
 .sw-online-dot { width: 7px; height: 7px; border-radius: 50%; background: #90a17d; box-shadow: 0 0 0 3px #e8ede3; }
 
 .sw-main { min-width: 0; }
@@ -112,12 +112,6 @@
 .sw-welcome h1 { margin: 7px 0 4px; font: 500 clamp(25px, 2.5vw, 34px)/1.2 "Lora", serif; letter-spacing: -.85px; }
 .sw-welcome h1 em { color: var(--sw-olive); font-weight: 500; }
 .sw-welcome p { margin: 0; color: var(--sw-muted); font-size: 11px; }
-.sw-instructor-chip { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border: 1px solid #e3dfd3; border-radius: 16px; background: rgba(252, 250, 244, .72); transition: border-color .18s, transform .18s; }
-.sw-instructor-chip:hover { transform: translateY(-1px); border-color: #c8cbbd; }
-.sw-instructor-initial { width: 34px; height: 34px; font-size: 18px; }
-.sw-instructor-chip>span:nth-child(2) { display: flex; flex-direction: column; gap: 2px; }
-.sw-instructor-chip>svg { margin-left: 5px; color: #8b9184; }
-
 .sw-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(260px, .78fr); align-items: start; gap: 20px; }
 .sw-progress-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 20px; }
 .sw-primary-column { display: flex; min-width: 0; flex-direction: column; gap: 20px; }
@@ -341,7 +335,6 @@
   .sw-welcome h1 { font-size: clamp(25px, 7vw, 32px); }
   .sw-page-intro { margin-bottom: 16px; }
   .sw-page-intro h1 { font-size: clamp(25px, 7vw, 32px); }
-  .sw-instructor-chip { align-self: stretch; max-width: 100%; }
   .sw-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
   .sw-primary-column, .sw-dashboard-aside { display: contents; }
   .sw-feature-card { grid-template-columns: minmax(0, 1fr); border-radius: 21px; }
@@ -415,12 +408,10 @@
 .sw-sidebar { border-color: var(--sw-line); background: rgba(251, 252, 251, .96); }
 .sw-brand-mark,
 .sw-teacher-avatar,
-.sw-guide-avatar,
-.sw-instructor-initial { border-color: #cbd8d8; background: #e7efed; color: #405b60; }
+.sw-guide-avatar { border-color: #cbd8d8; background: #e7efed; color: #405b60; }
 .sw-brand-type small,
 .sw-side-label,
-.sw-sidebar-bottom small,
-.sw-instructor-chip small { color: #5e727c; }
+.sw-sidebar-bottom small { color: #5e727c; }
 .sw-nav button { color: #536a73; }
 .sw-nav button:hover { background: #eaf1f0; color: var(--sw-ink); }
 .sw-nav button.active { border-color: #cbd9d9; background: #e7efed; color: #405b60; }
@@ -473,9 +464,6 @@
 .sw-welcome h1 em,
 .sw-community-heading h1 em,
 .sw-view-all { color: #516e72; }
-.sw-instructor-chip { border-color: var(--sw-line); background: rgba(251, 252, 251, .78); }
-.sw-instructor-chip:hover { border-color: #b9cacc; }
-.sw-instructor-chip>svg,
 .sw-row-arrow { color: #688184; }
 .sw-feature-card { background: var(--sw-surface); }
 .sw-media { background: #34454d; }
