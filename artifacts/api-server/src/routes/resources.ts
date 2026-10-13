@@ -136,6 +136,7 @@ router.post("/resources/upload-url", async (req, res): Promise<void> => {
     const objectPath = objectStorage.normalizeObjectEntityPath(uploadURL);
     res.json(RequestCourseResourceUploadUrlResponse.parse({
       uploadURL,
+      courseId: parsed.data.courseId,
       objectPath,
       kind: parsed.data.kind,
       fileName,
