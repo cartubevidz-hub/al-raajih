@@ -189,7 +189,6 @@ export default function TeacherMaterials() {
         </nav>
         <div className="si-side-label si-links-label">COURSE LINKS</div>
         <nav className="si-nav si-link-nav" aria-label="Course actions">
-          <button type="button" onClick={openStudentPreview} data-testid="link-student-preview"><Eye size={17} /><span>Student preview</span><ArrowUpRight size={14} /></button>
           <button type="button" onClick={() => void signOut()} data-testid="button-sign-out"><LogOut size={17} /><span>Sign out</span></button>
         </nav>
         <div className="si-sidebar-bottom">
