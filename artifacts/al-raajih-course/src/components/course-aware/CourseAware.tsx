@@ -8,21 +8,22 @@ import {
   useListCommunityPosts, useCreateCommunityPost,
   type Course, type CourseId, type CourseLesson, type LessonInput, type TeacherLesson, type LiveSession,
 } from "@workspace/api-client-react";
-import { ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, FileText, FolderOpen, LogOut, MessageCircle, Plus, Radio, Search, Video } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronRight, FileText, FolderOpen, LogOut, MessageCircle, Plus, Radio, Search, Video } from "lucide-react";
 import { useAppAuth } from "@/hooks/auth-context";
 import CommunityFeed from "../course-platform/CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import LiveSessionManager from "../teacher-studio/LiveSessionManager";
 import LearningSpace from "../course-platform/LearningSpace";
 import "./course-aware.css";
+import "./learner-home.css";
 
 type AreaProps = { userId?: string };
 type Tab = "overview" | "lessons" | "resources" | "live" | "community";
 const courseTitle = (course: Course) => course.title;
 
-function Frame({ children, area }: { children: React.ReactNode; area: "LEARNING SPACE" | "TEACHER STUDIO" }) {
+function Frame({ children, area, learnerHome = false }: { children: React.ReactNode; area: "LEARNING SPACE" | "TEACHER STUDIO"; learnerHome?: boolean }) {
   const { signOut } = useAppAuth();
-  return <main className="ca"><div className="ca-shell">
+  return <main className={`ca${learnerHome ? " lrh" : ""}`}><div className="ca-shell">
     <header className="ca-top"><Link href="/learn" className="ca-brand"><span className="ca-seal">ر</span><span><b>AL-RAAJIH INSTITUTE</b><small>{area}</small></span></Link>
       <div className="ca-top-actions"><Link href="/courses">Institute courses</Link><button type="button" onClick={() => void signOut()}><LogOut size={14} /> Sign out</button></div>
     </header>{children}
@@ -39,6 +40,36 @@ function CourseCards({ courses, area }: { courses: Course[]; area: "learn" | "te
   </Link>)}</div>;
 }
 
+const COURSE_COVERS: Record<CourseId, string> = {
+  "tuhfatul-atfaal": "tuhfatul-atfaal.webp",
+  jazariyyah: "jazariyyah.webp",
+  "shatibiyya-durrah": "shatibiyya-durrah.webp",
+};
+
+function LearnerCourseCards({ courses }: { courses: Course[] }) {
+  return <section className="lrh-courses" aria-label="Assigned courses">
+    {courses.map((course, index) => (
+      <Link key={course.id} href={`/learn/${course.id}`} className="lrh-course">
+        <div className="lrh-cover" aria-hidden="true">
+          <img src={`${import.meta.env.BASE_URL}images/course-covers/${COURSE_COVERS[course.id]}`} alt="" />
+        </div>
+        <div className="lrh-course-body">
+          <div className="lrh-course-meta">
+            <span className="lrh-course-index">{String(index + 1).padStart(2, "0")}</span>
+            <span className="lrh-eyebrow">ASSIGNED COURSE</span>
+          </div>
+          <h2>{course.title}</h2>
+          <p>{course.description}</p>
+          <div className="lrh-course-foot">
+            <span className="lrh-instructor-label">INSTRUCTOR<strong>{course.instructorName || "Al-Raajih Institute"}</strong></span>
+            <span className="lrh-course-open">Open course <i><ArrowUpRight size={16} /></i></span>
+          </div>
+        </div>
+      </Link>
+    ))}
+  </section>;
+}
+
 export function LearnerArea(_props: AreaProps) {
   const { user } = useAppAuth();
   const params = useParams<{ courseId?: string }>();
@@ -48,8 +79,30 @@ export function LearnerArea(_props: AreaProps) {
   const selected = courses.find(course => course.id === courseId);
   if (coursesQuery.isLoading) return <StatePage title="Opening your study space" copy="Checking the courses assigned to your account." loading />;
   if (coursesQuery.error) return <StatePage title="Your courses could not load" copy={coursesQuery.error.message} retry={() => void coursesQuery.refetch()} />;
-  if (!courseId) return <Frame area="LEARNING SPACE"><section className="ca-hero"><div><span className="ca-eyebrow">AL-RAAJIH · YOUR STUDY</span><h1>Your learning space.</h1><p>Continue with a course assigned to you by the institute. Your lessons and course community are gathered here.</p></div><span className="ca-count">{courses.length} {courses.length === 1 ? "COURSE" : "COURSES"} ASSIGNED</span></section>
-    {courses.length ? <CourseCards courses={courses} area="learn" /> : <div className="ca-state"><span className="ca-eyebrow">NO COURSE ACCESS</span><h2>Your study space is ready.</h2><p>No courses have been assigned to this account yet. Please contact the institute team to ask about access. Course access is assigned by institute staff after payment has been verified.</p><Link href="/courses" className="ca-primary">Explore institute courses</Link></div>}
+  if (!courseId) return <Frame area="LEARNING SPACE" learnerHome>
+    <section className="lrh-welcome">
+      <div className="lrh-welcome-copy">
+        <span className="lrh-eyebrow">AL-RAAJIH <i /> YOUR STUDY</span>
+        <h1>Your learning<br /><em>space.</em></h1>
+        <p>Continue with a course assigned to you by the institute. Your lessons and course community are gathered here.</p>
+      </div>
+      <aside className="lrh-count" aria-label={`${courses.length} ${courses.length === 1 ? "course" : "courses"} assigned`}>
+        <span className="lrh-count-number">{String(courses.length).padStart(2, "0")}</span>
+        <span className="lrh-count-label">{courses.length === 1 ? <>COURSE<br />ASSIGNED</> : <>COURSES<br />ASSIGNED</>}</span>
+      </aside>
+    </section>
+    {courses.length ? <>
+      <div className="lrh-section-heading">
+        <div><span className="lrh-eyebrow">A PLACE TO BEGIN</span><h2>Your assigned {courses.length === 1 ? "course" : "courses"}</h2></div>
+        <span className="lrh-count-note">{courses.length} {courses.length === 1 ? "course" : "courses"}</span>
+      </div>
+      <LearnerCourseCards courses={courses} />
+    </> : <div className="lrh-empty">
+      <span className="lrh-eyebrow">NO COURSE ACCESS</span>
+      <h2>Your study space is ready.</h2>
+      <p>No courses have been assigned to this account yet. Please contact the institute team to ask about access. Course access is assigned by institute staff after payment has been verified.</p>
+      <Link href="/courses">Explore institute courses <ArrowUpRight size={16} /></Link>
+    </div>}
   </Frame>;
   if (!selected) return <StatePage title="Course access is not available" copy="This course is not assigned to your learner account. Contact the institute if you believe this is a mistake." />;
   return <LearningSpace
