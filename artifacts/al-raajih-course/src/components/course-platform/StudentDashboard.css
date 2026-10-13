@@ -1,13 +1,13 @@
 .sw-app {
-  --sw-paper: #f2efe7;
+  --sw-paper: #f3f0e7;
   --sw-surface: #fcfaf4;
   --sw-surface-soft: #f7f5ed;
-  --sw-ink: #26382d;
-  --sw-olive: #596f4e;
-  --sw-olive-dark: #42543b;
-  --sw-brass: #a4895d;
-  --sw-muted: #798174;
-  --sw-line: #e2dfd5;
+  --sw-ink: #29382d;
+  --sw-olive: #5d724d;
+  --sw-olive-dark: #344837;
+  --sw-brass: #ad8e56;
+  --sw-muted: #74796f;
+  --sw-line: #dfd9ca;
   min-height: 100dvh;
   color: var(--sw-ink);
   background: radial-gradient(ellipse at 72% 0%, rgba(224, 226, 210, .52), transparent 42%), var(--sw-paper);
@@ -660,3 +660,90 @@
   .sw-published-lesson>button { margin-left: 47px; }
   .sw-published-lesson-empty { align-items: flex-start; flex-direction: column; }
 }
+
+/* Imperial forest-and-brass finish: a formal navigation rail with calm,
+   parchment-toned study surfaces and clear green progress accents. */
+.sw-app {
+  background: radial-gradient(ellipse at 72% 0%, rgba(194, 174, 125, .13), transparent 42%), var(--sw-paper);
+}
+.sw-app a:focus-visible, .sw-app button:focus-visible, .sw-app input:focus-visible { outline-color: #ad8e56; }
+.sw-sidebar {
+  border-right-color: rgba(190, 163, 101, .3);
+  background: linear-gradient(165deg, #263a2e 0%, #203328 58%, #1b2c23 100%);
+  color: #f4efe2;
+  box-shadow: 10px 0 32px rgba(36, 48, 38, .1);
+}
+.sw-brand {
+  padding: 11px 9px 26px;
+}
+.sw-brand-logo {
+  padding: 8px 10px;
+  border: 1px solid rgba(190, 163, 101, .46);
+  border-radius: 13px;
+  background: #f7f3e8;
+}
+.sw-side-label { color: #c4b58a; }
+.sw-nav button { color: #ded9ca; }
+.sw-nav button:hover { background: rgba(255, 255, 255, .075); color: #fffaf0; }
+.sw-nav button.active {
+  border-color: rgba(203, 178, 119, .44);
+  background: rgba(173, 146, 84, .18);
+  color: #f4e7bf;
+}
+.sw-nav button.active svg { color: #d0b36f; }
+.sw-nav button>i { background: rgba(255, 255, 255, .1); color: #e0d5b8; }
+.sw-nav button.sw-signout { border-top-color: rgba(233, 225, 203, .2); color: #d7c9a9; }
+.sw-nav button.sw-signout:hover { background: rgba(255, 255, 255, .075); color: #fffaf0; }
+.sw-sidebar-course {
+  border-color: rgba(192, 164, 103, .42);
+  background: #f7f3e9;
+  box-shadow: 0 10px 24px rgba(12, 24, 18, .18);
+  color: var(--sw-ink);
+}
+.sw-sidebar-bottom { border-top-color: rgba(233, 225, 203, .2); }
+.sw-sidebar-bottom small { color: #c5b98f; }
+.sw-sidebar-bottom strong { color: #f3efe4; }
+.sw-teacher-avatar {
+  border-color: rgba(197, 170, 111, .55);
+  background: rgba(255, 250, 235, .08);
+  color: #e0c982;
+}
+.sw-online-dot { background: #a8b98b; box-shadow: 0 0 0 3px rgba(169, 187, 137, .16); }
+.sw-mini-progress-caption { color: #737a70; }
+.sw-live-welcome h1, .sw-live-welcome h1 em { color: var(--sw-ink); }
+.sw-live-welcome h1 em { color: var(--sw-olive); }
+.sw-live-welcome p { color: var(--sw-muted); }
+.sw-next-session-card {
+  border-color: #e2d7bd;
+  background: linear-gradient(145deg, #fbf8ef, #f1eee4 85%);
+  box-shadow: 0 9px 28px rgba(45, 54, 41, .05);
+}
+.sw-next-session-heading .sw-eyebrow { color: #7a715d; }
+.sw-next-session-heading h2, .sw-session-empty strong, .sw-session-copy h3,
+.sw-first-run-note h2, .sw-course-shortcuts h2, .sw-published-materials h2 { color: var(--sw-ink); }
+.sw-session-empty {
+  border-color: #e3dfd3;
+  background: rgba(252, 250, 244, .9);
+}
+.sw-session-icon, .sw-note-icon, .sw-published-lesson-icon {
+  border-color: #d9dfd0;
+  background: #edf0e8;
+  color: #53694a;
+}
+.sw-session-empty small, .sw-first-run-note p, .sw-course-shortcut-list>button small,
+.sw-published-lesson-copy small { color: #72796f; }
+.sw-session-empty button, .sw-published-lesson>button, .sw-published-lesson-empty>button {
+  border-color: #d5ddcb;
+  background: #eef1e8;
+  color: #40543b;
+}
+.sw-session-link-pending { background: #f0efe7; color: #52614c; }
+.sw-first-run-note { background: linear-gradient(145deg, #edf1e9, #f9f8f2); }
+.sw-course-shortcut-list>button { border-top-color: #e7e4d9; color: #53694a; }
+.sw-course-shortcut-list>button strong { color: #40543b; }
+.sw-course-shortcut-list>button>svg:last-child { color: #9a885c; }
+.sw-course-shortcut-list>button:hover strong { color: #29382d; }
+.sw-published-lesson, .sw-published-lesson-empty { border-top-color: #e5e1d5; }
+.sw-published-lesson-copy strong { color: #29382d; }
+.sw-course-first-run { background: #edf0e8; color: #40543b; }
+.sw-mobile-nav>button[aria-current="page"] { background: #e9ede4; color: #344837; }
