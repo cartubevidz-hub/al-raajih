@@ -39,8 +39,8 @@ Keep the student home focused: do not repeat a published-lesson preview when “
 
 **How to apply:** avoid duplicating lesson titles and open-lesson actions on the home screen; keep lesson browsing in its dedicated view.
 
-Keep the Teacher Studio top bar minimal: omit static readiness copy such as “Studio ready” and show sign-out as an icon with an accessible label.
+Keep student and teacher top bars minimal: omit static readiness copy and show sign-out as an icon with an accessible label.
 
-**Why:** on 13 October 2026, the user asked to remove the readiness label and sign-out text for a more minimal navigation.
+**Why:** on 13 October 2026, the user asked to remove the readiness label and sign-out text in both study spaces for a more minimal navigation.
 
-**How to apply:** remove non-action status copy from the Teacher Studio top bar; use a clearly labeled icon-only sign-out control with a usable hit area.
+**How to apply:** remove non-action status copy; use a clearly labeled icon-only sign-out control with a usable hit area.

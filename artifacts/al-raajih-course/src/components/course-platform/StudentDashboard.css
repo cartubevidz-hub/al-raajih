@@ -86,9 +86,9 @@
 .sw-course-library-link { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid var(--sw-line); border-radius: 11px; color: var(--sw-olive-dark) !important; background: rgba(252, 250, 244, .66); font-size: 9px; font-weight: 700; transition: background .18s, border-color .18s; }
 .sw-course-library-link:hover { border-color: #c8cbbd; background: var(--sw-surface); }
 .sw-app .sw-topbar-signout {
-  display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 7px;
-  padding: 0 11px; border: 1px solid var(--sw-line); border-radius: 11px;
-  background: rgba(252, 250, 244, .66); color: #765e5a; font-size: 9px; font-weight: 700;
+  display: inline-grid; width: 36px; min-width: 36px; min-height: 36px; place-items: center;
+  padding: 0; border: 1px solid var(--sw-line); border-radius: 11px;
+  background: rgba(252, 250, 244, .66); color: #765e5a;
   cursor: pointer; transition: background .18s, border-color .18s, color .18s;
 }
 .sw-app .sw-topbar-signout:hover { border-color: #d3c4bd; background: #f2eeeb; color: #704c46; }
@@ -577,8 +577,4 @@
     outline: 2px solid #d7ba7a;
     outline-offset: 2px;
   }
-}
-@media (max-width: 380px) {
-  .sw-topbar-signout { width: 36px; padding: 0; }
-  .sw-topbar-signout>span { display: none; }
 }

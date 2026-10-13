@@ -147,8 +147,8 @@ export default function StudentDashboard({
               <Link className="sw-course-library-link" href="/learn" data-testid="link-my-courses-student">
                 <LibraryBig size={15} aria-hidden="true" /><span>My courses</span>
               </Link>
-              <button className="sw-topbar-signout" type="button" aria-label="Sign out" onClick={() => void onSignOut()} data-testid="button-sign-out">
-                <LogOut size={15} aria-hidden="true" /><span>Sign out</span>
+              <button className="sw-topbar-signout" type="button" aria-label="Sign out" title="Sign out" onClick={() => void onSignOut()} data-testid="button-sign-out">
+                <LogOut size={16} aria-hidden="true" />
               </button>
             </div>
           </header>
