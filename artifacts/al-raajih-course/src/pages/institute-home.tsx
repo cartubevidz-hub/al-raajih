@@ -1,7 +1,7 @@
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
 import { Link } from "wouter";
 import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
-import "@/styles/institute-refresh.css";
+import "@/styles/institute-home-reimagined.css";
 
 const scholars = [
   {
@@ -9,21 +9,27 @@ const scholars = [
     field: "QUR’ANIC SCIENCES",
     name: "Sheikh Mustafa Al-Asaar",
     arabic: "الشيخ د. مصطفى الأعصر",
-    description: "Professor at Al-Azhar University in Tanta, specialising in Qur’anic and Islamic sciences and Arabic. He holds ijazah in the minor and major ways, supervises postgraduate research, and is an author.",
+    image: `${import.meta.env.BASE_URL}images/scholar-portraits/mustafa-al-asaar.png`,
+    description:
+      "Professor at Al-Azhar University in Tanta, specialising in Qur’anic and Islamic sciences and Arabic. He holds ijazah in the minor and major ways, supervises postgraduate research, and is an author.",
   },
   {
     index: "02",
     field: "QIRAA’AAT",
     name: "Sheikh Muhammad Yunus Al-Ghalban",
     arabic: "الشيخ محمد يونس غلبان الدسوقي",
-    description: "Known for a short chain of transmission, ijazah in seven qira’at and a high isnad. A student of Sheikh Al-Fadili Abu Layla, he has granted ijazah to notable reciters.",
+    image: `${import.meta.env.BASE_URL}images/scholar-portraits/muhammad-yunus-al-ghalban.png`,
+    description:
+      "Known for a short chain of transmission, ijazah in seven qira’at and a high isnad. A student of Sheikh Al-Fadili Abu Layla, he has granted ijazah to notable reciters.",
   },
   {
     index: "03",
     field: "ARABIC & BALAGHAH",
     name: "Sheikh Abdulrahman Fooda",
     arabic: "الشيخ د. عبدالرحمن فودة",
-    description: "A scholar of Qur’anic and general balaghah, and professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University. He authored Bustan El Huda and an index to Fath Al-Bari.",
+    image: `${import.meta.env.BASE_URL}images/scholar-portraits/abdulrahman-fooda.png`,
+    description:
+      "A scholar of Qur’anic and general balaghah, and professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University. He authored Bustan El Huda and an index to Fath Al-Bari.",
   },
 ];
 
@@ -34,116 +40,188 @@ export default function InstituteHomePage() {
   );
 
   return (
-    <PublicSiteShell>
-      <main id="public-main" className="institute-home institute-refresh">
-        <section className="home-hero refresh-hero" aria-labelledby="home-title">
-          <div
-            className="home-hero-image"
-            role="img"
-            aria-label="An illuminated Qur’anic manuscript resting open on a traditional book stand"
-            style={{ backgroundImage: `url("${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png")` }}
-          />
-          <div className="home-hero-shade" />
-          <div className="home-hero-content">
-            <p className="home-kicker"><span /> AL-RAAJIH INSTITUTE <span>·</span> LONDON</p>
-            <h1 id="home-title">A tradition of learning.<br /><em>A place to belong.</em></h1>
-            <p className="home-hero-lede">Traditional Qur’anic and Arabic study, guided by qualified teachers and a community that values every step.</p>
-            <div className="home-hero-actions">
-              <Link className="gold-button" href="/roadmap">Explore the pathways <ArrowUpRight size={16} aria-hidden="true" /></Link>
-              <Link className="text-button" href="/courses">Browse courses <ArrowRight size={16} aria-hidden="true" /></Link>
+    <PublicSiteShell tone="light">
+      <div className="raajih-reimagined">
+        <main id="public-main">
+          <section className="rr-hero" aria-labelledby="rr-hero-title">
+            <div className="rr-hero-copy">
+              <p className="rr-eyebrow"><span /> AL-RAAJIH INSTITUTE <i /> LONDON</p>
+              <h1 id="rr-hero-title">A tradition of learning.<br /><em>A place to belong.</em></h1>
+              <p className="rr-hero-lede">
+                Traditional Qur’anic and Arabic study, guided by qualified teachers and a community that values every step.
+              </p>
+              <div className="rr-hero-actions">
+                <Link className="rr-button rr-button-brass" href="/roadmap">
+                  Explore the pathways <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+                <Link className="rr-text-link" href="/courses">
+                  Browse courses <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="rr-hero-signoff">
+                <span className="rr-signoff-rule" />
+                <span>Knowledge, carried with care</span>
+              </div>
             </div>
-          </div>
-          <div className="home-hero-caption"><span>AL-RAAJIH INSTITUTE</span><span>Knowledge, carried with care</span></div>
-        </section>
-
-        <section className="refresh-film" aria-labelledby="film-title">
-          <div className="refresh-film-copy">
-            <p className="public-kicker">A welcome from Al-Raajih</p>
-            <h2 id="film-title">Meet the institute.</h2>
-            <p>Discover the learning community, its approach and the tradition that informs our work.</p>
-            <a className="refresh-film-link" href="https://www.youtube.com/watch?v=YMDcV2ccw-U" target="_blank" rel="noopener noreferrer">
-              <Play size={14} aria-hidden="true" />
-              Open video on YouTube
-              <ArrowUpRight size={14} aria-hidden="true" />
+            <figure className="rr-hero-art">
+              <img
+                src={`${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`}
+                alt="An illuminated Qur’anic manuscript resting open on a traditional book stand"
+              />
+              <figcaption>
+                <span>AL-RAAJIH INSTITUTE</span>
+                <span>QUR’AN &amp; ARABIC · LONDON</span>
+              </figcaption>
+              <span className="rr-art-index" aria-hidden="true">01</span>
+            </figure>
+            <a className="rr-scroll-cue" href="#welcome">
+              <span>Discover the institute</span>
+              <span aria-hidden="true">↓</span>
             </a>
-          </div>
-          <div className="refresh-video-frame">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/YMDcV2ccw-U?rel=0&playsinline=1"
-              title="Introduction to Al-Raajih Institute"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
-        </section>
+          </section>
 
-        <section className="home-pathways public-section refresh-pathways" aria-labelledby="pathways-title">
-          <div className="refresh-pathway-heading">
-            <div>
-              <p className="public-kicker">A guided progression</p>
-              <h2 id="pathways-title">Two pathways.<br /><em>Study with direction.</em></h2>
+          <section className="rr-welcome" id="welcome" aria-labelledby="rr-welcome-title">
+            <div className="rr-section-label">
+              <span>01</span><i /> A WELCOME FROM AL-RAAJIH
             </div>
-            <p>Published study guides set out the stages of learning. They describe progression, not current enrolment.</p>
-          </div>
-          <div className="refresh-pathway-list">
-            <Link className="refresh-pathway" href="/roadmap#quran">
-              <span className="refresh-pathway-number">01</span>
-              <span className="refresh-pathway-main">
-                <span className="refresh-pathway-title">Qur’an studies</span>
-                <span className="refresh-pathway-detail">Seven stages · From Qaaidah essentials to the recitation traditions</span>
-              </span>
-              <span className="refresh-pathway-action">View pathway <ArrowUpRight size={16} aria-hidden="true" /></span>
-            </Link>
-            <Link className="refresh-pathway" href="/roadmap#arabic">
-              <span className="refresh-pathway-number">02</span>
-              <span className="refresh-pathway-main">
-                <span className="refresh-pathway-title">Arabic studies</span>
-                <span className="refresh-pathway-detail">Three stages · From foundational essentials to advanced study</span>
-              </span>
-              <span className="refresh-pathway-action">View pathway <ArrowUpRight size={16} aria-hidden="true" /></span>
-            </Link>
-          </div>
-          <Link className="refresh-all-pathways" href="/roadmap">See the full learning roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
-        </section>
+            <div className="rr-welcome-copy">
+              <p className="rr-kicker">Learning, held in community</p>
+              <h2 id="rr-welcome-title">Study with care.<br /><em>Grow with purpose.</em></h2>
+              <p className="rr-welcome-description">
+                Discover the learning community, its approach and the tradition that informs our work.
+              </p>
+              <Link className="rr-inline-link" href="/about">
+                Get to know the institute <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="rr-film">
+              <div className="rr-film-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/YMDcV2ccw-U?rel=0&playsinline=1"
+                  title="Introduction to Al-Raajih Institute"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <div className="rr-film-caption">
+                <span><Play size={13} aria-hidden="true" /> MEET THE INSTITUTE</span>
+                <a href="https://www.youtube.com/watch?v=YMDcV2ccw-U" target="_blank" rel="noopener noreferrer">
+                  Open video on YouTube <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </section>
 
-        <section className="refresh-scholars" aria-labelledby="scholars-title">
-          <div className="refresh-scholars-intro">
-            <p className="public-kicker">Scholarship & guidance</p>
-            <h2 id="scholars-title">Endorsed by<br /><em>leading scholars.</em></h2>
-            <p>Our learning is informed by scholars whose expertise spans Qur’anic sciences, recitation and Arabic.</p>
-            <Link className="underlined-link" href="/about">More about the institute <ArrowUpRight size={15} aria-hidden="true" /></Link>
-          </div>
-          <div className="refresh-scholar-list">
-            {scholars.map((scholar) => (
-              <article className="refresh-scholar" key={scholar.index}>
-                <span className="refresh-scholar-field">{scholar.index} <i /> {scholar.field}</span>
-                <div className="refresh-scholar-name">
-                  <h3>{scholar.name}</h3>
-                  <p lang="ar" dir="rtl">{scholar.arabic}</p>
-                </div>
-                <p className="refresh-scholar-description">{scholar.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+          <section className="rr-pathways" aria-labelledby="rr-pathways-title">
+            <div className="rr-pathways-top">
+              <div className="rr-section-label">
+                <span>02</span><i /> A GUIDED PROGRESSION
+              </div>
+              <p className="rr-pathways-note">
+                Published study guides set out the stages of learning. They describe progression, not current enrolment.
+              </p>
+            </div>
+            <div className="rr-pathways-heading">
+              <h2 id="rr-pathways-title">Find your line<br /><em>of study.</em></h2>
+              <Link className="rr-all-roadmap" href="/roadmap">
+                See the full learning roadmap <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="rr-pathway-grid">
+              <Link className="rr-pathway rr-pathway-quran" href="/roadmap#quran">
+                <span className="rr-pathway-meta"><span>01 / QUR’AN</span><BookOpen size={18} aria-hidden="true" /></span>
+                <span className="rr-pathway-count" aria-hidden="true">07</span>
+                <span className="rr-pathway-title">Qur’an<br /><em>studies</em></span>
+                <span className="rr-pathway-detail">Seven stages · From Qaaidah essentials to the recitation traditions</span>
+                <span className="rr-pathway-link">View pathway <ArrowUpRight size={15} aria-hidden="true" /></span>
+              </Link>
+              <Link className="rr-pathway rr-pathway-arabic" href="/roadmap#arabic">
+                <span className="rr-pathway-meta"><span>02 / ARABIC</span><BookOpen size={18} aria-hidden="true" /></span>
+                <span className="rr-pathway-count" aria-hidden="true">03</span>
+                <span className="rr-pathway-title">Arabic<br /><em>studies</em></span>
+                <span className="rr-pathway-detail">Three stages · From foundational essentials to advanced study</span>
+                <span className="rr-pathway-link">View pathway <ArrowUpRight size={15} aria-hidden="true" /></span>
+              </Link>
+            </div>
+          </section>
 
-        <section className="home-course-feature refresh-course">
-          <div className="feature-copy">
-            <p className="public-kicker">In the course library</p>
-            <span className="feature-number">TAJWĪD · POEM STUDY</span>
-            <h2>Tuhfatul<br /><em>Atfaal</em></h2>
-            <p>Explore a guided sharḥ of the poem’s core tajwīd rules with Ustadh Ibrahim. Weekly lessons begin 17 October.</p>
-            <Link className="gold-button" href="/courses/tuhfatul-atfaal">View course · £45 <ArrowUpRight size={15} aria-hidden="true" /></Link>
-          </div>
-          <div className="feature-art">
-            <img src={`${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`} alt="Illuminated Arabic manuscript open on a wooden book stand" loading="lazy" />
-            <span>THE RECITATION ARTS <i /> AL-RAAJIH</span>
-          </div>
-        </section>
+          <section className="rr-scholars" aria-labelledby="rr-scholars-title">
+            <div className="rr-scholars-heading">
+              <div className="rr-section-label">
+                <span>03</span><i /> SCHOLARSHIP &amp; GUIDANCE
+              </div>
+              <h2 id="rr-scholars-title">Endorsed by<br /><em>leading scholars.</em></h2>
+              <p>Our learning is informed by scholars whose expertise spans Qur’anic sciences, recitation and Arabic.</p>
+              <Link className="rr-inline-link" href="/about">
+                More about the institute <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="rr-scholar-grid">
+              {scholars.map((scholar) => (
+                <article className="rr-scholar" key={scholar.index}>
+                  <figure className="rr-scholar-portrait">
+                    <img
+                      src={scholar.image}
+                      alt={`Portrait of ${scholar.name}`}
+                      loading="eager"
+                      decoding="sync"
+                    />
+                    <figcaption>{scholar.index} <i /> {scholar.field}</figcaption>
+                  </figure>
+                  <div className="rr-scholar-copy">
+                    <h3>{scholar.name}</h3>
+                    <p className="rr-scholar-arabic" lang="ar" dir="rtl">{scholar.arabic}</p>
+                    <p className="rr-scholar-description">{scholar.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
 
-      </main>
+          <section className="rr-course" aria-labelledby="rr-course-title">
+            <div className="rr-course-copy">
+              <div className="rr-section-label rr-section-label-light">
+                <span>04</span><i /> IN THE COURSE LIBRARY
+              </div>
+              <p className="rr-course-class">TAJWĪD · POEM STUDY</p>
+              <h2 id="rr-course-title">Tuhfatul<br /><em>Atfaal</em></h2>
+              <p className="rr-course-description">
+                Explore a guided sharḥ of the poem’s core tajwīd rules with Ustadh Ibrahim. Weekly lessons begin 17 October.
+              </p>
+              <Link className="rr-button rr-button-brass" href="/courses/tuhfatul-atfaal">
+                View course · £45 <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+              <Link className="rr-course-more" href="/courses">
+                Discover all courses <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+            <figure className="rr-course-art">
+              <img
+                src={`${import.meta.env.BASE_URL}images/atelier-ustadh-ibrahim-manuscript.png`}
+                alt="Illuminated Arabic manuscript open on a wooden book stand"
+                loading="lazy"
+              />
+              <figcaption>THE RECITATION ARTS <i /> AL-RAAJIH</figcaption>
+            </figure>
+          </section>
+
+          <section className="rr-closing" aria-labelledby="rr-closing-title">
+            <div className="rr-closing-mark" aria-hidden="true">عِلْم</div>
+            <p className="rr-kicker">A place to begin, and keep going</p>
+            <h2 id="rr-closing-title">Make room for<br /><em>meaningful study.</em></h2>
+            <div className="rr-closing-actions">
+              <Link className="rr-button rr-button-forest" href="/courses">
+                Explore courses <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+              <Link className="rr-text-link rr-text-link-forest" href="/sign-in">
+                Learner portal <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+        </main>
+      </div>
     </PublicSiteShell>
   );
 }
