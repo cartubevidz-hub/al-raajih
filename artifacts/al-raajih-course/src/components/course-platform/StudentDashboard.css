@@ -553,3 +553,69 @@
 .sw-live-platform-status { background: #e9ede4; }
 .sw-live-join { border-color: #344837; background: #344837; }
 .sw-live-join:hover { background: #293b2e; }
+
+@media (max-width: 700px) {
+  .sw-topbar {
+    border-bottom-color: rgba(190, 161, 101, .72);
+    background: linear-gradient(110deg, #203a2c, #2b4634);
+    box-shadow: 0 4px 15px rgba(25, 39, 29, .13);
+  }
+  .sw-breadcrumb { color: #e3dac6; }
+  .sw-breadcrumb svg { color: #c5a86d; }
+  .sw-breadcrumb strong { color: #fff8e9; }
+  .sw-breadcrumb>span { color: #d9ceb5; }
+  .sw-course-library-link {
+    border-color: rgba(198, 171, 112, .58);
+    color: #f2e5c6 !important;
+    background: rgba(255, 255, 255, .065);
+  }
+  .sw-course-library-link:hover {
+    border-color: #c5a86d;
+    background: rgba(255, 255, 255, .12);
+  }
+  .sw-settings-button {
+    border-color: rgba(198, 171, 112, .45);
+    color: #f2e5c6;
+    background: rgba(255, 255, 255, .065);
+  }
+  .sw-settings-button:hover {
+    border-color: #c5a86d;
+    color: #fff8e9;
+    background: rgba(255, 255, 255, .12);
+  }
+  .sw-mobile-nav {
+    border-color: rgba(198, 171, 112, .72);
+    background: rgba(33, 54, 41, .97);
+    box-shadow: 0 12px 32px rgba(24, 37, 27, .28), 0 0 0 1px rgba(25, 42, 31, .55);
+  }
+  .sw-mobile-nav>button {
+    position: relative;
+    color: #e1dac9;
+    font-size: 8px;
+  }
+  .sw-mobile-nav>button>svg { color: #d2c29d; }
+  .sw-mobile-nav>button[aria-current="page"] {
+    background: rgba(190, 158, 95, .17);
+    color: #fff5dc;
+  }
+  .sw-mobile-nav>button[aria-current="page"]::before {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 15px;
+    height: 2px;
+    border-radius: 2px;
+    background: #c5a86d;
+    content: "";
+    transform: translateX(-50%);
+  }
+  .sw-mobile-nav>button[aria-current="page"]>svg { color: #e0c37e; }
+  .sw-mobile-nav>button.sw-mobile-signout { color: #e0d2bc; }
+  .sw-mobile-nav>button.sw-mobile-signout:hover { background: rgba(255, 255, 255, .08); }
+  .sw-topbar a:focus-visible,
+  .sw-settings-button:focus-visible,
+  .sw-mobile-nav>button:focus-visible {
+    outline: 2px solid #d7ba7a;
+    outline-offset: 2px;
+  }
+}
