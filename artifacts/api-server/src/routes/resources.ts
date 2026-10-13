@@ -4,6 +4,7 @@ import {
   CreateCourseResourceResponse,
   DeleteCourseResourceParams,
   GetCourseResourceFileParams,
+  ListCourseResourcesQueryParams,
   ListCourseResourcesResponse,
   RequestCourseResourceUploadUrlBody,
   RequestCourseResourceUploadUrlResponse,
@@ -79,6 +80,7 @@ function parseByteRange(header: string | undefined, size: number): { start: numb
 
 function resourceOutput(row: {
   id: number;
+  courseId: string;
   kind: "resource" | "recording";
   title: string;
   description: string;
@@ -90,6 +92,7 @@ function resourceOutput(row: {
 }) {
   return {
     id: row.id,
+    courseId: row.courseId,
     kind: row.kind,
     title: row.title,
     description: row.description,
@@ -157,9 +160,16 @@ router.get("/resources", async (req, res): Promise<void> => {
     return;
   }
 
+  const parsed = ListCourseResourcesQueryParams.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Choose a course to view resources." });
+    return;
+  }
+
   const rows = await db
     .select({
       id: courseResourcesTable.id,
+      courseId: courseResourcesTable.courseId,
       kind: courseResourcesTable.kind,
       title: courseResourcesTable.title,
       description: courseResourcesTable.description,
@@ -171,6 +181,7 @@ router.get("/resources", async (req, res): Promise<void> => {
     })
     .from(courseResourcesTable)
     .innerJoin(authUsersTable, eq(courseResourcesTable.uploadedBy, authUsersTable.id))
+    .where(eq(courseResourcesTable.courseId, parsed.data.courseId))
     .orderBy(desc(courseResourcesTable.createdAt), desc(courseResourcesTable.id));
 
   res.json(ListCourseResourcesResponse.parse(rows.map(resourceOutput)));
@@ -220,6 +231,7 @@ router.post("/teacher/resources", async (req, res): Promise<void> => {
     const [created] = await db
       .insert(courseResourcesTable)
       .values({
+        courseId: parsed.data.courseId,
         kind: parsed.data.kind,
         title,
         description: parsed.data.description.trim(),
