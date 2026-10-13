@@ -95,13 +95,6 @@ export default function StudentDashboard({
     onSearchChange("");
     setFilter("all");
   };
-  const resumeLabel = nextStudyLesson
-    ? completed.includes(nextStudyLesson.id)
-      ? "Revisit lesson"
-      : completedCount
-        ? "Continue lesson"
-        : "Start first lesson"
-    : "";
   const now = Date.now();
   const nextLiveClass = liveSessions.find(session => {
     const start = new Date(session.startsAt).getTime();
@@ -115,6 +108,7 @@ export default function StudentDashboard({
       month: "short",
       hour: "numeric",
       minute: "2-digit",
+      timeZoneName: "short",
       timeZone: nextLiveClass.timeZone,
     }).format(new Date(nextLiveClass.startsAt))
     : "";
@@ -140,8 +134,10 @@ export default function StudentDashboard({
           <button className="sw-sidebar-course" type="button" onClick={() => navigateToPage("lessons")} data-testid="link-sidebar-course">
             <div className="sw-sidebar-cover"><img src={courseArt} alt="" /><span lang="ar" dir="rtl">{courseMark}</span></div>
             <span className="sw-sidebar-course-copy"><strong>{courseTitle}</strong><span>{courseDescription}</span></span>
-            <span className="sw-mini-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></span>
-            <span className="sw-mini-progress-caption"><span>{progress}% complete</span><span>{String(completedCount).padStart(2, "0")} / {String(lessons.length).padStart(2, "0")}</span></span>
+            {lessons.length > 0 ? <>
+              <span className="sw-mini-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></span>
+              <span className="sw-mini-progress-caption"><span>{progress}% complete</span><span>{String(completedCount).padStart(2, "0")} / {String(lessons.length).padStart(2, "0")}</span></span>
+            </> : <span className="sw-course-first-run"><Radio size={12} aria-hidden="true" /> LIVE-FIRST COURSE</span>}
           </button>
 
           <div className="sw-sidebar-bottom">
@@ -174,66 +170,34 @@ export default function StudentDashboard({
 
           <div className="sw-content">
             {activePage === "study" && <>
-              <section className="sw-welcome" id="overview">
+              <section className="sw-live-welcome" id="overview">
                 <div>
-                  <div className="sw-eyebrow"><span /> YOUR LEARNING HOME</div>
-                  <h1>Good to see you <em>back.</em></h1>
-                  <p>Your {courseTitle} study, all in one place.</p>
+                  <div className="sw-eyebrow"><span /> FIRST RUN · LIVE TEACHING</div>
+                  <h1>Your first run is <em>live.</em></h1>
+                  <p>This {courseTitle} course is taught live. Check here for your next session and joining details.</p>
                 </div>
               </section>
 
-              <div className="sw-dashboard-grid">
-                <div className="sw-primary-column">
-                  <section className="sw-feature-card" aria-labelledby="sw-feature-title">
-                    <div className="sw-media">
-                      <img src={courseArt} alt={`${courseTitle} course cover`} />
-                      <div className="sw-media-top">
-                        <span><i /> {nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "RETURN TO YOUR STUDY" : "NEXT IN YOUR STUDY" : "YOUR COURSE"}</span>
-                        {nextStudyLesson && <span className="sw-media-unit">{nextStudyLesson.unit}</span>}
-                      </div>
-                      <span className="sw-arabic-title" lang="ar" dir="rtl">تُحْفَةُ الأَطْفَال</span>
-                      {nextStudyLesson && <button className="sw-play" type="button" aria-label={`Open lesson: ${nextStudyLesson.title}`} onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-open-next-lesson">
-                        <Play size={19} fill="currentColor" />
-                      </button>}
-                      <div className="sw-media-bottom"><span>{nextStudyLesson ? "LESSON" : "COURSE OVERVIEW"}</span><span>WITH USTADH IBRAHIM</span></div>
+              <div className="sw-live-first-grid">
+                <div className="sw-live-first-primary">
+                  <section className="sw-next-session-card" aria-labelledby="sw-live-class-title" data-testid="card-live-class">
+                    <div className="sw-next-session-heading">
+                      <div><span className="sw-eyebrow">YOUR NEXT STEP</span><h2 id="sw-live-class-title">Next live session</h2></div>
+                      <span className={liveClassStarted ? "sw-live-pill is-live" : "sw-live-pill"}><i /> {liveClassStarted ? "LIVE NOW" : "LIVE CLASS"}</span>
                     </div>
-                    <div className="sw-feature-copy">
-                      <div className="sw-feature-meta">
-                        <span className="sw-up-next">{nextStudyLesson ? completed.includes(nextStudyLesson.id) ? "READY TO REVISIT" : "UP NEXT" : "COURSE UPDATE"}</span>
-                        {nextStudyLesson && <><i /> {nextStudyLesson.type.toUpperCase()} <i /> <Clock3 size={13} /> {(nextStudyLesson.duration || "SELF-PACED").toUpperCase()}</>}
-                      </div>
-                      <h2 id="sw-feature-title">{nextStudyLesson?.title ?? "Your study space is ready."}</h2>
-                      <p>{nextStudyLesson
-                        ? <>{nextStudyLesson.unit} <span>·</span> {completed.includes(nextStudyLesson.id) ? "Revisit this lesson at your own pace." : "Continue with the next published lesson."}</>
-                        : `Published lessons from ${instructorName} will appear here as they become available.`}</p>
-                      <div className="sw-feature-actions">
-                        {nextStudyLesson && <button className="sw-continue" type="button" onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-continue-lesson">
-                          {resumeLabel}<ArrowRight size={16} />
-                        </button>}
-                        <button className="sw-secondary-action" type="button" onClick={() => navigateToPage("lessons")} data-testid="link-browse-lessons"><BookOpen size={16} /><span>Browse lessons</span></button>
-                      </div>
+                    {liveSessionsLoading ? <div className="sw-session-empty" role="status">
+                      <span className="sw-session-icon"><Radio size={20} /></span>
+                      <span><strong>Checking your live-session details…</strong><small>This usually takes a moment.</small></span>
                     </div>
-                  </section>
-                </div>
-
-                <aside className="sw-dashboard-aside" aria-label="Your instructor">
-                  <section className="sw-live-class-card" aria-labelledby="sw-live-class-title" data-testid="card-live-class">
-                    <div className="sw-live-card-heading">
-                      <span className={liveClassStarted ? "sw-live-pill is-live" : "sw-live-pill"}>
-                        <i /> {liveClassStarted ? "LIVE NOW" : "LIVE CLASS"}
-                      </span>
-                      <Radio size={17} aria-hidden="true" />
-                    </div>
-                    {liveSessionsLoading ? <div className="sw-live-state" role="status">Checking for your next class…</div>
-                      : liveSessionsError ? <div className="sw-live-state" role="alert">
-                        <strong>Class details unavailable</strong>
-                        <span>{liveSessionsError}</span>
-                        <button type="button" onClick={onRetryLiveSessions}>Try again</button>
+                      : liveSessionsError ? <div className="sw-session-empty is-error" role="alert">
+                        <span className="sw-session-icon"><CalendarDays size={20} /></span>
+                        <span><strong>We couldn’t load your class details.</strong><small>Try again. Your live-session information will appear here.</small>
+                          <button type="button" onClick={onRetryLiveSessions}>Try again</button></span>
                       </div>
                         : nextLiveClass ? <>
-                          <div className="sw-live-copy">
-                            <h2 id="sw-live-class-title">{nextLiveClass.title}</h2>
-                            <p className="sw-live-time"><CalendarDays size={14} /> {liveClassTime} <span>· {nextLiveClass.durationMinutes} min</span></p>
+                          <div className="sw-session-copy">
+                            <h3>{nextLiveClass.title}</h3>
+                            <p className="sw-live-time"><CalendarDays size={15} /> {liveClassTime} <span>· {nextLiveClass.durationMinutes} min</span></p>
                             {getMeetingProvider(nextLiveClass.meetingUrl) && <div className="sw-live-platform">
                               <span className="sw-live-platform-icon"><Video size={16} /></span>
                               <span><strong>{meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!)}</strong><small>{meetingProviderDomain(getMeetingProvider(nextLiveClass.meetingUrl)!)}</small></span>
@@ -242,19 +206,50 @@ export default function StudentDashboard({
                             {nextLiveClass.details && <p className="sw-live-details">{nextLiveClass.details}</p>}
                             {nextLiveClass.accessDetails && <p className="sw-live-access">{nextLiveClass.accessDetails}</p>}
                           </div>
-                          <a className="sw-live-join" href={nextLiveClass.meetingUrl} target="_blank" rel="noopener noreferrer" data-testid="link-join-live-class">
+                          {nextLiveClass.meetingUrl ? <a className="sw-live-join" href={nextLiveClass.meetingUrl} target="_blank" rel="noopener noreferrer" data-testid="link-join-live-class">
                             Join {getMeetingProvider(nextLiveClass.meetingUrl) ? meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!) : "live class"} <ExternalLink size={15} />
-                          </a>
-                          <span className="sw-live-open-note">Opens in a new tab</span>
-                          <span className="sw-live-teacher">WITH {nextLiveClass.teacherName.toUpperCase()}</span>
-                        </> : <div className="sw-live-state">
-                          <strong id="sw-live-class-title">No class scheduled</strong>
-                          <span>Your teacher’s next live class will appear here.</span>
+                          </a> : <p className="sw-session-link-pending">Your teacher’s joining link will appear here when it’s ready.</p>}
+                          <span className="sw-live-open-note">The joining link opens in a new tab.</span>
+                        </> : <div className="sw-session-empty">
+                          <span className="sw-session-icon"><CalendarDays size={20} /></span>
+                          <span><strong>No live session is scheduled yet.</strong><small>Check here for the date, time and joining link once your teacher shares them.</small></span>
                         </div>}
                   </section>
-                  <section className="sw-guide-card" id="instructor" aria-label="Your instructor">
-                    <div className="sw-guide-avatar" aria-hidden="true">I</div>
-                    <div><span className="sw-eyebrow">YOUR INSTRUCTOR</span><strong>{instructorName}</strong><p>Guidance for your {courseTitle} study.</p></div>
+
+                  {lessons.length > 0 && <section className="sw-published-materials" aria-labelledby="sw-published-materials-title">
+                    <div><span className="sw-eyebrow">COURSE MATERIALS</span><h2 id="sw-published-materials-title">Published lessons</h2></div>
+                    {nextStudyLesson ? <div className="sw-published-lesson">
+                      <span className="sw-published-lesson-icon"><BookOpen size={18} /></span>
+                      <span className="sw-published-lesson-copy"><strong>{nextStudyLesson.title}</strong><small>{nextStudyLesson.unit}{nextStudyLesson.duration ? ` · ${nextStudyLesson.duration}` : ""}</small></span>
+                      <button type="button" onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-open-next-lesson">Open lesson <ArrowRight size={15} /></button>
+                    </div> : <div className="sw-published-lesson-empty">
+                      <span>You’ve completed the published lessons. You can revisit them from Course lessons.</span>
+                      <button type="button" onClick={() => navigateToPage("lessons")}>Browse lessons <ArrowRight size={15} /></button>
+                    </div>}
+                  </section>}
+                </div>
+
+                <aside className="sw-live-first-aside" aria-label="Course information and links">
+                  <section className="sw-first-run-note" aria-labelledby="sw-first-run-note-title">
+                    <span className="sw-note-icon"><Radio size={18} /></span>
+                    <span className="sw-eyebrow">ABOUT THIS FIRST RUN</span>
+                    <h2 id="sw-first-run-note-title">Live teaching comes first.</h2>
+                    <p>There are no pre-recorded videos for this {courseTitle} run at this stage. The institute will discuss recordings specifically for this programme before making any available.</p>
+                  </section>
+
+                  <section className="sw-course-shortcuts" aria-labelledby="sw-course-shortcuts-title">
+                    <div><span className="sw-eyebrow">YOUR STUDY SPACE</span><h2 id="sw-course-shortcuts-title">Find course materials</h2></div>
+                    <div className="sw-course-shortcut-list">
+                      <button type="button" onClick={() => navigateToPage("lessons")} data-testid="link-browse-lessons">
+                        <BookOpen size={17} /><span><strong>Course lessons</strong><small>{lessons.length ? "Open your published lessons." : "Published lessons will appear here."}</small></span><ChevronRight size={16} />
+                      </button>
+                      <button type="button" onClick={() => navigateToPage("resources")} data-testid="link-course-resources-home">
+                        <FolderOpen size={17} /><span><strong>Resources</strong><small>Files and study materials shared by the institute.</small></span><ChevronRight size={16} />
+                      </button>
+                      <button type="button" onClick={() => navigateToPage("announcements")} data-testid="link-course-announcements-home">
+                        <Megaphone size={17} /><span><strong>Announcements</strong><small>Updates and information for your course.</small></span><ChevronRight size={16} />
+                      </button>
+                    </div>
                   </section>
                 </aside>
               </div>
