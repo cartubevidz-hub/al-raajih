@@ -747,3 +747,16 @@
 .sw-published-lesson-copy strong { color: #29382d; }
 .sw-course-first-run { background: #edf0e8; color: #40543b; }
 .sw-mobile-nav>button[aria-current="page"] { background: #e9ede4; color: #344837; }
+.sw-live-welcome .sw-eyebrow,
+.sw-first-run-note .sw-eyebrow,
+.sw-course-shortcuts .sw-eyebrow,
+.sw-published-materials .sw-eyebrow { color: #8c8d7f; }
+.sw-first-run-note .sw-note-icon { border-color: #d8cfb2; background: #f4f0e4; color: #596f4e; }
+.sw-live-time { color: #42543b; }
+.sw-live-time svg, .sw-live-platform-icon { color: #596f4e; }
+.sw-live-platform { border-color: #e2dfd5; background: #f8f7f0; }
+.sw-live-platform-icon { border-color: #d9dfd0; background: #edf0e8; }
+.sw-live-platform strong, .sw-live-platform-status { color: #42543b; }
+.sw-live-platform-status { background: #e9ede4; }
+.sw-live-join { border-color: #344837; background: #344837; }
+.sw-live-join:hover { background: #293b2e; }
