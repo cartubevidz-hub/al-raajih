@@ -591,3 +591,54 @@
 .teacher-link-input { color: #617a99; }
 .teacher-meeting-options button.is-selected { border-color: #d1dce8; background: #edf2f7; color: #304762; }
 .teacher-cancel { color: #52647a; }
+
+/* Carry the teacher studio's navy-and-brass identity into its mobile chrome. */
+@media (max-width: 700px) {
+  .si-app .si-topbar {
+    border-bottom-color: rgba(189, 164, 105, .42);
+    background: linear-gradient(165deg, #263750 0%, #1f3047 58%, #19283d 100%);
+    box-shadow: 0 4px 16px rgba(25, 40, 61, .16);
+  }
+  .si-app .si-breadcrumb { color: #d5c9a8; }
+  .si-app .si-breadcrumb svg { color: #bda56c; }
+  .si-app .si-breadcrumb strong { color: #f4e7bf; }
+  .si-app .si-ready { color: #d5c9a8; }
+  .si-app .si-signout {
+    min-height: 31px;
+    padding: 5px 8px;
+    border: 1px solid rgba(203, 178, 119, .42);
+    border-radius: 10px;
+    background: rgba(255, 250, 235, .06);
+    color: #e9d9b0 !important;
+  }
+  .si-app .si-signout:hover {
+    border-color: rgba(218, 194, 135, .68);
+    background: rgba(255, 250, 235, .12);
+    color: #fff8e7 !important;
+  }
+  .si-app .si-mobile-nav {
+    border-color: rgba(203, 178, 119, .64);
+    background: linear-gradient(165deg, #263750 0%, #1f3047 58%, #19283d 100%);
+    box-shadow: 0 12px 32px rgba(18, 27, 42, .3), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .si-app .si-mobile-nav > button {
+    color: #e4ddcd;
+    transition: background .18s, color .18s, box-shadow .18s;
+  }
+  .si-app .si-mobile-nav > button > svg { color: #c8b176; }
+  .si-app .si-mobile-nav > button:hover {
+    background: rgba(255, 255, 255, .075);
+    color: #fffaf0;
+  }
+  .si-app .si-mobile-nav > button[aria-current="page"] {
+    border: 1px solid rgba(203, 178, 119, .48);
+    background: rgba(173, 146, 84, .22);
+    color: #f4e7bf;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+  }
+  .si-app .si-mobile-nav > button[aria-current="page"] > svg { color: #e0c37e; }
+  .si-app .si-mobile-nav > button:focus-visible {
+    outline: 3px solid #e0c37e;
+    outline-offset: 2px;
+  }
+}
