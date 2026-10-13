@@ -1,13 +1,13 @@
 .si-app {
-  --si-paper: #f2efe6;
-  --si-surface: #fbf8ef;
-  --si-soft: #f6f2e8;
-  --si-ink: #26382e;
-  --si-olive: #53694a;
-  --si-olive-dark: #34483a;
-  --si-brass: #a88a52;
-  --si-muted: #73796f;
-  --si-line: #dfd9ca;
+  --si-paper: #f3f1eb;
+  --si-surface: #fcfaf5;
+  --si-soft: #f6f3ec;
+  --si-ink: #29384c;
+  --si-olive: #5d7697;
+  --si-olive-dark: #304762;
+  --si-brass: #b29460;
+  --si-muted: #747b84;
+  --si-line: #dfd9cd;
   min-height: 100dvh;
   color: var(--si-ink);
   background: radial-gradient(ellipse at 76% 0%, rgba(213, 203, 171, .2), transparent 43%), var(--si-paper);
@@ -306,13 +306,13 @@
 .si-live-page .teacher-error, .si-live-page .teacher-live-empty[role="alert"] { color: #835346; }
 .si-live-page a:focus-visible, .si-live-page button:focus-visible, .si-live-page input:focus-visible, .si-live-page select:focus-visible, .si-live-page textarea:focus-visible { outline: 3px solid #84947a; outline-offset: 3px; }
 
-/* Deep forest and antique brass give the teacher space a more formal character,
-   while the warm paper work area stays soft and comfortable for long sessions. */
+/* Midnight blue and antique brass distinguish the teacher space while the
+   light paper work area stays soft and comfortable for long sessions. */
 .si-sidebar {
   border-right-color: rgba(189, 164, 105, .24);
-  background: linear-gradient(165deg, #263a30 0%, #20332a 58%, #1c2e26 100%);
+  background: linear-gradient(165deg, #263750 0%, #1f3047 58%, #19283d 100%);
   color: #f3efe4;
-  box-shadow: 10px 0 32px rgba(36, 48, 38, .08);
+  box-shadow: 10px 0 32px rgba(32, 45, 65, .1);
 }
 .si-brand-mark {
   border-color: rgba(197, 170, 111, .5);
@@ -328,7 +328,7 @@
   box-shadow: 0 10px 24px rgba(12, 24, 18, .18);
 }
 .si-sidebar-counts { border-top-color: #e4ddca; color: #777b6f; }
-.si-sidebar-counts i { background: #667c55; }
+.si-sidebar-counts i { background: #7188a6; }
 .si-nav button { color: #ded9ca; }
 .si-nav button:hover {
   background: rgba(255, 255, 255, .075);
@@ -353,13 +353,13 @@
   background: rgba(255, 250, 235, .08);
   color: #e0c982;
 }
-.si-online-dot { background: #a9bb89; box-shadow: 0 0 0 3px rgba(169, 187, 137, .16); }
+.si-online-dot { background: #9db2cb; box-shadow: 0 0 0 3px rgba(157, 178, 203, .16); }
 .si-app button:focus-visible, .si-app input:focus-visible, .si-app select:focus-visible, .si-app textarea:focus-visible,
 .si-live-page a:focus-visible, .si-live-page button:focus-visible, .si-live-page input:focus-visible,
 .si-live-page select:focus-visible, .si-live-page textarea:focus-visible {
   outline-color: #a98a4e;
 }
-.si-live-page { --tp-line: #dfd9ca; --tp-olive: #53694a; --tp-deep: #34483a; }
+.si-live-page { --tp-line: #dfd9cd; --tp-olive: #5d7697; --tp-deep: #304762; }
 .teacher-modal-backdrop { position: fixed; z-index: 70; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(38, 48, 39, .4); backdrop-filter: blur(3px); }
 .teacher-modal { width: min(560px, 100%); max-height: min(92dvh, 850px); overflow: auto; padding: 23px; border: 1px solid #dedbce; border-radius: 19px; background: #fcfaf4; box-shadow: 0 24px 80px rgba(38, 50, 39, .2); }
 .teacher-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
@@ -506,3 +506,87 @@
 @media (prefers-reduced-motion: reduce) {
   .si-app *, .si-app *::before, .si-app *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Cool imperial accents carry through the workspace, lessons, and dialogs. */
+.si-app {
+  background: radial-gradient(ellipse at 76% 0%, rgba(191, 178, 145, .14), transparent 43%), var(--si-paper);
+}
+.si-app .si-sidebar {
+  background: linear-gradient(165deg, #263750 0%, #1f3047 58%, #19283d 100%);
+  box-shadow: 10px 0 32px rgba(32, 45, 65, .1);
+}
+.si-app .si-nav button.active {
+  border-color: rgba(203, 178, 119, .44);
+  background: rgba(173, 146, 84, .18);
+  color: #f4e7bf;
+}
+.si-app .si-nav button.active svg { color: #d0b36f; }
+.si-app .si-brand-mark { color: #d5bd83; }
+.si-app .si-sidebar-counts i { background: #829bb9; }
+.si-app .si-online-dot { background: #9db2cb; box-shadow: 0 0 0 3px rgba(157, 178, 203, .16); }
+.si-app button:focus-visible, .si-app input:focus-visible, .si-app select:focus-visible, .si-app textarea:focus-visible,
+.si-live-page a:focus-visible, .si-live-page button:focus-visible, .si-live-page input:focus-visible,
+.si-live-page select:focus-visible, .si-live-page textarea:focus-visible { outline-color: #a98a4e; }
+
+.si-app .si-primary-button:hover:not(:disabled) { background: #263a53; }
+.si-app .si-secondary-button { color: #52647a !important; }
+.si-app .si-secondary-button:hover:not(:disabled) { border-color: #c7d0dc; }
+.si-app .si-task-heading h2, .si-app .si-task-copy strong, .si-app .si-lesson-copy>strong,
+.si-app .si-community-head h2, .si-app .si-community-post h4, .si-app .si-empty>strong { color: var(--si-ink); }
+.si-app .si-task-card:hover { border-color: #cad3df; background: #f2f5f8; }
+.si-app .si-task-card.is-featured { border-color: #ccd7e4; background: #eaf0f6; }
+.si-app .si-task-card.is-featured:hover { background: #e2ebf4; }
+.si-app .si-task-icon, .si-app .si-task-card.is-featured .si-task-icon {
+  border-color: #d4deea;
+  background: #f5f8fb;
+}
+.si-app .si-task-copy small, .si-app .si-status-summary>div:last-child>span { color: #6e7887; }
+.si-app .si-lesson-row:hover { border-color: #d1d9e4; background: #f4f6f9; }
+.si-app .si-lesson-icon { border-color: #d8e0e9; background: #f5f8fb; }
+.si-app .si-publish-track span { background: linear-gradient(90deg, #506c8e, #8299b4); }
+.si-app .si-course-card { background: linear-gradient(145deg, #edf1f5 0%, #faf9f5 64%); }
+.si-app .si-course-stats>span { background: #e8eef4; color: #52677f; }
+.si-app .si-course-unit>strong { color: #52647a; }
+.si-app .si-help-card>button { border-color: #d1dce8; background: #eaf0f6; }
+.si-app .si-help-card>button:hover { background: #dfe8f2; }
+.si-app .si-filters>button.selected { color: var(--si-olive-dark); }
+.si-app .si-student-note strong { color: #52647a; }
+.si-app .si-empty>button, .si-app .si-community-state>button {
+  border-color: #d1dce8;
+  background: #edf2f7;
+  color: var(--si-olive-dark);
+}
+.si-app .si-question-title>button { color: #52677f; }
+.si-app .si-text-action { color: #536f91; }
+.si-app .si-community-tag { background: #eaf0f6; }
+.si-app .si-community-state>strong { color: var(--si-ink); }
+.si-app .si-mobile-nav>button[aria-current="page"] { background: #e7edf4; color: var(--si-olive-dark); }
+.si-app .si-recorded-note>span { color: #536f91; }
+
+.si-live-page { --tp-line: #dfd9cd; --tp-olive: #5d7697; --tp-deep: #304762; }
+.si-live-page .teacher-primary {
+  border-color: #304762;
+  background: #304762;
+}
+.si-live-page .teacher-primary:hover:not(:disabled) { background: #263a53; }
+.si-live-page .teacher-live-indicator, .si-live-page .teacher-live-empty>svg { color: #5d7697; }
+.si-live-page .teacher-live-indicator.upcoming {
+  border-color: #d1dce8;
+  color: #536f91;
+  background: #edf2f7;
+}
+.si-live-page .teacher-live-copy>strong { color: var(--si-ink); }
+.si-live-page .teacher-live-copy>small svg { color: #5d7697; }
+.si-live-page .teacher-live-status.upcoming { border-color: #d1dce8; color: #536f91; background: #edf2f7; }
+.si-live-page .teacher-live-actions a:hover, .si-live-page .teacher-live-actions button:hover:not(:disabled) {
+  background: #edf2f7;
+  color: #304762;
+}
+.si-live-page .teacher-live-empty>button { border-color: #d1dce8; background: #edf2f7; color: #304762; }
+.teacher-modal-head h2 { color: #29384c; }
+.teacher-icon:hover { background: #edf2f7; color: #304762; }
+.teacher-field, .si-field, .si-question-title, .si-options-editor { color: #43546a; }
+.teacher-field input, .teacher-field select, .teacher-field textarea { color: #29384c; }
+.teacher-link-input { color: #617a99; }
+.teacher-meeting-options button.is-selected { border-color: #d1dce8; background: #edf2f7; color: #304762; }
+.teacher-cancel { color: #52647a; }
