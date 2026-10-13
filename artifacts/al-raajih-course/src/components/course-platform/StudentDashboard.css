@@ -85,13 +85,13 @@
 .sw-topbar-actions { display: flex; align-items: center; gap: 9px; }
 .sw-course-library-link { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid var(--sw-line); border-radius: 11px; color: var(--sw-olive-dark) !important; background: rgba(252, 250, 244, .66); font-size: 9px; font-weight: 700; transition: background .18s, border-color .18s; }
 .sw-course-library-link:hover { border-color: #c8cbbd; background: var(--sw-surface); }
-.sw-topbar-signout {
+.sw-app .sw-topbar-signout {
   display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 7px;
   padding: 0 11px; border: 1px solid var(--sw-line); border-radius: 11px;
   background: rgba(252, 250, 244, .66); color: #765e5a; font-size: 9px; font-weight: 700;
   cursor: pointer; transition: background .18s, border-color .18s, color .18s;
 }
-.sw-topbar-signout:hover { border-color: #d3c4bd; background: #f2eeeb; color: #704c46; }
+.sw-app .sw-topbar-signout:hover { border-color: #d3c4bd; background: #f2eeeb; color: #704c46; }
 .sw-content { width: min(1440px, 100%); margin: 0 auto; padding: 28px clamp(22px, 3.2vw, 48px) 26px; }
 .sw-page-intro { margin-bottom: 20px; }
 .sw-page-intro h1 { margin: 6px 0 4px; font: 500 clamp(25px, 2.5vw, 34px)/1.2 "Lora", serif; letter-spacing: -.85px; }
@@ -557,12 +557,12 @@
     border-color: #c5a86d;
     background: rgba(255, 255, 255, .12);
   }
-  .sw-topbar-signout {
+  .sw-app .sw-topbar-signout {
     border-color: rgba(198, 171, 112, .45);
     color: #f2e5c6;
     background: rgba(255, 255, 255, .065);
   }
-  .sw-topbar-signout:hover {
+  .sw-app .sw-topbar-signout:hover {
     border-color: #c5a86d;
     color: #fff8e9;
     background: rgba(255, 255, 255, .12);
