@@ -66,10 +66,8 @@
 .si-breadcrumb svg { color: #b1ad9c; }
 .si-breadcrumb strong { color: #53604f; font-weight: 700; }
 .si-topbar-right { gap: 20px; }
-.si-ready { display: flex; align-items: center; gap: 7px; color: #7d8376; font-size: 9px; }
-.si-ready i { width: 6px; height: 6px; border-radius: 50%; background: #90a17d; }
-.si-signout { display: inline-flex; align-items: center; gap: 6px; padding: 7px 0; border: 0; background: transparent; color: #798174!important; font-size: 9px; cursor: pointer; }
-.si-signout:hover { color: var(--si-olive-dark)!important; }
+.si-signout { display: inline-grid; width: 36px; min-height: 36px; place-items: center; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #798174!important; cursor: pointer; transition: background .18s, color .18s; }
+.si-signout:hover { background: rgba(48, 71, 98, .08); color: var(--si-olive-dark)!important; }
 .si-content { width: min(1440px, 100%); margin: 0 auto; padding: 29px clamp(22px, 3.2vw, 48px) 26px; }
 .si-welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
 .si-eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #8c8d7f; font-size: 8px; font-weight: 800; letter-spacing: 1.05px; }
@@ -418,7 +416,6 @@
   .si-topbar { height: 58px; padding: 0 15px; }
   .si-breadcrumb { gap: 6px; font-size: 9px; }
   .si-topbar-right { gap: 12px; }
-  .si-ready, .si-signout { font-size: 8px; }
   .si-content { padding: 20px 14px calc(96px + env(safe-area-inset-bottom)); }
   .si-welcome { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 15px; }
   .si-welcome h1 { font-size: clamp(25px, 7vw, 32px); }
@@ -499,7 +496,6 @@
 @media (max-width: 390px) {
   .si-breadcrumb>span, .si-breadcrumb>svg { display: none; }
   .si-topbar-right { gap: 7px; }
-  .si-signout span { display: none; }
   .si-lesson-meta { gap: 3px; }
   .si-status { font-size: 6px; }
   .si-row-actions button { width: 25px; }
@@ -602,10 +598,8 @@
   .si-app .si-breadcrumb { color: #d5c9a8; }
   .si-app .si-breadcrumb svg { color: #bda56c; }
   .si-app .si-breadcrumb strong { color: #f4e7bf; }
-  .si-app .si-ready { color: #d5c9a8; }
   .si-app .si-signout {
-    min-height: 31px;
-    padding: 5px 8px;
+    min-height: 36px;
     border: 1px solid rgba(203, 178, 119, .42);
     border-radius: 10px;
     background: rgba(255, 250, 235, .06);

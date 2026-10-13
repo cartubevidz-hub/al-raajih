@@ -204,8 +204,7 @@ export default function TeacherMaterials() {
             <span>My courses</span><ChevronRight size={14} /><strong>Tuhfatul Atfaal</strong>
           </div>
           <div className="si-topbar-right">
-            <span className="si-ready"><i /> {busy ? "Saving changes…" : "Studio ready"}</span>
-            <button type="button" className="si-signout" aria-label="Sign out" onClick={() => void signOut()} data-testid="button-sign-out-top"><LogOut size={14} /><span>Sign out</span></button>
+            <button type="button" className="si-signout" aria-label="Sign out" title="Sign out" onClick={() => void signOut()} data-testid="button-sign-out-top"><LogOut size={16} /></button>
           </div>
         </header>
 

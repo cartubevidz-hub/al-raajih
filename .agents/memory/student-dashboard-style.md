@@ -32,3 +32,9 @@ Keep student-facing dashboard copy concise, practical, and professional. Avoid p
 **Why:** on 13 October 2026, the user asked to replace the “Your first run is live” message and surrounding fluff with minimal student-focused wording.
 
 **How to apply:** use plain course-overview language and short descriptions of lessons, resources, announcements, and live-session information.
+
+Keep the Teacher Studio top bar minimal: omit static readiness copy such as “Studio ready” and show sign-out as an icon with an accessible label.
+
+**Why:** on 13 October 2026, the user asked to remove the readiness label and sign-out text for a more minimal navigation.
+
+**How to apply:** remove non-action status copy from the Teacher Studio top bar; use a clearly labeled icon-only sign-out control with a usable hit area.
