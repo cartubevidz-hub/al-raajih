@@ -11,6 +11,8 @@ The user chose a clean account start rather than importing Clerk users: existing
 
 Keep this course destination focused on the course rather than repeating the main institute site's navigation; make the student portal easy to find.
 
+For the first Tuhfatul Atfaal run, present learning as live-first. Do not imply prerecorded videos are available until the institute has specifically discussed recordings for this program.
+
 **Why:** this is the intended student video destination, not just a marketing page or generic video host. The user explicitly chose in-house authentication with fresh accounts and invite-only teacher access.
 
 **How to apply:** keep lesson playback under the authenticated student area and visually consistent with the landing page; route teachers to their studio and students to their lessons. If there are no published lessons, preserve the student dashboard shell and video-stage layout with a non-playable placeholder, not a separate landing page or invented lesson content. Assign teacher access only through verified bootstrap allowlisting or teacher invitations; regular signups remain students. Do not add Clerk-user import unless the user asks to revisit the fresh-account decision.
