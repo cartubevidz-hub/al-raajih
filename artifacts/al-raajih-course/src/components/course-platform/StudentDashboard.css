@@ -395,7 +395,7 @@
 .sw-live-welcome p { max-width: 610px; margin: 0; color: var(--sw-muted); font-size: 11px; line-height: 1.7; }
 .sw-live-first-grid { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(270px, .8fr); align-items: start; gap: 18px; }
 .sw-live-first-primary, .sw-live-first-aside { display: grid; min-width: 0; gap: 16px; }
-.sw-next-session-card, .sw-live-format-note, .sw-course-shortcuts, .sw-published-materials {
+.sw-next-session-card, .sw-course-shortcuts, .sw-published-materials {
   border: 1px solid var(--sw-line); border-radius: 20px; background: var(--sw-surface);
   box-shadow: 0 9px 28px rgba(45, 54, 41, .045);
 }
@@ -418,10 +418,6 @@
 .sw-session-link-pending { margin: 14px 0 0; padding: 11px 12px; border-radius: 11px; background: #f0efe7; color: #52614c; font-size: 9px; line-height: 1.6; }
 .sw-next-session-card>.sw-live-join { max-width: 300px; margin-top: 15px; }
 .sw-next-session-card>.sw-live-open-note { text-align: left; }
-.sw-live-format-note { padding: 19px; background: linear-gradient(145deg, #f4f0e4, #fbf8ef); }
-.sw-note-icon { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 13px; border: 1px solid #d9dfd0; border-radius: 11px; background: #edf0e8; color: #53694a; }
-.sw-live-format-note h2 { margin: 0 0 7px; color: var(--sw-ink); font: 500 20px/1.24 "Lora", Georgia, serif; }
-.sw-live-format-note p { margin: 0; color: var(--sw-muted); font-size: 9px; line-height: 1.75; }
 .sw-course-shortcuts { padding: 17px 16px 7px; }
 .sw-course-shortcuts h2 { margin: 0 0 10px; color: var(--sw-ink); font: 500 18px "Lora", Georgia, serif; }
 .sw-course-shortcut-list { display: grid; }
@@ -445,7 +441,6 @@
 
 @media (max-width: 900px) {
   .sw-live-first-grid { grid-template-columns: minmax(0, 1fr); }
-  .sw-live-first-aside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 }
 @media (max-width: 700px) {
   .sw-live-welcome { margin-bottom: 19px; }
@@ -457,7 +452,7 @@
   .sw-next-session-card { padding: 16px; }
   .sw-session-empty { gap: 10px; padding: 13px; }
   .sw-session-empty strong { font-size: 15px; }
-  .sw-live-format-note, .sw-course-shortcuts, .sw-published-materials { padding: 15px; }
+  .sw-course-shortcuts, .sw-published-materials { padding: 15px; }
   .sw-published-lesson { flex-wrap: wrap; }
   .sw-published-lesson-copy { flex-basis: calc(100% - 48px); }
   .sw-published-lesson>button { margin-left: 47px; }
@@ -523,17 +518,17 @@
 }
 .sw-next-session-heading .sw-eyebrow { color: #7a715d; }
 .sw-next-session-heading h2, .sw-session-empty strong, .sw-session-copy h3,
-.sw-live-format-note h2, .sw-course-shortcuts h2, .sw-published-materials h2 { color: var(--sw-ink); }
+.sw-course-shortcuts h2, .sw-published-materials h2 { color: var(--sw-ink); }
 .sw-session-empty {
   border-color: #e3dfd3;
   background: rgba(252, 250, 244, .9);
 }
-.sw-session-icon, .sw-note-icon, .sw-published-lesson-icon {
+.sw-session-icon, .sw-published-lesson-icon {
   border-color: #d9dfd0;
   background: #edf0e8;
   color: #53694a;
 }
-.sw-session-empty small, .sw-live-format-note p, .sw-course-shortcut-list>button small,
+.sw-session-empty small, .sw-course-shortcut-list>button small,
 .sw-published-lesson-copy small { color: #72796f; }
 .sw-session-empty button, .sw-published-lesson>button, .sw-published-lesson-empty>button {
   border-color: #d5ddcb;
@@ -541,7 +536,6 @@
   color: #40543b;
 }
 .sw-session-link-pending { background: #f0efe7; color: #52614c; }
-.sw-live-format-note { background: linear-gradient(145deg, #f4f0e4, #fbf8ef); }
 .sw-course-shortcut-list>button { border-top-color: #e7e4d9; color: #53694a; }
 .sw-course-shortcut-list>button strong { color: #40543b; }
 .sw-course-shortcut-list>button>svg:last-child { color: #9a885c; }
@@ -551,7 +545,6 @@
 .sw-course-live-label { background: #edf0e8; color: #40543b; }
 .sw-mobile-nav>button[aria-current="page"] { background: #e9ede4; color: #344837; }
 .sw-published-materials .sw-eyebrow { color: #8c8d7f; }
-.sw-live-format-note .sw-note-icon { border-color: #d8cfb2; background: #f4f0e4; color: #796742; }
 .sw-live-time { color: #42543b; }
 .sw-live-time svg, .sw-live-platform-icon { color: #596f4e; }
 .sw-live-platform { border-color: #e2dfd5; background: #f8f7f0; }

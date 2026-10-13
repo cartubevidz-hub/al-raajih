@@ -228,13 +228,7 @@ export default function StudentDashboard({
                   </section>}
                 </div>
 
-                <aside className="sw-live-first-aside" aria-label="Course information and links">
-                  <section className="sw-live-format-note" aria-labelledby="sw-live-format-title">
-                    <span className="sw-note-icon"><Radio size={18} /></span>
-                    <h2 id="sw-live-format-title">Course format</h2>
-                    <p>Teaching is live. Pre-recorded lessons are not currently available.</p>
-                  </section>
-
+                <aside className="sw-live-first-aside" aria-label="Course links">
                   <section className="sw-course-shortcuts" aria-labelledby="sw-course-shortcuts-title">
                     <div><h2 id="sw-course-shortcuts-title">Course links</h2></div>
                     <div className="sw-course-shortcut-list">
