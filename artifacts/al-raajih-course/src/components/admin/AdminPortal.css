@@ -23,40 +23,22 @@
 .admin-portal button, .admin-portal a, .admin-portal select { -webkit-tap-highlight-color: transparent; }
 
 .admin-topbar {
-  position: relative; z-index: 2; min-height: 72px; padding: 0 clamp(20px, 4vw, 62px);
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  background: rgba(255, 253, 253, .88); border-bottom: 1px solid rgba(224, 216, 233, .88);
-  backdrop-filter: blur(14px);
+  position: sticky; top: 12px; z-index: 30; width: min(calc(100% - 40px), 1640px); min-height: 68px;
+  margin: 12px auto 0; padding: 0 clamp(18px, 3vw, 40px);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px;
+  background: rgba(255, 253, 253, .94); border: 1px solid rgba(224, 216, 233, .88); border-radius: 17px;
+  box-shadow: 0 10px 30px rgba(53, 39, 67, .09); backdrop-filter: blur(16px);
 }
-.admin-brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; }
-.admin-brand-emblem { width: 200px; height: 48px; padding: 5px 9px; display: grid; place-items: center; background: var(--plum-deep); border: 1px solid rgba(255,255,255,.1); border-radius: 11px; }
-.admin-brand-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.admin-brand-caption { color: #8e8499; font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .1em; white-space: nowrap; }
-.admin-topbar-right { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 30px); }
-.admin-topbar-context { display: flex; align-items: center; gap: 8px; color: #8a8292; font: 500 9px "IBM Plex Mono", monospace; letter-spacing: .08em; }
-.admin-live-dot { width: 7px; height: 7px; background: #7a977d; border-radius: 50%; box-shadow: 0 0 0 3px #e9f0e9; }
-.admin-page-switcher { display: flex; gap: 3px; padding: 4px; background: #f1edf4; border: 1px solid #e9e2ee; border-radius: 12px; }
-.admin-page-switcher button { min-height: 32px; padding: 0 13px; color: #80788a; background: transparent; border: 0; border-radius: 9px; cursor: pointer; font-size: 11px; font-weight: 600; transition: color .18s ease, background .18s ease; }
+.admin-brand { justify-self: start; display: inline-flex; align-items: center; min-width: 0; }
+.admin-brand img { display: block; width: 184px; height: auto; max-height: 48px; object-fit: contain; }
+.admin-page-switcher { justify-self: center; display: flex; gap: 3px; padding: 4px; background: #f4f0f6; border: 1px solid #e9e2ee; border-radius: 13px; box-shadow: 0 3px 10px rgba(53, 39, 67, .05); }
+.admin-page-switcher button { min-height: 36px; padding: 0 13px; display: inline-flex; align-items: center; gap: 7px; color: #80788a; background: transparent; border: 0; border-radius: 9px; cursor: pointer; font-size: 11px; font-weight: 600; white-space: nowrap; transition: color .18s ease, background .18s ease; }
 .admin-page-switcher button:hover { color: var(--plum); }
 .admin-page-switcher button.is-current { color: var(--plum-deep); background: var(--surface); box-shadow: 0 2px 7px rgba(52, 36, 69, .09); }
-.admin-signout { display: inline-flex; align-items: center; gap: 7px; min-height: 35px; padding: 0 11px; color: #71687c; background: transparent; border: 1px solid #e5dfeb; border-radius: 10px; cursor: pointer; font-size: 10px; font-weight: 600; transition: background .18s, color .18s; }
+.admin-signout { justify-self: end; display: inline-flex; align-items: center; gap: 7px; min-height: 35px; padding: 0 11px; color: #71687c; background: transparent; border: 1px solid #e5dfeb; border-radius: 10px; cursor: pointer; font-size: 10px; font-weight: 600; transition: background .18s, color .18s; }
 .admin-signout:hover { color: var(--plum-deep); background: #f4eff8; }
 
-.admin-layout { display: grid; grid-template-columns: 226px minmax(0, 1fr); max-width: 1680px; min-height: calc(100dvh - 72px); margin: 0 auto; }
-.admin-rail { position: sticky; top: 0; align-self: start; height: calc(100dvh - 72px); min-height: 540px; padding: 35px 18px 24px 25px; display: flex; flex-direction: column; border-right: 1px solid #e5dfeb; }
-.admin-rail-caption { margin: 0 0 13px 11px; color: #a098aa; font: 500 9px "IBM Plex Mono", monospace; letter-spacing: .12em; }
-.admin-rail-item { width: 100%; min-height: 43px; margin-bottom: 5px; padding: 0 11px; display: flex; align-items: center; gap: 11px; color: #777081; background: transparent; border: 0; border-radius: 10px; text-align: left; cursor: pointer; font-size: 11px; transition: color .18s, background .18s; }
-.admin-rail-item:hover { color: var(--plum); background: #f0ebf4; }
-.admin-rail-item.active { color: #49375f; background: #eae3f0; font-weight: 700; }
-.admin-rail-item svg { flex: 0 0 auto; }
-.rail-count { margin-left: auto; color: #8d7b9e; font: 500 10px "IBM Plex Mono", monospace; }
-.rail-external { margin-left: auto; opacity: .65; }
-.admin-rail-note { position: relative; margin: 62px 1px 0; padding: 17px 13px 15px; border-top: 1px solid #dfd7e7; border-bottom: 1px solid #dfd7e7; }
-.rail-note-mark { position: absolute; top: 17px; left: 13px; width: 25px; height: 2px; background: var(--gold); }
-.admin-rail-note p { margin: 15px 0 11px; color: #5c5068; font: 400 17px/1.3 "Lora", Georgia, serif; }
-.admin-rail-note small { color: #9c91a6; font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .09em; }
-.admin-rail-foot { margin-top: auto; padding: 24px 0 0 11px; color: #92899a; font: 500 8px/1.9 "IBM Plex Mono", monospace; letter-spacing: .09em; }
-.admin-rail-foot span { color: #b0a7b5; }
+.admin-layout { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1680px; min-height: calc(100dvh - 92px); margin: 0 auto; }
 
 .admin-main { min-width: 0; padding: 42px clamp(24px, 4vw, 64px) 17px; }
 .admin-heading-row { margin-bottom: 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
@@ -261,33 +243,26 @@
 .admin-portal :focus-visible { outline: 2px solid #9e85b4; outline-offset: 3px; }
 
 @media (min-width: 1500px) {
-  .admin-layout { grid-template-columns: 244px minmax(0, 1fr); }
   .admin-main { padding-right: 72px; padding-left: 72px; }
   .admin-table-head, .admin-account-row { grid-template-columns: minmax(190px, 1.7fr) minmax(115px, .85fr) minmax(100px, .78fr) minmax(180px, 1.3fr) minmax(90px, .7fr) minmax(80px, .65fr); }
 }
 @media (max-width: 1180px) {
-  .admin-layout { grid-template-columns: 196px minmax(0, 1fr); }
-  .admin-rail { padding-right: 13px; padding-left: 17px; }
   .admin-main { padding-right: 26px; padding-left: 26px; }
   .admin-table-head, .admin-account-row { grid-template-columns: minmax(142px, 1.5fr) minmax(98px, .85fr) minmax(81px, .75fr) minmax(122px, 1.15fr) minmax(72px, .65fr) minmax(68px, .58fr); column-gap: 7px; }
   .admin-role-control { gap: 3px; }
   .admin-role { padding: 5px 6px; }
 }
 @media (max-width: 980px) {
-  .admin-layout { grid-template-columns: 1fr; }
-  .admin-rail { display: none; }
   .admin-main { padding: 34px 25px 16px; }
   .teaching-layout { grid-template-columns: minmax(0, 1fr) minmax(240px, .75fr); }
   .admin-table-head, .admin-account-row { grid-template-columns: minmax(150px, 1.5fr) minmax(100px, .85fr) minmax(84px, .75fr) minmax(133px, 1.15fr) minmax(73px, .67fr) minmax(69px, .6fr); }
 }
 @media (max-width: 760px) {
-  .admin-topbar { min-height: 66px; padding: 0 17px; }
-  .admin-topbar-context { display: none; }
-  .admin-topbar-right { gap: 9px; }
-  .admin-brand-emblem { width: 155px; height: 39px; padding: 4px 7px; }
-  .admin-page-switcher button { padding-inline: 9px; }
+  .admin-topbar { width: calc(100% - 24px); min-height: 60px; margin-top: 9px; padding: 0 13px; gap: 8px; }
+  .admin-brand img { width: 140px; }
+  .admin-page-switcher button { min-height: 33px; padding-inline: 9px; gap: 5px; font-size: 10px; }
   .admin-signout { padding-inline: 9px; }
-  .admin-layout { min-height: calc(100dvh - 66px); }
+  .admin-layout { min-height: calc(100dvh - 78px); }
   .admin-main { padding: 29px 16px 13px; }
   .admin-heading-row { margin-bottom: 22px; align-items: flex-start; }
   .admin-heading-row h1 { margin-top: 8px; font-size: 42px; }
@@ -334,11 +309,11 @@
   .admin-footer span { font-size: 7px; }
 }
 @media (max-width: 520px) {
-  .admin-brand-emblem { width: 126px; height: 32px; padding: 3px 5px; }
-  .admin-brand-caption { display: none; }
-  .admin-topbar-right { gap: 6px; }
+  .admin-topbar { width: calc(100% - 16px); min-height: 56px; margin-top: 7px; padding: 0 8px; gap: 4px; }
+  .admin-brand img { width: 104px; }
   .admin-page-switcher { gap: 1px; padding: 3px; }
-  .admin-page-switcher button { min-height: 29px; padding: 0 7px; font-size: 9px; }
+  .admin-page-switcher button { min-height: 29px; padding: 0 6px; gap: 4px; font-size: 9px; }
+  .admin-page-switcher button svg { width: 13px; height: 13px; }
   .admin-signout { width: 31px; min-height: 31px; justify-content: center; padding: 0; }
   .admin-signout span { display: none; }
   .admin-heading-row h1 { font-size: 38px; }
@@ -354,6 +329,10 @@
   .admin-confirm-dialog { padding: 24px 19px 19px; }
   .dialog-actions { flex-direction: column-reverse; }
   .dialog-actions .admin-button { width: 100%; }
+}
+@media (max-width: 380px) {
+  .admin-page-switcher button { min-width: 30px; justify-content: center; padding-inline: 7px; }
+  .admin-page-switcher button > span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .admin-portal *, .admin-portal *::before, .admin-portal *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

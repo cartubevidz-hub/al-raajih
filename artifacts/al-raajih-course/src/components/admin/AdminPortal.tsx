@@ -11,7 +11,8 @@ import {
 } from "@workspace/api-client-react";
 import "./AdminPortal.css";
 import { useAppAuth } from "@/hooks/auth-context";
-import { INSTITUTE_LOGO_URL } from "@/lib/brand";
+
+const ADMIN_LOGO_URL = `${import.meta.env.BASE_URL}images/al-raajih-logo-forest.png`;
 
 type AccountFilter = "all" | "student" | "teacher" | "inactive";
 type Page = "accounts" | "teaching";
@@ -194,34 +195,18 @@ export default function AdminPortal() {
     <main className="admin-portal" data-admin-page={activePage} data-testid="admin-portal">
       <header className="admin-topbar">
         <a className="admin-brand" href="/admin" aria-label="Al-Raajih Institute admin home" data-testid="link-admin-home">
-          <span className="admin-brand-emblem"><img src={INSTITUTE_LOGO_URL} alt="" /></span>
-          <span className="admin-brand-caption">INSTITUTE OPERATIONS</span>
+          <img src={ADMIN_LOGO_URL} alt="" />
         </a>
-        <div className="admin-topbar-right">
-          <span className="admin-topbar-context"><span className="admin-live-dot" /> ADMINISTRATOR SPACE</span>
-          <nav className="admin-page-switcher" aria-label="Admin pages">
-            <button type="button" className={activePage === "accounts" ? "is-current" : ""} aria-pressed={activePage === "accounts"}
-              onClick={() => setActivePage("accounts")} data-testid="nav-accounts">Accounts</button>
-            <button type="button" className={activePage === "teaching" ? "is-current" : ""} aria-pressed={activePage === "teaching"}
-              onClick={() => setActivePage("teaching")} data-testid="nav-teacher-studio">Invite people</button>
-          </nav>
-          <button className="admin-signout" type="button" onClick={() => void signOut()} data-testid="button-admin-signout"><LogOut size={15} /> <span>Sign out</span></button>
-        </div>
+        <nav className="admin-page-switcher admin-floating-nav" aria-label="Admin pages">
+          <button type="button" className={activePage === "accounts" ? "is-current" : ""} aria-pressed={activePage === "accounts"}
+            onClick={() => setActivePage("accounts")} aria-label="Accounts" data-testid="nav-accounts"><UsersRound size={15} aria-hidden="true" /><span>Accounts</span></button>
+          <button type="button" className={activePage === "teaching" ? "is-current" : ""} aria-pressed={activePage === "teaching"}
+            onClick={() => setActivePage("teaching")} aria-label="Invite people" data-testid="nav-teacher-studio"><GraduationCap size={15} aria-hidden="true" /><span>Invite people</span></button>
+        </nav>
+        <button className="admin-signout" type="button" aria-label="Sign out" onClick={() => void signOut()} data-testid="button-admin-signout"><LogOut size={15} /> <span>Sign out</span></button>
       </header>
 
       <div className="admin-layout">
-        <aside className="admin-rail" aria-label="Administration navigation">
-          <p className="admin-rail-caption">WORKSPACE</p>
-          <button className={`admin-rail-item${activePage === "accounts" ? " active" : ""}`} type="button" onClick={() => setActivePage("accounts")} aria-current={activePage === "accounts" ? "page" : undefined}>
-            <UsersRound size={17} /><span>People & access</span><span className="rail-count">{usersQuery.isLoading ? "—" : counts.all}</span>
-          </button>
-          <button className={`admin-rail-item${activePage === "teaching" ? " active" : ""}`} type="button" onClick={() => setActivePage("teaching")} aria-current={activePage === "teaching" ? "page" : undefined}>
-            <GraduationCap size={17} /><span>Invite people</span><ArrowUpRight size={13} className="rail-external" />
-          </button>
-          <div className="admin-rail-note"><span className="rail-note-mark" /><p>Good learning begins with a clear welcome.</p><small>AL-RAAJIH PRINCIPLE 01</small></div>
-          <div className="admin-rail-foot">TAHFATUL ATFAAL<br /><span>ADMINISTRATION</span></div>
-        </aside>
-
         <section className="admin-main">
           <div className="admin-heading-row">
             <div>
