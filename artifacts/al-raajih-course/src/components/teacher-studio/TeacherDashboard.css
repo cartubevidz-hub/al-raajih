@@ -24,7 +24,8 @@
   padding: 25px 15px 18px; border-right: 1px solid rgba(211, 209, 195, .76);
   border-radius: 0 28px 28px 0; background: rgba(250, 248, 241, .94);
 }
-.si-brand { display: flex; align-items: center; gap: 11px; padding: 0 5px 30px; }
+.si-brand { display: flex; align-items: center; padding: 0 5px 30px; }
+.si-brand-logo { display: block; width: 100%; max-width: 196px; height: auto; }
 .si-brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #d8d0b9; border-radius: 14px; background: #f1eee2; color: var(--si-olive-dark); font: 600 11px "IBM Plex Mono", monospace; letter-spacing: -.8px; }
 .si-brand-type { display: flex; flex-direction: column; gap: 3px; }
 .si-brand-type strong { font-size: 12px; font-weight: 800; letter-spacing: 1.35px; }

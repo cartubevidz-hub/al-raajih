@@ -161,8 +161,7 @@ export default function TeacherMaterials() {
     <div className="si-shell">
       <aside className="si-sidebar" aria-label="Teacher workspace navigation">
         <div className="si-brand">
-          <span className="si-brand-mark">AR</span>
-          <span className="si-brand-type"><strong>AL-RAAJIH</strong><small>TEACHER STUDIO</small></span>
+          <img className="si-brand-logo" src={`${import.meta.env.BASE_URL}images/al-raajih-logo.png`} alt="Al-Raajih Institute" />
         </div>
         <div className="si-side-label">YOUR COURSE</div>
         <section className="si-sidebar-course" aria-label="Tuhfatul Atfaal course">
