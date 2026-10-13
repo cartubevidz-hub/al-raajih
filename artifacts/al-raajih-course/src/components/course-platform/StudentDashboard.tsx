@@ -201,17 +201,6 @@ export default function StudentDashboard({
                         </div>}
                   </section>
 
-                  {lessons.length > 0 && <section className="sw-published-materials" aria-labelledby="sw-published-materials-title">
-                    <div><span className="sw-eyebrow">COURSE MATERIALS</span><h2 id="sw-published-materials-title">Published lessons</h2></div>
-                    {nextStudyLesson ? <div className="sw-published-lesson">
-                      <span className="sw-published-lesson-icon"><BookOpen size={18} /></span>
-                      <span className="sw-published-lesson-copy"><strong>{nextStudyLesson.title}</strong><small>{nextStudyLesson.unit}{nextStudyLesson.duration ? ` · ${nextStudyLesson.duration}` : ""}</small></span>
-                      <button type="button" onClick={() => onOpenLesson(nextStudyLesson.id)} data-testid="button-open-next-lesson">Open lesson <ArrowRight size={15} /></button>
-                    </div> : <div className="sw-published-lesson-empty">
-                      <span>You’ve completed the published lessons. You can revisit them from Course lessons.</span>
-                      <button type="button" onClick={() => navigateToPage("lessons")}>Browse lessons <ArrowRight size={15} /></button>
-                    </div>}
-                  </section>}
                 </div>
 
                 <aside className="sw-live-first-aside" aria-label="Course links">

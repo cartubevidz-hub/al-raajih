@@ -33,6 +33,12 @@ Keep student-facing dashboard copy concise, practical, and professional. Avoid p
 
 **How to apply:** use plain course-overview language and short descriptions of lessons, resources, announcements, and live-session information.
 
+Keep the student home focused: do not repeat a published-lesson preview when “Course lessons” is already available as a dedicated view and course link.
+
+**Why:** on 13 October 2026, the user asked to remove the lesson preview as unnecessary.
+
+**How to apply:** avoid duplicating lesson titles and open-lesson actions on the home screen; keep lesson browsing in its dedicated view.
+
 Keep the Teacher Studio top bar minimal: omit static readiness copy such as “Studio ready” and show sign-out as an icon with an accessible label.
 
 **Why:** on 13 October 2026, the user asked to remove the readiness label and sign-out text for a more minimal navigation.
