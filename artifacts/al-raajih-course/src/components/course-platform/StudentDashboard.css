@@ -191,8 +191,6 @@
 .sw-live-platform-icon { display: grid; width: 33px; height: 33px; flex: 0 0 auto; place-items: center; border: 1px solid #d8ddcf; border-radius: 10px; color: #637253; background: #eef0e8; }
 .sw-live-platform > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
 .sw-live-platform strong { color: #46513f; font-size: 9px; font-weight: 700; }
-.sw-live-platform small { overflow: hidden; color: #929184; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
-.sw-live-platform-status { padding: 4px 6px; border-radius: 999px; color: #6b755d; background: #e9ede3; font: 700 6px "IBM Plex Mono", monospace; letter-spacing: .5px; }
 .sw-live-details, .sw-live-access { margin: 10px 0 0; color: #778071; font-size: 9px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .sw-live-access { padding: 9px 10px; border-radius: 10px; background: #f0efe7; color: #686b5d; }
 .sw-live-join { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding: 0 12px; border: 1px solid var(--sw-olive-dark); border-radius: 11px; background: var(--sw-olive-dark); color: #f8f6ec !important; font-size: 9px; font-weight: 700; transition: background .18s, transform .18s; }
@@ -387,8 +385,7 @@
 }
 .sw-next-session-card { overflow: hidden; padding: clamp(18px, 2.2vw, 25px); background: linear-gradient(145deg, #fbf8ef, #f1eee4 85%); }
 .sw-next-session-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.sw-next-session-heading .sw-eyebrow { color: #7a715d; }
-.sw-next-session-heading h2 { margin: 5px 0 0; color: var(--sw-ink); font: 500 clamp(21px, 2vw, 27px)/1.2 "Lora", Georgia, serif; }
+.sw-next-session-heading h2 { margin: 0; color: var(--sw-ink); font: 500 clamp(21px, 2vw, 27px)/1.2 "Lora", Georgia, serif; }
 .sw-next-session-heading .sw-live-pill { flex: 0 0 auto; margin-top: 2px; }
 .sw-session-empty { display: flex; align-items: flex-start; gap: 13px; margin-top: 19px; padding: 17px; border: 1px solid #e3dfd3; border-radius: 15px; background: rgba(252, 250, 244, .9); }
 .sw-session-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid #d9dfd0; border-radius: 13px; background: #edf0e8; color: #53694a; }
@@ -516,8 +513,7 @@
 .sw-live-time svg, .sw-live-platform-icon { color: #596f4e; }
 .sw-live-platform { border-color: #e2dfd5; background: #f8f7f0; }
 .sw-live-platform-icon { border-color: #d9dfd0; background: #edf0e8; }
-.sw-live-platform strong, .sw-live-platform-status { color: #42543b; }
-.sw-live-platform-status { background: #e9ede4; }
+.sw-live-platform strong { color: #42543b; }
 .sw-live-join { border-color: #344837; background: #344837; }
 .sw-live-join:hover { background: #293b2e; }
 

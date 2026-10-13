@@ -31,7 +31,7 @@ Keep student-facing dashboard copy concise, practical, and professional. Avoid p
 
 **Why:** on 13 October 2026, the user asked to replace the “Your first run is live” message and surrounding fluff with minimal student-focused wording.
 
-**How to apply:** use plain course-overview language and short descriptions of lessons, resources, announcements, and live-session information.
+**How to apply:** use plain course-overview language; show live-session status and provider details once, and avoid repeating course lessons or actions already available in their dedicated view.
 
 Keep the student home focused: do not repeat a published-lesson preview when “Course lessons” is already available as a dedicated view and course link.
 

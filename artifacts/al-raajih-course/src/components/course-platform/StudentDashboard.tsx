@@ -7,7 +7,7 @@ import type { CourseId, CourseLesson, LiveSession } from "@workspace/api-client-
 import { Link } from "wouter";
 import CommunityFeed from "./CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
-import { getMeetingProvider, meetingProviderDomain, meetingProviderName } from "@/lib/meeting-provider";
+import { getMeetingProvider, meetingProviderName } from "@/lib/meeting-provider";
 import "./StudentDashboard.css";
 
 type LessonFilter = "all" | "in-progress" | "completed";
@@ -167,8 +167,8 @@ export default function StudentDashboard({
                 <div className="sw-live-first-primary">
                   <section className="sw-next-session-card" aria-labelledby="sw-live-class-title" data-testid="card-live-class">
                     <div className="sw-next-session-heading">
-                      <div><span className="sw-eyebrow">YOUR NEXT STEP</span><h2 id="sw-live-class-title">Next live session</h2></div>
-                      <span className={liveClassStarted ? "sw-live-pill is-live" : "sw-live-pill"}><i /> {liveClassStarted ? "LIVE NOW" : "LIVE CLASS"}</span>
+                      <h2 id="sw-live-class-title">{liveClassStarted ? "Live session" : "Next live session"}</h2>
+                      {liveClassStarted && <span className="sw-live-pill is-live"><i /> LIVE NOW</span>}
                     </div>
                     {liveSessionsLoading ? <div className="sw-session-empty" role="status">
                       <span className="sw-session-icon"><Radio size={20} /></span>
@@ -185,14 +185,13 @@ export default function StudentDashboard({
                             <p className="sw-live-time"><CalendarDays size={15} /> {liveClassTime} <span>· {nextLiveClass.durationMinutes} min</span></p>
                             {getMeetingProvider(nextLiveClass.meetingUrl) && <div className="sw-live-platform">
                               <span className="sw-live-platform-icon"><Video size={16} /></span>
-                              <span><strong>{meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!)}</strong><small>{meetingProviderDomain(getMeetingProvider(nextLiveClass.meetingUrl)!)}</small></span>
-                              <span className="sw-live-platform-status">READY</span>
+                              <span><strong>{meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!)}</strong></span>
                             </div>}
                             {nextLiveClass.details && <p className="sw-live-details">{nextLiveClass.details}</p>}
                             {nextLiveClass.accessDetails && <p className="sw-live-access">{nextLiveClass.accessDetails}</p>}
                           </div>
                           {nextLiveClass.meetingUrl ? <a className="sw-live-join" href={nextLiveClass.meetingUrl} target="_blank" rel="noopener noreferrer" data-testid="link-join-live-class">
-                            Join {getMeetingProvider(nextLiveClass.meetingUrl) ? meetingProviderName(getMeetingProvider(nextLiveClass.meetingUrl)!) : "live class"} <ExternalLink size={15} />
+                            Join session <ExternalLink size={15} />
                           </a> : <p className="sw-session-link-pending">Your teacher’s joining link will appear here when it’s ready.</p>}
                           <span className="sw-live-open-note">The joining link opens in a new tab.</span>
                         </> : <div className="sw-session-empty">
