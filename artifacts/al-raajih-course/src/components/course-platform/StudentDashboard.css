@@ -418,7 +418,7 @@
 .sw-session-link-pending { margin: 14px 0 0; padding: 11px 12px; border-radius: 11px; background: #f0efe7; color: #52614c; font-size: 9px; line-height: 1.6; }
 .sw-next-session-card>.sw-live-join { max-width: 300px; margin-top: 15px; }
 .sw-next-session-card>.sw-live-open-note { text-align: left; }
-.sw-live-format-note { padding: 19px; background: linear-gradient(145deg, #edf1e9, #f9f8f2); }
+.sw-live-format-note { padding: 19px; background: linear-gradient(145deg, #f4f0e4, #fbf8ef); }
 .sw-note-icon { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 13px; border: 1px solid #d9dfd0; border-radius: 11px; background: #edf0e8; color: #53694a; }
 .sw-live-format-note h2 { margin: 0 0 7px; color: var(--sw-ink); font: 500 20px/1.24 "Lora", Georgia, serif; }
 .sw-live-format-note p { margin: 0; color: var(--sw-muted); font-size: 9px; line-height: 1.75; }
@@ -523,7 +523,7 @@
 }
 .sw-next-session-heading .sw-eyebrow { color: #7a715d; }
 .sw-next-session-heading h2, .sw-session-empty strong, .sw-session-copy h3,
-.sw-first-run-note h2, .sw-course-shortcuts h2, .sw-published-materials h2 { color: var(--sw-ink); }
+.sw-live-format-note h2, .sw-course-shortcuts h2, .sw-published-materials h2 { color: var(--sw-ink); }
 .sw-session-empty {
   border-color: #e3dfd3;
   background: rgba(252, 250, 244, .9);
@@ -533,7 +533,7 @@
   background: #edf0e8;
   color: #53694a;
 }
-.sw-session-empty small, .sw-first-run-note p, .sw-course-shortcut-list>button small,
+.sw-session-empty small, .sw-live-format-note p, .sw-course-shortcut-list>button small,
 .sw-published-lesson-copy small { color: #72796f; }
 .sw-session-empty button, .sw-published-lesson>button, .sw-published-lesson-empty>button {
   border-color: #d5ddcb;
@@ -541,20 +541,17 @@
   color: #40543b;
 }
 .sw-session-link-pending { background: #f0efe7; color: #52614c; }
-.sw-first-run-note { background: linear-gradient(145deg, #edf1e9, #f9f8f2); }
+.sw-live-format-note { background: linear-gradient(145deg, #f4f0e4, #fbf8ef); }
 .sw-course-shortcut-list>button { border-top-color: #e7e4d9; color: #53694a; }
 .sw-course-shortcut-list>button strong { color: #40543b; }
 .sw-course-shortcut-list>button>svg:last-child { color: #9a885c; }
 .sw-course-shortcut-list>button:hover strong { color: #29382d; }
 .sw-published-lesson, .sw-published-lesson-empty { border-top-color: #e5e1d5; }
 .sw-published-lesson-copy strong { color: #29382d; }
-.sw-course-first-run { background: #edf0e8; color: #40543b; }
+.sw-course-live-label { background: #edf0e8; color: #40543b; }
 .sw-mobile-nav>button[aria-current="page"] { background: #e9ede4; color: #344837; }
-.sw-live-welcome .sw-eyebrow,
-.sw-first-run-note .sw-eyebrow,
-.sw-course-shortcuts .sw-eyebrow,
 .sw-published-materials .sw-eyebrow { color: #8c8d7f; }
-.sw-first-run-note .sw-note-icon { border-color: #d8cfb2; background: #f4f0e4; color: #596f4e; }
+.sw-live-format-note .sw-note-icon { border-color: #d8cfb2; background: #f4f0e4; color: #796742; }
 .sw-live-time { color: #42543b; }
 .sw-live-time svg, .sw-live-platform-icon { color: #596f4e; }
 .sw-live-platform { border-color: #e2dfd5; background: #f8f7f0; }
