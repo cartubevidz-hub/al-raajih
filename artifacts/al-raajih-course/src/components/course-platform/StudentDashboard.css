@@ -49,6 +49,8 @@
 .sw-nav button.active svg { color: var(--sw-olive); }
 .sw-nav button>span { flex: 1; }
 .sw-nav button>i { min-width: 24px; padding: 3px 6px; border-radius: 999px; background: #f1efe7; color: #818679; font: 9px "IBM Plex Mono", monospace; text-align: center; font-style: normal; }
+.sw-nav button.sw-signout { margin-top: 7px; padding-top: 5px; border-top: 1px solid var(--sw-line); color: #765e5a; }
+.sw-nav button.sw-signout:hover { background: #f2eeeb; color: #704c46; }
 .sw-course-label { margin-bottom: 10px; }
 .sw-sidebar-course {
   display: block; width: 100%; padding: 10px; border: 1px solid var(--sw-line); border-radius: 18px;
@@ -373,6 +375,8 @@
   .sw-mobile-nav { position: fixed; z-index: 20; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; display: flex; max-width: 470px; min-height: 61px; align-items: center; justify-content: space-around; margin: auto; padding: 6px 9px; border: 1px solid rgba(218, 216, 203, .94); border-radius: 20px; background: rgba(252, 250, 244, .93); box-shadow: 0 12px 32px rgba(40, 51, 40, .13); backdrop-filter: blur(14px); }
   .sw-mobile-nav>button { display: flex; min-width: 0; flex: 1; min-height: 48px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 5px 3px; border: 0; border-radius: 13px; background: transparent; color: #7c8377; font: inherit; font-size: 7px; font-weight: 700; cursor: pointer; }
   .sw-mobile-nav>button[aria-current="page"] { background: #e9ede4; color: var(--sw-olive-dark); }
+  .sw-mobile-nav>button.sw-mobile-signout { color: #765e5a; }
+  .sw-mobile-nav>button.sw-mobile-signout:hover { background: #f2eeeb; color: #704c46; }
 }
 @media (max-width: 380px) {
   .sw-breadcrumb>span { display: none; }
