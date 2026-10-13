@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink, LibraryBig,
-  FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Settings2, Video, X,
+  FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Video, X,
 } from "lucide-react";
 import type { CourseId, CourseLesson, LiveSession } from "@workspace/api-client-react";
 import { Link } from "wouter";
@@ -27,10 +27,7 @@ type StudentDashboardProps = {
   search: string;
   onSearchChange: (value: string) => void;
   onOpenLesson: (id: number) => void;
-  onOpenPrivateNotes: () => void;
   onSignOut: () => void | Promise<void>;
-  settingsOpen: boolean;
-  onSettingsToggle: () => void;
   liveSessions: LiveSession[];
   liveSessionsLoading: boolean;
   liveSessionsError: string | null;
@@ -62,10 +59,7 @@ export default function StudentDashboard({
   search,
   onSearchChange,
   onOpenLesson,
-  onOpenPrivateNotes,
   onSignOut,
-  settingsOpen,
-  onSettingsToggle,
   liveSessions,
   liveSessionsLoading,
   liveSessionsError,
@@ -128,7 +122,6 @@ export default function StudentDashboard({
             <button className={activePage === "resources" ? "active" : ""} type="button" aria-current={activePage === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="link-course-resources"><FolderOpen size={17} /><span>Resources</span></button>
             <button className={activePage === "progress" ? "active" : ""} type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="link-course-progress"><CheckCircle2 size={17} /><span>Progress</span></button>
             <button className={activePage === "announcements" ? "active" : ""} type="button" aria-current={activePage === "announcements" ? "page" : undefined} onClick={() => navigateToPage("announcements")} data-testid="link-course-announcements"><Megaphone size={17} /><span>Announcements</span></button>
-            <button className="sw-signout" type="button" onClick={() => void onSignOut()} data-testid="button-sign-out"><LogOut size={17} /><span>Sign out</span></button>
           </nav>
 
           <div className="sw-side-label sw-course-label">CURRENT COURSE</div>
@@ -155,16 +148,9 @@ export default function StudentDashboard({
               <Link className="sw-course-library-link" href="/learn" data-testid="link-my-courses-student">
                 <LibraryBig size={15} aria-hidden="true" /><span>My courses</span>
               </Link>
-              <div className="sw-settings-wrap">
-                <button className="sw-settings-button" type="button" aria-label="Course settings" aria-expanded={settingsOpen} aria-controls="sw-settings-menu" onClick={onSettingsToggle} data-testid="button-course-settings">
-                  <Settings2 size={17} />
-                </button>
-                {settingsOpen && <div className="sw-settings-menu" id="sw-settings-menu">
-                  <small>YOUR STUDY SPACE</small>
-                  <p>Your progress and notes are private to this account and device.</p>
-                  <button type="button" onClick={onOpenPrivateNotes} disabled={!lessons.length} data-testid="button-open-private-notes">Open private notes <ChevronRight size={14} /></button>
-                </div>}
-              </div>
+              <button className="sw-topbar-signout" type="button" aria-label="Sign out" onClick={() => void onSignOut()} data-testid="button-sign-out">
+                <LogOut size={15} aria-hidden="true" /><span>Sign out</span>
+              </button>
             </div>
           </header>
 
@@ -332,7 +318,6 @@ export default function StudentDashboard({
           <button type="button" aria-current={activePage === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="mobile-link-resources"><FolderOpen size={18} /><span>Resources</span></button>
           <button type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="mobile-link-progress"><CheckCircle2 size={18} /><span>Progress</span></button>
           <button type="button" aria-current={activePage === "announcements" ? "page" : undefined} onClick={() => navigateToPage("announcements")} data-testid="mobile-link-announcements"><Megaphone size={18} /><span>Updates</span></button>
-          <button className="sw-mobile-signout" type="button" onClick={() => void onSignOut()} data-testid="mobile-button-sign-out"><LogOut size={18} /><span>Sign out</span></button>
         </nav>
       </div>
     </main>

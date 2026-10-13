@@ -139,10 +139,7 @@ export default function LearningSpace({ userId: authenticatedUserId, courseId, c
     search={search}
     onSearchChange={setSearch}
     onOpenLesson={openLesson}
-    onOpenPrivateNotes={openPrivateNotes}
     onSignOut={signOut}
-    settingsOpen={settingsOpen}
-    onSettingsToggle={() => setSettingsOpen(value => !value)}
     liveSessions={liveSessionsQuery.data ?? []}
     liveSessionsLoading={liveSessionsQuery.isLoading}
     liveSessionsError={liveSessionsQuery.error ? "Live class information could not be loaded." : null}
