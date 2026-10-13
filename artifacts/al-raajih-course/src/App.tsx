@@ -16,7 +16,7 @@ import CoursePage from "@/pages/course";
 import CourseHubPage from "@/pages/course-hub";
 import CourseAnnouncement from "@/pages/course-announcement";
 import TrackSelectionPage, { ArabicComingSoonPage } from "@/pages/track-selection";
-import InstituteHomePage from "@/pages/institute-home";
+import InstituteHomePage from "@/pages/institute-home-angled";
 import { AboutPage, ContactPage, PlansPage, RoadmapPage } from "@/pages/institute-pages";
 import NotFound from "@/pages/not-found";
 import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from "wouter";
