@@ -3,7 +3,9 @@ import {
   CreateLiveSessionBody,
   CreateLiveSessionResponse,
   DeleteLiveSessionParams,
+  ListTeacherLiveSessionsQueryParams,
   ListTeacherLiveSessionsResponse,
+  ListUpcomingLiveSessionsQueryParams,
   ListUpcomingLiveSessionsResponse,
   UpdateLiveSessionBody,
   UpdateLiveSessionParams,
@@ -18,6 +20,7 @@ const router: IRouter = Router();
 
 const sessionColumns = {
   id: courseLiveSessionsTable.id,
+  courseId: courseLiveSessionsTable.courseId,
   title: courseLiveSessionsTable.title,
   details: courseLiveSessionsTable.details,
   meetingUrl: courseLiveSessionsTable.meetingUrl,
@@ -79,6 +82,11 @@ function parseSessionId(raw: string | string[] | undefined): number | null {
 
 router.get("/live-sessions", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
+  const params = ListUpcomingLiveSessionsQueryParams.safeParse(req.query);
+  if (!params.success) {
+    res.status(400).json({ error: "Choose a valid course to view live sessions." });
+    return;
+  }
   const user = await getAuthenticatedUser(req);
   if (!user) {
     res.status(401).json({ error: "Sign in to access course live sessions." });
@@ -90,6 +98,7 @@ router.get("/live-sessions", async (req, res): Promise<void> => {
     .select(sessionColumns)
     .from(courseLiveSessionsTable)
     .innerJoin(authUsersTable, eq(courseLiveSessionsTable.createdBy, authUsersTable.id))
+    .where(eq(courseLiveSessionsTable.courseId, params.data.courseId))
     .orderBy(asc(courseLiveSessionsTable.startsAt));
   const activeAndUpcoming = rows.filter(row =>
     row.startsAt.getTime() + row.durationMinutes * 60_000 > now.getTime(),
@@ -101,10 +110,16 @@ router.use("/teacher/live-sessions", teacherOnly);
 
 router.get("/teacher/live-sessions", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");
+  const params = ListTeacherLiveSessionsQueryParams.safeParse(req.query);
+  if (!params.success) {
+    res.status(400).json({ error: "Choose a valid course to manage live sessions." });
+    return;
+  }
   const rows = await db
     .select(sessionColumns)
     .from(courseLiveSessionsTable)
     .innerJoin(authUsersTable, eq(courseLiveSessionsTable.createdBy, authUsersTable.id))
+    .where(eq(courseLiveSessionsTable.courseId, params.data.courseId))
     .orderBy(asc(courseLiveSessionsTable.startsAt));
   res.json(ListTeacherLiveSessionsResponse.parse(rows));
 });
