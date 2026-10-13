@@ -9,6 +9,8 @@ Use the public course palette on authentication, account-access, student/learner
 
 **How to apply:** use warm paper, forest ink, olive, and restrained brass for student/learner, auth/account, and the Tuhfatul Atfaal teacher dashboard. Use purple/lilac only in the Al-Raajih admin portal; keep other course screens visually separate. In the admin portal, keep navigation and headings compact and operational, and avoid promotional footer copy. Put actual published lesson data, progress, and lesson navigation ahead of promotional copy on student dashboards. Keep true loading, error, and empty states; do not use sample titles or progress in the live app. Reduce clutter and make task flow and primary actions obvious without removing established functionality. Keep a single-column auth flow at desktop and mobile, with the hadith reminder above the account form and no separate white panel behind the introduction or form. Keep the hadith compact, omit decorative kicker/eyebrow labels above it and the auth heading, rotate automatically without controls, respect reduced-motion preferences, and prioritize the form on small screens.
 
+For the Tuhfatul Atfaal teacher studio, give the warm study palette a more imperial, elegant finish with a deep forest navigation rail and restrained antique-brass accents. Keep the main teaching area light and easy on the eyes.
+
 The user says the Teacher Studio feels crowded and the live-class link is hard to find. Use generous whitespace, keep the overview focused, and place lessons and live classes in clearly named navigation tabs with an obvious Google Meet setup action.
 
 **Why:** on 10 October 2026, the user described this specific friction while using the teacher dashboard.
