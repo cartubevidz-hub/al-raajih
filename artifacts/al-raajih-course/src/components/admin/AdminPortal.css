@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap");
-
 .admin-portal {
   --ink: #30283d;
   --ink-soft: #564d65;
@@ -17,7 +15,7 @@
   min-height: 100dvh;
   color: var(--ink);
   background: radial-gradient(ellipse at 66% -16%, rgba(218, 207, 230, .62), transparent 46%), var(--paper);
-  font: 13px/1.5 "DM Sans", sans-serif;
+  font: 13px/1.5 "Plus Jakarta Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .admin-portal *, .admin-portal *::before, .admin-portal *::after { box-sizing: border-box; }
@@ -30,11 +28,10 @@
   background: rgba(255, 253, 253, .88); border-bottom: 1px solid rgba(224, 216, 233, .88);
   backdrop-filter: blur(14px);
 }
-.admin-brand { display: inline-flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; }
-.admin-brand-mark { width: 39px; height: 39px; display: grid; place-items: center; color: #f8f4fb; background: var(--plum-deep); border-radius: 13px 13px 13px 4px; }
-.admin-brand > span:last-child { display: flex; flex-direction: column; gap: 2px; }
-.admin-brand strong { font: 500 21px/1 "Instrument Serif", Georgia, serif; letter-spacing: -.025em; }
-.admin-brand small { color: #8e8499; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.admin-brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; }
+.admin-brand-emblem { width: 200px; height: 48px; padding: 5px 9px; display: grid; place-items: center; background: var(--plum-deep); border: 1px solid rgba(255,255,255,.1); border-radius: 11px; }
+.admin-brand-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.admin-brand-caption { color: #8e8499; font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .1em; white-space: nowrap; }
 .admin-topbar-right { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 30px); }
 .admin-topbar-context { display: flex; align-items: center; gap: 8px; color: #8a8292; font: 500 9px "IBM Plex Mono", monospace; letter-spacing: .08em; }
 .admin-live-dot { width: 7px; height: 7px; background: #7a977d; border-radius: 50%; box-shadow: 0 0 0 3px #e9f0e9; }
@@ -56,7 +53,7 @@
 .rail-external { margin-left: auto; opacity: .65; }
 .admin-rail-note { position: relative; margin: 62px 1px 0; padding: 17px 13px 15px; border-top: 1px solid #dfd7e7; border-bottom: 1px solid #dfd7e7; }
 .rail-note-mark { position: absolute; top: 17px; left: 13px; width: 25px; height: 2px; background: var(--gold); }
-.admin-rail-note p { margin: 15px 0 11px; color: #5c5068; font: 400 17px/1.3 "Instrument Serif", Georgia, serif; }
+.admin-rail-note p { margin: 15px 0 11px; color: #5c5068; font: 400 17px/1.3 "Lora", Georgia, serif; }
 .admin-rail-note small { color: #9c91a6; font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .09em; }
 .admin-rail-foot { margin-top: auto; padding: 24px 0 0 11px; color: #92899a; font: 500 8px/1.9 "IBM Plex Mono", monospace; letter-spacing: .09em; }
 .admin-rail-foot span { color: #b0a7b5; }
@@ -65,7 +62,7 @@
 .admin-heading-row { margin-bottom: 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .admin-eyebrow, .panel-kicker { margin: 0; color: #968ba1; font: 500 9px/1.5 "IBM Plex Mono", monospace; letter-spacing: .11em; }
 .admin-eyebrow span { margin: 0 5px; color: var(--gold); }
-.admin-heading-row h1 { margin: 10px 0 7px; color: var(--ink); font: 400 clamp(40px, 4vw, 53px)/.99 "Instrument Serif", Georgia, serif; letter-spacing: -.035em; }
+.admin-heading-row h1 { margin: 10px 0 7px; color: var(--ink); font: 400 clamp(40px, 4vw, 53px)/.99 "Lora", Georgia, serif; letter-spacing: -.035em; }
 .title-period { color: #8c70a4; }
 .admin-intro { margin: 0; color: #777082; font-size: 12px; }
 .admin-heading-aside { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; padding: 10px 13px; background: rgba(255,253,253,.62); border: 1px solid #e7e0eb; border-radius: 12px; }
@@ -79,7 +76,7 @@
 .overview-item:first-child { border-left: 0; }
 .overview-item.primary-total { background: rgba(229, 220, 237, .72); }
 .overview-label { min-height: 15px; display: flex; align-items: center; gap: 7px; color: #877c91; font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .08em; }
-.overview-item strong { margin: 3px 0 1px; color: #47375b; font: 400 31px/1.1 "Instrument Serif", Georgia, serif; font-variant-numeric: tabular-nums; }
+.overview-item strong { margin: 3px 0 1px; color: #47375b; font: 400 31px/1.1 "Lora", Georgia, serif; font-variant-numeric: tabular-nums; }
 .overview-foot { color: #92899a; font-size: 9px; }
 .mini-dot { width: 6px; height: 6px; background: #8d77a4; border-radius: 50%; }
 .teacher-dot { background: #b28d58; }
@@ -94,11 +91,11 @@
 .panel-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; }
 .panel-kicker { display: flex; align-items: center; gap: 9px; }
 .panel-kicker-line { width: 24px; height: 1px; background: #c8b8d5; }
-.panel-heading h2, .invite-panel h2 { margin: 5px 0 0; color: #382d47; font: 400 27px/1.15 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; }
+.panel-heading h2, .invite-panel h2 { margin: 5px 0 0; color: #382d47; font: 400 27px/1.15 "Lora", Georgia, serif; letter-spacing: -.02em; }
 .panel-subtitle { margin: 5px 0 0; color: #8a8292; font-size: 10px; }
 .directory-count { color: #544368; font: 500 12px "IBM Plex Mono", monospace; white-space: nowrap; }
 .directory-count strong { font-size: 15px; }
-.directory-count span { color: #9c94a2; font: 400 10px "DM Sans", sans-serif; }
+.directory-count span { color: #9c94a2; font: 400 10px "Plus Jakarta Sans", sans-serif; }
 .directory-toolbar { padding: 17px 0 15px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid #eee9f1; }
 .admin-search { width: min(278px, 41%); height: 37px; padding: 0 10px; display: flex; align-items: center; gap: 8px; color: #93899c; background: #fcfafc; border: 1px solid #e7e1eb; border-radius: 9px; }
 .admin-search:focus-within { border-color: #a58db9; box-shadow: 0 0 0 3px rgba(130, 101, 158, .12); }
@@ -117,7 +114,7 @@
 .admin-account-row:hover { background: #fdfbfe; }
 .admin-account-row.is-inactive { background: #fcfaf9; }
 .admin-person { min-width: 0; display: flex; align-items: center; gap: 10px; }
-.admin-avatar { width: 35px; height: 35px; flex: 0 0 auto; display: grid; place-items: center; color: #5e4b74; background: #eee8f3; border: 1px solid #e0d5e9; border-radius: 12px 12px 12px 4px; font: 500 12px "Instrument Serif", Georgia, serif; }
+.admin-avatar { width: 35px; height: 35px; flex: 0 0 auto; display: grid; place-items: center; color: #5e4b74; background: #eee8f3; border: 1px solid #e0d5e9; border-radius: 12px 12px 12px 4px; font: 500 12px "Lora", Georgia, serif; }
 .admin-avatar.teacher { color: #826535; background: #f5efe4; border-color: #ece0cb; }
 .admin-avatar.admin { color: #64727b; background: #edf0f2; border-color: #dce2e5; }
 .admin-person-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
@@ -168,7 +165,7 @@
 .admin-state-panel { min-height: 235px; padding: 34px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .state-panel-icon { width: 44px; height: 44px; display: grid; place-items: center; color: #765f8d; background: #f0ebf4; border-radius: 14px 14px 14px 5px; }
 .error-state .state-panel-icon { color: #a86565; background: #f8eeee; }
-.admin-state-panel h3 { margin: 13px 0 5px; color: #493c57; font: 400 20px "Instrument Serif", Georgia, serif; }
+.admin-state-panel h3 { margin: 13px 0 5px; color: #493c57; font: 400 20px "Lora", Georgia, serif; }
 .admin-state-panel p { max-width: 320px; margin: 0; color: #8a8291; font-size: 10px; line-height: 1.6; }
 .admin-text-button { margin-top: 14px; padding: 6px 8px; color: #604a77; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 10px; }
 
@@ -231,14 +228,14 @@
 .studio-card-top { display: flex; align-items: center; justify-content: space-between; }
 .studio-emblem { width: 34px; height: 34px; display: grid; place-items: center; color: #e7deed; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 11px; }
 .studio-tag { color: #c9bbd4; font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .1em; }
-.studio-card h3 { position: relative; max-width: 230px; margin: 17px 0 6px; color: #fbf8fc; font: 400 23px/1.05 "Instrument Serif", Georgia, serif; }
+.studio-card h3 { position: relative; max-width: 230px; margin: 17px 0 6px; color: #fbf8fc; font: 400 23px/1.05 "Lora", Georgia, serif; }
 .studio-card p { position: relative; max-width: 230px; margin: 0; color: #d0c5d9; font-size: 9px; line-height: 1.55; }
 .studio-card a { position: relative; width: fit-content; margin-top: 15px; display: flex; align-items: center; gap: 6px; color: #e7d1a8; text-decoration: none; font-size: 9px; font-weight: 700; }
 .studio-card a:hover { color: #fff1cd; }
 .studio-decoration { position: absolute; right: 0; bottom: -37px; color: rgba(243, 233, 248, .07); font: 400 148px/1 Georgia, serif; pointer-events: none; }
 
 .admin-footer { min-height: 53px; margin-top: 17px; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #a098a5; border-top: 1px solid #e5dfeb; font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .08em; }
-.admin-footer span:nth-child(2) { color: #817789; font: 400 14px "Instrument Serif", Georgia, serif; letter-spacing: 0; }
+.admin-footer span:nth-child(2) { color: #817789; font: 400 14px "Lora", Georgia, serif; letter-spacing: 0; }
 
 .admin-modal-backdrop { position: fixed; z-index: 100; inset: 0; padding: 18px; display: grid; place-items: center; background: rgba(39, 30, 49, .45); animation: admin-fade-in .16s ease both; }
 @keyframes admin-fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -248,7 +245,7 @@
 .dialog-close:hover { background: #f2edf5; }
 .dialog-symbol { width: 43px; height: 43px; margin-bottom: 15px; display: grid; place-items: center; color: #a66665; background: #f8eeee; border-radius: 14px 14px 14px 5px; }
 .dialog-symbol.access-symbol { color: #715b87; background: #f0eaf4; }
-.admin-confirm-dialog h2 { margin: 6px 0 8px; color: #3d304b; font: 400 30px/1.05 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; }
+.admin-confirm-dialog h2 { margin: 6px 0 8px; color: #3d304b; font: 400 30px/1.05 "Lora", Georgia, serif; letter-spacing: -.02em; }
 .admin-confirm-dialog > p:not(.panel-kicker):not(.course-dialog-person) { margin: 0; color: #7e7586; font-size: 11px; line-height: 1.65; }
 .admin-confirm-dialog > p strong { color: #4e405d; font-weight: 700; }
 .course-dialog-person { margin: 2px 0 15px; display: flex; flex-direction: column; color: #655a70; font-size: 10px; font-weight: 700; }
@@ -287,8 +284,7 @@
   .admin-topbar { min-height: 66px; padding: 0 17px; }
   .admin-topbar-context { display: none; }
   .admin-topbar-right { gap: 9px; }
-  .admin-brand-mark { width: 36px; height: 36px; }
-  .admin-brand strong { font-size: 19px; }
+  .admin-brand-emblem { width: 155px; height: 39px; padding: 4px 7px; }
   .admin-page-switcher button { padding-inline: 9px; }
   .admin-signout { padding-inline: 9px; }
   .admin-layout { min-height: calc(100dvh - 66px); }
@@ -338,7 +334,8 @@
   .admin-footer span { font-size: 7px; }
 }
 @media (max-width: 520px) {
-  .admin-brand small { font-size: 7px; letter-spacing: .1em; }
+  .admin-brand-emblem { width: 126px; height: 32px; padding: 3px 5px; }
+  .admin-brand-caption { display: none; }
   .admin-topbar-right { gap: 6px; }
   .admin-page-switcher { gap: 1px; padding: 3px; }
   .admin-page-switcher button { min-height: 29px; padding: 0 7px; font-size: 9px; }

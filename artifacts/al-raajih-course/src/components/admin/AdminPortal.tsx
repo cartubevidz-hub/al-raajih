@@ -11,6 +11,7 @@ import {
 } from "@workspace/api-client-react";
 import "./AdminPortal.css";
 import { useAppAuth } from "@/hooks/auth-context";
+import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 
 type AccountFilter = "all" | "student" | "teacher" | "inactive";
 type Page = "accounts" | "teaching";
@@ -193,8 +194,8 @@ export default function AdminPortal() {
     <main className="admin-portal" data-admin-page={activePage} data-testid="admin-portal">
       <header className="admin-topbar">
         <a className="admin-brand" href="/admin" aria-label="Al-Raajih Institute admin home" data-testid="link-admin-home">
-          <span className="admin-brand-mark"><BookOpen size={20} strokeWidth={1.7} /></span>
-          <span><strong>Al-Raajih</strong><small>INSTITUTE OPERATIONS</small></span>
+          <span className="admin-brand-emblem"><img src={INSTITUTE_LOGO_URL} alt="" /></span>
+          <span className="admin-brand-caption">INSTITUTE OPERATIONS</span>
         </a>
         <div className="admin-topbar-right">
           <span className="admin-topbar-context"><span className="admin-live-dot" /> ADMINISTRATOR SPACE</span>
