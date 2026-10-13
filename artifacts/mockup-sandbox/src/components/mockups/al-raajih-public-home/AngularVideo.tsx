@@ -126,15 +126,14 @@ export default function AngularVideo() {
         <section className="av-hero" aria-labelledby="av-title">
           <div className="av-hero-copy">
             <p className="av-eyebrow"><span /> AL-RAAJIH INSTITUTE <i /> LONDON</p>
-            <h1 id="av-title">A tradition<br />of learning.<br /><em>A place to<br />belong.</em></h1>
+            <h1 id="av-title">Nurturing<br />Quranic<br /><em>Heritage</em></h1>
             <p className="av-lede">
-              Traditional Qur’anic and Arabic study, guided by qualified teachers and a community that values every step.
+              Authentic Quranic education, where traditional systems meet modern learning methods
             </p>
             <div className="av-actions">
-              <Link className="av-button" href="/roadmap">Explore the pathways <ArrowUpRight size={16} aria-hidden="true" /></Link>
-              <Link className="av-text-link" href="/courses">Browse courses <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="av-button" href="/contact">Begin Your Journey <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link className="av-text-link" href="/courses">Explore Programs <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
-            <p className="av-signoff"><i /> Knowledge, carried with care</p>
           </div>
           <figure className="av-video">
             <div className="av-video-frame">
@@ -154,7 +153,7 @@ export default function AngularVideo() {
             <span className="av-video-index" aria-hidden="true">01</span>
           </figure>
           <a className="av-scroll" href="#welcome">
-            <span>Discover the institute</span><span aria-hidden="true">↓</span>
+            <span>Read more</span><span aria-hidden="true">↓</span>
           </a>
         </section>
 
