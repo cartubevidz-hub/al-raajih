@@ -6,3 +6,4 @@
 - [Course email provider](course-email-provider.md) — send all course email through the connected Gmail mailbox; don't use Resend.
 - [Verified role onboarding](verified-role-onboarding.md) — new staff choose their own passwords; add role addresses without replacing existing allowlists.
 - [Demo staff recovery](demo-staff-recovery.md) — keep the fake admin and teacher accounts; neither has an accessible inbox.
+- [Public site content](public-institute-content.md) — keep the institute video, scholar endorsements, and clear links to both complete roadmaps while simplifying the homepage.

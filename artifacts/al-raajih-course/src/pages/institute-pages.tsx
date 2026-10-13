@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "wouter";
 import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
+import "@/styles/institute-refresh.css";
 
 export function AboutPage() {
   usePublicPageMeta("About the Institute", "Learn about Al-Raajih Institute’s mission and the qualified scholars and advisors guiding our Qur’anic and Arabic studies.");
@@ -78,16 +79,17 @@ export function RoadmapPage() {
   usePublicPageMeta("Study Roadmap", "Explore Al-Raajih Institute’s seven-stage Qur’an pathway and three-stage Arabic pathway, from foundational study to advanced recitation.");
   return (
     <PublicSiteShell tone="light">
-      <main id="public-main" className="institution-page roadmap-page">
-        <section className="editorial-hero editorial-hero--roadmap">
+      <main id="public-main" className="institution-page roadmap-page refresh-roadmap-page">
+        <section className="editorial-hero editorial-hero--roadmap refresh-roadmap-hero">
           <p className="public-kicker">A guided progression <span>/</span> Learning pathways</p>
           <h1>Study with direction.<br /><em>Grow with purpose.</em></h1>
-          <p>These pathways describe a progression of study, not a list of currently open course enrolments. Your next step depends on your experience and goals.</p>
+          <p>Use these pathways to understand how study may progress. Your next step depends on your experience and goals.</p>
           <a className="underlined-link" href="#quran">Explore the Qur’an pathway <ArrowRight size={15} /></a>
+          <p className="refresh-roadmap-disclaimer">A pathway is a study guide and does not confirm current enrolment or course availability.</p>
         </section>
-        <section className="roadmap-track" id="quran">
+        <section className="roadmap-track refresh-roadmap-track" id="quran" aria-labelledby="quran-roadmap-title">
           <header className="roadmap-track-heading">
-            <div><span className="track-tag">PATHWAY 01</span><h2>Qur’an studies</h2></div>
+            <div><span className="track-tag">PATHWAY 01</span><h2 id="quran-roadmap-title">Qur’an studies</h2></div>
             <p>Seven stages from the essentials of reading through the recitation traditions.</p>
           </header>
           <div className="stage-list">
@@ -100,9 +102,9 @@ export function RoadmapPage() {
             ))}
           </div>
         </section>
-        <section className="roadmap-track roadmap-track--arabic" id="arabic">
+        <section className="roadmap-track roadmap-track--arabic refresh-roadmap-track" id="arabic" aria-labelledby="arabic-roadmap-title">
           <header className="roadmap-track-heading">
-            <div><span className="track-tag">PATHWAY 02</span><h2>Arabic studies</h2></div>
+            <div><span className="track-tag">PATHWAY 02</span><h2 id="arabic-roadmap-title">Arabic studies</h2></div>
             <p>A published three-stage progression from foundational essentials to advanced study.</p>
           </header>
           <div className="stage-list">
@@ -113,7 +115,7 @@ export function RoadmapPage() {
               </article>
             ))}
           </div>
-          <p className="roadmap-note">The pathway is a study guide, not a confirmation of course availability. Contact us to discuss your level and learning goals.</p>
+          <p className="roadmap-note">A pathway is a study guide and does not confirm current enrolment or course availability. Contact us to discuss your level and learning goals.</p>
         </section>
       </main>
     </PublicSiteShell>
