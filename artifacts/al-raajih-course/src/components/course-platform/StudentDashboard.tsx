@@ -124,7 +124,7 @@ export default function StudentDashboard({
       <div className="sw-shell">
         <aside className="sw-sidebar" aria-label="Student workspace navigation">
           <button className="sw-brand" type="button" onClick={() => navigateToPage("study")} aria-label="Al-Raajih student home" data-testid="link-student-home">
-            <img className="sw-brand-logo" src="/images/al-raajih-logo.png" alt="Al-Raajih Institute" />
+            <img className="sw-brand-logo" src="/images/al-raajih-logo-forest.png" alt="Al-Raajih Institute" />
           </button>
 
           <div className="sw-side-label">YOUR WORKSPACE</div>
