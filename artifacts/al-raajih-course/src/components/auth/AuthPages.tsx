@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { Link } from "wouter";
 import {
-  getGetTeacherInvitationQueryKey,
-  useGetTeacherInvitation,
+  getGetAccountInvitationQueryKey,
+  useGetAccountInvitation,
   useRequestPasswordReset,
   useResendVerification,
   useResetPassword,
@@ -136,9 +136,9 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
 
 export function SignUpPage() {
   const invitationToken = queryToken("token", "invitationToken");
-  const invitation = useGetTeacherInvitation(
+  const invitation = useGetAccountInvitation(
     { token: invitationToken },
-    { query: { enabled: !!invitationToken, queryKey: getGetTeacherInvitationQueryKey({ token: invitationToken }) } },
+    { query: { enabled: !!invitationToken, queryKey: getGetAccountInvitationQueryKey({ token: invitationToken }) } },
   );
   const signUp = useSignUp();
   const [fullName, setFullName] = useState("");
@@ -153,6 +153,12 @@ export function SignUpPage() {
   }, [invitation.data?.email]);
 
   const invitationUnavailable = !!invitationToken && (invitation.isError || (!invitation.isLoading && !invitation.data));
+  const invitationRole = invitation.data?.role;
+  const invitationRoleLabel = invitationRole === "teacher" ? "teacher" : "student";
+  const invitationCourses = invitation.data?.courseIds
+    .map((courseId) => COURSE_TITLES[courseId])
+    .filter(Boolean)
+    .join(", ");
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -178,7 +184,7 @@ export function SignUpPage() {
   }
 
   return (
-    <AuthFrame title={invitationToken ? "Join the teaching circle." : "Begin your study."}>
+    <AuthFrame title={invitationToken ? invitationRole === "teacher" ? "Join the teaching circle." : "Join your course." : "Begin your study."}>
       <div className="auth-card">
         {notice ? (
           <div className="auth-success-panel">
@@ -190,12 +196,12 @@ export function SignUpPage() {
           </div>
         ) : (
           <>
-            <p className="auth-card-intro">{invitationToken ? "Your invitation is ready. Complete your details to accept it." : "Make a quiet place for your lessons, notes, and steady progress."}</p>
+            <p className="auth-card-intro">{invitationToken ? `Your ${invitationRoleLabel} invitation is ready. Complete your details to accept it.` : "Make a quiet place for your lessons, notes, and steady progress."}</p>
             {invitationToken && (
               <div className="auth-invitation-state" data-testid="status-invitation">
                 {invitation.isLoading ? <><span className="auth-skeleton" />Checking your invitation…</> :
-                  invitation.data ? <>Invitation addressed to <strong data-testid="text-invited-email">{invitation.data.email}</strong></> :
-                    <span role="alert">{errorMessage(invitation.error, "This invitation link is no longer available. Ask your teacher for a new one.")}</span>}
+                  invitation.data ? <>Invitation for a <strong data-testid="text-invited-role">{invitationRoleLabel}</strong> addressed to <strong data-testid="text-invited-email">{invitation.data.email}</strong>{invitationCourses ? <> · Courses: {invitationCourses}</> : null}</> :
+                    <span role="alert">{errorMessage(invitation.error, "This invitation link is no longer available. Ask an administrator for a new one.")}</span>}
               </div>
             )}
             <form className="auth-form" onSubmit={submit} noValidate>
@@ -206,7 +212,7 @@ export function SignUpPage() {
               <p className="auth-field-hint">Use at least 10 characters.</p>
               <SubmitButton pending={signUp.isPending} disabled={invitationUnavailable || (!!invitationToken && !invitation.data)} testId="button-signup-submit">{invitationToken ? "Accept invitation" : "Create student account"}</SubmitButton>
             </form>
-            <p className="auth-small-note">{invitationToken ? "Teacher access is assigned only after this invitation is accepted." : "Teachers join by invitation. Student accounts are open to all learners."}</p>
+            <p className="auth-small-note">{invitationToken ? "Your course access is assigned after you accept the invitation. You’ll choose your own password." : "Teachers join by invitation. Student accounts are open to all learners."}</p>
             <p className="auth-small-note">Need another verification email? <Link href="/verify-email" data-testid="link-signup-verification">Request a new link</Link></p>
             <p className="auth-switch">Already have an account? <Link href="/sign-in" data-testid="link-signup-signin">Sign in</Link></p>
           </>

@@ -1,5 +1,7 @@
 import { Router, type IRouter } from "express";
 import {
+  CreateAccountInvitationBody,
+  CreateAccountInvitationResponse,
   ListAdminUsersResponse,
   UpdateAdminUserBody,
   UpdateAdminUserParams,
@@ -9,6 +11,7 @@ import {
   UpdateAdminUserCourseAccessResponse,
 } from "@workspace/api-zod";
 import {
+  accountInvitationsTable,
   authSessionsTable,
   authTokensTable,
   authUsersTable,
@@ -18,10 +21,13 @@ import {
   teacherInvitationsTable,
 } from "@workspace/db";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { getAuthenticatedUser } from "../lib/auth";
-import { isCourseId } from "../lib/course-catalog";
+import { authRateLimit } from "../middlewares/authRateLimit";
+import { getAuthenticatedUser, hashOpaqueToken, isAdminEmail, isEmailVerificationBypassed, makeOpaqueToken, normalizeEmail } from "../lib/auth";
+import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
+import { COURSE_CATALOG, isCourseId } from "../lib/course-catalog";
 
 const router: IRouter = Router();
+const ACCOUNT_INVITATION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 
 function adminUserOutput(
   user: typeof authUsersTable.$inferSelect,
@@ -53,6 +59,126 @@ router.use("/admin", async (request, response, next): Promise<void> => {
     return;
   }
   next();
+});
+
+router.post("/admin/account-invitations", authRateLimit, async (request, response): Promise<void> => {
+  const parsedBody = CreateAccountInvitationBody.safeParse(request.body);
+  if (!parsedBody.success) {
+    response.status(400).json({ error: "Enter a valid email, role, and at least one course." });
+    return;
+  }
+
+  const email = normalizeEmail(parsedBody.data.email);
+  const courseIds = parsedBody.data.courseIds.filter(isCourseId);
+  if (
+    !courseIds.length
+    || courseIds.length !== parsedBody.data.courseIds.length
+    || new Set(courseIds).size !== courseIds.length
+  ) {
+    response.status(400).json({ error: "Choose at least one valid course." });
+    return;
+  }
+  if (isAdminEmail(email)) {
+    response.status(409).json({ error: "Administrator addresses cannot be invited as course accounts." });
+    return;
+  }
+
+  const [existingUser] = await db
+    .select({ id: authUsersTable.id })
+    .from(authUsersTable)
+    .where(eq(authUsersTable.email, email))
+    .limit(1);
+  if (existingUser) {
+    response.status(409).json({ error: "An account already uses this email. Update its course access in the account directory." });
+    return;
+  }
+
+  const actor = await getAuthenticatedUser(request);
+  if (!actor || actor.role !== "admin") {
+    response.status(actor ? 403 : 401).json({ error: "Administrator access is required." });
+    return;
+  }
+
+  const [previousAccountInvitation] = await db
+    .select()
+    .from(accountInvitationsTable)
+    .where(eq(accountInvitationsTable.email, email))
+    .limit(1);
+  const [previousTeacherInvitation] = await db
+    .select()
+    .from(teacherInvitationsTable)
+    .where(eq(teacherInvitationsTable.email, email))
+    .limit(1);
+
+  const rawToken = makeOpaqueToken();
+  const tokenHash = hashOpaqueToken(rawToken);
+  const expiresAt = new Date(Date.now() + ACCOUNT_INVITATION_LIFETIME_MS);
+  await db.transaction(async (transaction) => {
+    await transaction.delete(accountInvitationsTable).where(eq(accountInvitationsTable.email, email));
+    await transaction.delete(teacherInvitationsTable).where(eq(teacherInvitationsTable.email, email));
+    await transaction.insert(accountInvitationsTable).values({
+      email,
+      role: parsedBody.data.role,
+      courseIds,
+      invitedBy: actor.id,
+      tokenHash,
+      expiresAt,
+    });
+  });
+
+  const signupUrl = new URL("/sign-up", getAppOrigin(request));
+  signupUrl.searchParams.set("token", rawToken);
+  if (isEmailVerificationBypassed()) {
+    response.status(201).json(CreateAccountInvitationResponse.parse({
+      email,
+      role: parsedBody.data.role,
+      courseIds,
+      message: `No email was sent in development. Share this secure invitation link (valid for 7 days): ${signupUrl.toString()}`,
+    }));
+    return;
+  }
+
+  const selectedCourses = COURSE_CATALOG.filter((course) => courseIds.includes(course.id));
+  const courseList = selectedCourses.map((course) => `• ${course.title}`).join("\n");
+  const roleLabel = parsedBody.data.role === "teacher" ? "teacher" : "student";
+  const safeUrl = escapeHtml(signupUrl.toString());
+  const safeCourseList = selectedCourses.map((course) => `<li>${escapeHtml(course.title)}</li>`).join("");
+  try {
+    await sendCourseEmail({
+      to: email,
+      subject: "You’re invited to Al-Raajih Institute",
+      text: `Assalāmu ʿalaykum,\n\nYou have been invited to join Al-Raajih Institute as a ${roleLabel} for:\n${courseList}\n\nUse this secure link within 7 days to create your account:\n${signupUrl.toString()}\n\nYou’ll choose your own password and verify your email before signing in.\n`,
+      html: `<p>Assalāmu ʿalaykum,</p><p>You have been invited to join Al-Raajih Institute as a ${roleLabel} for:</p><ul>${safeCourseList}</ul><p><a href="${safeUrl}">Create your account</a></p><p>This secure link expires in 7 days. You’ll choose your own password and verify your email before signing in.</p>`,
+    });
+  } catch (error) {
+    await db.transaction(async (transaction) => {
+      const [stillPending] = await transaction
+        .select({ tokenHash: accountInvitationsTable.tokenHash })
+        .from(accountInvitationsTable)
+        .where(eq(accountInvitationsTable.tokenHash, tokenHash))
+        .for("update")
+        .limit(1);
+      if (!stillPending) return;
+
+      await transaction.delete(accountInvitationsTable).where(eq(accountInvitationsTable.tokenHash, tokenHash));
+      if (previousAccountInvitation) {
+        await transaction.insert(accountInvitationsTable).values(previousAccountInvitation).onConflictDoNothing();
+      }
+      if (previousTeacherInvitation) {
+        await transaction.insert(teacherInvitationsTable).values(previousTeacherInvitation).onConflictDoNothing();
+      }
+    });
+    request.log.warn({ err: error }, "Could not send an account invitation");
+    response.status(503).json({ error: "The invitation email could not be sent. Please try again." });
+    return;
+  }
+
+  response.status(201).json(CreateAccountInvitationResponse.parse({
+    email,
+    role: parsedBody.data.role,
+    courseIds,
+    message: `Invitation sent to ${email}. They’ll set their own password and verify their email before signing in.`,
+  }));
 });
 
 router.get("/admin/users", async (_request, response): Promise<void> => {

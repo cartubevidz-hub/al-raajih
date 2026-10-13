@@ -6,7 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export type GetTeacherInvitationParams = {
+export type GetAccountInvitationParams = {
 /**
  * @minLength 32
  * @maxLength 256

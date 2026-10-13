@@ -1,8 +1,8 @@
 import { Router, type IRouter, type Request } from "express";
 import { and, eq, gt, ne } from "drizzle-orm";
 import {
-  GetTeacherInvitationQueryParams,
-  GetTeacherInvitationResponse,
+  GetAccountInvitationQueryParams,
+  GetAccountInvitationResponse,
   GetCurrentUserResponse,
   RequestPasswordResetBody,
   RequestPasswordResetResponse,
@@ -18,9 +18,12 @@ import {
   VerifyEmailResponse,
 } from "@workspace/api-zod";
 import {
+  accountInvitationsTable,
   authTokensTable,
   authUsersTable,
   authSessionsTable,
+  courseEnrollmentsTable,
+  courseTeachersTable,
   db,
   teacherInvitationsTable,
 } from "@workspace/db";
@@ -39,6 +42,7 @@ import {
   verifyPassword,
 } from "../lib/auth";
 import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
+import { isCourseId } from "../lib/course-catalog";
 
 const router: IRouter = Router();
 const VERIFY_TOKEN_LIFETIME_MS = 24 * 60 * 60 * 1000;
@@ -73,9 +77,9 @@ function verificationEmail(to: string, fullName: string, url: string) {
   const safeUrl = escapeHtml(url);
   return {
     to,
-    subject: "Confirm your Al-Raajih course account",
-    text: `Assalāmu ʿalaykum ${fullName},\n\nConfirm your email address to open your Tuhfatul Atfaal study space:\n${url}\n\nThis link expires in 24 hours. If you did not create this account, you can ignore this message.`,
-    html: `<p>Assalāmu ʿalaykum ${safeName},</p><p>Confirm your email address to open your Tuhfatul Atfaal study space.</p><p><a href="${safeUrl}">Confirm email address</a></p><p>This link expires in 24 hours. If you did not create this account, you can ignore this message.</p>`,
+    subject: "Confirm your Al-Raajih Institute account",
+    text: `Assalāmu ʿalaykum ${fullName},\n\nConfirm your email address to open your Al-Raajih Institute course space:\n${url}\n\nThis link expires in 24 hours. If you did not create this account, you can ignore this message.`,
+    html: `<p>Assalāmu ʿalaykum ${safeName},</p><p>Confirm your email address to open your Al-Raajih Institute course space.</p><p><a href="${safeUrl}">Confirm email address</a></p><p>This link expires in 24 hours. If you did not create this account, you can ignore this message.</p>`,
   };
 }
 
@@ -146,26 +150,56 @@ router.get("/auth/me", async (request, response): Promise<void> => {
 });
 
 router.get("/auth/invitation", async (request, response): Promise<void> => {
-  const parsed = GetTeacherInvitationQueryParams.safeParse(request.query);
+  const parsed = GetAccountInvitationQueryParams.safeParse(request.query);
   if (!parsed.success) {
-    response.status(404).json({ error: "This teacher invitation is invalid or has expired." });
+    response.status(404).json({ error: "This invitation is invalid or has expired." });
     return;
   }
 
-  const [invitation] = await db
-    .select({ email: teacherInvitationsTable.email })
-    .from(teacherInvitationsTable)
+  const tokenHash = hashOpaqueToken(parsed.data.token);
+  const [accountInvitation] = await db
+    .select({
+      email: accountInvitationsTable.email,
+      role: accountInvitationsTable.role,
+      courseIds: accountInvitationsTable.courseIds,
+    })
+    .from(accountInvitationsTable)
     .where(and(
-      eq(teacherInvitationsTable.tokenHash, hashOpaqueToken(parsed.data.token)),
-      gt(teacherInvitationsTable.expiresAt, new Date()),
+      eq(accountInvitationsTable.tokenHash, tokenHash),
+      gt(accountInvitationsTable.expiresAt, new Date()),
     ))
     .limit(1);
 
-  if (!invitation) {
-    response.status(404).json({ error: "This teacher invitation is invalid or has expired." });
+  if (accountInvitation) {
+    const role = accountInvitation.role === "student" || accountInvitation.role === "teacher"
+      ? accountInvitation.role
+      : null;
+    const courseIds = accountInvitation.courseIds.filter(isCourseId);
+    if (!role || !courseIds.length) {
+      response.status(404).json({ error: "This invitation is invalid or has expired." });
+      return;
+    }
+    response.json(GetAccountInvitationResponse.parse({ email: accountInvitation.email, role, courseIds }));
     return;
   }
-  response.json(GetTeacherInvitationResponse.parse(invitation));
+
+  const [teacherInvitation] = await db
+    .select({ email: teacherInvitationsTable.email })
+    .from(teacherInvitationsTable)
+    .where(and(
+      eq(teacherInvitationsTable.tokenHash, tokenHash),
+      gt(teacherInvitationsTable.expiresAt, new Date()),
+    ))
+    .limit(1);
+  if (!teacherInvitation) {
+    response.status(404).json({ error: "This invitation is invalid or has expired." });
+    return;
+  }
+  response.json(GetAccountInvitationResponse.parse({
+    email: teacherInvitation.email,
+    role: "teacher",
+    courseIds: ["tuhfatul-atfaal"],
+  }));
 });
 
 router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<void> => {
@@ -221,17 +255,46 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
       }
     }
 
-    const createdUser = await db.transaction(async (transaction) => {
+    const { user: createdUser, invitationType } = await db.transaction(async (transaction) => {
+      let invitationType: "none" | "account" | "legacy_teacher" = "none";
+      let assignedRole: "student" | "teacher" | "admin" = roleForAccount(email);
+      let assignedCourseIds: string[] = [];
+      let assignedBy: string | null = null;
+
       if (invitationToken) {
-        const [claimedInvitation] = await transaction
-          .delete(teacherInvitationsTable)
+        const [accountInvitation] = await transaction
+          .delete(accountInvitationsTable)
           .where(and(
-            eq(teacherInvitationsTable.tokenHash, hashOpaqueToken(invitationToken)),
-            eq(teacherInvitationsTable.email, email),
-            gt(teacherInvitationsTable.expiresAt, now),
+            eq(accountInvitationsTable.tokenHash, hashOpaqueToken(invitationToken)),
+            eq(accountInvitationsTable.email, email),
+            gt(accountInvitationsTable.expiresAt, now),
           ))
-          .returning({ email: teacherInvitationsTable.email });
-        if (!claimedInvitation) throw new AuthFlowError("invalid_invitation");
+          .returning();
+
+        if (accountInvitation) {
+          if (accountInvitation.role !== "student" && accountInvitation.role !== "teacher") {
+            throw new AuthFlowError("invalid_invitation");
+          }
+          assignedCourseIds = accountInvitation.courseIds.filter(isCourseId);
+          if (!assignedCourseIds.length || assignedCourseIds.length !== accountInvitation.courseIds.length) {
+            throw new AuthFlowError("invalid_invitation");
+          }
+          assignedRole = accountInvitation.role;
+          assignedBy = accountInvitation.invitedBy;
+          invitationType = "account";
+        } else {
+          const [claimedInvitation] = await transaction
+            .delete(teacherInvitationsTable)
+            .where(and(
+              eq(teacherInvitationsTable.tokenHash, hashOpaqueToken(invitationToken)),
+              eq(teacherInvitationsTable.email, email),
+              gt(teacherInvitationsTable.expiresAt, now),
+            ))
+            .returning({ email: teacherInvitationsTable.email });
+          if (!claimedInvitation) throw new AuthFlowError("invalid_invitation");
+          invitationType = "legacy_teacher";
+          assignedRole = roleForAccount(email, true);
+        }
       }
 
       const [user] = await transaction
@@ -240,18 +303,46 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
           email,
           fullName,
           passwordHash,
-          role: roleForAccount(email, invited),
-          emailVerifiedAt: invited || emailBypass ? now : null,
+          role: assignedRole,
+          emailVerifiedAt: invitationType === "legacy_teacher" || emailBypass ? now : null,
+          courseAccessConfiguredAt: invitationType === "account" ? now : null,
         })
         .onConflictDoNothing({ target: authUsersTable.email })
         .returning();
       if (!user) throw new AuthFlowError("account_exists");
-      return user;
+      if (invitationType === "account" && assignedBy) {
+        if (assignedRole === "student") {
+          await transaction.insert(courseEnrollmentsTable).values(
+            assignedCourseIds.map((courseId) => ({ userId: user.id, courseId, grantedBy: assignedBy })),
+          );
+        } else if (assignedRole === "teacher") {
+          await transaction.insert(courseTeachersTable).values(
+            assignedCourseIds.map((courseId) => ({ userId: user.id, courseId, assignedBy })),
+          );
+        }
+      }
+      return { user, invitationType };
     });
 
-    if (invited) {
+    if (invitationType === "legacy_teacher") {
       response.status(201).json(SignUpResponse.parse({
         message: "Your teacher account is ready. Sign in with this email and your new password.",
+      }));
+      return;
+    }
+
+    if (invitationType === "account" && !emailBypass) {
+      try {
+        await sendVerificationLink(request, createdUser);
+      } catch (error) {
+        request.log.warn({ err: error }, "Account invitation was accepted but verification email could not be sent");
+        response.status(503).json({
+          error: "Your account was created, but the verification email could not be sent. Request a fresh verification link to continue.",
+        });
+        return;
+      }
+      response.status(201).json(SignUpResponse.parse({
+        message: "Your account is set up. Check your email to verify your address before signing in.",
       }));
       return;
     }
@@ -268,7 +359,11 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
   } catch (error) {
     if (error instanceof AuthFlowError) {
       if (error.code === "invalid_invitation") {
-        response.status(400).json({ error: "This teacher invitation is invalid, expired, or addressed to a different email." });
+        response.status(400).json({ error: "This invitation is invalid, expired, or addressed to a different email." });
+        return;
+      }
+      if (invited) {
+        response.status(409).json({ error: "This email already has an account. Sign in, or ask an administrator to update its course access." });
         return;
       }
       response.status(201).json(SignUpResponse.parse({ message: GENERIC_SIGNUP_NOTICE }));

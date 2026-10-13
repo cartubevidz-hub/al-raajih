@@ -20,6 +20,9 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AccountInvitationInput,
+  AccountInvitationPreview,
+  AccountInvitationReceipt,
   AdminCourseAccess,
   AdminCourseAccessInput,
   AdminUser,
@@ -40,7 +43,7 @@ import type {
   CourseUser,
   CredentialsInput,
   EmailInput,
-  GetTeacherInvitationParams,
+  GetAccountInvitationParams,
   HealthStatus,
   LessonInput,
   LessonQuizAnswerInput,
@@ -58,7 +61,6 @@ import type {
   PortalAccess,
   SignUpInput,
   TeacherInvitationInput,
-  TeacherInvitationPreview,
   TeacherInvitationReceipt,
   TeacherLesson
 } from './api.schemas';
@@ -167,7 +169,7 @@ export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUs
 
 
 
-export const getGetTeacherInvitationUrl = (params: GetTeacherInvitationParams,) => {
+export const getGetAccountInvitationUrl = (params: GetAccountInvitationParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -183,11 +185,11 @@ export const getGetTeacherInvitationUrl = (params: GetTeacherInvitationParams,) 
 }
 
 /**
- * @summary Check a teacher invitation link
+ * @summary Check an account invitation link
  */
-export const getTeacherInvitation = async (params: GetTeacherInvitationParams, options?: RequestInit): Promise<TeacherInvitationPreview> => {
+export const getAccountInvitation = async (params: GetAccountInvitationParams, options?: RequestInit): Promise<AccountInvitationPreview> => {
 
-  return customFetch<TeacherInvitationPreview>(getGetTeacherInvitationUrl(params),
+  return customFetch<AccountInvitationPreview>(getGetAccountInvitationUrl(params),
   {
     ...options,
     method: 'GET'
@@ -200,45 +202,45 @@ export const getTeacherInvitation = async (params: GetTeacherInvitationParams, o
 
 
 
-export const getGetTeacherInvitationQueryKey = (params?: GetTeacherInvitationParams,) => {
+export const getGetAccountInvitationQueryKey = (params?: GetAccountInvitationParams,) => {
     return [
     `/api/auth/invitation`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetTeacherInvitationQueryOptions = <TData = Awaited<ReturnType<typeof getTeacherInvitation>>, TError = ErrorType<void>>(params: GetTeacherInvitationParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTeacherInvitation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetAccountInvitationQueryOptions = <TData = Awaited<ReturnType<typeof getAccountInvitation>>, TError = ErrorType<void>>(params: GetAccountInvitationParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAccountInvitation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetTeacherInvitationQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getGetAccountInvitationQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTeacherInvitation>>> = ({ signal }) => getTeacherInvitation(params, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAccountInvitation>>> = ({ signal }) => getAccountInvitation(params, { signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeacherInvitation>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAccountInvitation>>, TError, TData> & { queryKey: QueryKey }
 }
 
-export type GetTeacherInvitationQueryResult = NonNullable<Awaited<ReturnType<typeof getTeacherInvitation>>>
-export type GetTeacherInvitationQueryError = ErrorType<void>
+export type GetAccountInvitationQueryResult = NonNullable<Awaited<ReturnType<typeof getAccountInvitation>>>
+export type GetAccountInvitationQueryError = ErrorType<void>
 
 
 /**
- * @summary Check a teacher invitation link
+ * @summary Check an account invitation link
  */
 
-export function useGetTeacherInvitation<TData = Awaited<ReturnType<typeof getTeacherInvitation>>, TError = ErrorType<void>>(
- params: GetTeacherInvitationParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTeacherInvitation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export function useGetAccountInvitation<TData = Awaited<ReturnType<typeof getAccountInvitation>>, TError = ErrorType<void>>(
+ params: GetAccountInvitationParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAccountInvitation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getGetTeacherInvitationQueryOptions(params,options)
+  const queryOptions = getGetAccountInvitationQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
@@ -260,7 +262,7 @@ export const getSignUpUrl = () => {
 }
 
 /**
- * @summary Create a student account or accept a teacher invitation
+ * @summary Create a student account or accept a course invitation
  */
 export const signUp = async (signUpInput: SignUpInput, options?: RequestInit): Promise<AuthNotice> => {
 
@@ -309,7 +311,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type SignUpMutationError = ErrorType<void>
 
     /**
- * @summary Create a student account or accept a teacher invitation
+ * @summary Create a student account or accept a course invitation
  */
 export const useSignUp = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof signUp>>, TError,{data: BodyType<SignUpInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -1132,6 +1134,77 @@ export function useListAdminUsers<TData = Awaited<ReturnType<typeof listAdminUse
 
 
 
+
+export const getCreateAccountInvitationUrl = () => {
+
+
+
+
+  return `/api/admin/account-invitations`
+}
+
+/**
+ * @summary Invite a student or teacher to selected courses
+ */
+export const createAccountInvitation = async (accountInvitationInput: AccountInvitationInput, options?: RequestInit): Promise<AccountInvitationReceipt> => {
+
+  return customFetch<AccountInvitationReceipt>(getCreateAccountInvitationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(accountInvitationInput)
+  }
+);}
+
+
+
+
+
+export const getCreateAccountInvitationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAccountInvitation>>, TError,{data: BodyType<AccountInvitationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAccountInvitation>>, TError,{data: BodyType<AccountInvitationInput>}, TContext> => {
+
+const mutationKey = ['createAccountInvitation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAccountInvitation>>, {data: BodyType<AccountInvitationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAccountInvitation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAccountInvitationMutationResult = NonNullable<Awaited<ReturnType<typeof createAccountInvitation>>>
+    export type CreateAccountInvitationMutationBody = BodyType<AccountInvitationInput>
+    export type CreateAccountInvitationMutationError = ErrorType<void>
+
+    /**
+ * @summary Invite a student or teacher to selected courses
+ */
+export const useCreateAccountInvitation = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAccountInvitation>>, TError,{data: BodyType<AccountInvitationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createAccountInvitation>>,
+        TError,
+        {data: BodyType<AccountInvitationInput>},
+        TContext
+      > => {
+      return useMutation(getCreateAccountInvitationMutationOptions(options));
+    }
 
 export const getUpdateAdminUserUrl = (id: string,) => {
 

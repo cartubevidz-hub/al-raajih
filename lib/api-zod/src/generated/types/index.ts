@@ -6,6 +6,12 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './accountInvitationInput';
+export * from './accountInvitationInputRole';
+export * from './accountInvitationPreview';
+export * from './accountInvitationPreviewRole';
+export * from './accountInvitationReceipt';
+export * from './accountInvitationReceiptRole';
 export * from './adminCourseAccess';
 export * from './adminCourseAccessInput';
 export * from './adminUser';
@@ -39,7 +45,7 @@ export * from './courseUser';
 export * from './courseUserRole';
 export * from './credentialsInput';
 export * from './emailInput';
-export * from './getTeacherInvitationParams';
+export * from './getAccountInvitationParams';
 export * from './healthStatus';
 export * from './lessonInput';
 export * from './lessonInputStatus';
@@ -63,7 +69,6 @@ export * from './signUpInput';
 export * from './studentLessonContent';
 export * from './studentQuizQuestion';
 export * from './teacherInvitationInput';
-export * from './teacherInvitationPreview';
 export * from './teacherInvitationReceipt';
 export * from './teacherLesson';
 export * from './teacherLessonContent';

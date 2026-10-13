@@ -80,12 +80,22 @@ export interface AuthNotice {
   message: string;
 }
 
-export interface TeacherInvitationPreview {
+export type AccountInvitationPreviewRole = typeof AccountInvitationPreviewRole[keyof typeof AccountInvitationPreviewRole];
+
+
+export const AccountInvitationPreviewRole = {
+  student: 'student',
+  teacher: 'teacher',
+} as const;
+
+export interface AccountInvitationPreview {
   /**
      * @maxLength 254
      * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
      */
   email: string;
+  role: AccountInvitationPreviewRole;
+  courseIds: CourseId[];
 }
 
 export interface SignUpInput {
@@ -181,6 +191,44 @@ export interface AdminCourseAccessInput {
 
 export interface AdminCourseAccess {
   courseIds: CourseId[];
+}
+
+export type AccountInvitationInputRole = typeof AccountInvitationInputRole[keyof typeof AccountInvitationInputRole];
+
+
+export const AccountInvitationInputRole = {
+  student: 'student',
+  teacher: 'teacher',
+} as const;
+
+export interface AccountInvitationInput {
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+  role: AccountInvitationInputRole;
+  /**
+     * @minItems 1
+     * @maxItems 3
+     */
+  courseIds: CourseId[];
+}
+
+export type AccountInvitationReceiptRole = typeof AccountInvitationReceiptRole[keyof typeof AccountInvitationReceiptRole];
+
+
+export const AccountInvitationReceiptRole = {
+  student: 'student',
+  teacher: 'teacher',
+} as const;
+
+export interface AccountInvitationReceipt {
+  /** @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$ */
+  email: string;
+  role: AccountInvitationReceiptRole;
+  courseIds: CourseId[];
+  message: string;
 }
 
 export interface TeacherInvitationInput {
@@ -599,7 +647,7 @@ export interface HealthStatus {
   status: string;
 }
 
-export type GetTeacherInvitationParams = {
+export type GetAccountInvitationParams = {
 /**
  * @minLength 32
  * @maxLength 256

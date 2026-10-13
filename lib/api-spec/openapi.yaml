@@ -30,8 +30,8 @@ paths:
           description: Sign in to access the course
   /auth/invitation:
     get:
-      operationId: getTeacherInvitation
-      summary: Check a teacher invitation link
+      operationId: getAccountInvitation
+      summary: Check an account invitation link
       parameters:
         - name: token
           in: query
@@ -46,13 +46,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TeacherInvitationPreview"
+                $ref: "#/components/schemas/AccountInvitationPreview"
         "404":
           description: Invitation is invalid or expired
   /auth/sign-up:
     post:
       operationId: signUp
-      summary: Create a student account or accept a teacher invitation
+      summary: Create a student account or accept a course invitation
       requestBody:
         required: true
         content:
@@ -68,6 +68,8 @@ paths:
                 $ref: "#/components/schemas/AuthNotice"
         "400":
           description: Invalid invitation or account details
+        "409":
+          description: An account already exists for this invitation email
         "429":
           description: Too many account creation requests
         "503":
@@ -270,6 +272,36 @@ paths:
           description: Sign in to access the course
         "403":
           description: Administrator access required
+  /admin/account-invitations:
+    post:
+      operationId: createAccountInvitation
+      tags: [admin]
+      summary: Invite a student or teacher to selected courses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountInvitationInput"
+      responses:
+        "201":
+          description: Account invitation created and delivered or ready to share
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountInvitationReceipt"
+        "400":
+          description: Invalid role, email, or course selection
+        "401":
+          description: Sign in to access the course
+        "403":
+          description: Administrator access required
+        "409":
+          description: An account already exists for the email address
+        "429":
+          description: Too many invitations were sent
+        "503":
+          description: Invitation email delivery is temporarily unavailable
   /admin/users/{id}:
     parameters:
       - name: id
@@ -882,14 +914,21 @@ components:
       properties:
         message:
           type: string
-    TeacherInvitationPreview:
+    AccountInvitationPreview:
       type: object
-      required: [email]
+      required: [email, role, courseIds]
       properties:
         email:
           type: string
           pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
           maxLength: 254
+        role:
+          type: string
+          enum: [student, teacher]
+        courseIds:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseId"
     SignUpInput:
       type: object
       required: [email, fullName, password]
@@ -993,6 +1032,41 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/CourseId"
+    AccountInvitationInput:
+      type: object
+      required: [email, role, courseIds]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          maxLength: 254
+        role:
+          type: string
+          enum: [student, teacher]
+        courseIds:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/CourseId"
+      additionalProperties: false
+    AccountInvitationReceipt:
+      type: object
+      required: [email, role, courseIds, message]
+      properties:
+        email:
+          type: string
+          pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+        role:
+          type: string
+          enum: [student, teacher]
+        courseIds:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseId"
+        message:
+          type: string
     TeacherInvitationInput:
       type: object
       required: [email]

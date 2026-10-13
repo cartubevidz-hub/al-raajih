@@ -27,30 +27,32 @@ export const GetCurrentUserResponse = zod.object({
 
 
 /**
- * @summary Check a teacher invitation link
+ * @summary Check an account invitation link
  */
-export const getTeacherInvitationQueryTokenMin = 32;
-export const getTeacherInvitationQueryTokenMax = 256;
+export const getAccountInvitationQueryTokenMin = 32;
+export const getAccountInvitationQueryTokenMax = 256;
 
 
 
-export const GetTeacherInvitationQueryParams = zod.object({
-  "token": zod.coerce.string().min(getTeacherInvitationQueryTokenMin).max(getTeacherInvitationQueryTokenMax)
+export const GetAccountInvitationQueryParams = zod.object({
+  "token": zod.coerce.string().min(getAccountInvitationQueryTokenMin).max(getAccountInvitationQueryTokenMax)
 })
 
-export const getTeacherInvitationResponseEmailMax = 254;
+export const getAccountInvitationResponseEmailMax = 254;
 
 
-export const getTeacherInvitationResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const getAccountInvitationResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
 
 
-export const GetTeacherInvitationResponse = zod.object({
-  "email": zod.string().max(getTeacherInvitationResponseEmailMax).regex(getTeacherInvitationResponseEmailRegExp)
+export const GetAccountInvitationResponse = zod.object({
+  "email": zod.string().max(getAccountInvitationResponseEmailMax).regex(getAccountInvitationResponseEmailRegExp),
+  "role": zod.enum(['student', 'teacher']),
+  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']))
 })
 
 
 /**
- * @summary Create a student account or accept a teacher invitation
+ * @summary Create a student account or accept a course invitation
  */
 export const signUpBodyEmailMax = 254;
 
@@ -269,6 +271,34 @@ export const ListAdminUsersResponseItem = zod.object({
   "teachingCourseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']))
 })
 export const ListAdminUsersResponse = zod.array(ListAdminUsersResponseItem)
+
+
+/**
+ * @summary Invite a student or teacher to selected courses
+ */
+export const createAccountInvitationBodyEmailMax = 254;
+
+
+export const createAccountInvitationBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const createAccountInvitationBodyCourseIdsMax = 3;
+
+
+
+export const CreateAccountInvitationBody = zod.object({
+  "email": zod.string().max(createAccountInvitationBodyEmailMax).regex(createAccountInvitationBodyEmailRegExp),
+  "role": zod.enum(['student', 'teacher']),
+  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])).min(1).max(createAccountInvitationBodyCourseIdsMax)
+})
+
+export const createAccountInvitationResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+
+
+export const CreateAccountInvitationResponse = zod.object({
+  "email": zod.string().regex(createAccountInvitationResponseEmailRegExp),
+  "role": zod.enum(['student', 'teacher']),
+  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])),
+  "message": zod.string()
+})
 
 
 /**
