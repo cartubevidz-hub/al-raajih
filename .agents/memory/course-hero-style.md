@@ -10,6 +10,14 @@ The public institute homepage uses its own near-black, charcoal, bronze, warm-go
 
 **How to apply:** Apply the attached dark palette to the public institute homepage and its header/footer only; do not propagate it to the course hub or course-detail pages. Keep Tuhfatul Atfaal warm paper/forest/olive/brass, Jazariyyah slate-blue, and Shatibiyya + Durrah sage. Use Playfair Display for public course headings, matching Tuhfatul Atfaal. Keep the track gateway dark-and-gold and the poster near-black with cream text and brass accents. Do not reintroduce berry/burgundy. Keep the poster title area free of circular marks and decorative flourishes, use only verified course facts, and print +44 7300 031267 prominently with a clickable WhatsApp destination. Preserve the manual bank-transfer enrolment flow on the public page.
 
+### Institute homepage editorial direction
+
+Keep the public institute homepage editorial and scholarly: generous whitespace, Playfair-led display type, concise copy grounded in the official Al-Raajih site, and open roadmap columns. Prioritise verified offerings, the institute video, scholar endorsements, and both complete roadmaps; avoid generic welcome copy and filler taglines.
+
+**Why:** The user asked for a premium, uncluttered homepage with Al-Raajih’s actual offerings and official-site wording.
+
+**How to apply:** Use this direction for future homepage revisions without changing the established palettes or layouts of course-detail pages.
+
 ### Track gateway pathways
 
 Keep the two study choices open and editorial rather than boxed. Avoid repeated “study path” labels and decorative card watermarks; distinguish the choices with their names, Arabic labels, and restrained separation.

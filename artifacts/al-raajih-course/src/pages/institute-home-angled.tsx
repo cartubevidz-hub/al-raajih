@@ -7,7 +7,7 @@ const scholars = [
   {
     index: "01",
     field: "QUR’ANIC SCIENCES",
-    name: "Sheikh Mustafa Al-Asaar",
+    name: "Sheikh Dr Mustafa al Asar",
     arabic: "الشيخ د. مصطفى الأعصر",
     image: "scholar-portraits/mustafa-al-asaar.png",
     description:
@@ -16,7 +16,7 @@ const scholars = [
   {
     index: "02",
     field: "QIRAA’AAT",
-    name: "Sheikh Muhammad Yunus Al-Ghalban",
+    name: "Sheikh Yunus Ghalbaan",
     arabic: "الشيخ محمد يونس غلبان الدسوقي",
     image: "scholar-portraits/muhammad-yunus-al-ghalban.png",
     description:
@@ -25,11 +25,50 @@ const scholars = [
   {
     index: "03",
     field: "ARABIC & BALAGHAH",
-    name: "Sheikh Abdulrahman Fooda",
+    name: "Dr Abdulrahmaan Fuudah",
     arabic: "الشيخ د. عبدالرحمن فودة",
     image: "scholar-portraits/abdulrahman-fooda.png",
     description:
       "A scholar of Qur’anic and general balaghah, and professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University. He authored Bustan El Huda and an index to Fath Al-Bari.",
+  },
+];
+
+const offerings = [
+  {
+    index: "01",
+    title: "Beginners Course",
+    description:
+      "Master the fundamentals of Qur'anic recitation through our comprehensive Qaaidah program.",
+  },
+  {
+    index: "02",
+    title: "Tajweed Course",
+    description:
+      "Perfect your recitation with theoretical knowledge and practical application.",
+  },
+  {
+    index: "03",
+    title: "Hifdh Course",
+    description:
+      "Structured program for memorising the entire Qur'an with proper techniques.",
+  },
+  {
+    index: "04",
+    title: "Arabic Course",
+    description:
+      "Learn Arabic to understand the divine words in their original form.",
+  },
+  {
+    index: "05",
+    title: "Qiraa'aat Al-Ashr",
+    description:
+      "Advanced study of the ten authentic modes of recitation.",
+  },
+  {
+    index: "06",
+    title: "Ijazah Program",
+    description:
+      "Earn traditional certification with an authentic chain of transmission.",
   },
 ];
 
@@ -73,47 +112,53 @@ export default function InstituteHomePage() {
             </figcaption>
             <span className="av-video-index" aria-hidden="true">01</span>
           </figure>
-          <a className="av-scroll" href="#welcome">
-            <span>Read more</span><span aria-hidden="true">↓</span>
+          <a className="av-scroll" href="#courses">
+            <span>Our Courses</span><span aria-hidden="true">↓</span>
           </a>
         </section>
 
-        <section className="av-welcome" id="welcome" aria-labelledby="av-welcome-title">
-          <div className="av-section-marker"><span>01</span><i /> A WELCOME FROM AL-RAAJIH</div>
-          <div className="av-welcome-copy">
-            <p className="public-kicker">Learning, held in community</p>
-            <h2 id="av-welcome-title">Study with care.<br /><em>Grow with purpose.</em></h2>
-            <p>Discover the learning community, its approach and the tradition that informs our work.</p>
-            <Link className="av-inline-link" href="/about">Get to know the institute <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <section className="av-offerings" id="courses" aria-labelledby="av-offerings-title">
+          <div className="av-offerings-intro">
+            <p className="public-kicker">QUR’AN · ARABIC · RECITATION</p>
+            <h2 id="av-offerings-title">Our<br /><em>Courses</em></h2>
+            <p>Comprehensive study of the Islamic Sciences: Qur'an and Arabic</p>
+            <Link className="av-inline-link" href="/courses">Explore all courses <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
-          <div className="av-welcome-note">
-            <p>Traditional Qur’anic and Arabic study, guided by qualified teachers.</p>
-            <small>AL-RAAJIH INSTITUTE · LONDON</small>
+          <div className="av-offering-list">
+            {offerings.map((offering) => (
+              <article className="av-offering" key={offering.index}>
+                <span className="av-offering-index">{offering.index}</span>
+                <div>
+                  <h3>{offering.title}</h3>
+                  <p>{offering.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
         <section className="refresh-pathways av-pathways" aria-labelledby="av-pathways-title">
           <div className="av-pathway-top">
             <div>
-              <p className="public-kicker">A guided progression</p>
-              <h2 id="av-pathways-title">Two pathways.<br /><em>Study with direction.</em></h2>
+              <p className="public-kicker">STUDY ROADMAPS</p>
+              <h2 id="av-pathways-title">Your Path To<br /><em>Quranic Excellence</em></h2>
             </div>
-            <p>Published study guides set out the stages of learning. They describe progression, not current enrolment.</p>
+            <p>A seven step journey to mastery.<br /><span className="av-pathway-note">Study pathways are guides; current course availability may vary.</span></p>
           </div>
           <div className="av-pathway-grid">
             <Link className="av-pathway av-pathway-quran" href="/roadmap#quran">
-              <span className="av-pathway-index">01 / QUR’AN</span>
+              <span className="av-pathway-index">QUR’AN · 07 STAGES</span>
               <span className="av-pathway-count" aria-hidden="true">07</span>
               <span className="av-pathway-name">Qur’an<br /><em>studies</em></span>
-              <span className="av-pathway-detail">Seven stages · From Qaaidah essentials to the recitation traditions</span>
-              <span className="av-pathway-link">View the seven stages <ArrowUpRight size={15} aria-hidden="true" /></span>
+              <span className="av-pathway-detail">From Qaaidah Essentials through the Complete Ijazah Program.</span>
+              <span className="av-pathway-link">Explore all seven stages <ArrowUpRight size={15} aria-hidden="true" /></span>
             </Link>
             <Link className="av-pathway av-pathway-arabic" href="/roadmap#arabic">
-              <span className="av-pathway-index">02 / ARABIC</span>
+              <span className="av-pathway-index">ARABIC · 03 STAGES</span>
               <span className="av-pathway-count" aria-hidden="true">03</span>
-              <span className="av-pathway-name">Arabic<br /><em>studies</em></span>
-              <span className="av-pathway-detail">Three stages · From foundational essentials to advanced study</span>
-              <span className="av-pathway-link">View the three stages <ArrowUpRight size={15} aria-hidden="true" /></span>
+              <span className="av-pathway-name">Arabic<br /><em>language</em></span>
+              <span className="av-pathway-detail">A three step journey to mastery.</span>
+              <span className="av-pathway-link">Explore all three stages <ArrowUpRight size={15} aria-hidden="true" /></span>
             </Link>
           </div>
           <Link className="av-all-roadmap" href="/roadmap">See the full learning roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
@@ -121,10 +166,10 @@ export default function InstituteHomePage() {
 
         <section className="av-scholars" aria-labelledby="av-scholars-title">
           <div className="av-scholars-intro">
-            <p className="public-kicker">Scholarship &amp; guidance</p>
-            <h2 id="av-scholars-title">Endorsed by<br /><em>leading scholars.</em></h2>
-            <p>Our learning is informed by scholars whose expertise spans Qur’anic sciences, recitation and Arabic.</p>
-            <Link className="av-inline-link" href="/about">More about the institute <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <p className="public-kicker">AL-RAAJIH INSTITUTE</p>
+            <h2 id="av-scholars-title">Endorsed by<br /><em>Leading Scholars</em></h2>
+            <p>A curriculum that's designed and verified by specialists.</p>
+            <Link className="av-inline-link" href="/about">Meet our scholars and advisors <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
           <div className="av-scholar-list">
             {scholars.map((scholar) => (
@@ -149,10 +194,11 @@ export default function InstituteHomePage() {
 
         <section className="av-course" aria-labelledby="av-course-title">
           <div className="av-course-copy">
-            <p className="av-course-kicker">04 <i /> IN THE COURSE LIBRARY</p>
+            <p className="av-course-kicker">CURRENT COURSE <i /> TUHFATUL ATFAAL</p>
             <p className="av-course-class">TAJWĪD · POEM STUDY</p>
             <h2 id="av-course-title">Tuhfatul<br /><em>Atfaal</em></h2>
-            <p className="av-course-description">Explore a guided sharḥ of the poem’s core tajwīd rules with Ustadh Ibrahim. Weekly lessons begin 17 October.</p>
+            <p className="av-course-description">A guided sharḥ of the poem’s core tajwīd rules with Ustadh Ibrahim.</p>
+            <p className="av-course-schedule">Weekly lessons begin 17 October.</p>
             <Link className="av-course-button" href="/courses/tuhfatul-atfaal">View course · £45 <ArrowUpRight size={15} aria-hidden="true" /></Link>
             <Link className="av-course-more" href="/courses">Discover all courses <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
@@ -168,10 +214,10 @@ export default function InstituteHomePage() {
         </section>
 
         <section className="av-closing" aria-labelledby="av-closing-title">
-          <p className="public-kicker">A place to begin, and keep going</p>
-          <h2 id="av-closing-title">Make room for<br /><em>meaningful study.</em></h2>
+          <p className="public-kicker">AL-RAAJIH INSTITUTE · LONDON</p>
+          <h2 id="av-closing-title">Begin your journey.</h2>
           <div>
-            <Link className="av-button av-button-forest" href="/courses">Explore courses <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <Link className="av-button av-button-forest" href="/contact">Begin Your Journey <ArrowUpRight size={15} aria-hidden="true" /></Link>
             <Link className="av-closing-link" href="/sign-in">Learner portal <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
         </section>
