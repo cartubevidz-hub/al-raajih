@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink, LibraryBig,
   FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Video, X,
@@ -71,51 +71,7 @@ export default function StudentDashboard({
   courseMark,
 }: StudentDashboardProps) {
   const [filter, setFilter] = useState<LessonFilter>("all");
-  const [mobileNavFollowsContent, setMobileNavFollowsContent] = useState(false);
-  const dashboardRef = useRef<HTMLElement>(null);
   const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : activePage === "resources" ? "Resources" : activePage === "progress" ? "Progress" : "Announcements";
-  useLayoutEffect(() => {
-    const dashboard = dashboardRef.current;
-    const content = dashboard?.querySelector<HTMLElement>(".sw-content");
-    const topbar = dashboard?.querySelector<HTMLElement>(".sw-topbar");
-    const mobileNav = dashboard?.querySelector<HTMLElement>(".sw-mobile-nav");
-    if (!dashboard || !content || !topbar || !mobileNav) return;
-
-    const mobileBreakpoint = window.matchMedia("(max-width: 700px)");
-    const updatePlacement = () => {
-      if (!mobileBreakpoint.matches) {
-        setMobileNavFollowsContent(false);
-        return;
-      }
-
-      const contentHeight = content.getBoundingClientRect().height;
-      const reservedBottomPadding = Number.parseFloat(window.getComputedStyle(content).paddingBottom) || 0;
-      const naturalContentHeight = Math.max(0, contentHeight - reservedBottomPadding);
-      const topbarHeight = topbar.getBoundingClientRect().height;
-      const navHeight = mobileNav.getBoundingClientRect().height;
-      const navStyle = window.getComputedStyle(mobileNav);
-      const bottomGap = Number.parseFloat(navStyle.bottom) || 12;
-      const fitsWithoutScrolling =
-        topbarHeight + naturalContentHeight + 12 + navHeight + bottomGap <= window.innerHeight;
-
-      setMobileNavFollowsContent(current => current === fitsWithoutScrolling ? current : fitsWithoutScrolling);
-    };
-
-    updatePlacement();
-    const resizeObserver = new ResizeObserver(updatePlacement);
-    resizeObserver.observe(content);
-    resizeObserver.observe(topbar);
-    window.addEventListener("resize", updatePlacement);
-    window.visualViewport?.addEventListener("resize", updatePlacement);
-    mobileBreakpoint.addEventListener("change", updatePlacement);
-
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", updatePlacement);
-      window.visualViewport?.removeEventListener("resize", updatePlacement);
-      mobileBreakpoint.removeEventListener("change", updatePlacement);
-    };
-  }, []);
   const navigateToPage = (page: StudentDashboardPage) => {
     onPageChange(page);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -151,7 +107,7 @@ export default function StudentDashboard({
     : "";
 
   return (
-    <main ref={dashboardRef} className={`sw-app${mobileNavFollowsContent ? " sw-app--mobile-nav-flow" : ""}`}>
+    <main className="sw-app">
       <div className="sw-shell">
         <aside className="sw-sidebar" aria-label="Student workspace navigation">
           <button className="sw-brand" type="button" onClick={() => navigateToPage("study")} aria-label="Al-Raajih student home" data-testid="link-student-home">
