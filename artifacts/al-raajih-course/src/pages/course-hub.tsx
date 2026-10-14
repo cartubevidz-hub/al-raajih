@@ -1,7 +1,6 @@
 import { Link } from "wouter";
-import { ArrowUpRight, BookOpen, LibraryBig } from "lucide-react";
-import { INSTITUTE_LOGO_URL } from "@/lib/brand";
-import { usePublicPageMeta } from "@/components/public-site-shell";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
 import "@/styles/course-hub.css";
 import "@/styles/course-hub-cool.css";
 
@@ -47,86 +46,27 @@ const courses = [
 export default function CourseHubPage() {
   usePublicPageMeta("Qur’an Courses", "Explore current Qur’anic studies courses at Al-Raajih Institute, meet the teachers and review the confirmed course information.");
   return (
-    <div className="course-hub" id="course-hub-app">
-      <aside className="hub-app-rail" aria-label="Al-Raajih Institute learning navigation">
-        <Link className="hub-app-brand" href="/courses" aria-label="Al-Raajih Institute course library">
-          <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
-        </Link>
-        <p className="hub-app-rail-caption">Learning space</p>
-        <nav className="hub-app-primary-nav" aria-label="Learning">
-          <Link className="hub-app-nav-link is-active" href="/courses" aria-current="page">
-            <LibraryBig size={18} strokeWidth={1.8} aria-hidden="true" />
-            <span>Course library</span>
-          </Link>
-        </nav>
-        <p className="hub-app-section-label">Institute</p>
-        <nav className="hub-app-course-nav" aria-label="Institute pages">
-          <Link className="hub-app-nav-link" href="/"><span>Institute home</span></Link>
-          <Link className="hub-app-nav-link" href="/about"><span>About</span></Link>
-          <Link className="hub-app-nav-link" href="/roadmap"><span>Study roadmap</span></Link>
-          <Link className="hub-app-nav-link" href="/plans"><span>Plans & fees</span></Link>
-          <Link className="hub-app-nav-link" href="/contact"><span>Contact</span></Link>
-        </nav>
-        <p className="hub-app-section-label">Explore courses</p>
-        <nav className="hub-app-course-nav" aria-label="Course pages">
-          {courses.map((course) => (
-            <Link className="hub-app-nav-link" href={course.href} key={course.href}>
-              <BookOpen size={16} strokeWidth={1.7} aria-hidden="true" />
-              <span>{course.title}</span>
-            </Link>
-          ))}
-        </nav>
-        <div className="hub-app-rail-bottom">
-          <span>Al-Raajih Institute</span>
-          <Link className="hub-app-portal-link" href="/sign-in" data-testid="link-rail-portal">
-            Learner portal <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
-      </aside>
+    <PublicSiteShell tone="light">
+      <main id="public-main" className="institution-page course-library-page">
+        <div id="course-hub-app">
+          <section className="editorial-hero course-hub-hero" aria-labelledby="course-library-title">
+            <p className="public-kicker">Al-Raajih Institute <span>/</span> Courses</p>
+            <h1 id="course-library-title" data-testid="text-course-library-title">Our courses</h1>
+            <p className="catalog-intro">Choose a course to meet its teacher and see the information currently available.</p>
+            <span className="catalog-count" aria-label="3 courses to explore">
+              <strong>03</strong><span>courses<br />to explore</span>
+            </span>
+            <a className="course-hub-explore" href="#courses">
+              Explore the course library <ArrowDown size={15} aria-hidden="true" />
+            </a>
+          </section>
 
-      <div className="hub-app-content">
-        <div className="hub-app-mobile-shell">
-          <header className="hub-app-mobile-header">
-            <Link href="/courses" aria-label="Al-Raajih Institute course library">
-              <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
-            </Link>
-            <Link className="hub-app-mobile-portal" href="/sign-in" data-testid="link-mobile-portal">
-              Portal <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-          </header>
-          <nav className="hub-app-mobile-nav" aria-label="Course pages">
-            <Link href="/">Institute</Link>
-            <Link href="/about">About</Link>
-            <Link href="/roadmap">Roadmap</Link>
-            <Link className="is-active" href="/courses" aria-current="page">All courses</Link>
-            {courses.map((course) => (
-              <Link href={course.href} key={course.href}>{course.title}</Link>
-            ))}
-            <Link href="/plans">Plans</Link>
-            <Link href="/contact">Contact</Link>
-          </nav>
-        </div>
-
-        <header className="hub-app-topbar">
-          <p><span>Learning space</span><span aria-hidden="true">/</span><strong>Our courses</strong></p>
-          <Link href="/sign-in" data-testid="link-topbar-portal">
-            Learner portal <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </header>
-
-        <main className="raajih-catalog">
-          <header className="catalog-heading" id="home">
-            <div>
-              <p className="catalog-eyebrow">Al-Raajih Institute <span>/</span> Courses</p>
-              <h1 data-testid="text-course-library-title">Our courses</h1>
-              <p className="catalog-intro">Choose a course to meet its teacher and see the information currently available.</p>
-            </div>
-            <span className="catalog-count"><strong>03</strong><span>courses<br />to explore</span></span>
-          </header>
-
-          <section className="catalog-library" id="courses" aria-labelledby="courses-title">
+          <section className="raajih-catalog" id="courses" aria-labelledby="courses-title">
             <header className="catalog-library-heading">
-              <h2 id="courses-title">The course library</h2>
+              <div>
+                <p className="catalog-eyebrow">Al-Raajih Institute <span>/</span> Available courses</p>
+                <h2 id="courses-title">The course library</h2>
+              </div>
               <span>Al-Raajih Institute</span>
             </header>
             <div className="catalog-course-grid">
@@ -158,19 +98,8 @@ export default function CourseHubPage() {
               ))}
             </div>
           </section>
-        </main>
-        <footer className="hub-footer">
-          <span>Al-Raajih Institute</span>
-          <nav className="hub-footer-site-links" aria-label="Institute footer navigation">
-            <Link href="/">Home</Link>
-            <Link href="/about">About</Link>
-            <Link href="/roadmap">Roadmap</Link>
-            <Link href="/plans">Plans</Link>
-            <Link href="/contact">Contact</Link>
-          </nav>
-          <Link href="/sign-in" data-testid="link-footer-portal">Learner portal <ArrowUpRight size={14} aria-hidden="true" /></Link>
-        </footer>
-      </div>
-    </div>
+        </div>
+      </main>
+    </PublicSiteShell>
   );
 }
