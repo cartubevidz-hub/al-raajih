@@ -232,11 +232,6 @@ export default function InstituteHomePage() {
             <p>{scholars[2].description}</p>
             <Link href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={19} aria-hidden="true" /></Link>
           </article>
-          <div className="av-scholar-note" data-reveal>
-            <span className="av-note-mark">“</span>
-            <p>Our curriculum is designed and verified by specialists.</p>
-            <Link className="av-inline-link" href="/about">Meet our scholars and advisors <ArrowUpRight size={15} aria-hidden="true" /></Link>
-          </div>
         </section>
 
         <section className="av-closing" data-reveal aria-labelledby="av-closing-title">

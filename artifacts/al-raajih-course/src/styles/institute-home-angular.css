@@ -1054,35 +1054,6 @@
   background: rgba(189, 189, 189, .12);
 }
 
-.av-scholar-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 27px;
-  text-align: center;
-}
-
-.av-note-mark {
-  color: var(--av-accent);
-  font-size: 54px;
-  font-weight: 600;
-  line-height: .8;
-}
-
-.av-scholar-note p {
-  margin: 0;
-  color: #414141;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.av-scholar-note .av-inline-link {
-  min-height: 30px;
-  color: #343434 !important;
-  font-size: 9px;
-}
-
 .av-closing {
   position: relative;
   display: flex;
@@ -1554,21 +1525,6 @@
   .av-scholar-third > a {
     grid-column: 3;
     grid-row: 1;
-  }
-
-  .av-scholar-note {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-  }
-
-  .av-scholar-note p {
-    max-width: 245px;
-    font-size: 10px;
-  }
-
-  .av-scholar-note .av-inline-link {
-    flex-basis: 100%;
-    justify-content: center;
   }
 
   .av-closing {
