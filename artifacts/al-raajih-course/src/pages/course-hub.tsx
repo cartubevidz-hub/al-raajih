@@ -3,6 +3,7 @@ import { ArrowUpRight, BookOpen, LibraryBig } from "lucide-react";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import { usePublicPageMeta } from "@/components/public-site-shell";
 import "@/styles/course-hub.css";
+import "@/styles/course-hub-cool.css";
 
 const courseCover = (fileName: string) =>
   `${import.meta.env.BASE_URL}images/course-covers/${fileName}`;
