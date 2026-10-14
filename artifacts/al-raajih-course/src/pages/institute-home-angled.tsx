@@ -97,14 +97,19 @@ export default function InstituteHomePage() {
         <section className="av-hero" aria-labelledby="av-title">
           <div className="av-hero-grid" aria-hidden="true" />
           <div className="av-hero-copy">
-            <p className="av-eyebrow"><span /> LONDON · QUR’AN &amp; ARABIC</p>
-            <h1 id="av-title">Knowledge<br />carried <span>forward.</span></h1>
+            <p className="av-eyebrow">
+              <span /> AL-RAAJIH INSTITUTE
+              <Link className="av-eyebrow-read-more" href="/about">
+                Read more <ArrowRight size={12} aria-hidden="true" />
+              </Link>
+            </p>
+            <h1 id="av-title">Nurturing<br /><span>Quranic Heritage</span></h1>
             <p className="av-lede">
-              A learning community rooted in traditional teaching. Find your way into Qur’an and Arabic study, guided by scholars and a clear path.
+              Authentic Quranic education, where traditional systems meet modern learning methods.
             </p>
             <div className="av-actions">
-              <Link className="av-button" href="/courses">Explore courses <ArrowUpRight size={17} aria-hidden="true" /></Link>
-              <Link className="av-text-link" href="/roadmap">Find your study path <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="av-button" href="/contact">Begin Your Journey <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <Link className="av-text-link" href="/courses">Explore Programs <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
             <div className="av-hero-foot">
               <span>AL-RAAJIH INSTITUTE</span><i /><span>ESTABLISHED IN TRADITION</span>

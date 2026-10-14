@@ -209,6 +209,20 @@
   animation: av-rise .7s .04s both;
 }
 
+.av-eyebrow-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 2px;
+  color: #c5c5c5;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.av-eyebrow-read-more:hover {
+  color: var(--av-accent);
+}
+
 .av-eyebrow span {
   width: 25px;
   height: 2px;
@@ -218,9 +232,10 @@
 .av-hero h1 {
   margin: 25px 0 0;
   color: #f5f5f5;
-  font-size: clamp(57px, 7.4vw, 108px);
-  font-weight: 600;
-  letter-spacing: -.09em;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(44px, 4.8vw, 82px);
+  font-weight: 400;
+  letter-spacing: -.055em;
   line-height: .91;
   animation: av-rise .8s .13s both;
 }
@@ -1343,7 +1358,7 @@
   }
 
   .av-hero h1 {
-    font-size: clamp(55px, 8vw, 78px);
+    font-size: clamp(38px, 5vw, 52px);
   }
 
   .av-hero-side {
@@ -1406,7 +1421,7 @@
   }
 
   .av-hero h1 {
-    font-size: clamp(57px, 14vw, 83px);
+    font-size: clamp(40px, 12vw, 72px);
   }
 
   .av-lede {
