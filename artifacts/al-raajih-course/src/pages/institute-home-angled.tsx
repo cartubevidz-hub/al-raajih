@@ -87,6 +87,55 @@ export default function InstituteHomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    const main = document.querySelector<HTMLElement>(".av-home");
+    const stage = main?.querySelector<HTMLElement>(".av-scholar-scroll-stage");
+    const showcase = main?.querySelector<HTMLElement>(".av-scholar-showcase");
+    const track = main?.querySelector<HTMLElement>(".av-scholar-track");
+    if (!stage || !showcase || !track) return;
+
+    const mobileMotion = window.matchMedia(
+      "(max-width: 680px) and (prefers-reduced-motion: no-preference)",
+    );
+    let frame = 0;
+
+    const updateProgress = () => {
+      frame = 0;
+      if (!mobileMotion.matches) {
+        track.style.removeProperty("--scholar-offset");
+        return;
+      }
+
+      const stickyTop = Number.parseFloat(window.getComputedStyle(showcase).top) || 0;
+      const scrollRange = stage.offsetHeight - showcase.offsetHeight - stickyTop;
+      if (scrollRange <= 0) return;
+
+      const distance = Math.min(
+        scrollRange,
+        Math.max(0, -stage.getBoundingClientRect().top - stickyTop),
+      );
+      const progress = (distance / scrollRange) * (track.children.length - 1);
+      const offset = (progress / track.children.length) * -100;
+      track.style.setProperty("--scholar-offset", `${offset}%`);
+    };
+
+    const scheduleProgress = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress);
+    mobileMotion.addEventListener("change", scheduleProgress);
+    scheduleProgress();
+
+    return () => {
+      window.removeEventListener("scroll", scheduleProgress);
+      window.removeEventListener("resize", scheduleProgress);
+      mobileMotion.removeEventListener("change", scheduleProgress);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   usePublicPageMeta(
     "Al-Raajih Institute | Qur’anic and Arabic Study",
     "Study Qur’an and Arabic with Al-Raajih Institute, a London learning community guided by scholarship, tradition and care.",
@@ -136,34 +185,38 @@ export default function InstituteHomePage() {
             <h2 id="av-scholars-title">Endorsed by leading scholars<span>.</span></h2>
           </div>
           <p className="av-scholar-swipe-hint" aria-hidden="true">
-            <span>SWIPE TO EXPLORE</span><span>01—03</span>
+            <span>SCROLL / SWIPE TO EXPLORE</span><span>01—03</span>
           </p>
-          <div
-            className="av-scholar-showcase"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Scholar endorsements. Swipe or scroll horizontally to read all three profiles."
-            tabIndex={0}
-          >
-            <article className="av-scholar av-scholar-primary" data-reveal>
-              <img className="av-scholar-photo" src={publicImage(scholars[0].image)} alt="" loading="eager" decoding="sync" />
-              <span className="av-scholar-field">{scholars[0].index} <i />{scholars[0].field}</span>
-              <div className="av-scholar-name"><h3>{scholars[0].name}</h3><p lang="ar" dir="rtl">{scholars[0].arabic}</p></div>
-              <p className="av-scholar-description">{scholars[0].description}</p>
-            </article>
-            <article className="av-scholar av-scholar-secondary" data-reveal>
-              <img className="av-scholar-photo" src={publicImage(scholars[1].image)} alt="" loading="eager" decoding="sync" />
-              <span className="av-scholar-field">{scholars[1].index} <i />{scholars[1].field}</span>
-              <div className="av-scholar-name"><h3>{scholars[1].name}</h3><p lang="ar" dir="rtl">{scholars[1].arabic}</p></div>
-              <p className="av-scholar-description">{scholars[1].description}</p>
-            </article>
-            <article className="av-scholar av-scholar-secondary av-scholar-tertiary" data-reveal>
-              <img className="av-scholar-photo" src={publicImage(scholars[2].image)} alt="" loading="eager" decoding="sync" />
-              <span className="av-scholar-field">{scholars[2].index} <i />{scholars[2].field}</span>
-              <div className="av-scholar-name"><h3>{scholars[2].name}</h3><p lang="ar" dir="rtl">{scholars[2].arabic}</p></div>
-              <p className="av-scholar-description">{scholars[2].description}</p>
-              <Link className="av-scholar-action" href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={18} aria-hidden="true" /></Link>
-            </article>
+          <div className="av-scholar-scroll-stage">
+            <div
+              className="av-scholar-showcase"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Scholar endorsements. Scroll down or swipe to read all three profiles."
+              tabIndex={0}
+            >
+              <div className="av-scholar-track">
+                <article className="av-scholar av-scholar-primary" data-reveal>
+                  <img className="av-scholar-photo" src={publicImage(scholars[0].image)} alt="" loading="eager" decoding="sync" />
+                  <span className="av-scholar-field">{scholars[0].index} <i />{scholars[0].field}</span>
+                  <div className="av-scholar-name"><h3>{scholars[0].name}</h3><p lang="ar" dir="rtl">{scholars[0].arabic}</p></div>
+                  <p className="av-scholar-description">{scholars[0].description}</p>
+                </article>
+                <article className="av-scholar av-scholar-secondary" data-reveal>
+                  <img className="av-scholar-photo" src={publicImage(scholars[1].image)} alt="" loading="eager" decoding="sync" />
+                  <span className="av-scholar-field">{scholars[1].index} <i />{scholars[1].field}</span>
+                  <div className="av-scholar-name"><h3>{scholars[1].name}</h3><p lang="ar" dir="rtl">{scholars[1].arabic}</p></div>
+                  <p className="av-scholar-description">{scholars[1].description}</p>
+                </article>
+                <article className="av-scholar av-scholar-secondary av-scholar-tertiary" data-reveal>
+                  <img className="av-scholar-photo" src={publicImage(scholars[2].image)} alt="" loading="eager" decoding="sync" />
+                  <span className="av-scholar-field">{scholars[2].index} <i />{scholars[2].field}</span>
+                  <div className="av-scholar-name"><h3>{scholars[2].name}</h3><p lang="ar" dir="rtl">{scholars[2].arabic}</p></div>
+                  <p className="av-scholar-description">{scholars[2].description}</p>
+                  <Link className="av-scholar-action" href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={18} aria-hidden="true" /></Link>
+                </article>
+              </div>
+            </div>
           </div>
         </section>
 
