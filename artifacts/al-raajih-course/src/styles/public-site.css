@@ -1807,3 +1807,257 @@
   from { opacity: .7; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Refined shared navigation: clear links, a decisive portal action, and a compact mobile menu. */
+.public-site--light .public-header--refined {
+  min-height: 76px;
+  padding-inline: clamp(22px, 5.4vw, 78px);
+  border-bottom-color: rgba(28, 38, 41, .1);
+  background: rgba(246, 247, 246, .98);
+}
+
+.public-site--dark .public-header--refined {
+  min-height: 76px;
+  padding-inline: clamp(22px, 5.4vw, 78px);
+  border-bottom-color: rgba(232, 238, 239, .13);
+  background: #171a19;
+}
+
+.public-header--refined .public-brand img {
+  width: 196px;
+  max-height: 49px;
+}
+
+.public-site--light .public-header--refined .public-brand img {
+  filter: brightness(.22) saturate(.7);
+}
+
+.public-site--dark .public-header--refined .public-brand img {
+  filter: brightness(0) invert(1);
+}
+
+.public-header--refined .public-navigation {
+  gap: clamp(3px, 1vw, 14px);
+}
+
+.public-header--refined .public-nav-link {
+  min-height: 38px;
+  padding-inline: 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .005em;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.public-site--light .public-header--refined .public-nav-link {
+  color: #666c6b !important;
+}
+
+.public-site--light .public-header--refined .public-nav-link:hover,
+.public-site--light .public-header--refined .public-nav-link.is-current {
+  background: #e8eff1;
+  color: #253c45 !important;
+}
+
+.public-site--dark .public-header--refined .public-nav-link {
+  color: #c6ccca !important;
+}
+
+.public-site--dark .public-header--refined .public-nav-link:hover,
+.public-site--dark .public-header--refined .public-nav-link.is-current {
+  background: rgba(219, 235, 240, .12);
+  color: #f0f6f7 !important;
+}
+
+.public-header--refined .public-nav-link::after {
+  display: none;
+}
+
+.public-header--refined .public-portal-cta {
+  min-height: 42px;
+  gap: 9px;
+  margin-left: 7px;
+  padding-inline: 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #202423;
+  color: #f7f8f5 !important;
+  font-size: 11px;
+  letter-spacing: .01em;
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.public-header--refined .public-portal-cta:hover {
+  transform: translateY(-1px);
+  background: #384443;
+}
+
+.public-site--dark .public-header--refined .public-portal-cta {
+  background: #e9f0ef;
+  color: #1d2525 !important;
+}
+
+.public-site--dark .public-header--refined .public-portal-cta:hover {
+  background: #cfdee0;
+}
+
+.public-site--light:has(.av-home) .public-header.public-header--refined,
+.public-site--light:has(.roadmap-interactive) .public-header.public-header--refined {
+  min-height: 76px;
+  padding-inline: clamp(22px, 5.4vw, 78px);
+  background: #171a19;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-brand img,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-brand img {
+  filter: brightness(0) invert(.94);
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-nav-link,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-nav-link {
+  color: #c6ccca !important;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-nav-link:hover,
+.public-site--light:has(.av-home) .public-header--refined .public-nav-link.is-current,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-nav-link:hover,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-nav-link.is-current {
+  background: rgba(219, 235, 240, .12);
+  color: #f0f6f7 !important;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-nav-link::after,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-nav-link::after {
+  display: none;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-portal-cta,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-portal-cta {
+  min-height: 42px;
+  border-color: transparent;
+  border-radius: 999px;
+  background: #e9f0ef;
+  color: #1d2525 !important;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-portal-cta:hover,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-portal-cta:hover {
+  background: #cfdee0;
+  color: #1d2525 !important;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-menu-toggle,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-menu-toggle {
+  border-color: rgba(232, 238, 239, .2);
+  color: #ecf1ef;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-menu-toggle:hover,
+.public-site--light:has(.roadmap-interactive) .public-header--refined .public-menu-toggle:hover {
+  border-color: #829ca5;
+  background: rgba(128, 160, 172, .1);
+}
+
+.public-header--refined .public-menu-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(36, 54, 58, .16);
+  border-radius: 50%;
+  background: transparent;
+  color: #233c48;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .28s cubic-bezier(.2,.7,.2,1);
+}
+
+.public-site--dark .public-header--refined .public-menu-toggle {
+  border-color: rgba(232, 238, 239, .2);
+  color: #ecf1ef;
+}
+
+.public-header--refined .public-menu-toggle:hover {
+  transform: translateY(-1px);
+  border-color: #829ca5;
+  background: rgba(128, 160, 172, .1);
+}
+
+.public-header--refined .public-portal-cta svg {
+  transition: transform .2s ease;
+}
+
+.public-header--refined .public-portal-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 940px) {
+  .public-header--refined {
+    padding-inline: 28px;
+  }
+
+  .public-header--refined .public-navigation {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 760px) {
+  .public-site--light .public-header--refined,
+  .public-site--dark .public-header--refined {
+    min-height: 68px;
+    padding-inline: 18px;
+  }
+
+  .public-header--refined .public-brand img {
+    width: 172px;
+    max-height: 43px;
+  }
+
+  .public-header--refined .public-menu-toggle {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+  }
+
+  .public-header--refined .public-navigation {
+    top: calc(100% - 1px);
+    padding: 10px 18px 19px;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 16px 24px rgba(19, 26, 27, .08);
+  }
+
+  .public-site--light .public-header--refined .public-navigation {
+    border-color: rgba(36, 54, 58, .12);
+    background: #f6f7f6;
+  }
+
+  .public-site--dark .public-header--refined .public-navigation {
+    border-color: rgba(232, 238, 239, .13);
+    background: #171a19;
+  }
+
+  .public-header--refined .public-nav-link {
+    min-height: 48px;
+    padding-inline: 13px;
+    border-radius: 10px;
+    border-bottom: 1px solid rgba(36, 54, 58, .08);
+    font-size: 13px;
+  }
+
+  .public-site--dark .public-header--refined .public-nav-link {
+    border-bottom-color: rgba(232, 238, 239, .1);
+  }
+
+  .public-site--light .public-header--refined .public-nav-link.is-current {
+    background: #e8eff1;
+    color: #253c45 !important;
+  }
+
+  .public-site--dark .public-header--refined .public-nav-link.is-current {
+    background: rgba(219, 235, 240, .12);
+    color: #f0f6f7 !important;
+  }
+
+  .public-header--refined .public-portal-cta {
+    align-self: stretch;
+    justify-content: center;
+    margin: 15px 0 0;
+    min-height: 46px;
+  }
+}

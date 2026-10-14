@@ -46,7 +46,7 @@ export function PublicSiteShell({
   return (
     <div className={`public-site public-site--${tone}`}>
       <a className="public-skip-link" href="#public-main">Skip to content</a>
-      <header className="public-header">
+      <header className="public-header public-header--refined">
         <Link className="public-brand" href="/" aria-label="Al-Raajih Institute home">
           <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
         </Link>
