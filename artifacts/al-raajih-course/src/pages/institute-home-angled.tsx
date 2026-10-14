@@ -137,17 +137,6 @@ export default function InstituteHomePage() {
           </div>
         </div>
 
-        <section className="av-course-announcement" data-reveal aria-labelledby="av-course-announcement-title">
-          <p className="av-course-announcement-kicker"><span aria-hidden="true" /> UPCOMING STUDY</p>
-          <div className="av-course-announcement-copy">
-            <h2 id="av-course-announcement-title">Tuhfatul Atfaal</h2>
-            <p>Live weekly lessons with Ustadh Ibrahim begin 17 October.</p>
-          </div>
-          <Link className="av-course-announcement-link" href="/courses/tuhfatul-atfaal">
-            Course details <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </section>
-
         <section className="av-offerings" id="courses" aria-labelledby="av-offerings-title">
           <div className="av-offerings-head" data-reveal>
             <div>
