@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
 import "@/styles/institute-home-angular.css";
+import "@/styles/institute-hero-reimagined.css";
 
 const scholars = [
   {
@@ -94,7 +95,7 @@ export default function InstituteHomePage() {
   return (
     <PublicSiteShell tone="light">
       <main id="public-main" className="av-home">
-        <section className="av-hero" aria-labelledby="av-title">
+        <section className="av-hero av-hero--reimagined" aria-labelledby="av-title">
           <div className="av-hero-grid" aria-hidden="true" />
           <div className="av-hero-copy">
             <Link className="av-eyebrow" href="/roadmap">
@@ -110,7 +111,7 @@ export default function InstituteHomePage() {
               <Link className="av-button" href="/contact">Begin Your Journey <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
-          <figure className="av-video av-video--refined" data-reveal aria-label="Introduction to Al-Raajih Institute">
+          <figure className="av-video av-video--refined" aria-label="Introduction to Al-Raajih Institute">
             <div className="av-video-label">
               <span className="av-video-label-mark" aria-hidden="true" />
               A NOTE FROM THE INSTITUTE
