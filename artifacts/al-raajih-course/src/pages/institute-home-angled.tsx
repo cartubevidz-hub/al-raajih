@@ -192,8 +192,7 @@ export default function InstituteHomePage() {
         <section className="av-scholars" aria-labelledby="av-scholars-title">
           <div className="av-scholars-heading" data-reveal>
             <p className="av-section-label av-section-label-dark"><span>03</span> KNOWLEDGE &amp; TRANSMISSION</p>
-            <h2 id="av-scholars-title">Key facts<span>.</span></h2>
-            <p>A snapshot of the scholarship and guidance behind our learning community.</p>
+            <h2 id="av-scholars-title">Our scholars<span>.</span></h2>
           </div>
           <div className="av-scholar-showcase">
             <article className="av-scholar av-scholar-primary" data-reveal>
@@ -201,22 +200,21 @@ export default function InstituteHomePage() {
               <span className="av-scholar-field">{scholars[0].index} <i />{scholars[0].field}</span>
               <div className="av-scholar-name"><h3>{scholars[0].name}</h3><p lang="ar" dir="rtl">{scholars[0].arabic}</p></div>
               <p className="av-scholar-description">{scholars[0].description}</p>
-              <span className="av-scholar-watermark" aria-hidden="true">01</span>
             </article>
             <article className="av-scholar av-scholar-secondary" data-reveal>
               <img className="av-scholar-photo" src={publicImage(scholars[1].image)} alt="" loading="eager" decoding="sync" />
               <span className="av-scholar-field">{scholars[1].index} <i />{scholars[1].field}</span>
               <div className="av-scholar-name"><h3>{scholars[1].name}</h3><p lang="ar" dir="rtl">{scholars[1].arabic}</p></div>
               <p className="av-scholar-description">{scholars[1].description}</p>
-              <span className="av-scholar-watermark" aria-hidden="true">02</span>
+            </article>
+            <article className="av-scholar av-scholar-secondary av-scholar-tertiary" data-reveal>
+              <img className="av-scholar-photo" src={publicImage(scholars[2].image)} alt="" loading="eager" decoding="sync" />
+              <span className="av-scholar-field">{scholars[2].index} <i />{scholars[2].field}</span>
+              <div className="av-scholar-name"><h3>{scholars[2].name}</h3><p lang="ar" dir="rtl">{scholars[2].arabic}</p></div>
+              <p className="av-scholar-description">{scholars[2].description}</p>
+              <Link className="av-scholar-action" href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={18} aria-hidden="true" /></Link>
             </article>
           </div>
-          <article className="av-scholar-third" data-reveal>
-            <img src={publicImage(scholars[2].image)} alt="" loading="eager" decoding="sync" />
-            <div className="av-scholar-third-meta"><span>{scholars[2].index} / {scholars[2].field}</span><h3>{scholars[2].name}</h3><p lang="ar" dir="rtl">{scholars[2].arabic}</p></div>
-            <p>{scholars[2].description}</p>
-            <Link href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={19} aria-hidden="true" /></Link>
-          </article>
         </section>
 
         <section className="av-closing" data-reveal aria-labelledby="av-closing-title">
