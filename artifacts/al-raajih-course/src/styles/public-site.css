@@ -2062,31 +2062,33 @@
   }
 }
 
-/* Warm gold interaction trims belong to the institute homepage, not the roadmap. */
+/* Cool slate interaction trims belong to the institute homepage, not the roadmap. */
 .public-site--light:has(.av-home) .public-header--refined .public-nav-link:hover,
 .public-site--light:has(.av-home) .public-header--refined .public-nav-link.is-current {
-  background: rgba(208, 179, 111, .14);
-  color: #f1dfb1 !important;
+  background: rgba(179, 198, 209, .14);
+  color: #cbd8e0 !important;
 }
 
 .public-site--light:has(.av-home) .public-header--refined .public-portal-cta {
-  background: #d0b36f;
+  border-color: #b3c6d1;
+  background: #b3c6d1;
   color: #1d1d1b !important;
 }
 
 .public-site--light:has(.av-home) .public-header--refined .public-portal-cta:hover {
-  background: #dfc98f;
+  border-color: #d0dde4;
+  background: #d0dde4;
   color: #1d1d1b !important;
 }
 
 .public-site--light:has(.av-home) .public-header--refined .public-menu-toggle:hover {
-  border-color: #d0b36f;
-  background: rgba(208, 179, 111, .12);
+  border-color: #b3c6d1;
+  background: rgba(179, 198, 209, .12);
 }
 
 @media (max-width: 760px) {
   .public-site--light:has(.av-home) .public-header--refined .public-nav-link.is-current {
-    background: rgba(208, 179, 111, .14);
-    color: #f1dfb1 !important;
+    background: rgba(179, 198, 209, .14);
+    color: #cbd8e0 !important;
   }
 }
