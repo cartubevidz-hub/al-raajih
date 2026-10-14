@@ -245,8 +245,11 @@ export function SpaciousTabs() {
                 lessons={lessons}
                 publishedCount={publishedCount}
                 onViewStudent={previewStudentSide}
-                onAddLesson={openCreate}
-                onAddLiveLink={openLiveForm}
+                onGoLessons={() => goToTab('lessons')}
+                onGoLive={openLiveForm}
+                onEdit={openEdit}
+                onToggle={togglePublish}
+                onRemove={removeLesson}
               />
             )}
             {activeTab === 'lessons' && (

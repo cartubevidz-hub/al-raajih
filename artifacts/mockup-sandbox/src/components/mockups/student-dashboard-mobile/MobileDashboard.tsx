@@ -11,7 +11,6 @@ const emptyImage =
 
 export default function MobileDashboard() {
   const [activePage, setActivePage] = useState<StudentDashboardPage>("study");
-  const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
     <StudentDashboard
@@ -27,10 +26,7 @@ export default function MobileDashboard() {
       search=""
       onSearchChange={noOp}
       onOpenLesson={noOp}
-      onOpenPrivateNotes={noOp}
       onSignOut={noOp}
-      settingsOpen={settingsOpen}
-      onSettingsToggle={() => setSettingsOpen((open) => !open)}
       liveSessions={[]}
       liveSessionsLoading={false}
       liveSessionsError={null}
