@@ -18,6 +18,14 @@ Keep the public institute homepage editorial and scholarly, using the requested 
 
 **How to apply:** Use this direction only for the public institute homepage and its shared header/footer. Preserve the existing institute video, course offerings, complete roadmaps, scholar endorsements, and working navigation; do not change established course-detail pages.
 
+### Institute hero refinement
+
+Preserve the homepage’s approved monochrome colors and button treatment while refining the hero. Keep the Tuhfatul Atfaal display-font direction, use concise official-site copy, and limit decorative details.
+
+**Why:** The user praised the current colors and buttons, asked to remove filler, and requested the Tuhfatul Atfaal font direction.
+
+**How to apply:** Keep these choices steady in future hero iterations; focus changes on copy hierarchy and restrained framing before changing the palette or calls to action.
+
 ### Track gateway pathways
 
 Keep the two study choices open and editorial rather than boxed. Avoid repeated “study path” labels and decorative card watermarks; distinguish the choices with their names, Arabic labels, and restrained separation.

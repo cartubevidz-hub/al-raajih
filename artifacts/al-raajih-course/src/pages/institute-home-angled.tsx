@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
 import "@/styles/institute-home-angular.css";
@@ -111,12 +111,12 @@ export default function InstituteHomePage() {
               <Link className="av-button" href="/contact">Begin Your Journey <ArrowUpRight size={17} aria-hidden="true" /></Link>
               <Link className="av-text-link" href="/courses">Explore Programs <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
-            <div className="av-hero-foot">
-              <span>AL-RAAJIH INSTITUTE</span><i /><span>ESTABLISHED IN TRADITION</span>
-            </div>
           </div>
-          <figure className="av-video" data-reveal>
-            <div className="av-video-label"><span className="av-video-play"><Play size={12} fill="currentColor" /></span> A NOTE FROM THE INSTITUTE</div>
+          <figure className="av-video av-video--refined" data-reveal aria-label="Introduction to Al-Raajih Institute">
+            <div className="av-video-label">
+              <span className="av-video-label-mark" aria-hidden="true" />
+              A NOTE FROM THE INSTITUTE
+            </div>
             <div className="av-video-frame">
               <iframe
                 src="https://www.youtube-nocookie.com/embed/YMDcV2ccw-U?rel=0&playsinline=1"
@@ -127,11 +127,8 @@ export default function InstituteHomePage() {
                 allowFullScreen
               />
             </div>
-            <figcaption><span>Learning with purpose</span><span>01 / 03</span></figcaption>
-            <span className="av-video-stamp" aria-hidden="true">AR</span>
           </figure>
           <a className="av-scroll" href="#courses"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
-          <div className="av-hero-side" aria-hidden="true">AN INSTITUTE FOR QUR’ANIC LEARNING · LONDON</div>
         </section>
 
         <div className="av-marquee" aria-label="A tradition of learning, a path for every student">
