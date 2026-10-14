@@ -755,10 +755,10 @@
   z-index: 1;
   margin-top: auto;
   color: var(--av-white);
-  font-size: clamp(43px, 5.2vw, 68px);
+  font-size: clamp(38px, 4.1vw, 50px);
   font-weight: 400;
-  letter-spacing: -.055em;
-  line-height: .91;
+  letter-spacing: -.035em;
+  line-height: .98;
 }
 
 .av-pathway-name em {
@@ -770,8 +770,8 @@
   position: relative;
   z-index: 1;
   max-width: 335px;
-  min-height: 2.8em;
-  margin-top: 12px;
+  min-height: 0;
+  margin-top: 10px;
   color: #b7b7b7;
   font-size: 11px;
   line-height: 1.75;
@@ -1415,18 +1415,24 @@
   }
 
   .av-pathway {
-    min-height: 228px;
-    padding: 24px 0 22px;
+    min-height: 194px;
+    padding: 19px 0;
   }
 
   .av-pathway-arabic {
     padding-left: 0;
-    border-top: 1px solid rgba(37, 37, 37, .19);
+    border-top: 1px solid rgba(255, 255, 255, .2);
     border-left: 0;
   }
 
   .av-pathway-name {
-    font-size: 54px;
+    font-size: clamp(30px, 8.1vw, 37px);
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+
+  .av-pathway-detail {
+    margin-top: 8px;
   }
 
   .av-scholars {
