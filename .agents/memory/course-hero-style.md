@@ -36,11 +36,11 @@ Keep the two study choices open and editorial rather than boxed. Avoid repeated 
 
 ### Public navigation by viewport
 
-Use the two-row pill navigation on mobile and smaller screens. On desktop, keep the institute logo, four public page links, and Portal in one row with comfortable, natural spacing. Keep the shared navigation visually floating as an inset, rounded, softly raised bar.
+Use the two-row pill navigation on mobile and smaller screens. On desktop, keep the institute logo, four public page links, and Portal in one row with comfortable, natural spacing. Keep the shared navigation visually floating as an inset, rounded, softly raised bar; its surroundings should blend into each page surface, with compact spacing that still works on narrow phones.
 
-**Why:** On 14 October 2026, the user clarified that the supplied two-row navigation reference was intended for mobile and smaller screens, while desktop should retain a naturally spaced horizontal layout, then asked for the whole navigation to float.
+**Why:** On 14 October 2026, the user clarified that the supplied two-row navigation reference was intended for mobile and smaller screens, while desktop should retain a naturally spaced horizontal layout, then asked for the whole navigation to float and clarified it must not leave a contrasting background around the bar.
 
-**How to apply:** Switch to the stacked brand/Portal row plus tabs at the mobile breakpoint; on desktop, align the logo, About, Roadmap, Courses, Contact, and existing Portal action in a single row. Use a restrained sticky treatment that stays in the blue-black-grey palette.
+**How to apply:** Switch to the stacked brand/Portal row plus tabs at the mobile breakpoint; on desktop, align the logo, About, Roadmap, Courses, Contact, and existing Portal action in a single row. Use a restrained sticky treatment that stays in the blue-black-grey palette and matches the page beneath it.
 
 ### Institute homepage and roadmap accent palette
 
