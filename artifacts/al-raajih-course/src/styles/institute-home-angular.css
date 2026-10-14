@@ -854,6 +854,10 @@
   margin: 0 auto;
 }
 
+.av-scholar-swipe-hint {
+  display: none;
+}
+
 .av-scholar {
   position: relative;
   display: flex;
@@ -1444,11 +1448,11 @@
   }
 
   .av-scholars {
-    padding: 72px 20px 79px;
+    padding: 64px 20px 66px;
   }
 
   .av-scholars-heading {
-    margin-bottom: 26px;
+    margin-bottom: 20px;
   }
 
   .av-scholars-heading h2 {
@@ -1457,101 +1461,168 @@
   }
 
   .av-scholar-showcase {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    gap: 11px;
+    display: flex;
+    width: calc(100% + 20px);
+    grid-template-columns: none;
+    grid-template-rows: none;
+    align-items: stretch;
+    gap: 12px;
+    margin: 0 -20px 0 0;
+    padding: 0 20px 14px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
 
-  .av-scholar-primary {
-    grid-row: auto;
-    display: grid;
+  .av-scholar-showcase::-webkit-scrollbar {
+    display: none;
+  }
+
+  .av-scholar-showcase:focus-visible {
+    outline: 2px solid var(--av-slate-ink);
+    outline-offset: -2px;
+  }
+
+  .av-scholar-swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -6px 0 12px;
+    color: #5c6468;
+    font: 8px/1.4 "Martian Mono", monospace;
+    letter-spacing: .12em;
+  }
+
+  .av-scholar-swipe-hint span:last-child {
+    color: var(--av-slate-ink);
+  }
+
+  .av-scholar-showcase .av-scholar {
+    flex: 0 0 calc(100vw - 48px);
+    display: flex;
     min-height: 0;
-    grid-template-columns: 88px minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    gap: 0 13px;
-    padding: 13px;
+    flex-direction: column;
+    padding: 0;
+    border-radius: 6px;
+    background: #f7f8f8;
+    color: #25292c;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .av-scholar-showcase .av-scholar:hover,
+  .av-scholar-showcase .av-scholar:focus-within {
+    transform: none;
+    box-shadow: 0 10px 24px rgba(24, 24, 24, .09);
+  }
+
+  .av-scholar-showcase .av-scholar-primary {
+    grid-row: auto;
+    justify-content: flex-start;
   }
 
   .av-scholar-primary::after {
     display: none;
   }
 
-  .av-scholar-primary .av-scholar-photo {
+  .av-scholar-showcase .av-scholar-primary .av-scholar-photo,
+  .av-scholar-showcase .av-scholar-secondary .av-scholar-photo {
     position: relative;
     z-index: auto;
     inset: auto;
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    width: 88px;
-    height: 128px;
-    object-position: center 25%;
-    filter: grayscale(.12) saturate(.96) contrast(1.04) brightness(1.04);
-  }
-
-  .av-scholar-primary .av-scholar-field {
-    grid-column: 2;
-    margin: 1px 0 0;
-    color: #c6c6c6;
-    font-size: 7px;
-  }
-
-  .av-scholar-primary .av-scholar-name {
-    grid-column: 2;
-    margin-top: 7px;
-  }
-
-  .av-scholar-primary .av-scholar-name h3 {
-    font-size: 17px;
-  }
-
-  .av-scholar-primary .av-scholar-name p {
-    font-size: 14px;
-  }
-
-  .av-scholar-primary .av-scholar-description {
-    grid-column: 2;
-    margin-top: 7px;
-    font-size: 9px;
-  }
-
-  .av-scholar-secondary {
+    grid-column: auto;
+    grid-row: auto;
+    flex: none;
+    width: 100%;
+    height: clamp(166px, 52vw, 210px);
     min-height: 0;
-    grid-template-columns: 78px minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
-    gap: 0 13px;
-    padding: 13px;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: grayscale(.12) saturate(.84) contrast(1.04) brightness(1.02);
   }
 
-  .av-scholar-secondary .av-scholar-photo {
-    grid-row: 1 / span 4;
-    min-height: 150px;
+  .av-scholar-showcase .av-scholar-field {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    left: 12px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: rgba(20, 24, 26, .78);
+    color: #f5f7f7;
+    font-size: 8px;
+    line-height: 1.2;
+    letter-spacing: .1em;
   }
 
-  .av-scholar-secondary .av-scholar-field {
-    margin-top: 1px;
-    font-size: 7px;
+  .av-scholar-showcase .av-scholar-field i {
+    background: #c8d6dc;
   }
 
-  .av-scholar-secondary .av-scholar-name {
-    margin-top: 7px;
+  .av-scholar-showcase .av-scholar-name {
+    width: 100%;
+    align-items: flex-start;
+    gap: 5px;
+    margin: 0;
+    padding: 15px 16px 0;
   }
 
-  .av-scholar-secondary .av-scholar-name h3 {
-    font-size: 17px;
+  .av-scholar-showcase .av-scholar-name h3 {
+    color: #25292c;
+    font-size: clamp(19px, 5vw, 22px);
+    line-height: 1.2;
   }
 
-  .av-scholar-secondary .av-scholar-name p {
-    font-size: 14px;
+  .av-scholar-showcase .av-scholar-name p {
+    width: 100%;
+    color: #43545d;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: right;
   }
 
-  .av-scholar-secondary .av-scholar-description {
-    margin-top: 7px;
-    font-size: 9px;
+  .av-scholar-showcase .av-scholar-primary .av-scholar-name h3,
+  .av-scholar-showcase .av-scholar-secondary .av-scholar-name h3 {
+    color: #25292c;
+    font-size: clamp(19px, 5vw, 22px);
   }
 
-  .av-scholar-secondary .av-scholar-action {
-    grid-column: 2;
-    margin-top: 8px;
+  .av-scholar-showcase .av-scholar-primary .av-scholar-name p,
+  .av-scholar-showcase .av-scholar-secondary .av-scholar-name p {
+    color: #43545d;
+    font-size: 15px;
+  }
+
+  .av-scholar-showcase .av-scholar-primary .av-scholar-description,
+  .av-scholar-showcase .av-scholar-secondary .av-scholar-description {
+    max-width: none;
+    margin: 11px 16px 18px;
+    color: #3f484d;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .av-scholar-showcase .av-scholar-secondary {
+    grid-template-columns: none;
+    grid-template-rows: none;
+    gap: 0;
+    padding: 0;
+    background: #f7f8f8;
+  }
+
+  .av-scholar-showcase .av-scholar-action {
+    align-self: flex-end;
+    margin: 0 16px 16px;
+    width: 38px;
+    height: 38px;
+    border-color: rgba(37, 37, 37, .24);
+    background: #e8eff1;
+    color: #354b54;
   }
 
   .av-closing {

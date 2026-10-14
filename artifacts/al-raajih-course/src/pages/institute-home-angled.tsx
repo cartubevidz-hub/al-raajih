@@ -135,7 +135,16 @@ export default function InstituteHomePage() {
             <p className="av-section-label av-section-label-dark"><span>01</span> KNOWLEDGE &amp; TRANSMISSION</p>
             <h2 id="av-scholars-title">Endorsed by leading scholars<span>.</span></h2>
           </div>
-          <div className="av-scholar-showcase">
+          <p className="av-scholar-swipe-hint" aria-hidden="true">
+            <span>SWIPE TO EXPLORE</span><span>01—03</span>
+          </p>
+          <div
+            className="av-scholar-showcase"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Scholar endorsements. Swipe or scroll horizontally to read all three profiles."
+            tabIndex={0}
+          >
             <article className="av-scholar av-scholar-primary" data-reveal>
               <img className="av-scholar-photo" src={publicImage(scholars[0].image)} alt="" loading="eager" decoding="sync" />
               <span className="av-scholar-field">{scholars[0].index} <i />{scholars[0].field}</span>
