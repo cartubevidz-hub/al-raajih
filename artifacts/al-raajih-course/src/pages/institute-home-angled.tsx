@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { Link } from "wouter";
 import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
 import "@/styles/institute-home-angular.css";
@@ -34,42 +34,33 @@ const scholars = [
   },
 ];
 
-const offerings = [
+const courses = [
   {
-    index: "01",
-    title: "Beginners Course",
-    description:
-      "Master the fundamentals of Qur'anic recitation through our comprehensive Qaaidah program.",
+    number: "01",
+    title: "Tuhfatul Atfaal",
+    teacher: "Ustadh Ibrahim",
+    detail: "Live weekly lessons · Begins 17 October",
+    image: "course-covers/tuhfatul-atfaal.webp",
+    href: "/courses/tuhfatul-atfaal",
+    theme: "feature",
   },
   {
-    index: "02",
-    title: "Tajweed Course",
-    description:
-      "Perfect your recitation with theoretical knowledge and practical application.",
+    number: "02",
+    title: "Jazariyyah",
+    teacher: "Ustadh Abdul-Rahman",
+    detail: "Further course details forthcoming",
+    image: "course-covers/jazariyyah.webp",
+    href: "/courses/jazariyyah",
+    theme: "dark",
   },
   {
-    index: "03",
-    title: "Hifdh Course",
-    description:
-      "Structured program for memorising the entire Qur'an with proper techniques.",
-  },
-  {
-    index: "04",
-    title: "Arabic Course",
-    description:
-      "Learn Arabic to understand the divine words in their original form.",
-  },
-  {
-    index: "05",
-    title: "Qiraa'aat Al-Ashr",
-    description:
-      "Advanced study of the ten authentic modes of recitation.",
-  },
-  {
-    index: "06",
-    title: "Ijazah Program",
-    description:
-      "Earn traditional certification with an authentic chain of transmission.",
+    number: "03",
+    title: "Shatibiyya + Durrah",
+    teacher: "Shaykh Yusuf",
+    detail: "Further course details forthcoming",
+    image: "course-covers/shatibiyya-durrah.webp",
+    href: "/courses/shatibiyya-durrah",
+    theme: "dark",
   },
 ];
 
@@ -78,29 +69,21 @@ const publicImage = (fileName: string) => `${import.meta.env.BASE_URL}images/${f
 export default function InstituteHomePage() {
   useEffect(() => {
     const main = document.querySelector<HTMLElement>(".av-home");
-    if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    if (!("IntersectionObserver" in window)) return undefined;
-
-    try {
-      const targets = Array.from(main.querySelectorAll<HTMLElement>("[data-reveal]"));
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
-      targets.forEach((target) => observer.observe(target));
-      main.classList.add("av-motion-ready");
-      return () => {
-        observer.disconnect();
-        main.classList.remove("av-motion-ready");
-      };
-    } catch {
+    if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+    main.querySelectorAll<HTMLElement>("[data-reveal]").forEach((item) => observer.observe(item));
+    main.classList.add("av-motion-ready");
+    return () => {
+      observer.disconnect();
       main.classList.remove("av-motion-ready");
-      main.querySelectorAll("[data-reveal]").forEach((target) => target.classList.add("is-revealed"));
-    }
-    return undefined;
+    };
   }, []);
 
   usePublicPageMeta(
@@ -112,18 +95,23 @@ export default function InstituteHomePage() {
     <PublicSiteShell tone="light">
       <main id="public-main" className="av-home">
         <section className="av-hero" aria-labelledby="av-title">
+          <div className="av-hero-grid" aria-hidden="true" />
           <div className="av-hero-copy">
-            <p className="av-eyebrow"><span /> AL-RAAJIH INSTITUTE <i /> LONDON</p>
-            <h1 id="av-title">Nurturing<br />Quranic<br /><em>Heritage</em></h1>
+            <p className="av-eyebrow"><span /> LONDON · QUR’AN &amp; ARABIC</p>
+            <h1 id="av-title">Knowledge<br />carried <span>forward.</span></h1>
             <p className="av-lede">
-              Authentic Quranic education, where traditional systems meet modern learning methods
+              A learning community rooted in traditional teaching. Find your way into Qur’an and Arabic study, guided by scholars and a clear path.
             </p>
             <div className="av-actions">
-              <Link className="av-button" href="/contact">Begin Your Journey <ArrowUpRight size={16} aria-hidden="true" /></Link>
-              <Link className="av-text-link" href="/courses">Explore Programs <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="av-button" href="/courses">Explore courses <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <Link className="av-text-link" href="/roadmap">Find your study path <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <div className="av-hero-foot">
+              <span>AL-RAAJIH INSTITUTE</span><i /><span>ESTABLISHED IN TRADITION</span>
             </div>
           </div>
-          <figure className="av-video">
+          <figure className="av-video" data-reveal>
+            <div className="av-video-label"><span className="av-video-play"><Play size={12} fill="currentColor" /></span> A NOTE FROM THE INSTITUTE</div>
             <div className="av-video-frame">
               <iframe
                 src="https://www.youtube-nocookie.com/embed/YMDcV2ccw-U?rel=0&playsinline=1"
@@ -134,110 +122,139 @@ export default function InstituteHomePage() {
                 allowFullScreen
               />
             </div>
-            <figcaption>
-              <span>AL-RAAJIH INSTITUTE</span>
-              <span>QUR’AN &amp; ARABIC · LONDON</span>
-            </figcaption>
-            <span className="av-video-index" aria-hidden="true">01</span>
+            <figcaption><span>Learning with purpose</span><span>01 / 03</span></figcaption>
+            <span className="av-video-stamp" aria-hidden="true">AR</span>
           </figure>
-          <a className="av-scroll" href="#courses">
-            <span>Our Courses</span><span aria-hidden="true">↓</span>
-          </a>
+          <a className="av-scroll" href="#courses"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
+          <div className="av-hero-side" aria-hidden="true">AN INSTITUTE FOR QUR’ANIC LEARNING · LONDON</div>
         </section>
 
+        <div className="av-marquee" aria-label="A tradition of learning, a path for every student">
+          <div className="av-marquee-track" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, index) => (
+              <span className="av-marquee-line" key={index}>A tradition of learning <b>×</b> A path for every student <b>×</b> Qur’an · Arabic · Recitation <b>×</b></span>
+            ))}
+          </div>
+        </div>
+
         <section className="av-course-announcement" data-reveal aria-labelledby="av-course-announcement-title">
-          <p className="av-course-announcement-kicker"><span aria-hidden="true" /> NEW COURSE</p>
+          <p className="av-course-announcement-kicker"><span aria-hidden="true" /> UPCOMING STUDY</p>
           <div className="av-course-announcement-copy">
             <h2 id="av-course-announcement-title">Tuhfatul Atfaal</h2>
-            <p>Weekly lessons with Ustadh Ibrahim begin 17 October.</p>
+            <p>Live weekly lessons with Ustadh Ibrahim begin 17 October.</p>
           </div>
           <Link className="av-course-announcement-link" href="/courses/tuhfatul-atfaal">
-            Explore course <ArrowUpRight size={15} aria-hidden="true" />
+            Course details <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </section>
 
         <section className="av-offerings" id="courses" aria-labelledby="av-offerings-title">
-          <div className="av-offerings-intro" data-reveal>
-            <p className="public-kicker">QUR’AN · ARABIC · RECITATION</p>
-            <h2 id="av-offerings-title">Our<br /><em>Courses</em></h2>
-            <p>Comprehensive study of the Islamic Sciences: Qur'an and Arabic</p>
-            <Link className="av-inline-link" href="/courses">Explore all courses <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <div className="av-offerings-head" data-reveal>
+            <div>
+              <p className="av-section-label"><span>01</span> THE COURSE LIBRARY</p>
+              <h2 id="av-offerings-title">Study that<br /><em>stays with you.</em></h2>
+            </div>
+            <div className="av-offerings-aside">
+              <p>Selected courses &amp; explorations</p>
+              <span>Traditional texts. Guided study.<br />A living relationship with knowledge.</span>
+              <Link className="av-inline-link" href="/courses">View all courses <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            </div>
           </div>
-          <div className="av-offering-list" data-reveal>
-            {offerings.map((offering) => (
-              <article className="av-offering" data-reveal key={offering.index}>
-                <span className="av-offering-index">{offering.index}</span>
-                <div>
-                  <h3>{offering.title}</h3>
-                  <p>{offering.description}</p>
+          <div className="av-course-grid">
+            {courses.map((course) => (
+              <Link className={`av-course-card av-course-card-${course.theme}`} href={course.href} key={course.number} data-reveal>
+                <div className="av-course-image-wrap">
+                  <img src={publicImage(course.image)} alt="" loading="eager" decoding="sync" />
+                  <span className="av-course-number">{course.number} / 03</span>
+                  <span className="av-course-card-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
                 </div>
-              </article>
+                <div className="av-course-card-copy">
+                  <div><span className="av-course-teacher">{course.teacher}</span><span className="av-course-detail">{course.detail}</span></div>
+                  <h3>{course.title}</h3>
+                </div>
+              </Link>
             ))}
           </div>
         </section>
 
-        <section className="refresh-pathways av-pathways" aria-labelledby="av-pathways-title">
+        <section className="av-pathways" aria-labelledby="av-pathways-title">
           <div className="av-pathway-top" data-reveal>
             <div>
-              <p className="public-kicker">STUDY ROADMAPS</p>
-              <h2 id="av-pathways-title">Your Path To<br /><em>Quranic Excellence</em></h2>
+              <p className="av-section-label"><span>02</span> YOUR STUDY, MADE VISIBLE</p>
+              <h2 id="av-pathways-title">A clear path.<br /><em>Step by step.</em></h2>
             </div>
-            <p>A seven step journey to mastery.<br /><span className="av-pathway-note">Study pathways are guides; current course availability may vary.</span></p>
+            <p>Our roadmaps bring the traditional study journey into focus — a guide to what comes next, from first foundations to advanced study.</p>
           </div>
-          <div className="av-pathway-grid" data-reveal>
-            <Link className="av-pathway av-pathway-quran" href="/roadmap#quran">
-              <span className="av-pathway-index">QUR’AN · 07 STAGES</span>
+          <div className="av-pathway-grid">
+            <Link className="av-pathway av-pathway-quran" href="/roadmap#quran" data-reveal>
+              <span className="av-pathway-index">QUR’AN STUDIES <i /> 07 STAGES</span>
               <span className="av-pathway-count" aria-hidden="true">07</span>
-              <span className="av-pathway-name">Qur’an<br /><em>studies</em></span>
+              <span className="av-pathway-name">The Qur’an<br /><em>pathway</em></span>
               <span className="av-pathway-detail">From Qaaidah Essentials through the Complete Ijazah Program.</span>
-              <span className="av-pathway-link">Explore all seven stages <ArrowUpRight size={15} aria-hidden="true" /></span>
+              <span className="av-pathway-link">Explore the seven stages <ArrowUpRight size={16} aria-hidden="true" /></span>
             </Link>
-            <Link className="av-pathway av-pathway-arabic" href="/roadmap#arabic">
-              <span className="av-pathway-index">ARABIC · 03 STAGES</span>
+            <Link className="av-pathway av-pathway-arabic" href="/roadmap#arabic" data-reveal>
+              <span className="av-pathway-index">ARABIC LANGUAGE <i /> 03 STAGES</span>
               <span className="av-pathway-count" aria-hidden="true">03</span>
-              <span className="av-pathway-name">Arabic<br /><em>language</em></span>
+              <span className="av-pathway-name">Arabic<br /><em>pathway</em></span>
               <span className="av-pathway-detail">A three step journey to mastery.</span>
-              <span className="av-pathway-link">Explore all three stages <ArrowUpRight size={15} aria-hidden="true" /></span>
+              <span className="av-pathway-link">Explore the three stages <ArrowUpRight size={16} aria-hidden="true" /></span>
             </Link>
           </div>
-          <Link className="av-all-roadmap" data-reveal href="/roadmap">See the full learning roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link className="av-all-roadmap" data-reveal href="/roadmap">View the complete study roadmap <ArrowRight size={15} aria-hidden="true" /></Link>
         </section>
 
         <section className="av-scholars" aria-labelledby="av-scholars-title">
-          <div className="av-scholars-intro" data-reveal>
-            <p className="public-kicker">AL-RAAJIH INSTITUTE</p>
-            <h2 id="av-scholars-title">Endorsed by<br /><em>Leading Scholars</em></h2>
-            <p>A curriculum that's designed and verified by specialists.</p>
-            <Link className="av-inline-link" href="/about">Meet our scholars and advisors <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <div className="av-scholars-heading" data-reveal>
+            <p className="av-section-label av-section-label-dark"><span>03</span> KNOWLEDGE &amp; TRANSMISSION</p>
+            <h2 id="av-scholars-title">Key facts<span>.</span></h2>
+            <p>A snapshot of the scholarship and guidance behind our learning community.</p>
           </div>
-          <div className="av-scholar-list" data-reveal>
-            {scholars.map((scholar) => (
-              <article className="av-scholar" data-reveal key={scholar.index}>
-                <img
-                  className="av-scholar-photo"
-                  src={publicImage(scholar.image)}
-                  alt=""
-                  loading="lazy"
-                  decoding="sync"
-                />
-                <span className="av-scholar-field">{scholar.index}<i />{scholar.field}</span>
-                <div className="av-scholar-name">
-                  <h3>{scholar.name}</h3>
-                  <p lang="ar" dir="rtl">{scholar.arabic}</p>
-                </div>
-                <p className="av-scholar-description">{scholar.description}</p>
-              </article>
-            ))}
+          <div className="av-scholar-showcase">
+            <article className="av-scholar av-scholar-primary" data-reveal>
+              <img className="av-scholar-photo" src={publicImage(scholars[0].image)} alt="" loading="eager" decoding="sync" />
+              <span className="av-scholar-field">{scholars[0].index} <i />{scholars[0].field}</span>
+              <div className="av-scholar-name"><h3>{scholars[0].name}</h3><p lang="ar" dir="rtl">{scholars[0].arabic}</p></div>
+              <p className="av-scholar-description">{scholars[0].description}</p>
+              <span className="av-scholar-watermark" aria-hidden="true">01</span>
+            </article>
+            <div className="av-fact-card" data-reveal>
+              <span className="av-fact-overline">GUIDED BY SCHOLARSHIP</span>
+              <div className="av-fact-number">03</div>
+              <h3>scholar endorsements</h3>
+              <p>Specialists in Qur’anic sciences, qiraa’aat, Arabic and balaghah.</p>
+              <div className="av-fact-rule" />
+              <span className="av-fact-bottom">LEARN THROUGH A LIVING TRADITION</span>
+            </div>
+            <article className="av-scholar av-scholar-secondary" data-reveal>
+              <img className="av-scholar-photo" src={publicImage(scholars[1].image)} alt="" loading="eager" decoding="sync" />
+              <span className="av-scholar-field">{scholars[1].index} <i />{scholars[1].field}</span>
+              <div className="av-scholar-name"><h3>{scholars[1].name}</h3><p lang="ar" dir="rtl">{scholars[1].arabic}</p></div>
+              <p className="av-scholar-description">{scholars[1].description}</p>
+              <span className="av-scholar-watermark" aria-hidden="true">02</span>
+            </article>
+          </div>
+          <article className="av-scholar-third" data-reveal>
+            <img src={publicImage(scholars[2].image)} alt="" loading="eager" decoding="sync" />
+            <div className="av-scholar-third-meta"><span>{scholars[2].index} / {scholars[2].field}</span><h3>{scholars[2].name}</h3><p lang="ar" dir="rtl">{scholars[2].arabic}</p></div>
+            <p>{scholars[2].description}</p>
+            <Link href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={19} aria-hidden="true" /></Link>
+          </article>
+          <div className="av-scholar-note" data-reveal>
+            <span className="av-note-mark">“</span>
+            <p>Our curriculum is designed and verified by specialists.</p>
+            <Link className="av-inline-link" href="/about">Meet our scholars and advisors <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </section>
 
         <section className="av-closing" data-reveal aria-labelledby="av-closing-title">
-          <p className="public-kicker">AL-RAAJIH INSTITUTE · LONDON</p>
-          <h2 id="av-closing-title">Begin your journey.</h2>
-          <div>
-            <Link className="av-button av-button-forest" href="/contact">Begin Your Journey <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <p className="av-section-label"><span>04</span> BEGIN WHERE YOU ARE</p>
+          <h2 id="av-closing-title">The next step<br />starts <em>here.</em></h2>
+          <div className="av-closing-actions">
+            <Link className="av-button" href="/contact">Begin your journey <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <Link className="av-closing-link" href="/sign-in">Learner portal <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
+          <span className="av-closing-orbit" aria-hidden="true">AL-RAAJIH · LONDON · QUR’AN · ARABIC</span>
         </section>
       </main>
     </PublicSiteShell>
