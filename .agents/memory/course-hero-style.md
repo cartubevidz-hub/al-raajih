@@ -36,8 +36,8 @@ Keep the two study choices open and editorial rather than boxed. Avoid repeated 
 
 ### Institute homepage and roadmap accent palette
 
-Keep the public institute homepage and roadmap mostly near-black and cool gray, with a restrained glacier-blue accent. Avoid large blue surfaces or warm-gold accents on these pages.
+Keep the public institute homepage mostly near-black and cool gray, with restrained warm-gold trims. The roadmap retains its glacier-blue accent unless the user asks to change it.
 
-**Why:** On 14 October 2026, the user said they like the black, cool-gray, icy feel, requested one additional accent for the roadmap, then asked to apply it to the main landing page too.
+**Why:** On 14 October 2026, the user asked to replace the glacier-blue trims with a goldy colour throughout the landing page, without requesting a change to the roadmap.
 
-**How to apply:** Use pale icy blue on dark hero emphasis and deep slate blue on light-surface labels or interactive details across the homepage, roadmap, and public course catalogue. Keep most surfaces monochrome; do not extend this accent to individual course-detail or student/admin pages.
+**How to apply:** Use soft gold on dark homepage emphasis and subdued gold on light-surface labels or interactive details. Keep the roadmap and public course catalogue palette distinct, and do not extend this homepage accent to individual course-detail or student/admin pages.

@@ -2061,3 +2061,32 @@
     min-height: 46px;
   }
 }
+
+/* Warm gold interaction trims belong to the institute homepage, not the roadmap. */
+.public-site--light:has(.av-home) .public-header--refined .public-nav-link:hover,
+.public-site--light:has(.av-home) .public-header--refined .public-nav-link.is-current {
+  background: rgba(208, 179, 111, .14);
+  color: #f1dfb1 !important;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-portal-cta {
+  background: #d0b36f;
+  color: #1d1d1b !important;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-portal-cta:hover {
+  background: #dfc98f;
+  color: #1d1d1b !important;
+}
+
+.public-site--light:has(.av-home) .public-header--refined .public-menu-toggle:hover {
+  border-color: #d0b36f;
+  background: rgba(208, 179, 111, .12);
+}
+
+@media (max-width: 760px) {
+  .public-site--light:has(.av-home) .public-header--refined .public-nav-link.is-current {
+    background: rgba(208, 179, 111, .14);
+    color: #f1dfb1 !important;
+  }
+}
