@@ -164,7 +164,7 @@
   .av-hero--reimagined .av-button { min-height: 46px; }
   .av-hero--reimagined .av-video {
     width: 100%;
-    margin-top: clamp(12px, 4vw, 18px);
+    margin-top: clamp(20px, 6vw, 24px);
     padding: 9px;
   }
   .av-hero--reimagined .av-video-label { margin-bottom: 9px; font-size: 7px; }
