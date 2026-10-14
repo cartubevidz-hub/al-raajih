@@ -10,7 +10,7 @@ const scholars = [
     field: "QUR’ANIC SCIENCES",
     name: "Sheikh Dr Mustafa al Asar",
     arabic: "الشيخ د. مصطفى الأعصر",
-    image: "scholar-portraits/mustafa-al-asaar.png",
+    image: "scholar-portraits/mustafa-al-asaar-corrected.png",
     description:
       "Professor at Al-Azhar University in Tanta, specialising in Qur’anic and Islamic sciences and Arabic. He holds ijazah in the minor and major ways, supervises postgraduate research, and is an author.",
   },

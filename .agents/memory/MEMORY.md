@@ -8,3 +8,4 @@
 - [Demo staff recovery](demo-staff-recovery.md) — keep the fake admin and teacher accounts; neither has an accessible inbox.
 - [Public site content](public-institute-content.md) — keep the institute video, scholar endorsements, and clear links to both complete roadmaps while simplifying the homepage.
 - [Local image preview decoding](image-preview-decoding.md) — if Replit full-page previews show empty local image cards, confirm URLs and use synchronous decoding.
+- [Scholar portrait handling](scholar-portrait-handling.md) — preserve named scholars' facial features; use non-generative correction for photo touch-ups.
