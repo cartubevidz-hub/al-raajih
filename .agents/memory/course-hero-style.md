@@ -33,3 +33,11 @@ Keep the two study choices open and editorial rather than boxed. Avoid repeated 
 **Why:** On 12 October 2026, the user said the box designs felt congested because the screen presents only two pathways and asked for a redesign.
 
 **How to apply:** Prefer simple rows on mobile and two open columns on desktop, with no enclosing card borders or repeated category copy.
+
+### Roadmap accent palette
+
+Keep the public roadmap’s near-black and cool-gray palette, with a restrained glacier-blue accent on key emphasis and selected states. Avoid large blue surfaces or warm-gold accents on this page.
+
+**Why:** On 14 October 2026, the user said they like the black, cool-gray, icy feel and wanted one additional color to make the roadmap more distinctive.
+
+**How to apply:** Use the accent sparingly on the hero emphasis, active pathway/stage details, and focus indicators; keep most surfaces and typography monochrome. This direction applies only to the public roadmap.

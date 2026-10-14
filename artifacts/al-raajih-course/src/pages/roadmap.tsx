@@ -33,7 +33,7 @@ const pathways = {
     id: "arabic",
     label: "Arabic studies",
     tag: "PATHWAY 02",
-    description: "A published three-stage progression from foundational essentials to advanced study.",
+    description: "Three stages, from foundational Arabic to advanced linguistics.",
     stages: arabicStages,
   },
 };
@@ -89,34 +89,16 @@ export function RoadmapPage() {
       >
         <section className="interactive-hero">
           <div className="interactive-hero-copy">
-            <p className="public-kicker">
-              A guided progression <span>/</span> Learning pathways
-            </p>
+            <p className="public-kicker">Study roadmap</p>
             <h1>
-              Study with direction.
+              Your path to
               <br />
-              <em>Grow with purpose.</em>
+              <em>excellence.</em>
             </h1>
             <p className="interactive-intro">
-              Use these pathways to understand how study may progress. Your next step depends on your
-              experience and goals.
-            </p>
-            <a className="interactive-explore" href="#pathway-explorer">
-              Explore the pathways
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-            <p className="interactive-disclaimer">
-              A pathway is a study guide and does not confirm current enrolment or course availability.
+              Seven Qur’an stages and three Arabic stages, from foundational learning to advanced study.
             </p>
           </div>
-          <div className="hero-seal" aria-hidden="true">
-            <span>AL-RAAJIH</span>
-            <i />
-            <span>STUDY WITH PURPOSE</span>
-          </div>
-          <span className="hero-index" aria-hidden="true">
-            A clear path, step by step
-          </span>
         </section>
 
         <section
@@ -126,10 +108,9 @@ export function RoadmapPage() {
         >
           <div className="explorer-heading">
             <div>
-              <p className="public-kicker">Choose your area of study</p>
-              <h2>A path for every beginning.</h2>
+              <p className="public-kicker">Qur’an &amp; Arabic</p>
+              <h2>Choose where to begin</h2>
             </div>
-            <p>Select a pathway, then move through each stage at your own pace.</p>
           </div>
 
           <div className="pathway-switch" role="tablist" aria-label="Learning pathways">
@@ -261,18 +242,13 @@ export function RoadmapPage() {
                 </article>
               </div>
 
-              {pathwayKey === "arabic" && (
-                <p className="roadmap-note">
-                  A pathway is a study guide and does not confirm current enrolment or course availability.
-                  Contact us to discuss your level and learning goals.
-                </p>
-              )}
+              <p className="roadmap-note">
+                These published pathways outline progression; they do not confirm current enrolment or
+                course availability. Contact us to discuss your level and learning goals.
+              </p>
             </motion.div>
           </AnimatePresence>
         </section>
-        <div className="interactive-endnote" aria-hidden="true">
-          AL-RAAJIH INSTITUTE <span>·</span> LEARNING PATHWAYS
-        </div>
       </main>
     </PublicSiteShell>
   );
