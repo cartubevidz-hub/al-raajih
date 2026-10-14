@@ -12,6 +12,8 @@
   --av-white: #f5f5f5;
   --av-accent: #686868;
   --av-accent-light: #bdbdbd;
+  --av-ice: #b5d1da;
+  --av-ice-ink: #4f6f79;
   --public-ink: #252525;
   --public-muted: #777777;
   --public-gold: #777777;
@@ -211,7 +213,7 @@
   width: 25px;
   height: 2px;
   flex: 0 0 auto;
-  background: var(--av-accent);
+  background: var(--av-ice);
 }
 
 .av-eyebrow svg {
@@ -246,7 +248,7 @@
 }
 
 .av-hero h1 span {
-  color: #c5c5c5;
+  color: var(--av-ice);
 }
 
 .av-lede {
@@ -307,6 +309,15 @@
 .av-inline-link:hover,
 .av-closing-link:hover {
   color: var(--av-accent) !important;
+}
+
+.av-home .av-inline-link:hover {
+  color: var(--av-ice-ink) !important;
+}
+
+.av-home .av-text-link:hover,
+.av-home .av-closing-link:hover {
+  color: var(--av-ice) !important;
 }
 
 .av-video {
@@ -418,7 +429,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--av-accent-light);
+  background: var(--av-ice);
 }
 
 .av-course-announcement-copy h2 {
@@ -439,7 +450,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--av-accent-light) !important;
+  color: var(--av-ice) !important;
   font-size: 10px;
   text-decoration: none;
   white-space: nowrap;
@@ -474,7 +485,7 @@
 }
 
 .av-section-label > span {
-  color: var(--av-accent);
+  color: var(--av-ice-ink);
 }
 
 .av-offerings-head h2 {
@@ -487,7 +498,7 @@
 }
 
 .av-offerings-head h2 em {
-  color: #777777;
+  color: var(--av-ice-ink);
   font-style: normal;
   font-weight: 400;
 }
@@ -686,7 +697,7 @@
 }
 
 .av-pathway-top .av-section-label > span {
-  color: var(--av-accent-light);
+  color: var(--av-ice);
 }
 
 .av-pathway-top h2 {
@@ -699,7 +710,7 @@
 }
 
 .av-pathway-top h2 em {
-  color: #c6c6c6;
+  color: var(--av-ice);
   font-style: normal;
   font-weight: 400;
 }
@@ -734,7 +745,7 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  color: #c6c6c6;
+  color: var(--av-ice);
   font: 8px "Martian Mono", monospace;
   letter-spacing: .1em;
 }
@@ -777,12 +788,12 @@
   height: 34px;
   margin-top: auto;
   padding: 0;
-  color: #c6c6c6;
+  color: var(--av-ice);
   transition: color .2s ease, transform .2s ease;
 }
 
 .av-pathway-link svg {
-  color: #c6c6c6;
+  color: var(--av-ice);
 }
 
 .av-pathway:hover .av-pathway-link,
@@ -809,7 +820,7 @@
 }
 
 .av-section-label-dark > span {
-  color: var(--av-accent);
+  color: var(--av-ice-ink);
 }
 
 .av-scholars-heading h2 {
@@ -822,7 +833,7 @@
 }
 
 .av-scholars-heading h2 span {
-  color: var(--av-accent);
+  color: var(--av-ice-ink);
 }
 
 .av-scholar-showcase {
@@ -919,13 +930,13 @@
 }
 
 .av-scholar-primary .av-scholar-field i {
-  background: var(--av-accent-light);
+  background: var(--av-ice);
 }
 
 .av-scholar-field i {
   width: 15px;
   height: 1px;
-  background: var(--av-accent);
+  background: var(--av-ice-ink);
 }
 
 .av-scholar-name {
@@ -1047,7 +1058,7 @@
   place-items: center;
   border: 1px solid rgba(37, 37, 37, .28);
   border-radius: 50%;
-  color: var(--av-accent);
+  color: var(--av-ice-ink);
   transition: transform .25s ease, background-color .25s ease;
 }
 
@@ -1055,7 +1066,7 @@
 .av-scholar-action:focus-visible {
   transform: rotate(45deg);
   border-color: rgba(37, 37, 37, .55);
-  background: rgba(104, 104, 104, .12);
+  background: rgba(79, 111, 121, .12);
 }
 
 .av-closing {
@@ -1098,6 +1109,10 @@
   color: #b5b5b5;
 }
 
+.av-closing .av-section-label > span {
+  color: var(--av-ice);
+}
+
 .av-closing h2 {
   position: relative;
   margin: 21px 0 0;
@@ -1109,7 +1124,7 @@
 }
 
 .av-closing h2 em {
-  color: var(--av-accent-light);
+  color: var(--av-ice);
   font-style: normal;
 }
 

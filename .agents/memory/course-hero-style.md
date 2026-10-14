@@ -34,10 +34,10 @@ Keep the two study choices open and editorial rather than boxed. Avoid repeated 
 
 **How to apply:** Prefer simple rows on mobile and two open columns on desktop, with no enclosing card borders or repeated category copy.
 
-### Roadmap accent palette
+### Institute homepage and roadmap accent palette
 
-Keep the public roadmap’s near-black and cool-gray palette, with a restrained glacier-blue accent on key emphasis and selected states. Avoid large blue surfaces or warm-gold accents on this page.
+Keep the public institute homepage and roadmap mostly near-black and cool gray, with a restrained glacier-blue accent. Avoid large blue surfaces or warm-gold accents on these pages.
 
-**Why:** On 14 October 2026, the user said they like the black, cool-gray, icy feel and wanted one additional color to make the roadmap more distinctive.
+**Why:** On 14 October 2026, the user said they like the black, cool-gray, icy feel, requested one additional accent for the roadmap, then asked to apply it to the main landing page too.
 
-**How to apply:** Use the accent sparingly on the hero emphasis, active pathway/stage details, and focus indicators; keep most surfaces and typography monochrome. This direction applies only to the public roadmap.
+**How to apply:** Use pale icy blue on dark hero emphasis and deep slate blue on light-surface labels or interactive details. Keep most surfaces monochrome; do not extend this accent to course-detail or student/admin pages.
