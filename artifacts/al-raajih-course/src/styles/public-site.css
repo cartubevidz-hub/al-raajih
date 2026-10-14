@@ -2323,3 +2323,46 @@
     color: #f0f6f7 !important;
   }
 }
+
+/* Lift the shared navigation away from the page while keeping it within reach. */
+.public-header.public-header--tabs {
+  position: sticky;
+  z-index: 40;
+  top: 14px;
+  width: min(calc(100% - 32px), 1280px);
+  margin: 14px auto 18px;
+  overflow: hidden;
+  border: 1px solid rgba(45, 59, 65, .15);
+  border-radius: 18px;
+  background: rgba(248, 249, 248, .92);
+  box-shadow: 0 12px 32px rgba(19, 31, 36, .12), inset 0 1px 0 rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.public-site--dark .public-header.public-header--tabs {
+  border-color: rgba(220, 230, 234, .14);
+  background: rgba(23, 26, 25, .92);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+.public-site--light:has(.av-home) .public-header.public-header--tabs,
+.public-site--light:has(.roadmap-interactive) .public-header.public-header--tabs {
+  border-color: rgba(220, 230, 234, .14);
+  background: rgba(23, 26, 25, .92);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+@media (max-width: 760px) {
+  .public-header.public-header--tabs {
+    width: calc(100% - 24px);
+    margin: 12px auto 16px;
+    padding: 0;
+    border-radius: 16px;
+  }
+
+  .public-site--light:has(.av-home) .public-header.public-header--tabs,
+  .public-site--light:has(.roadmap-interactive) .public-header.public-header--tabs {
+    padding: 0;
+  }
+}
