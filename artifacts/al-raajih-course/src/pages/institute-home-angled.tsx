@@ -218,14 +218,6 @@ export default function InstituteHomePage() {
               <p className="av-scholar-description">{scholars[0].description}</p>
               <span className="av-scholar-watermark" aria-hidden="true">01</span>
             </article>
-            <div className="av-fact-card" data-reveal>
-              <span className="av-fact-overline">GUIDED BY SCHOLARSHIP</span>
-              <div className="av-fact-number">03</div>
-              <h3>scholar endorsements</h3>
-              <p>Specialists in Qur’anic sciences, qiraa’aat, Arabic and balaghah.</p>
-              <div className="av-fact-rule" />
-              <span className="av-fact-bottom">LEARN THROUGH A LIVING TRADITION</span>
-            </div>
             <article className="av-scholar av-scholar-secondary" data-reveal>
               <img className="av-scholar-photo" src={publicImage(scholars[1].image)} alt="" loading="eager" decoding="sync" />
               <span className="av-scholar-field">{scholars[1].index} <i />{scholars[1].field}</span>

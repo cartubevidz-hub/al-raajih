@@ -230,8 +230,6 @@
 .av-scholar-field,
 .av-course-number,
 .av-video-label,
-.av-fact-overline,
-.av-fact-bottom,
 .av-closing-orbit {
   font-family: "Martian Mono", monospace;
   text-transform: uppercase;
@@ -905,8 +903,8 @@
 
 .av-scholar-showcase {
   display: grid;
-  max-width: 1190px;
-  grid-template-columns: 1fr .86fr 1fr;
+  max-width: 1000px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 15px;
   margin: 0 auto;
@@ -925,7 +923,7 @@
 
 .av-scholar-photo {
   width: 100%;
-  height: 195px;
+  height: 220px;
   object-fit: cover;
   object-position: center 34%;
   filter: saturate(.72);
@@ -992,69 +990,9 @@
   line-height: 1;
 }
 
-.av-fact-card {
-  display: flex;
-  min-height: 405px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 24px;
-  background: var(--av-paper-light);
-  text-align: center;
-}
-
-.av-fact-overline {
-  color: #5c5c5c;
-  font-size: 7px;
-  letter-spacing: .1em;
-}
-
-.av-fact-number {
-  display: grid;
-  width: 144px;
-  height: 144px;
-  place-items: center;
-  margin: 22px 0 13px;
-  border-radius: 50%;
-  background: var(--av-paper-shade);
-  color: var(--av-ink);
-  font-size: 62px;
-  font-weight: 500;
-  letter-spacing: -.09em;
-}
-
-.av-fact-card h3 {
-  margin: 0;
-  color: #343434;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: -.02em;
-}
-
-.av-fact-card p {
-  max-width: 230px;
-  margin: 9px 0 0;
-  color: #686868;
-  font-size: 9px;
-  line-height: 1.65;
-}
-
-.av-fact-rule {
-  width: 35px;
-  height: 2px;
-  margin: 18px 0 13px;
-  background: var(--av-accent);
-}
-
-.av-fact-bottom {
-  color: #656565;
-  font-size: 6px;
-  letter-spacing: .09em;
-}
-
 .av-scholar-third {
   display: grid;
-  max-width: 1190px;
+  max-width: 1000px;
   grid-template-columns: 70px minmax(190px, .75fr) minmax(0, 1.25fr) 28px;
   align-items: center;
   gap: 12px 18px;
@@ -1339,13 +1277,8 @@
     padding: 13px;
   }
 
-  .av-fact-card {
-    min-height: 385px;
-    padding-inline: 14px;
-  }
-
   .av-scholar-photo {
-    height: 160px;
+    height: 190px;
   }
 }
 
@@ -1586,18 +1519,6 @@
     right: 6px;
     bottom: -12px;
     font-size: 72px;
-  }
-
-  .av-fact-card {
-    min-height: 300px;
-    padding: 22px;
-  }
-
-  .av-fact-number {
-    width: 112px;
-    height: 112px;
-    margin: 14px 0 10px;
-    font-size: 52px;
   }
 
   .av-scholar-third {
