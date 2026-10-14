@@ -668,8 +668,8 @@
 
 .av-pathways {
   padding: clamp(78px, 9vw, 130px) clamp(25px, 9.5vw, 146px);
-  background: var(--av-paper-shade);
-  color: var(--av-ink);
+  background: var(--av-dark);
+  color: var(--av-white);
 }
 
 .av-pathway-top {
@@ -682,12 +682,16 @@
 }
 
 .av-pathway-top .av-section-label {
-  color: #626262;
+  color: #b5b5b5;
+}
+
+.av-pathway-top .av-section-label > span {
+  color: var(--av-accent-light);
 }
 
 .av-pathway-top h2 {
   margin: 16px 0 0;
-  color: var(--av-ink);
+  color: var(--av-white);
   font-size: clamp(45px, 5.7vw, 74px);
   font-weight: 400;
   letter-spacing: -.055em;
@@ -695,7 +699,7 @@
 }
 
 .av-pathway-top h2 em {
-  color: #777777;
+  color: #c6c6c6;
   font-style: normal;
   font-weight: 400;
 }
@@ -705,7 +709,7 @@
   max-width: 1130px;
   grid-template-columns: 1.08fr .92fr;
   margin: auto;
-  border-block: 1px solid rgba(37, 37, 37, .2);
+  border-block: 1px solid rgba(255, 255, 255, .2);
 }
 
 .av-pathway {
@@ -716,13 +720,13 @@
   align-items: flex-start;
   padding: 25px 35px 24px 0;
   overflow: hidden;
-  color: var(--av-ink) !important;
+  color: var(--av-white) !important;
   text-decoration: none;
 }
 
 .av-pathway-arabic {
   padding-left: clamp(30px, 5.5vw, 82px);
-  border-left: 1px solid rgba(37, 37, 37, .2);
+  border-left: 1px solid rgba(255, 255, 255, .2);
 }
 
 .av-pathway-index {
@@ -730,7 +734,7 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  color: #696969;
+  color: #c6c6c6;
   font: 8px "Martian Mono", monospace;
   letter-spacing: .1em;
 }
@@ -739,7 +743,7 @@
   position: relative;
   z-index: 1;
   margin-top: auto;
-  color: var(--av-ink);
+  color: var(--av-white);
   font-size: clamp(43px, 5.2vw, 68px);
   font-weight: 400;
   letter-spacing: -.055em;
@@ -747,7 +751,7 @@
 }
 
 .av-pathway-name em {
-  color: #777777;
+  color: #c6c6c6;
   font-style: normal;
 }
 
@@ -757,7 +761,7 @@
   max-width: 335px;
   min-height: 2.8em;
   margin-top: 12px;
-  color: #626262;
+  color: #b7b7b7;
   font-size: 11px;
   line-height: 1.75;
 }
@@ -773,24 +777,24 @@
   height: 34px;
   margin-top: auto;
   padding: 0;
-  color: #626262;
+  color: #c6c6c6;
   transition: color .2s ease, transform .2s ease;
 }
 
 .av-pathway-link svg {
-  color: #777777;
+  color: #c6c6c6;
 }
 
 .av-pathway:hover .av-pathway-link,
 .av-pathway:focus-visible .av-pathway-link {
-  color: var(--av-ink);
+  color: var(--av-white);
   transform: translate(2px, -2px);
 }
 
 .av-scholars {
   padding: clamp(77px, 9vw, 126px) clamp(25px, 9.5vw, 146px) clamp(89px, 10vw, 143px);
-  background: var(--av-dark);
-  color: var(--av-white);
+  background: var(--av-paper-shade);
+  color: var(--av-ink);
 }
 
 .av-scholars-heading {
@@ -801,12 +805,16 @@
 
 .av-section-label-dark {
   justify-content: flex-start;
-  color: #b5b5b5;
+  color: #626262;
+}
+
+.av-section-label-dark > span {
+  color: var(--av-accent);
 }
 
 .av-scholars-heading h2 {
   margin: 13px 0 0;
-  color: var(--av-white);
+  color: var(--av-ink);
   font-size: clamp(38px, 4.6vw, 58px);
   font-weight: 400;
   letter-spacing: -.055em;
@@ -814,7 +822,7 @@
 }
 
 .av-scholars-heading h2 span {
-  color: var(--av-accent-light);
+  color: var(--av-accent);
 }
 
 .av-scholar-showcase {
@@ -834,10 +842,10 @@
   min-height: 0;
   padding: 17px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .12);
+  border: 1px solid rgba(37, 37, 37, .12);
   border-radius: 5px;
-  background: #242424;
-  color: #e7e7e7;
+  background: var(--av-paper-light);
+  color: var(--av-ink);
   isolation: isolate;
   transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease;
 }
@@ -845,8 +853,8 @@
 .av-scholar:hover,
 .av-scholar:focus-within {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, .24);
-  box-shadow: 0 16px 35px rgba(24, 24, 24, .16);
+  border-color: rgba(37, 37, 37, .26);
+  box-shadow: 0 16px 35px rgba(24, 24, 24, .1);
 }
 
 .av-scholar-primary {
@@ -899,7 +907,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 15px;
-  color: #c6c6c6;
+  color: #626262;
   font-size: 7px;
   letter-spacing: .1em;
 }
@@ -910,10 +918,14 @@
   font-size: 8px;
 }
 
+.av-scholar-primary .av-scholar-field i {
+  background: var(--av-accent-light);
+}
+
 .av-scholar-field i {
   width: 15px;
   height: 1px;
-  background: var(--av-accent-light);
+  background: var(--av-accent);
 }
 
 .av-scholar-name {
@@ -928,7 +940,7 @@
   position: relative;
   z-index: 1;
   margin: 0;
-  color: var(--av-white);
+  color: var(--av-ink);
   font-size: clamp(17px, 1.8vw, 23px);
   font-weight: 400;
   letter-spacing: -.02em;
@@ -937,7 +949,7 @@
 
 .av-scholar-name p {
   margin: 0;
-  color: #c6c6c6;
+  color: #626262;
   font: 16px/1.5 "Familjen Grotesk", sans-serif;
 }
 
@@ -947,17 +959,19 @@
 
 .av-scholar-primary .av-scholar-name h3 {
   font-size: clamp(24px, 3vw, 36px);
+  color: var(--av-white);
 }
 
 .av-scholar-primary .av-scholar-name p {
   font-size: 18px;
+  color: #e0e0e0;
 }
 
 .av-scholar-description {
   position: relative;
   z-index: 1;
   margin: 12px 0 0;
-  color: #b8b8b8;
+  color: #626262;
   font-size: 9px;
   line-height: 1.7;
 }
@@ -977,7 +991,7 @@
   align-items: start;
   gap: 0 17px;
   padding: 16px;
-  background: #292929;
+  background: var(--av-paper-light);
 }
 
 .av-scholar-secondary .av-scholar-photo {
@@ -1014,6 +1028,10 @@
   font-size: 14px;
 }
 
+.av-scholar-secondary .av-scholar-name h3 {
+  color: var(--av-ink);
+}
+
 .av-scholar-secondary .av-scholar-description {
   margin-top: 9px;
   font-size: 9px;
@@ -1027,17 +1045,17 @@
   justify-self: end;
   margin-top: 8px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, .28);
+  border: 1px solid rgba(37, 37, 37, .28);
   border-radius: 50%;
-  color: var(--av-accent-light);
+  color: var(--av-accent);
   transition: transform .25s ease, background-color .25s ease;
 }
 
 .av-scholar-action:hover,
 .av-scholar-action:focus-visible {
   transform: rotate(45deg);
-  border-color: rgba(255, 255, 255, .55);
-  background: rgba(189, 189, 189, .12);
+  border-color: rgba(37, 37, 37, .55);
+  background: rgba(104, 104, 104, .12);
 }
 
 .av-closing {

@@ -126,35 +126,12 @@ export default function InstituteHomePage() {
               />
             </div>
           </figure>
-        <a className="av-scroll" href="#roadmaps"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
+        <a className="av-scroll" href="#scholars"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
         </section>
 
-        <section className="av-pathways" id="roadmaps" aria-labelledby="av-pathways-title">
-          <div className="av-pathway-top" data-reveal>
-            <div>
-              <p className="av-section-label"><span>01</span> STUDY ROADMAPS</p>
-              <h2 id="av-pathways-title">Choose a<br /><em>study route.</em></h2>
-            </div>
-          </div>
-          <div className="av-pathway-grid">
-            <Link className="av-pathway av-pathway-quran" href="/roadmap#quran" aria-label="Explore the seven-stage Qur’an roadmap" data-reveal>
-              <span className="av-pathway-index">07 STAGES</span>
-              <span className="av-pathway-name">The Qur’an</span>
-              <span className="av-pathway-detail">From Qaaidah Essentials to the Complete Ijazah Program.</span>
-              <span className="av-pathway-link" aria-hidden="true"><ArrowUpRight size={17} /></span>
-            </Link>
-            <Link className="av-pathway av-pathway-arabic" href="/roadmap#arabic" aria-label="Explore the three-stage Arabic roadmap" data-reveal>
-              <span className="av-pathway-index">03 STAGES</span>
-              <span className="av-pathway-name">Arabic</span>
-              <span className="av-pathway-detail">From foundational essentials to advanced study.</span>
-              <span className="av-pathway-link" aria-hidden="true"><ArrowUpRight size={17} /></span>
-            </Link>
-          </div>
-        </section>
-
-        <section className="av-scholars" aria-labelledby="av-scholars-title">
+        <section className="av-scholars" id="scholars" aria-labelledby="av-scholars-title">
           <div className="av-scholars-heading" data-reveal>
-            <p className="av-section-label av-section-label-dark"><span>02</span> KNOWLEDGE &amp; TRANSMISSION</p>
+            <p className="av-section-label av-section-label-dark"><span>01</span> KNOWLEDGE &amp; TRANSMISSION</p>
             <h2 id="av-scholars-title">Endorsed by leading scholars<span>.</span></h2>
           </div>
           <div className="av-scholar-showcase">
@@ -177,6 +154,29 @@ export default function InstituteHomePage() {
               <p className="av-scholar-description">{scholars[2].description}</p>
               <Link className="av-scholar-action" href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={18} aria-hidden="true" /></Link>
             </article>
+          </div>
+        </section>
+
+        <section className="av-pathways" id="roadmaps" aria-labelledby="av-pathways-title">
+          <div className="av-pathway-top" data-reveal>
+            <div>
+              <p className="av-section-label"><span>02</span> STUDY ROADMAPS</p>
+              <h2 id="av-pathways-title">Choose a<br /><em>study route.</em></h2>
+            </div>
+          </div>
+          <div className="av-pathway-grid">
+            <Link className="av-pathway av-pathway-quran" href="/roadmap#quran" aria-label="Explore the seven-stage Qur’an roadmap" data-reveal>
+              <span className="av-pathway-index">07 STAGES</span>
+              <span className="av-pathway-name">The Qur’an</span>
+              <span className="av-pathway-detail">From Qaaidah Essentials to the Complete Ijazah Program.</span>
+              <span className="av-pathway-link" aria-hidden="true"><ArrowUpRight size={17} /></span>
+            </Link>
+            <Link className="av-pathway av-pathway-arabic" href="/roadmap#arabic" aria-label="Explore the three-stage Arabic roadmap" data-reveal>
+              <span className="av-pathway-index">03 STAGES</span>
+              <span className="av-pathway-name">Arabic</span>
+              <span className="av-pathway-detail">From foundational essentials to advanced study.</span>
+              <span className="av-pathway-link" aria-hidden="true"><ArrowUpRight size={17} /></span>
+            </Link>
           </div>
         </section>
 
