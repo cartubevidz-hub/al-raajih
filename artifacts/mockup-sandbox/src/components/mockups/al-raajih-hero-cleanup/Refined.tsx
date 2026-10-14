@@ -18,6 +18,11 @@ export function Refined() {
       <section className="av-hero" aria-labelledby="av-refined-title">
         <div className="av-hero-grid" aria-hidden="true" />
         <div className="av-hero-copy">
+          <PreviewLink className="av-eyebrow av-eyebrow-link" href="/roadmap">
+            <span aria-hidden="true" />
+            EXPLORE THE STUDY ROADMAP
+            <ArrowRight size={12} aria-hidden="true" />
+          </PreviewLink>
           <h1 id="av-refined-title">Nurturing<br /><span>Quranic Heritage</span></h1>
           <p className="av-lede">
             Authentic Quranic education, where traditional systems meet modern learning methods.
@@ -25,9 +30,6 @@ export function Refined() {
           <div className="av-actions">
             <PreviewLink className="av-button" href="/contact">
               Begin Your Journey <ArrowUpRight size={17} aria-hidden="true" />
-            </PreviewLink>
-            <PreviewLink className="av-text-link" href="/courses">
-              Explore Programs <ArrowRight size={16} aria-hidden="true" />
             </PreviewLink>
           </div>
         </div>

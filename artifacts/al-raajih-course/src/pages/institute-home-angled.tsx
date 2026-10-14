@@ -97,13 +97,17 @@ export default function InstituteHomePage() {
         <section className="av-hero" aria-labelledby="av-title">
           <div className="av-hero-grid" aria-hidden="true" />
           <div className="av-hero-copy">
+            <Link className="av-eyebrow" href="/roadmap">
+              <span aria-hidden="true" />
+              EXPLORE THE STUDY ROADMAP
+              <ArrowRight size={12} aria-hidden="true" />
+            </Link>
             <h1 id="av-title">Nurturing<br /><span>Quranic Heritage</span></h1>
             <p className="av-lede">
               Authentic Quranic education, where traditional systems meet modern learning methods.
             </p>
             <div className="av-actions">
               <Link className="av-button" href="/contact">Begin Your Journey <ArrowUpRight size={17} aria-hidden="true" /></Link>
-              <Link className="av-text-link" href="/courses">Explore Programs <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
           </div>
           <figure className="av-video av-video--refined" data-reveal aria-label="Introduction to Al-Raajih Institute">

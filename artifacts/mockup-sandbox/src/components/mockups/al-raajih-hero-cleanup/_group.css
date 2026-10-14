@@ -87,7 +87,26 @@
 .av-eyebrow > span {
   width: 25px;
   height: 2px;
+  flex: 0 0 auto;
   background: var(--av-accent);
+}
+
+.av-eyebrow-link {
+  margin-bottom: 25px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.av-eyebrow-link svg {
+  transition: transform .2s ease;
+}
+
+.av-eyebrow-link:hover {
+  color: #f0f0f0;
+}
+
+.av-eyebrow-link:hover svg {
+  transform: translateX(3px);
 }
 
 .av-eyebrow-read-more {

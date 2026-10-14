@@ -186,6 +186,38 @@
   max-width: 610px;
 }
 
+.av-home .av-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 25px;
+  color: #dedede;
+  font: 9px "Martian Mono", monospace;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+
+.av-eyebrow > span {
+  width: 25px;
+  height: 2px;
+  flex: 0 0 auto;
+  background: var(--av-accent);
+}
+
+.av-eyebrow svg {
+  transition: transform .2s ease;
+}
+
+.av-home .av-eyebrow:hover {
+  color: #ffffff;
+}
+
+.av-eyebrow:hover svg {
+  transform: translateX(3px);
+}
+
 .av-section-label,
 .av-scholar-field,
 .av-course-number,
