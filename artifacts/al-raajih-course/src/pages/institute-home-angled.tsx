@@ -198,19 +198,31 @@ export default function InstituteHomePage() {
               <div className="av-scholar-track">
                 <article className="av-scholar av-scholar-primary" data-reveal>
                   <img className="av-scholar-photo" src={publicImage(scholars[0].image)} alt="" loading="eager" decoding="sync" />
-                  <span className="av-scholar-field">{scholars[0].index} <i />{scholars[0].field}</span>
+                  <span className="av-scholar-field">
+                    <span className="av-scholar-index">{scholars[0].index}</span>
+                    <i aria-hidden="true" />
+                    {scholars[0].field}
+                  </span>
                   <div className="av-scholar-name"><h3>{scholars[0].name}</h3><p lang="ar" dir="rtl">{scholars[0].arabic}</p></div>
                   <p className="av-scholar-description">{scholars[0].description}</p>
                 </article>
                 <article className="av-scholar av-scholar-secondary" data-reveal>
                   <img className="av-scholar-photo" src={publicImage(scholars[1].image)} alt="" loading="eager" decoding="sync" />
-                  <span className="av-scholar-field">{scholars[1].index} <i />{scholars[1].field}</span>
+                  <span className="av-scholar-field">
+                    <span className="av-scholar-index">{scholars[1].index}</span>
+                    <i aria-hidden="true" />
+                    {scholars[1].field}
+                  </span>
                   <div className="av-scholar-name"><h3>{scholars[1].name}</h3><p lang="ar" dir="rtl">{scholars[1].arabic}</p></div>
                   <p className="av-scholar-description">{scholars[1].description}</p>
                 </article>
                 <article className="av-scholar av-scholar-secondary av-scholar-tertiary" data-reveal>
                   <img className="av-scholar-photo" src={publicImage(scholars[2].image)} alt="" loading="eager" decoding="sync" />
-                  <span className="av-scholar-field">{scholars[2].index} <i />{scholars[2].field}</span>
+                  <span className="av-scholar-field">
+                    <span className="av-scholar-index">{scholars[2].index}</span>
+                    <i aria-hidden="true" />
+                    {scholars[2].field}
+                  </span>
                   <div className="av-scholar-name"><h3>{scholars[2].name}</h3><p lang="ar" dir="rtl">{scholars[2].arabic}</p></div>
                   <p className="av-scholar-description">{scholars[2].description}</p>
                   <Link className="av-scholar-action" href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={18} aria-hidden="true" /></Link>

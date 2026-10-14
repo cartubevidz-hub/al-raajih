@@ -1,0 +1,131 @@
+.scholar-mobile-preview--compact .av-scholars {
+  padding-top: 34px;
+  padding-bottom: 34px;
+}
+
+.scholar-mobile-preview--compact .av-scholars-heading {
+  margin-bottom: 20px;
+}
+
+.scholar-compact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd3d7;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(198, 214, 221, .32), transparent 58%),
+    #f7f8f8;
+  box-shadow: 0 14px 30px rgba(37, 41, 44, .08);
+  color: #25292c;
+}
+
+.scholar-compact-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: #718995;
+  content: "";
+}
+
+.scholar-compact-identity {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0 14px;
+}
+
+.scholar-compact-photo {
+  width: 100%;
+  height: 158px;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center 25%;
+  filter: grayscale(.08) saturate(.88) contrast(1.03);
+}
+
+.scholar-compact-profile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.scholar-compact-field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #536872;
+  font: 7px/1.4 "Martian Mono", monospace;
+  letter-spacing: .08em;
+}
+
+.scholar-compact-field > span {
+  color: #344951;
+}
+
+.scholar-compact-field i {
+  width: 13px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: #718995;
+}
+
+.scholar-compact-profile h3 {
+  margin: 0;
+  color: #25292c;
+  font: 400 19px/1.15 "Playfair Display", Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.scholar-compact-profile p {
+  margin: 0;
+  color: #43545d;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.scholar-compact-description {
+  margin: 13px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #d5dcdf;
+  color: #3f484d;
+  font-size: 12px;
+  line-height: 1.58;
+}
+
+.scholar-compact-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: #647780;
+  font: 7px/1.4 "Martian Mono", monospace;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 360px) {
+  .scholar-compact-card {
+    padding: 12px;
+  }
+
+  .scholar-compact-identity {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 0 11px;
+  }
+
+  .scholar-compact-photo {
+    height: 148px;
+  }
+
+  .scholar-compact-profile h3 {
+    font-size: 17px;
+  }
+}

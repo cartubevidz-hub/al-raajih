@@ -40,11 +40,15 @@ export function PublicSiteFooter({ tone = "dark" }: { tone?: "dark" | "light" })
 
 export function PublicSiteNavigation({ sticky = false }: { sticky?: boolean }) {
   const [location] = useLocation();
+  const isPortalSignIn = location === "/sign-in";
   const activePath = location.startsWith("/courses")
     ? "/courses"
     : location === "/pricing"
       ? "/plans"
       : location;
+  const portalHref = isPortalSignIn
+    ? `${location}${typeof window === "undefined" ? "" : window.location.search}`
+    : "/sign-in";
 
   return (
     <header className={`public-header public-header--refined public-header--tabs${sticky ? " public-course-header" : ""}`}>
@@ -52,7 +56,12 @@ export function PublicSiteNavigation({ sticky = false }: { sticky?: boolean }) {
         <Link className="public-brand" href="/" aria-label="Al-Raajih Institute home">
           <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
         </Link>
-        <Link className="public-portal-cta" href="/sign-in" data-testid="link-learner-portal">
+        <Link
+          className={`public-portal-cta${isPortalSignIn ? " is-current" : ""}`}
+          href={portalHref}
+          aria-current={isPortalSignIn ? "page" : undefined}
+          data-testid="link-learner-portal"
+        >
           Learner portal <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
       </div>
