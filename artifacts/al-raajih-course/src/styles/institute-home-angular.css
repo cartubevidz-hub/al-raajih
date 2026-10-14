@@ -1280,6 +1280,15 @@
     background: var(--av-dark);
   }
 
+  .public-site--light:has(.av-home) .public-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .public-site--light:has(.av-home) .public-footer-links {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
   .av-hero {
     min-height: auto;
     grid-template-columns: 1fr;
