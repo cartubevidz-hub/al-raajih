@@ -12,11 +12,11 @@ The public institute homepage follows the requested Trionn reference language: n
 
 ### Institute homepage editorial direction
 
-Keep the public institute homepage editorial and scholarly, using the requested black/white/gray studio-site language: a dark opening, oversized modern sans headlines, light image-led course layouts, dark roadmap/closing sections, fine rules, and soft reveal motion. Keep concise copy grounded in the official Al-Raajih site.
+Keep the public institute homepage editorial and scholarly, using the requested black/white/gray studio-site language: a dark opening, oversized Playfair Display headlines and section headings, light image-led course layouts, dark roadmap/closing sections, fine rules, and soft reveal motion. Keep concise copy grounded in the official Al-Raajih site.
 
-**Why:** The user asked for a close visual recreation of the provided studio-site reference while retaining Al-Raajih’s own verified content.
+**Why:** The user asked for a close visual recreation of the provided studio-site reference while retaining Al-Raajih’s own verified content, then requested the Tuhfatul Atfaal display font in the hero and consistency across the remaining section headings.
 
-**How to apply:** Use this direction only for the public institute homepage and its shared header/footer. Preserve the existing institute video, course offerings, complete roadmaps, scholar endorsements, and working navigation; do not change established course-detail pages.
+**How to apply:** Use Playfair Display for institute-home headings and pathway titles, Familjen Grotesk for body copy, and Martian Mono for small labels. Apply this only to the public institute homepage; preserve its video, course offerings, complete roadmaps, scholar endorsements, and working navigation, and do not change established course-detail pages.
 
 ### Institute hero refinement
 
