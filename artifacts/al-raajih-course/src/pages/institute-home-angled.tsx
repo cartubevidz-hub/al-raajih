@@ -87,6 +87,104 @@ export default function InstituteHomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    const main = document.querySelector<HTMLElement>(".av-home");
+    const stage = main?.querySelector<HTMLElement>(".av-scholar-scroll-stage");
+    const showcase = main?.querySelector<HTMLElement>(".av-scholar-showcase");
+    const track = main?.querySelector<HTMLElement>(".av-scholar-track");
+    const header = main?.closest(".public-site")?.querySelector<HTMLElement>(".public-header");
+    const hintLabel = main?.querySelector<HTMLElement>(".av-scholar-swipe-hint > span:first-child");
+    const originalHintLabel = hintLabel?.textContent ?? "";
+    if (!stage || !showcase || !track) return;
+
+    const mobileMotion = window.matchMedia(
+      "(max-width: 680px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)",
+    );
+    let frame = 0;
+
+    const updateStickyTop = () => {
+      const headerPosition = header ? window.getComputedStyle(header).position : "static";
+      const stickyHeaderBottom = header && (headerPosition === "sticky" || headerPosition === "fixed")
+        ? header.getBoundingClientRect().bottom + 12
+        : 0;
+      const viewportClearance = Math.max(146, window.innerHeight * 0.18);
+      const stickyTop = Math.ceil(Math.max(viewportClearance, stickyHeaderBottom));
+      showcase.style.setProperty("--av-scholar-sticky-top", `${stickyTop}px`);
+    };
+
+    const updateStageHeight = () => {
+      if (hintLabel) {
+        hintLabel.textContent = mobileMotion.matches
+          ? "SCROLL TO EXPLORE"
+          : window.innerWidth <= 680
+            ? "SWIPE TO EXPLORE"
+            : originalHintLabel;
+      }
+
+      if (!mobileMotion.matches) {
+        stage.style.removeProperty("height");
+        showcase.style.removeProperty("--av-scholar-sticky-top");
+        return;
+      }
+
+      updateStickyTop();
+      const transitionDistance = Math.min(440, Math.max(300, window.innerHeight * 0.52));
+      const transitionCount = Math.max(0, track.children.length - 1);
+      const scrollDistance = transitionDistance * transitionCount;
+      stage.style.height = `${showcase.offsetHeight + scrollDistance}px`;
+    };
+
+    const updateProgress = () => {
+      frame = 0;
+      if (!mobileMotion.matches) {
+        stage.style.removeProperty("height");
+        track.style.removeProperty("--scholar-offset");
+        return;
+      }
+
+      const stickyTop = Number.parseFloat(window.getComputedStyle(showcase).top) || 0;
+      const scrollRange = stage.offsetHeight - showcase.offsetHeight;
+      const horizontalTravel = track.scrollWidth - showcase.clientWidth;
+      if (scrollRange <= 0 || horizontalTravel <= 0) return;
+
+      const distance = Math.min(
+        scrollRange,
+        Math.max(0, stickyTop - stage.getBoundingClientRect().top),
+      );
+      const progress = distance / scrollRange;
+      track.style.setProperty("--scholar-offset", `${-horizontalTravel * progress}px`);
+    };
+
+    const scheduleProgress = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateProgress);
+    };
+
+    const refreshLayout = () => {
+      updateStageHeight();
+      scheduleProgress();
+    };
+
+    const resizeObserver = new ResizeObserver(refreshLayout);
+    resizeObserver.observe(showcase);
+    resizeObserver.observe(track);
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", refreshLayout);
+    mobileMotion.addEventListener("change", refreshLayout);
+    refreshLayout();
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", scheduleProgress);
+      window.removeEventListener("resize", refreshLayout);
+      mobileMotion.removeEventListener("change", refreshLayout);
+      if (frame) window.cancelAnimationFrame(frame);
+      stage.style.removeProperty("height");
+      track.style.removeProperty("--scholar-offset");
+      showcase.style.removeProperty("--av-scholar-sticky-top");
+      if (hintLabel) hintLabel.textContent = originalHintLabel;
+    };
+  }, []);
+
   usePublicPageMeta(
     "Al-Raajih Institute | Qur’anic and Arabic Study",
     "Study Qur’an and Arabic with Al-Raajih Institute, a London learning community guided by scholarship, tradition and care.",
@@ -136,14 +234,14 @@ export default function InstituteHomePage() {
             <h2 id="av-scholars-title">Endorsed by leading scholars<span>.</span></h2>
           </div>
           <p className="av-scholar-swipe-hint" aria-hidden="true">
-            <span>SWIPE TO EXPLORE</span><span>01—03</span>
+            <span>SCROLL / SWIPE TO EXPLORE</span><span>01—03</span>
           </p>
           <div className="av-scholar-scroll-stage">
             <div
               className="av-scholar-showcase"
               role="region"
               aria-roledescription="carousel"
-              aria-label="Scholar endorsements. Swipe horizontally to read all three profiles."
+              aria-label="Scholar endorsements. Move through all three profiles before continuing to the next section."
               tabIndex={0}
             >
               <div className="av-scholar-track">
