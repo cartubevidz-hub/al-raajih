@@ -81,7 +81,6 @@ export default function CourseHubPage() {
                   <div className="catalog-course-art" aria-hidden="true">
                     <img src={course.cover} alt="" loading="lazy" decoding="async" />
                     <span>COURSE {course.number}</span>
-                    <span>AL-RAAJIH</span>
                   </div>
                   <div className="catalog-course-copy">
                     <p className="catalog-course-label">Al-Raajih course</p>
