@@ -2092,3 +2092,213 @@
     color: #cbd8e0 !important;
   }
 }
+
+/* Institute navigation: identity and portal above four destination tabs. */
+.public-header.public-header--tabs {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border-bottom: 1px solid rgba(36, 54, 58, .12);
+  background: #f6f7f6;
+}
+
+.public-header--tabs.public-course-header {
+  position: sticky;
+  top: 0;
+}
+
+.public-header--tabs .public-header-top {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 clamp(22px, 5.4vw, 78px);
+  border-bottom: 1px solid rgba(36, 54, 58, .09);
+}
+
+.public-header--tabs .public-brand {
+  min-width: 0;
+}
+
+.public-header--tabs .public-navigation {
+  position: static;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 10px clamp(22px, 5.4vw, 78px) 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.public-header--tabs .public-nav-link {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid #d5dcdf;
+  border-radius: 999px;
+  background: #f6f8f8;
+  color: #626b70 !important;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+
+.public-header--tabs .public-nav-link:hover {
+  border-color: #aab9c0;
+  background: #e7ecee;
+  color: #26363d !important;
+}
+
+.public-header--tabs .public-nav-link.is-current {
+  border-color: #2c3a41;
+  background: #2c3a41;
+  color: #f4f6f6 !important;
+}
+
+.public-header--tabs .public-nav-link::after {
+  display: none;
+}
+
+.public-header--tabs a:focus-visible {
+  outline: 2px solid #879eab;
+  outline-offset: 3px;
+}
+
+.public-site--dark .public-header--tabs {
+  border-bottom-color: rgba(232, 238, 239, .13);
+  background: #171a19;
+}
+
+.public-site--dark .public-header--tabs .public-header-top {
+  border-bottom-color: rgba(232, 238, 239, .1);
+}
+
+.public-site--dark .public-header--tabs .public-nav-link {
+  border-color: rgba(218, 228, 232, .2);
+  background: rgba(238, 245, 247, .035);
+  color: #c6ccca !important;
+}
+
+.public-site--dark .public-header--tabs .public-nav-link:hover {
+  border-color: rgba(218, 228, 232, .42);
+  background: rgba(219, 235, 240, .1);
+  color: #f0f6f7 !important;
+}
+
+.public-site--dark .public-header--tabs .public-nav-link.is-current {
+  border-color: #42535c;
+  background: #34434b;
+  color: #f0f6f7 !important;
+}
+
+.public-course-header.public-header--tabs {
+  border-bottom-color: rgba(36, 54, 58, .12);
+  background: rgba(246, 247, 246, .98);
+}
+
+.public-course-header.public-header--tabs .public-header-top {
+  border-bottom-color: rgba(36, 54, 58, .09);
+}
+
+.public-course-header.public-header--tabs .public-brand img {
+  filter: brightness(.22) saturate(.7);
+}
+
+.public-course-header.public-header--tabs .public-portal-cta {
+  background: #2c3a41;
+  color: #f4f6f6 !important;
+}
+
+.public-course-header.public-header--tabs .public-portal-cta:hover {
+  background: #40535c;
+}
+
+.public-site--light:has(.av-home) .public-header--tabs .public-nav-link,
+.public-site--light:has(.roadmap-interactive) .public-header--tabs .public-nav-link {
+  border-color: rgba(218, 228, 232, .2);
+  background: rgba(238, 245, 247, .035);
+  color: #c6ccca !important;
+}
+
+.public-site--light:has(.av-home) .public-header--tabs .public-nav-link:hover,
+.public-site--light:has(.roadmap-interactive) .public-header--tabs .public-nav-link:hover {
+  border-color: rgba(218, 228, 232, .42);
+  background: rgba(219, 235, 240, .1);
+  color: #f0f6f7 !important;
+}
+
+.public-site--light:has(.av-home) .public-header--tabs .public-nav-link.is-current,
+.public-site--light:has(.roadmap-interactive) .public-header--tabs .public-nav-link.is-current {
+  border-color: #42535c;
+  background: #34434b;
+  color: #f0f6f7 !important;
+}
+
+.public-site--light:has(.av-home) .public-header--tabs .public-nav-link:hover,
+.public-site--light:has(.av-home) .public-header--tabs .public-nav-link.is-current {
+  background: rgba(179, 198, 209, .18);
+  color: #d7e2e8 !important;
+}
+
+.public-site--light:has(.av-home) .public-header--tabs .public-nav-link.is-current {
+  border-color: #50616a;
+  background: #34434b;
+}
+
+@media (max-width: 760px) {
+  .public-header--tabs .public-header-top {
+    min-height: 68px;
+    gap: 12px;
+    padding-inline: 18px;
+  }
+
+  .public-header--tabs .public-brand img {
+    width: 172px;
+    max-width: 53vw;
+    max-height: 43px;
+  }
+
+  .public-header--tabs .public-navigation {
+    position: static;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 9px 18px 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .public-header--tabs .public-nav-link {
+    width: auto;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid #d5dcdf;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+
+  .public-header--tabs .public-portal-cta {
+    min-height: 40px;
+    gap: 6px;
+    margin: 0;
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+
+  .public-site--light:has(.av-home) .public-header--tabs .public-nav-link.is-current {
+    background: #34434b;
+    color: #f0f6f7 !important;
+  }
+}

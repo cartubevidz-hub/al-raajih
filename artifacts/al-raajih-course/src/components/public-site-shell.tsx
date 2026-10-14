@@ -1,16 +1,22 @@
-import { useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowUpRight, BookOpen, Menu, X } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { INSTITUTE_LOGO_URL } from "@/lib/brand";
 import "@/styles/public-site.css";
 
-const links = [
+const footerLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/courses", label: "Courses" },
   { href: "/plans", label: "Plans" },
+  { href: "/contact", label: "Contact" },
+];
+
+const navigationLinks = [
+  { href: "/about", label: "About" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/courses", label: "Courses" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -22,13 +28,47 @@ export function PublicSiteFooter({ tone = "dark" }: { tone?: "dark" | "light" })
         <p>Authentic Qur’anic education, guided by tradition.</p>
       </div>
       <nav className="public-footer-links" aria-label="Footer navigation">
-        {links.slice(1).map((link) => (
+        {footerLinks.slice(1).map((link) => (
           <Link href={link.href} key={link.href}>{link.label}</Link>
         ))}
         <Link href="/study"><BookOpen size={14} aria-hidden="true" /> Choose a study path</Link>
       </nav>
       <p className="public-footer-note">© Al-Raajih Institute</p>
     </footer>
+  );
+}
+
+export function PublicSiteNavigation({ sticky = false }: { sticky?: boolean }) {
+  const [location] = useLocation();
+  const activePath = location.startsWith("/courses")
+    ? "/courses"
+    : location === "/pricing"
+      ? "/plans"
+      : location;
+
+  return (
+    <header className={`public-header public-header--refined public-header--tabs${sticky ? " public-course-header" : ""}`}>
+      <div className="public-header-top">
+        <Link className="public-brand" href="/" aria-label="Al-Raajih Institute home">
+          <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
+        </Link>
+        <Link className="public-portal-cta" href="/sign-in" data-testid="link-learner-portal">
+          Learner portal <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
+      <nav className="public-navigation" aria-label="Main navigation">
+        {navigationLinks.map((link) => (
+          <Link
+            className={`public-nav-link${activePath === link.href ? " is-current" : ""}`}
+            href={link.href}
+            key={link.href}
+            aria-current={activePath === link.href ? "page" : undefined}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
   );
 }
 
@@ -39,49 +79,10 @@ export function PublicSiteShell({
   children: ReactNode;
   tone?: "dark" | "light";
 }) {
-  const [location] = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const activePath = location === "/pricing" ? "/plans" : location;
-
   return (
     <div className={`public-site public-site--${tone}`}>
       <a className="public-skip-link" href="#public-main">Skip to content</a>
-      <header className="public-header public-header--refined">
-        <Link className="public-brand" href="/" aria-label="Al-Raajih Institute home">
-          <img src={INSTITUTE_LOGO_URL} alt="Al-Raajih Institute" />
-        </Link>
-        <button
-          className="public-menu-toggle"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="public-navigation"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMenuOpen((open) => !open)}
-          data-testid="button-public-menu"
-        >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
-        <nav
-          className={`public-navigation${menuOpen ? " is-open" : ""}`}
-          id="public-navigation"
-          aria-label="Main navigation"
-        >
-          {links.map((link) => (
-            <Link
-              className={`public-nav-link${activePath === link.href ? " is-current" : ""}`}
-              href={link.href}
-              key={link.href}
-              aria-current={activePath === link.href ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link className="public-portal-cta" href="/sign-in" onClick={() => setMenuOpen(false)}>
-            Learner portal <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </nav>
-      </header>
+      <PublicSiteNavigation />
       {children}
       <PublicSiteFooter tone={tone} />
     </div>

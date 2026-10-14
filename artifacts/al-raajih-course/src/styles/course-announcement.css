@@ -27,22 +27,6 @@
   --announce-accent-soft: #dce3d9;
 }
 
-.announcement-page .public-course-header {
-  background: rgba(242, 239, 229, .96);
-}
-
-.announcement-page.theme-jazariyyah .public-course-header {
-  padding-inline: max(clamp(24px, 7vw, 104px), calc(50% - 580px));
-}
-
-.announcement-page.theme-shatibiyya .public-course-header {
-  padding-inline: max(clamp(25px, 6vw, 88px), calc(50% - 580px));
-}
-
-.announcement-page .public-course-brand img {
-  filter: brightness(.32) sepia(.18) saturate(.75);
-}
-
 .announcement-page a:focus-visible {
   outline: 2px solid var(--announce-accent);
   outline-offset: 3px;
@@ -905,14 +889,6 @@
 }
 
 @media (max-width: 850px) {
-  .announcement-page.theme-jazariyyah .public-course-header {
-    padding-inline: 6vw;
-  }
-
-  .announcement-page.theme-shatibiyya .public-course-header {
-    padding-inline: 34px;
-  }
-
   .jaz-detail {
     padding-inline: 6vw;
   }
@@ -937,14 +913,6 @@
 }
 
 @media (max-width: 680px) {
-  .announcement-page.theme-jazariyyah .public-course-header {
-    padding-inline: 22px;
-  }
-
-  .announcement-page.theme-shatibiyya .public-course-header {
-    padding-inline: 20px;
-  }
-
   .announcement-footer {
     flex-wrap: wrap;
     padding: 18px 22px;
@@ -1122,11 +1090,6 @@
 }
 
 @media (max-width: 370px) {
-  .announcement-page.theme-jazariyyah .public-course-header,
-  .announcement-page.theme-shatibiyya .public-course-header {
-    padding-inline: 16px;
-  }
-
   .jaz-detail {
     padding-inline: 16px;
   }
