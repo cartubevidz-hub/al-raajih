@@ -8,13 +8,16 @@ export function AuthFrame({
   children,
   title,
   courseTitle,
+  palette = "course",
 }: {
   children: ReactNode;
   title: string;
   courseTitle?: string;
+  palette?: "course" | "institute";
 }) {
   const [activeHadithIndex, setActiveHadithIndex] = useState(0);
   const hadith = AUTH_HADITHS[activeHadithIndex];
+  const usesInstitutePalette = palette === "institute";
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,7 +28,7 @@ export function AuthFrame({
   }, []);
 
   return (
-    <div className="public-site public-site--light auth-public-shell">
+    <div className={`public-site auth-public-shell ${usesInstitutePalette ? "public-site--dark auth-public-shell--institute" : "public-site--light"}`}>
       <a className="public-skip-link" href="#auth-main">Skip to account access</a>
       <PublicSiteNavigation />
       <main className="auth-page" id="auth-main" tabIndex={-1}>

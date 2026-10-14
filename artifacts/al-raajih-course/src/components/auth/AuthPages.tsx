@@ -116,7 +116,7 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
   }
 
   return (
-    <AuthFrame title="Welcome back." courseTitle={courseTitle}>
+    <AuthFrame title="Welcome back." courseTitle={courseTitle} palette="institute">
       <div className="auth-card">
         <p className="auth-card-intro">Sign in to pick up where your recitation study left off.</p>
         <form className="auth-form" onSubmit={submit} noValidate>
