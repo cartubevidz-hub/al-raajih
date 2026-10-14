@@ -162,7 +162,11 @@
   }
   .av-hero--reimagined .av-actions { margin-top: 19px; }
   .av-hero--reimagined .av-button { min-height: 46px; }
-  .av-hero--reimagined .av-video { width: 100%; padding: 9px; }
+  .av-hero--reimagined .av-video {
+    width: 100%;
+    margin-top: clamp(12px, 4vw, 18px);
+    padding: 9px;
+  }
   .av-hero--reimagined .av-video-label { margin-bottom: 9px; font-size: 7px; }
   .av-hero--reimagined .av-scroll {
     position: static;
