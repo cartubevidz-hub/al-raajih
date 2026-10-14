@@ -1,103 +1,148 @@
 .scholar-mobile-preview--compact .av-scholars {
   padding-top: 34px;
-  padding-bottom: 34px;
+  padding-bottom: 0;
 }
 
 .scholar-mobile-preview--compact .av-scholars-heading {
   margin-bottom: 20px;
 }
 
+.scholar-compact-track {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .scholar-compact-card {
   position: relative;
   display: flex;
+  width: 100%;
+  height: min(72svh, 620px);
+  min-height: 420px;
   flex-direction: column;
-  padding: 14px;
+  padding: 20px;
   overflow: hidden;
-  border: 1px solid #cbd3d7;
+  border: 1px solid rgba(232, 239, 241, .45);
   border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(198, 214, 221, .32), transparent 58%),
-    #f7f8f8;
-  box-shadow: 0 14px 30px rgba(37, 41, 44, .08);
-  color: #25292c;
+  background: #172126;
+  box-shadow: 0 14px 30px rgba(22, 29, 33, .18);
+  color: #f4f5f2;
 }
 
 .scholar-compact-card::before {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 0;
   width: 3px;
   height: 100%;
-  background: #718995;
+  background: rgba(220, 232, 236, .72);
   content: "";
 }
 
+.scholar-compact-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 21, 24, .42) 0%,
+    rgba(15, 21, 24, .04) 29%,
+    rgba(15, 21, 24, .26) 48%,
+    rgba(15, 21, 24, .94) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
 .scholar-compact-identity {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  align-items: stretch;
-  gap: 0 14px;
+  position: static;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .scholar-compact-photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
   width: 100%;
-  height: 158px;
-  border-radius: 4px;
+  height: 100%;
+  border-radius: 7px;
   object-fit: cover;
-  object-position: center 25%;
-  filter: grayscale(.08) saturate(.88) contrast(1.03);
+  object-position: center 22%;
+  filter: grayscale(.12) saturate(.8) contrast(1.02) brightness(.78);
 }
 
 .scholar-compact-profile {
+  position: static;
+  z-index: 2;
   display: flex;
   min-width: 0;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 7px;
+  margin-top: auto;
 }
 
 .scholar-compact-field {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 20px;
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #536872;
+  padding: 7px 10px;
+  border: 1px solid rgba(240, 246, 248, .28);
+  border-radius: 999px;
+  background: rgba(19, 26, 30, .72);
+  color: #edf2f3;
   font: 7px/1.4 "Martian Mono", monospace;
   letter-spacing: .08em;
 }
 
 .scholar-compact-field > span {
-  color: #344951;
+  color: #d6e2e6;
 }
 
 .scholar-compact-field i {
   width: 13px;
   height: 1px;
   flex: 0 0 auto;
-  background: #718995;
+  background: #d2e0e4;
 }
 
 .scholar-compact-profile h3 {
+  position: relative;
+  z-index: 2;
   margin: 0;
-  color: #25292c;
-  font: 400 19px/1.15 "Playfair Display", Georgia, serif;
+  color: #f5f5f1;
+  font: 400 clamp(23px, 6vw, 27px)/1.08 "Playfair Display", Georgia, serif;
   letter-spacing: -.025em;
 }
 
 .scholar-compact-profile p {
+  position: relative;
+  z-index: 2;
   margin: 0;
-  color: #43545d;
-  font-size: 14px;
+  color: #e0e8ea;
+  font-size: 15px;
   line-height: 1.45;
   text-align: right;
 }
 
 .scholar-compact-description {
-  margin: 13px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid #d5dcdf;
-  color: #3f484d;
-  font-size: 12px;
-  line-height: 1.58;
+  position: relative;
+  z-index: 2;
+  margin: 15px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid rgba(233, 241, 243, .34);
+  color: #f0f2ef;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .scholar-compact-footer {
@@ -105,24 +150,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 12px;
-  color: #647780;
+  margin-top: 14px;
+  color: #c7d3d6;
   font: 7px/1.4 "Martian Mono", monospace;
   letter-spacing: .08em;
 }
 
 @media (max-width: 360px) {
   .scholar-compact-card {
-    padding: 12px;
+    padding: 16px;
   }
 
-  .scholar-compact-identity {
-    grid-template-columns: 90px minmax(0, 1fr);
-    gap: 0 11px;
-  }
-
-  .scholar-compact-photo {
-    height: 148px;
+  .scholar-compact-field {
+    top: 16px;
+    left: 16px;
   }
 
   .scholar-compact-profile h3 {
