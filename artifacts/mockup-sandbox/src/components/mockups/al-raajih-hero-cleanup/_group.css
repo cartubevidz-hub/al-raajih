@@ -28,6 +28,10 @@
   outline-offset: 4px;
 }
 
+.av-home-preview--refined .av-hero h1 {
+  margin-top: 0;
+}
+
 .av-hero {
   position: relative;
   display: grid;

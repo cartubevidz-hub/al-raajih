@@ -14,16 +14,10 @@ function PreviewLink({ href, children, ...props }: PreviewLinkProps) {
 
 export function Refined() {
   return (
-    <main className="av-home-preview">
+    <main className="av-home-preview av-home-preview--refined">
       <section className="av-hero" aria-labelledby="av-refined-title">
         <div className="av-hero-grid" aria-hidden="true" />
         <div className="av-hero-copy">
-          <p className="av-eyebrow">
-            <span /> AL-RAAJIH INSTITUTE
-            <PreviewLink className="av-eyebrow-read-more" href="/about">
-              Read more <ArrowRight size={12} aria-hidden="true" />
-            </PreviewLink>
-          </p>
           <h1 id="av-refined-title">Nurturing<br /><span>Quranic Heritage</span></h1>
           <p className="av-lede">
             Authentic Quranic education, where traditional systems meet modern learning methods.

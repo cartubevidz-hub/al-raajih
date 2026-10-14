@@ -97,12 +97,6 @@ export default function InstituteHomePage() {
         <section className="av-hero" aria-labelledby="av-title">
           <div className="av-hero-grid" aria-hidden="true" />
           <div className="av-hero-copy">
-            <p className="av-eyebrow">
-              <span /> AL-RAAJIH INSTITUTE
-              <Link className="av-eyebrow-read-more" href="/about">
-                Read more <ArrowRight size={12} aria-hidden="true" />
-              </Link>
-            </p>
             <h1 id="av-title">Nurturing<br /><span>Quranic Heritage</span></h1>
             <p className="av-lede">
               Authentic Quranic education, where traditional systems meet modern learning methods.
