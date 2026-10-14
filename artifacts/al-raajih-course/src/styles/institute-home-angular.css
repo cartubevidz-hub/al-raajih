@@ -668,8 +668,8 @@
 
 .av-pathways {
   padding: clamp(78px, 9vw, 130px) clamp(25px, 9.5vw, 146px);
-  background: var(--av-dark);
-  color: var(--av-white);
+  background: var(--av-paper-shade);
+  color: var(--av-ink);
 }
 
 .av-pathway-top {
@@ -682,12 +682,12 @@
 }
 
 .av-pathway-top .av-section-label {
-  color: #b3b3b3;
+  color: #626262;
 }
 
 .av-pathway-top h2 {
   margin: 16px 0 0;
-  color: var(--av-white);
+  color: var(--av-ink);
   font-size: clamp(45px, 5.7vw, 74px);
   font-weight: 400;
   letter-spacing: -.055em;
@@ -695,7 +695,7 @@
 }
 
 .av-pathway-top h2 em {
-  color: #a8a8a8;
+  color: #777777;
   font-style: normal;
   font-weight: 400;
 }
@@ -705,7 +705,7 @@
   max-width: 1130px;
   grid-template-columns: 1.08fr .92fr;
   margin: auto;
-  border-block: 1px solid rgba(255, 255, 255, .2);
+  border-block: 1px solid rgba(37, 37, 37, .2);
 }
 
 .av-pathway {
@@ -716,13 +716,13 @@
   align-items: flex-start;
   padding: 25px 35px 24px 0;
   overflow: hidden;
-  color: var(--av-white) !important;
+  color: var(--av-ink) !important;
   text-decoration: none;
 }
 
 .av-pathway-arabic {
   padding-left: clamp(30px, 5.5vw, 82px);
-  border-left: 1px solid rgba(255, 255, 255, .2);
+  border-left: 1px solid rgba(37, 37, 37, .2);
 }
 
 .av-pathway-index {
@@ -730,7 +730,7 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  color: #c1c1c1;
+  color: #696969;
   font: 8px "Martian Mono", monospace;
   letter-spacing: .1em;
 }
@@ -739,7 +739,7 @@
   position: relative;
   z-index: 1;
   margin-top: auto;
-  color: var(--av-white);
+  color: var(--av-ink);
   font-size: clamp(43px, 5.2vw, 68px);
   font-weight: 400;
   letter-spacing: -.055em;
@@ -747,7 +747,7 @@
 }
 
 .av-pathway-name em {
-  color: var(--av-accent-light);
+  color: #777777;
   font-style: normal;
 }
 
@@ -757,7 +757,7 @@
   max-width: 335px;
   min-height: 2.8em;
   margin-top: 12px;
-  color: #b4b4b4;
+  color: #626262;
   font-size: 11px;
   line-height: 1.75;
 }
@@ -773,24 +773,24 @@
   height: 34px;
   margin-top: auto;
   padding: 0;
-  color: #e4e4e4;
+  color: #626262;
   transition: color .2s ease, transform .2s ease;
 }
 
 .av-pathway-link svg {
-  color: var(--av-accent-light);
+  color: #777777;
 }
 
 .av-pathway:hover .av-pathway-link,
 .av-pathway:focus-visible .av-pathway-link {
-  color: var(--av-white);
+  color: var(--av-ink);
   transform: translate(2px, -2px);
 }
 
 .av-scholars {
   padding: clamp(77px, 9vw, 126px) clamp(25px, 9.5vw, 146px) clamp(89px, 10vw, 143px);
-  background: var(--av-paper-shade);
-  color: var(--av-ink);
+  background: var(--av-dark);
+  color: var(--av-white);
 }
 
 .av-scholars-heading {
@@ -801,12 +801,12 @@
 
 .av-section-label-dark {
   justify-content: flex-start;
-  color: #626262;
+  color: #b5b5b5;
 }
 
 .av-scholars-heading h2 {
   margin: 13px 0 0;
-  color: var(--av-ink);
+  color: var(--av-white);
   font-size: clamp(38px, 4.6vw, 58px);
   font-weight: 400;
   letter-spacing: -.055em;
@@ -814,7 +814,7 @@
 }
 
 .av-scholars-heading h2 span {
-  color: var(--av-accent);
+  color: var(--av-accent-light);
 }
 
 .av-scholar-showcase {
@@ -834,7 +834,7 @@
   min-height: 0;
   padding: 17px;
   overflow: hidden;
-  border: 1px solid rgba(37, 37, 37, .09);
+  border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 5px;
   background: #242424;
   color: #e7e7e7;
@@ -1379,7 +1379,7 @@
 
   .av-pathway-arabic {
     padding-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, .19);
+    border-top: 1px solid rgba(37, 37, 37, .19);
     border-left: 0;
   }
 

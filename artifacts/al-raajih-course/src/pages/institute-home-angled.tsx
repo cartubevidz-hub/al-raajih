@@ -126,42 +126,13 @@ export default function InstituteHomePage() {
               />
             </div>
           </figure>
-          <a className="av-scroll" href="#courses"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
+        <a className="av-scroll" href="#roadmaps"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
         </section>
 
-        <section className="av-offerings" id="courses" aria-labelledby="av-offerings-title">
-          <div className="av-offerings-head" data-reveal>
-            <div>
-              <p className="av-section-label"><span>01</span> THE COURSE LIBRARY</p>
-              <h2 id="av-offerings-title">Study that<br /><em>stays with you.</em></h2>
-            </div>
-            <div className="av-offerings-aside">
-              <p>Selected courses &amp; explorations</p>
-              <span>Traditional texts. Guided study.<br />A living relationship with knowledge.</span>
-              <Link className="av-inline-link" href="/courses">View all courses <ArrowUpRight size={15} aria-hidden="true" /></Link>
-            </div>
-          </div>
-          <div className="av-course-grid">
-            {courses.map((course) => (
-              <Link className={`av-course-card av-course-card-${course.theme}`} href={course.href} key={course.number} data-reveal>
-                <div className="av-course-image-wrap">
-                  <img src={publicImage(course.image)} alt="" loading="eager" decoding="sync" />
-                  <span className="av-course-number">{course.number} / 03</span>
-                  <span className="av-course-card-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
-                </div>
-                <div className="av-course-card-copy">
-                  <div><span className="av-course-teacher">{course.teacher}</span><span className="av-course-detail">{course.detail}</span></div>
-                  <h3>{course.title}</h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="av-pathways" aria-labelledby="av-pathways-title">
+        <section className="av-pathways" id="roadmaps" aria-labelledby="av-pathways-title">
           <div className="av-pathway-top" data-reveal>
             <div>
-              <p className="av-section-label"><span>02</span> STUDY ROADMAPS</p>
+              <p className="av-section-label"><span>01</span> STUDY ROADMAPS</p>
               <h2 id="av-pathways-title">Choose a<br /><em>study route.</em></h2>
             </div>
           </div>
@@ -183,7 +154,7 @@ export default function InstituteHomePage() {
 
         <section className="av-scholars" aria-labelledby="av-scholars-title">
           <div className="av-scholars-heading" data-reveal>
-            <p className="av-section-label av-section-label-dark"><span>03</span> KNOWLEDGE &amp; TRANSMISSION</p>
+            <p className="av-section-label av-section-label-dark"><span>02</span> KNOWLEDGE &amp; TRANSMISSION</p>
             <h2 id="av-scholars-title">Endorsed by leading scholars<span>.</span></h2>
           </div>
           <div className="av-scholar-showcase">
@@ -206,6 +177,35 @@ export default function InstituteHomePage() {
               <p className="av-scholar-description">{scholars[2].description}</p>
               <Link className="av-scholar-action" href="/about" aria-label="Meet our scholars and advisors"><ArrowUpRight size={18} aria-hidden="true" /></Link>
             </article>
+          </div>
+        </section>
+
+        <section className="av-offerings" id="courses" aria-labelledby="av-offerings-title">
+          <div className="av-offerings-head" data-reveal>
+            <div>
+              <p className="av-section-label"><span>03</span> THE COURSE LIBRARY</p>
+              <h2 id="av-offerings-title">Study that<br /><em>stays with you.</em></h2>
+            </div>
+            <div className="av-offerings-aside">
+              <p>Selected courses &amp; explorations</p>
+              <span>Traditional texts. Guided study.<br />A living relationship with knowledge.</span>
+              <Link className="av-inline-link" href="/courses">View all courses <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <div className="av-course-grid">
+            {courses.map((course) => (
+              <Link className={`av-course-card av-course-card-${course.theme}`} href={course.href} key={course.number} data-reveal>
+                <div className="av-course-image-wrap">
+                  <img src={publicImage(course.image)} alt="" loading="eager" decoding="sync" />
+                  <span className="av-course-number">{course.number} / 03</span>
+                  <span className="av-course-card-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
+                </div>
+                <div className="av-course-card-copy">
+                  <div><span className="av-course-teacher">{course.teacher}</span><span className="av-course-detail">{course.detail}</span></div>
+                  <h3>{course.title}</h3>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 
