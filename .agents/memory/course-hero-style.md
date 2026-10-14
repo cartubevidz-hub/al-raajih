@@ -34,6 +34,14 @@ Keep the two study choices open and editorial rather than boxed. Avoid repeated 
 
 **How to apply:** Prefer simple rows on mobile and two open columns on desktop, with no enclosing card borders or repeated category copy.
 
+### Public navigation by viewport
+
+Use the two-row pill navigation on mobile and smaller screens. On desktop, keep the institute logo, four public page links, and Portal in one row with comfortable, natural spacing.
+
+**Why:** On 14 October 2026, the user clarified that the supplied two-row navigation reference was intended for mobile and smaller screens, while desktop should retain a naturally spaced horizontal layout.
+
+**How to apply:** Switch to the stacked brand/Portal row plus tabs at the mobile breakpoint; on desktop, align the logo, About, Roadmap, Courses, Contact, and existing Portal action in a single row.
+
 ### Institute homepage and roadmap accent palette
 
 Keep the public institute homepage mostly near-black and cool gray, with a restrained muted slate-blue accent that complements its ice-grey surfaces. Keep the roadmap, course catalogue, and individual course-detail palettes distinct.

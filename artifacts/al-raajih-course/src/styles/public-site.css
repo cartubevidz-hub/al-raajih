@@ -2095,9 +2095,12 @@
 
 /* Institute navigation: identity and portal above four destination tabs. */
 .public-header.public-header--tabs {
-  display: block;
-  min-height: 0;
-  padding: 0;
+  display: grid;
+  min-height: 76px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(14px, 2vw, 30px);
+  padding-inline: clamp(22px, 5.4vw, 78px);
   border-bottom: 1px solid rgba(36, 54, 58, .12);
   background: #f6f7f6;
 }
@@ -2108,29 +2111,32 @@
 }
 
 .public-header--tabs .public-header-top {
-  display: flex;
-  min-height: 76px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 0 clamp(22px, 5.4vw, 78px);
-  border-bottom: 1px solid rgba(36, 54, 58, .09);
+  display: contents;
 }
 
 .public-header--tabs .public-brand {
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
+}
+
+.public-header--tabs .public-portal-cta {
+  grid-column: 3;
+  grid-row: 1;
 }
 
 .public-header--tabs .public-navigation {
   position: static;
   display: flex;
-  width: 100%;
+  width: auto;
+  grid-column: 2;
+  grid-row: 1;
   align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
+  justify-content: center;
+  flex-wrap: nowrap;
   gap: 8px;
   margin: 0;
-  padding: 10px clamp(22px, 5.4vw, 78px) 12px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -2253,10 +2259,24 @@
 }
 
 @media (max-width: 760px) {
+  .public-header.public-header--tabs {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
   .public-header--tabs .public-header-top {
+    display: flex;
     min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
     padding-inline: 18px;
+    border-bottom: 1px solid rgba(36, 54, 58, .09);
+  }
+
+  .public-site--dark .public-header--tabs .public-header-top {
+    border-bottom-color: rgba(232, 238, 239, .1);
   }
 
   .public-header--tabs .public-brand img {
@@ -2268,6 +2288,7 @@
   .public-header--tabs .public-navigation {
     position: static;
     display: flex;
+    width: 100%;
     align-items: center;
     flex-direction: row;
     justify-content: flex-start;
