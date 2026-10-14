@@ -134,9 +134,9 @@
 
 @media (max-width: 680px) {
   .av-home .av-hero--reimagined {
-    min-height: 100dvh;
-    gap: 25px;
-    padding: clamp(34px, 6vh, 52px) 18px 74px;
+    min-height: auto;
+    gap: clamp(18px, 4vw, 24px);
+    padding: clamp(30px, 5vh, 44px) 18px 32px;
   }
   .av-home .av-hero--reimagined::before {
     left: auto;
@@ -164,7 +164,11 @@
   .av-hero--reimagined .av-button { min-height: 46px; }
   .av-hero--reimagined .av-video { width: 100%; padding: 9px; }
   .av-hero--reimagined .av-video-label { margin-bottom: 9px; font-size: 7px; }
-  .av-hero--reimagined .av-scroll { bottom: 23px; left: 18px; gap: 10px; }
+  .av-hero--reimagined .av-scroll {
+    position: static;
+    align-self: flex-start;
+    gap: 10px;
+  }
 }
 
 @media (max-width: 360px) {
