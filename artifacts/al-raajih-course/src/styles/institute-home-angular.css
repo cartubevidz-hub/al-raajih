@@ -393,36 +393,6 @@
   animation: av-nudge 1.6s infinite;
 }
 
-.av-marquee {
-  overflow: hidden;
-  border-block: 1px solid rgba(255, 255, 255, .13);
-  background: var(--av-dark);
-}
-
-.av-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: av-marquee 34s linear infinite;
-}
-
-.av-marquee-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 36px;
-  padding: 19px 18px;
-  color: #e1e1e1;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.av-marquee-line b {
-  color: var(--av-accent-light);
-  font-size: 14px;
-}
-
 .av-course-announcement {
   display: grid;
   grid-template-columns: minmax(155px, .38fr) minmax(0, 1fr) auto;
@@ -1192,12 +1162,6 @@
   }
 }
 
-@keyframes av-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes av-section-arrive {
   from {
     opacity: .72;
@@ -1321,12 +1285,6 @@
   .av-scroll {
     bottom: 24px;
     left: 22px;
-  }
-
-  .av-marquee-line {
-    gap: 24px;
-    padding-block: 16px;
-    font-size: 9px;
   }
 
   .av-course-announcement {
@@ -1571,7 +1529,4 @@
     animation: none !important;
   }
 
-  .av-marquee-track {
-    animation: none;
-  }
 }

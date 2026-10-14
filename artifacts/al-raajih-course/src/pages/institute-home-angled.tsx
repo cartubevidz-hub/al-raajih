@@ -129,14 +129,6 @@ export default function InstituteHomePage() {
           <a className="av-scroll" href="#courses"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
         </section>
 
-        <div className="av-marquee" aria-label="A tradition of learning, a path for every student">
-          <div className="av-marquee-track" aria-hidden="true">
-            {Array.from({ length: 4 }, (_, index) => (
-              <span className="av-marquee-line" key={index}>A tradition of learning <b>×</b> A path for every student <b>×</b> Qur’an · Arabic · Recitation <b>×</b></span>
-            ))}
-          </div>
-        </div>
-
         <section className="av-offerings" id="courses" aria-labelledby="av-offerings-title">
           <div className="av-offerings-head" data-reveal>
             <div>
