@@ -2312,6 +2312,7 @@
   }
 
   .public-header--tabs .public-portal-cta {
+    align-self: center;
     min-height: 40px;
     gap: 6px;
     margin: 0;
