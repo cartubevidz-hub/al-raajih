@@ -1012,7 +1012,7 @@
   height: 100%;
   min-height: 0;
   object-position: center 25%;
-  filter: grayscale(.16) saturate(.92) contrast(1.04) brightness(1.03);
+  filter: grayscale(.16) saturate(.66) contrast(1.04) brightness(1.03);
 }
 
 .av-scholar-secondary .av-scholar-field,
