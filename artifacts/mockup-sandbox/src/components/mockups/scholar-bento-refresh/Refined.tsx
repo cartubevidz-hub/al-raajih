@@ -38,7 +38,7 @@ export function Refined() {
       <section className="av-scholars" aria-labelledby="refined-scholars-title">
         <div className="av-scholars-heading">
           <p className="av-section-label"><span>03</span> KNOWLEDGE &amp; TRANSMISSION</p>
-          <h2 id="refined-scholars-title">Our scholars<span>.</span></h2>
+          <h2 id="refined-scholars-title">Endorsed by leading scholars<span>.</span></h2>
         </div>
         <div className="av-scholar-showcase">
           <article className="av-scholar av-scholar-primary">

@@ -14,7 +14,7 @@
 
 .scholar-preview--bento .av-scholars-heading h2 {
   margin-top: 13px;
-  font-size: clamp(42px, 5.4vw, 66px);
+  font-size: clamp(38px, 4.6vw, 58px);
 }
 
 .scholar-preview--bento .av-scholars-heading > p:last-child {
@@ -195,7 +195,8 @@
   }
 
   .scholar-preview--bento .av-scholars-heading h2 {
-    font-size: 52px;
+    font-size: clamp(36px, 9.5vw, 42px);
+    line-height: 1.05;
   }
 
   .scholar-preview--bento .av-scholar-showcase {

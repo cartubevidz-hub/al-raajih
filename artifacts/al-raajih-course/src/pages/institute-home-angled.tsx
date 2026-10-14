@@ -192,7 +192,7 @@ export default function InstituteHomePage() {
         <section className="av-scholars" aria-labelledby="av-scholars-title">
           <div className="av-scholars-heading" data-reveal>
             <p className="av-section-label av-section-label-dark"><span>03</span> KNOWLEDGE &amp; TRANSMISSION</p>
-            <h2 id="av-scholars-title">Our scholars<span>.</span></h2>
+            <h2 id="av-scholars-title">Endorsed by leading scholars<span>.</span></h2>
           </div>
           <div className="av-scholar-showcase">
             <article className="av-scholar av-scholar-primary" data-reveal>
