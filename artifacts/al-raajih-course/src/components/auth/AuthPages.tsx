@@ -127,8 +127,7 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
           <p className="auth-small-note">Need to confirm your email? <Link href={verifyEmailHref} data-testid="link-resend-verification">Request a new verification link</Link></p>
           <SubmitButton pending={signIn.isPending} testId="button-signin-submit">Sign in to your study</SubmitButton>
         </form>
-            <p className="auth-switch">New to the course? <Link href="/sign-up" data-testid="link-signup">Create a student account</Link></p>
-            <p className="auth-small-note">Administrator? <Link href="/admin" data-testid="link-admin-signin">Sign in to the admin portal</Link></p>
+        <p className="auth-switch">New to the course? <Link href="/sign-up" data-testid="link-signup">Create a student account</Link></p>
       </div>
     </AuthFrame>
   );
