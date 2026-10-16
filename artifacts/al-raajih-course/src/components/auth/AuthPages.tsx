@@ -309,14 +309,19 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <AuthFrame title="Find your way back.">
-      <div className="auth-card">
-        <p className="auth-card-intro">Share the email on your account and we’ll send instructions to set a new password.</p>
+    <AuthFrame
+      title="Reset your password"
+      description="Enter your email and we’ll send a secure reset link."
+      palette="institute"
+      showHadith={false}
+      pageClassName="auth-page--password-reset"
+    >
+      <div className="auth-card auth-password-reset-card">
         <form className="auth-form" onSubmit={submit} noValidate>
           {submitError && <FormAlert>{submitError}</FormAlert>}
           {notice && <FormAlert tone="success">{notice}</FormAlert>}
           <Field id="reset-request-email" label="Email address" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} error={fieldError} />
-          <SubmitButton pending={requestReset.isPending} testId="button-request-reset">Send reset instructions</SubmitButton>
+          <SubmitButton pending={requestReset.isPending} testId="button-request-reset">Send reset link</SubmitButton>
         </form>
         <p className="auth-switch"><Link href="/sign-in" data-testid="link-forgot-signin">Return to sign in</Link></p>
       </div>

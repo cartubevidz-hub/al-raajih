@@ -476,3 +476,58 @@
   .auth-page .auth-switch { margin-top: 10px; }
   .auth-footer { min-height: 44px; padding-block: 7px 8px; }
 }
+
+.auth-page--password-reset .auth-layout {
+  width: min(100% - 40px, 560px);
+  gap: 0;
+  padding-block: clamp(28px, 6vh, 64px);
+}
+
+.auth-page--password-reset .auth-signin-layout {
+  width: min(100%, 440px);
+  gap: 22px;
+}
+
+.auth-page--password-reset .auth-introduction h1 {
+  font-size: clamp(34px, 4vw, 42px);
+  line-height: 1.12;
+}
+
+.auth-page--password-reset .auth-copy {
+  max-width: 360px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.auth-page--password-reset .auth-password-reset-card {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.auth-page--password-reset .auth-form {
+  gap: 16px;
+}
+
+.auth-page--password-reset .auth-field-error {
+  color: #e6aaa0;
+}
+
+.auth-page--password-reset .auth-submit:focus-visible {
+  outline-color: rgba(179, 198, 209, .58);
+}
+
+.auth-page--password-reset .auth-message-error {
+  border-color: rgba(230, 170, 160, .36);
+  background: rgba(116, 57, 51, .18);
+  color: #f0b9b0;
+}
+
+.auth-page--password-reset .auth-message-success {
+  border-color: rgba(179, 198, 209, .32);
+  background: rgba(179, 198, 209, .08);
+  color: #d3e1e7;
+}
+
+.auth-page--password-reset .auth-switch {
+  margin-top: 18px;
+}
