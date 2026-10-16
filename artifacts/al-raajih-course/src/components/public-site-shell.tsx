@@ -14,6 +14,7 @@ const footerLinks = [
 ];
 
 const navigationLinks = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/courses", label: "Courses" },
