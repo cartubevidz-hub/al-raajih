@@ -24,6 +24,9 @@
 .pss-brand small,.pss-top-note { color:var(--pss-muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.1em; }
 .pss-top-note { display:flex; align-items:center; gap:8px; }
 .pss-top-note svg { color:var(--pss-accent); }
+.pss-top-actions { display:flex; align-items:center; gap:18px; }
+.pss-sign-out { display:inline-flex; align-items:center; gap:7px; padding:7px 9px; border:1px solid var(--pss-line); background:transparent; color:var(--pss-muted); cursor:pointer; font:9px "IBM Plex Mono",monospace!important; letter-spacing:.04em; transition:border-color .18s,color .18s,background .18s; }
+.pss-sign-out:hover { border-color:#b7cbc4; background:#edf3f0; color:var(--pss-deep); }
 .pss-welcome { position:relative; display:flex; align-items:flex-end; justify-content:space-between; gap:25px; padding:70px 0 43px; }
 .pss-eyebrow,.pss-kicker { color:var(--pss-accent); font:9px "IBM Plex Mono",monospace; letter-spacing:.15em; }
 .pss-eyebrow { display:flex; align-items:center; gap:10px; }
@@ -85,6 +88,7 @@
 @media(max-width:700px) {
   .pss-shell { width:calc(100% - 36px); }
   .pss-topbar { min-height:70px; }
+  .pss-top-actions { gap:10px; }
   .pss-top-note { font-size:0; }
   .pss-top-note svg { width:18px; height:18px; }
   .pss-welcome { display:block; padding:39px 0 28px; }
@@ -107,6 +111,7 @@
   .pss-shell { width:calc(100% - 28px); }
   .pss-brand strong { font-size:8px; }
   .pss-brand small { font-size:8px; }
+  .pss-sign-out { padding:6px; font-size:8px!important; }
   .pss-assignment-status { font-size:7px; }
   .pss-session { grid-template-columns:1fr; }
   .pss-date-block { min-height:0; flex-direction:row; justify-content:flex-start; gap:9px; border-right:0; border-bottom:1px solid var(--pss-line); padding:0 0 9px; }

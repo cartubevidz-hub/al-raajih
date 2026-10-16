@@ -20,6 +20,7 @@ import {
   privateStudentAssignmentsTable,
 } from "@workspace/db";
 import { getAuthenticatedUser } from "../lib/auth";
+import { getAssignedCourseIds } from "../lib/course-access";
 
 const router: IRouter = Router();
 
@@ -150,6 +151,7 @@ router.get("/private-lessons/home", async (request, response): Promise<void> => 
     return;
   }
 
+  const isPrivateOnly = (await getAssignedCourseIds(user, "student")).length === 0;
   const [assignment] = await db
     .select({
       id: authUsersTable.id,
@@ -173,6 +175,7 @@ router.get("/private-lessons/home", async (request, response): Promise<void> => 
     )!)
     : [];
   response.json(GetPrivateLessonHomeResponse.parse({
+    isPrivateOnly,
     teacher: assignment ? { id: assignment.id, fullName: assignment.fullName, role: assignment.role } : null,
     sessions,
   }));

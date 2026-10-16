@@ -989,6 +989,7 @@ export const getPrivateLessonHomeResponseSessionsItemMeetingUrlRegExp = new RegE
 
 
 export const GetPrivateLessonHomeResponse = zod.object({
+  "isPrivateOnly": zod.boolean(),
   "teacher": zod.union([zod.object({
   "id": zod.string().regex(getPrivateLessonHomeResponseTeacherOneIdRegExp),
   "fullName": zod.string(),

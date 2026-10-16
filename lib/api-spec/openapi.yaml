@@ -2056,8 +2056,10 @@ components:
           format: date-time
     PrivateLessonHome:
       type: object
-      required: [teacher, sessions]
+      required: [teacher, sessions, isPrivateOnly]
       properties:
+        isPrivateOnly:
+          type: boolean
         teacher:
           anyOf:
             - $ref: "#/components/schemas/ClassMessageParticipant"

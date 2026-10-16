@@ -663,6 +663,7 @@ export interface PrivateLesson {
 }
 
 export interface PrivateLessonHome {
+  isPrivateOnly: boolean;
   teacher: ClassMessageParticipant | null;
   sessions: PrivateLesson[];
 }

@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import {
-  getGetPrivateLessonHomeQueryKey,
-  useGetPrivateLessonHome,
+  type PrivateLessonHome,
   type PrivateLesson,
 } from "@workspace/api-client-react";
-import { ArrowUpRight, CalendarDays, Clock3, MessageCircle, ShieldCheck, Video } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Clock3, LogOut, MessageCircle, ShieldCheck } from "lucide-react";
+import { useAppAuth } from "../../hooks/auth-context";
 import ClassMessages from "../class-messages/ClassMessages";
 import "./PrivateStudentSpace.css";
 
@@ -47,15 +47,13 @@ function SessionCard({ session, index }: { session: PrivateLesson; index: number
   );
 }
 
-export default function PrivateStudentSpace() {
-  const home = useGetPrivateLessonHome({
-    query: { queryKey: getGetPrivateLessonHomeQueryKey(), refetchOnWindowFocus: true },
-  });
+export default function PrivateStudentSpace({ home }: { home: PrivateLessonHome }) {
+  const { signOut } = useAppAuth();
   const sessions = useMemo(
-    () => (home.data?.sessions ?? []).filter(session => Date.parse(session.startsAt) >= Date.now()).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
-    [home.data?.sessions],
+    () => home.sessions.filter(session => Date.parse(session.startsAt) >= Date.now()).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
+    [home.sessions],
   );
-  const teacher = home.data?.teacher ?? null;
+  const teacher = home.teacher;
 
   return (
     <main className="pss-page">
@@ -65,26 +63,13 @@ export default function PrivateStudentSpace() {
             <span className="pss-brand-mark" aria-hidden="true">ر</span>
             <span><strong>AL-RAAJIH INSTITUTE</strong><small>PRIVATE LEARNING</small></span>
           </a>
-          <span className="pss-top-note"><ShieldCheck size={15} aria-hidden="true" /> Your private study space</span>
+          <div className="pss-top-actions">
+            <span className="pss-top-note"><ShieldCheck size={15} aria-hidden="true" /> Your private study space</span>
+            <button className="pss-sign-out" type="button" onClick={() => void signOut()}><LogOut size={14} aria-hidden="true" /> Sign out</button>
+          </div>
         </header>
 
-        {home.isLoading ? (
-          <section className="pss-loading" role="status" aria-label="Loading your private learning space">
-            <div className="pss-skeleton pss-skeleton-title" />
-            <div className="pss-skeleton pss-skeleton-line" />
-            <div className="pss-skeleton pss-skeleton-card" />
-          </section>
-        ) : home.error ? (
-          <section className="pss-state pss-error" role="alert">
-            <span className="pss-kicker">PRIVATE LEARNING</span>
-            <h1>Your study space could not load.</h1>
-            <p>{home.error.message || "Please try again in a moment."}</p>
-            <button type="button" onClick={() => void home.refetch()} disabled={home.isFetching} data-testid="button-retry-private-home">
-              {home.isFetching ? "Checking…" : "Try again"}
-            </button>
-          </section>
-        ) : (
-          <>
+        <>
             <section className="pss-welcome">
               <div className="pss-welcome-copy">
                 <span className="pss-eyebrow"><i /> ONE-TO-ONE STUDY <i /></span>
@@ -138,8 +123,7 @@ export default function PrivateStudentSpace() {
               )}
             </section>
             <footer className="pss-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>LEARN WITH CARE · TEACH WITH CLARITY</span></footer>
-          </>
-        )}
+        </>
       </div>
     </main>
   );

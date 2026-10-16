@@ -2,8 +2,10 @@ import { useMemo, useState, type FormEvent } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  getGetPrivateLessonHomeQueryKey,
   getListLessonsQueryKey, getListTeacherLessonsQueryKey, getListUpcomingLiveSessionsQueryKey, getListCommunityPostsQueryKey,
   useListStudentCourses, useListTeacherCourses, useListUpcomingLiveSessions,
+  useGetPrivateLessonHome,
   useListLessons, useListTeacherLessons, useCreateLesson, useUpdateLesson, useDeleteLesson,
   useListCommunityPosts, useCreateCommunityPost,
   type Course, type CourseId, type CourseLesson, type LessonInput, type TeacherLesson, type LiveSession,
@@ -15,6 +17,7 @@ import CommunityFeed from "../course-platform/CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import LiveSessionManager from "../teacher-studio/LiveSessionManager";
 import LearningSpace from "../course-platform/LearningSpace";
+import PrivateStudentSpace from "../private-lessons/PrivateStudentSpace";
 import "./course-aware.css";
 import "./learner-home.css";
 
@@ -80,9 +83,26 @@ export function LearnerArea(_props: AreaProps) {
   const courseId = params.courseId as CourseId | undefined;
   const coursesQuery = useListStudentCourses();
   const courses = coursesQuery.data ?? [];
+  const privateHomeQuery = useGetPrivateLessonHome({
+    query: {
+      queryKey: getGetPrivateLessonHomeQueryKey(),
+      enabled: !coursesQuery.isLoading && !coursesQuery.error && courses.length === 0,
+      retry: false,
+      refetchOnWindowFocus: true,
+    },
+  });
   const selected = courses.find(course => course.id === courseId);
   if (coursesQuery.isLoading) return <StatePage title="Opening your study space" copy="Checking the courses assigned to your account." loading />;
   if (coursesQuery.error) return <StatePage title="Your courses could not load" copy={coursesQuery.error.message} retry={() => void coursesQuery.refetch()} />;
+  if (!courseId && courses.length === 0 && privateHomeQuery.isLoading) {
+    return <StatePage title="Opening your private study space" copy="Checking the access assigned to your account." loading />;
+  }
+  if (!courseId && courses.length === 0 && privateHomeQuery.error) {
+    return <StatePage title="Your study space could not load" copy={privateHomeQuery.error.message} retry={() => void privateHomeQuery.refetch()} />;
+  }
+  if (!courseId && courses.length === 0 && privateHomeQuery.data?.isPrivateOnly) {
+    return <PrivateStudentSpace home={privateHomeQuery.data} />;
+  }
   if (!courseId) return <Frame area="LEARNING SPACE" learnerHome>
     <section className="lrh-welcome">
       <div className="lrh-welcome-copy">

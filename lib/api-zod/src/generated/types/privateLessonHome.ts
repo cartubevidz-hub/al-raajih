@@ -9,6 +9,7 @@ import type { ClassMessageParticipant } from './classMessageParticipant';
 import type { PrivateLesson } from './privateLesson';
 
 export interface PrivateLessonHome {
+  isPrivateOnly: boolean;
   teacher: ClassMessageParticipant | null;
   sessions: PrivateLesson[];
 }
