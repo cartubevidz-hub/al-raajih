@@ -1,7 +1,14 @@
-import { useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "wouter";
 import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import "@/styles/institute-refresh.css";
 import "@/styles/about-page.css";
 
@@ -190,21 +197,66 @@ export function PlansPage() {
 
 export function ContactPage() {
   usePublicPageMeta("Contact Al-Raajih Institute", "Enquire about Qur’an and Arabic study at Al-Raajih Institute. Contact us by WhatsApp, email or in person at Wembley High Road, London.");
+  const [step, setStep] = useState(0);
+  const [enquiry, setEnquiry] = useState({
+    name: "",
+    email: "",
+    course: "",
+    message: "",
+  });
   const [fallbackHref, setFallbackHref] = useState("");
   const [status, setStatus] = useState("");
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const steps = ["Your details", "Your study", "Your question", "Review"];
+  const studyAreas = [
+    "Qur’an studies",
+    "Arabic studies",
+    "Tuhfatul Atfaal",
+    "Jazariyyah",
+    "Shatibiyya + Durrah",
+    "Study plans and fees",
+    "Other enquiry",
+  ];
+
+  useEffect(() => {
+    stepHeadingRef.current?.focus();
+  }, [step]);
+
+  function updateEnquiry(field: keyof typeof enquiry, value: string) {
+    setEnquiry((current) => ({ ...current, [field]: value }));
+    setStatus("");
+    setFallbackHref("");
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const name = String(form.get("name") ?? "").trim();
-    const email = String(form.get("email") ?? "").trim();
-    const course = String(form.get("course") ?? "").trim();
-    const message = String(form.get("message") ?? "").trim();
-    const text = `Assalamu alaikum, I would like to enquire with Al-Raajih Institute.\n\nName: ${name}\nEmail: ${email}\nArea of study: ${course}\nMessage: ${message}`;
+    if (step === 0) {
+      const nameInput = event.currentTarget.elements.namedItem("name") as HTMLInputElement | null;
+      if (!enquiry.name.trim()) {
+        nameInput?.setCustomValidity("Please enter your name.");
+        nameInput?.reportValidity();
+        return;
+      }
+      nameInput?.setCustomValidity("");
+    }
+    if (step === 2) {
+      const messageInput = event.currentTarget.elements.namedItem("message") as HTMLTextAreaElement | null;
+      if (!enquiry.message.trim()) {
+        messageInput?.setCustomValidity("Please add a short message.");
+        messageInput?.reportValidity();
+        return;
+      }
+      messageInput?.setCustomValidity("");
+    }
+    if (step < steps.length - 1) {
+      setStep((current) => current + 1);
+      return;
+    }
+    const text = `Assalamu alaikum, I would like to enquire with Al-Raajih Institute.\n\nName: ${enquiry.name.trim()}\nEmail: ${enquiry.email.trim()}\nArea of study: ${enquiry.course}\nMessage: ${enquiry.message.trim()}`;
     const href = `https://wa.me/447300031267?text=${encodeURIComponent(text)}`;
     setFallbackHref(href);
-    const opened = window.open(href, "_blank", "noopener,noreferrer");
-    setStatus(opened ? "WhatsApp is open with your message ready to review and send. It has not been sent by this form." : "Your message is ready. Pop-ups may be blocked; use the link below to open WhatsApp and review it.");
+    window.open(href, "_blank", "noopener,noreferrer");
+    setStatus("Your message is ready in WhatsApp. Review and send it there; this form does not send it.");
   }
 
   return (
@@ -217,46 +269,178 @@ export function ContactPage() {
         </section>
         <div className="contact-layout">
           <section className="contact-form-panel">
-            <div className="contact-form-heading">
-              <div>
-                <p className="public-kicker">01 <span>/</span> Your enquiry</p>
-                <h2>What would you like to study?</h2>
-              </div>
-              <p className="contact-required-note"><span aria-hidden="true">*</span> Required fields</p>
-            </div>
-            <form className="institute-contact-form" onSubmit={handleSubmit}>
-              <div className="contact-field-grid">
-                <div className="contact-field">
-                  <label htmlFor="contact-name">Your name <span aria-hidden="true">*</span></label>
-                  <input id="contact-name" name="name" autoComplete="name" required data-testid="input-contact-name" />
+            <p className="public-kicker">01 <span>/</span> Your enquiry</p>
+            <h2>Tell us what brings you here.</h2>
+            <p className="contact-enquiry-copy">A few short steps help us understand what you’re looking for and reply with care.</p>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button className="contact-enquiry-start" type="button" data-testid="button-contact-start">
+                  Start a conversation <ArrowUpRight size={16} aria-hidden="true" />
+                </button>
+              </DialogTrigger>
+              <DialogContent className="contact-dialog" data-testid="dialog-contact-enquiry">
+                <div className="contact-dialog-topline">
+                  <p className="public-kicker">A note to Al-Raajih</p>
+                  <span className="contact-step-count">
+                    {String(step + 1).padStart(2, "0")} <i>/</i> {String(steps.length).padStart(2, "0")}
+                  </span>
                 </div>
-                <div className="contact-field">
-                  <label htmlFor="contact-email">Email address <span aria-hidden="true">*</span></label>
-                  <input id="contact-email" name="email" type="email" autoComplete="email" required data-testid="input-contact-email" />
+                <div
+                  className="contact-step-progress"
+                  role="progressbar"
+                  aria-valuemin={1}
+                  aria-valuemax={steps.length}
+                  aria-valuenow={step + 1}
+                  aria-valuetext={`Step ${step + 1} of ${steps.length}: ${steps[step]}`}
+                >
+                  {steps.map((label, index) => (
+                    <span
+                      key={label}
+                      className={index <= step ? "is-active" : ""}
+                      aria-hidden="true"
+                    />
+                  ))}
                 </div>
-              </div>
-              <div className="contact-field">
-                <label htmlFor="contact-course">Course or area of study <span aria-hidden="true">*</span></label>
-                <select id="contact-course" name="course" defaultValue="" required data-testid="select-contact-course">
-                  <option value="" disabled>Select an area</option>
-                  <option>Qur’an studies</option>
-                  <option>Arabic studies</option>
-                  <option>Tuhfatul Atfaal</option>
-                  <option>Jazariyyah</option>
-                  <option>Shatibiyya + Durrah</option>
-                  <option>Study plans and fees</option>
-                  <option>Other enquiry</option>
-                </select>
-              </div>
-              <div className="contact-field">
-                <label htmlFor="contact-message">Your message <span aria-hidden="true">*</span></label>
-                <textarea id="contact-message" name="message" rows={5} required data-testid="textarea-contact-message" />
-              </div>
-              <button className="light-button contact-submit" type="submit" data-testid="button-contact-submit">Prepare WhatsApp message <ArrowUpRight size={16} /></button>
-            </form>
-            {status && <p className="contact-status" role="status" data-testid="status-contact-submit">{status}</p>}
-            {fallbackHref && <a className="contact-fallback" href={fallbackHref} target="_blank" rel="noopener noreferrer" data-testid="link-whatsapp-fallback"><MessageCircle size={16} /> Open your prepared message in WhatsApp <ArrowUpRight size={15} /></a>}
-            <p className="contact-privacy-note">WhatsApp opens with your message prepared. Review and send it there; this form does not send it.</p>
+                <form className="contact-wizard-form" onSubmit={handleSubmit}>
+                  <div className="contact-wizard-step" key={step}>
+                    <p className="contact-step-label">{steps[step]}</p>
+                    <DialogTitle
+                      ref={stepHeadingRef}
+                      tabIndex={-1}
+                      className="contact-step-title"
+                      data-testid="text-contact-step-title"
+                    >
+                      {[
+                        "What should we call you?",
+                        "What would you like to explore?",
+                        "What’s on your mind?",
+                        "Ready to reach out?",
+                      ][step]}
+                    </DialogTitle>
+                    <DialogDescription className="contact-step-description">
+                      {[
+                        "Leave your details so we can reply personally.",
+                        "Choose the area that feels closest. You can add context next.",
+                        "Share as much or as little as you like.",
+                        "Take a moment to make sure everything looks right.",
+                      ][step]}
+                    </DialogDescription>
+
+                    {step === 0 && (
+                      <div className="contact-wizard-fields">
+                        <div className="contact-wizard-field">
+                          <label htmlFor="contact-wizard-name">Your name <span aria-hidden="true">*</span></label>
+                          <input
+                            id="contact-wizard-name"
+                            name="name"
+                            autoComplete="name"
+                            required
+                            value={enquiry.name}
+                            onChange={(event) => {
+                              event.currentTarget.setCustomValidity("");
+                              updateEnquiry("name", event.target.value);
+                            }}
+                            data-testid="input-contact-name"
+                          />
+                        </div>
+                        <div className="contact-wizard-field">
+                          <label htmlFor="contact-wizard-email">Email address <span aria-hidden="true">*</span></label>
+                          <input
+                            id="contact-wizard-email"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            required
+                            value={enquiry.email}
+                            onChange={(event) => updateEnquiry("email", event.target.value)}
+                            data-testid="input-contact-email"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {step === 1 && (
+                      <fieldset className="contact-course-options" data-testid="select-contact-course">
+                        <legend className="sr-only">Choose a course or area of study</legend>
+                        {studyAreas.map((area) => (
+                          <label
+                            className={enquiry.course === area ? "is-selected" : ""}
+                            key={area}
+                          >
+                            <input
+                              type="radio"
+                              name="course"
+                              required
+                              value={area}
+                              checked={enquiry.course === area}
+                              onChange={() => updateEnquiry("course", area)}
+                            />
+                            <span>{area}</span>
+                            <i aria-hidden="true">{enquiry.course === area ? <Check size={15} /> : null}</i>
+                          </label>
+                        ))}
+                      </fieldset>
+                    )}
+
+                    {step === 2 && (
+                      <div className="contact-wizard-field">
+                        <label htmlFor="contact-wizard-message">Your message <span aria-hidden="true">*</span></label>
+                        <textarea
+                          id="contact-wizard-message"
+                          name="message"
+                          rows={5}
+                          required
+                          value={enquiry.message}
+                          onChange={(event) => {
+                            event.currentTarget.setCustomValidity("");
+                            updateEnquiry("message", event.target.value);
+                          }}
+                          placeholder="Tell us what you’d like help with…"
+                          data-testid="textarea-contact-message"
+                        />
+                      </div>
+                    )}
+
+                    {step === 3 && (
+                      <div className="contact-review" data-testid="contact-enquiry-review">
+                        <div><span>Your name</span><strong>{enquiry.name}</strong></div>
+                        <div><span>Email</span><strong>{enquiry.email}</strong></div>
+                        <div><span>Study area</span><strong>{enquiry.course}</strong></div>
+                        <div><span>Your message</span><p>{enquiry.message}</p></div>
+                        <button
+                          type="button"
+                          onClick={() => setStep(0)}
+                          className="contact-edit-details"
+                        >
+                          Edit your details <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {status && <p className="contact-status" role="status" data-testid="status-contact-submit">{status}</p>}
+                  {fallbackHref && (
+                    <a className="contact-fallback" href={fallbackHref} target="_blank" rel="noopener noreferrer" data-testid="link-whatsapp-fallback">
+                      <MessageCircle size={16} aria-hidden="true" /> Open your prepared message in WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  )}
+
+                  <div className="contact-wizard-footer">
+                    {step > 0 ? (
+                      <button type="button" className="contact-wizard-back" onClick={() => setStep((current) => current - 1)}>
+                        <ArrowLeft size={15} aria-hidden="true" /> Back
+                      </button>
+                    ) : (
+                      <span className="contact-wizard-note">Nothing is sent until you review it in WhatsApp.</span>
+                    )}
+                    <button className="contact-wizard-next" type="submit" data-testid="button-contact-submit">
+                      {step === steps.length - 1 ? "Open WhatsApp to send" : "Continue"} <ArrowRight size={15} aria-hidden="true" />
+                    </button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+            <p className="contact-enquiry-privacy"><MessageCircle size={15} aria-hidden="true" /> Your message opens in WhatsApp for you to review and send.</p>
           </section>
           <aside className="contact-details">
             <p className="public-kicker">02 <span>/</span> Direct contact</p>
