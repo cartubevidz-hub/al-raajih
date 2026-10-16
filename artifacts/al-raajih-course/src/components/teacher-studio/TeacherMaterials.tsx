@@ -81,6 +81,8 @@ export default function TeacherMaterials() {
   const [communityTitle, setCommunityTitle] = useState("");
   const [communityBody, setCommunityBody] = useState("");
   const [communityError, setCommunityError] = useState("");
+  const privateOnlyWorkspace = isTeacher && teacherCourses.isSuccess && !hasCourseAccess;
+  const displayPage = privateOnlyWorkspace ? "private-lessons" : page;
   useEffect(() => {
     if (page === "live" && openLiveOnEntry) setOpenLiveOnEntry(false);
   }, [page, openLiveOnEntry]);
@@ -164,10 +166,8 @@ export default function TeacherMaterials() {
 
   if (isTeacher && teacherCourses.isLoading) return <main className="tm-state"><div><span className="tm-kicker">AL-RAAJIH · INSTRUCTOR SPACE</span><h1>Opening your studio</h1><p>Checking your course access.</p><i /><i /><i /></div></main>;
   if (isTeacher && teacherCourses.isError) return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>Your access could not be checked.</h1><p>{teacherCourses.error.message}</p><button type="button" className="si-primary-button" onClick={() => void teacherCourses.refetch()} data-testid="button-retry-teacher-courses">Try again</button></div></main>;
-  if (isTeacher && !hasCourseAccess) return <PrivateLessonManager />;
   if (list.isLoading) return <main className="tm-state"><div><span className="tm-kicker">AL-RAAJIH · INSTRUCTOR SPACE</span><h1>Opening your studio</h1><p>Loading your lesson library.</p><i /><i /><i /></div></main>;
   if (list.error) {
-    if ((list.error as { status?: number }).status === 403) return <PrivateLessonManager />;
     return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>The library is resting.</h1><p>{list.error.message}</p><button type="button" className="si-primary-button" onClick={() => void list.refetch()} data-testid="button-retry-lessons">Try again</button></div></main>;
   }
 
@@ -177,43 +177,52 @@ export default function TeacherMaterials() {
         <div className="si-brand">
           <img className="si-brand-logo" src={`${import.meta.env.BASE_URL}images/al-raajih-logo.png`} alt="Al-Raajih Institute" />
         </div>
-        <div className="si-side-label">YOUR COURSE</div>
-        <section className="si-sidebar-course" aria-label="Tuhfatul Atfaal course">
-          <div className="si-course-cover"><img src={courseArt} alt="" /><span lang="ar" dir="rtl">ط</span></div>
-          <div className="si-sidebar-course-copy"><strong>Tuhfatul Atfaal</strong><span>Foundations of tajweed</span></div>
-          <div className="si-sidebar-counts"><span><i /> {publishedCount} published</span><span>{draftCount} draft</span></div>
-        </section>
-        <div className="si-side-label si-workspace-label">WORKSPACE</div>
-        <nav className="si-nav" aria-label="Teacher pages">
-          <button type="button" className={page === "overview" ? "active" : ""} aria-current={page === "overview" ? "page" : undefined} onClick={() => navigateToPage("overview")} data-testid="nav-course-overview">
-            <Home size={17} /><span>Course overview</span>
-          </button>
-          <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => navigateToPage("library")} data-testid="nav-lesson-library">
-            <BookOpen size={17} /><span>Lesson library</span><i>{String(lessons.length).padStart(2, "0")}</i>
-          </button>
-          <button type="button" className={page === "live" ? "active" : ""} aria-current={page === "live" ? "page" : undefined} onClick={() => navigateToPage("live")} data-testid="nav-live-classes">
-            <CalendarDays size={17} /><span>Live classes</span>
-          </button>
-          <button type="button" className={page === "resources" ? "active" : ""} aria-current={page === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="nav-course-resources">
-            <FolderOpen size={17} /><span>Course resources</span>
-          </button>
-          <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => navigateToPage("community")} data-testid="nav-course-announcements">
-            <MessageCircle size={17} /><span>Discussions &amp; updates</span>
-          </button>
-          <button type="button" className={page === "messages" ? "active" : ""} aria-current={page === "messages" ? "page" : undefined} onClick={() => navigateToPage("messages")} data-testid="nav-class-messages">
-            <MessageCircle size={17} /><span>Messages</span>
-          </button>
-          <button type="button" className={page === "private-lessons" ? "active" : ""} aria-current={page === "private-lessons" ? "page" : undefined} onClick={() => navigateToPage("private-lessons")} data-testid="nav-private-lessons">
-            <UserPlus size={17} /><span>Private lessons</span>
-          </button>
-        </nav>
-        <div className="si-side-label si-links-label">COURSE LINKS</div>
+        {privateOnlyWorkspace ? <>
+          <div className="si-side-label">PRIVATE TEACHING</div>
+          <nav className="si-nav" aria-label="Teacher pages">
+            <button type="button" className="active" aria-current="page" onClick={() => navigateToPage("private-lessons")} data-testid="nav-private-lessons">
+              <UserPlus size={17} /><span>Private lessons</span>
+            </button>
+          </nav>
+        </> : <>
+          <div className="si-side-label">YOUR COURSE</div>
+          <section className="si-sidebar-course" aria-label="Tuhfatul Atfaal course">
+            <div className="si-course-cover"><img src={courseArt} alt="" /><span lang="ar" dir="rtl">ط</span></div>
+            <div className="si-sidebar-course-copy"><strong>Tuhfatul Atfaal</strong><span>Foundations of tajweed</span></div>
+            <div className="si-sidebar-counts"><span><i /> {publishedCount} published</span><span>{draftCount} draft</span></div>
+          </section>
+          <div className="si-side-label si-workspace-label">WORKSPACE</div>
+          <nav className="si-nav" aria-label="Teacher pages">
+            <button type="button" className={page === "overview" ? "active" : ""} aria-current={page === "overview" ? "page" : undefined} onClick={() => navigateToPage("overview")} data-testid="nav-course-overview">
+              <Home size={17} /><span>Course overview</span>
+            </button>
+            <button type="button" className={page === "library" ? "active" : ""} aria-current={page === "library" ? "page" : undefined} onClick={() => navigateToPage("library")} data-testid="nav-lesson-library">
+              <BookOpen size={17} /><span>Lesson library</span><i>{String(lessons.length).padStart(2, "0")}</i>
+            </button>
+            <button type="button" className={page === "live" ? "active" : ""} aria-current={page === "live" ? "page" : undefined} onClick={() => navigateToPage("live")} data-testid="nav-live-classes">
+              <CalendarDays size={17} /><span>Live classes</span>
+            </button>
+            <button type="button" className={page === "resources" ? "active" : ""} aria-current={page === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="nav-course-resources">
+              <FolderOpen size={17} /><span>Course resources</span>
+            </button>
+            <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => navigateToPage("community")} data-testid="nav-course-announcements">
+              <MessageCircle size={17} /><span>Discussions &amp; updates</span>
+            </button>
+            <button type="button" className={page === "messages" ? "active" : ""} aria-current={page === "messages" ? "page" : undefined} onClick={() => navigateToPage("messages")} data-testid="nav-class-messages">
+              <MessageCircle size={17} /><span>Messages</span>
+            </button>
+            <button type="button" className={page === "private-lessons" ? "active" : ""} aria-current={page === "private-lessons" ? "page" : undefined} onClick={() => navigateToPage("private-lessons")} data-testid="nav-private-lessons">
+              <UserPlus size={17} /><span>Private lessons</span>
+            </button>
+          </nav>
+        </>}
+        <div className="si-side-label si-links-label">{privateOnlyWorkspace ? "ACCOUNT" : "COURSE LINKS"}</div>
         <nav className="si-nav si-link-nav" aria-label="Course actions">
           <button type="button" onClick={() => void signOut()} data-testid="button-sign-out"><LogOut size={17} /><span>Sign out</span></button>
         </nav>
         <div className="si-sidebar-bottom">
           <div className="si-teacher-avatar" aria-hidden="true">{user?.fullName?.trim().slice(0, 1).toUpperCase() || "T"}</div>
-          <div><small>COURSE INSTRUCTOR</small><strong>{user?.fullName || "Course teacher"}</strong></div>
+          <div><small>{privateOnlyWorkspace ? "PRIVATE TEACHER" : "COURSE INSTRUCTOR"}</small><strong>{user?.fullName || "Course teacher"}</strong></div>
           <span className="si-online-dot" aria-hidden="true" />
         </div>
       </aside>
@@ -221,7 +230,7 @@ export default function TeacherMaterials() {
       <section className="si-main">
         <header className="si-topbar">
           <div className="si-breadcrumb">
-            <span>My courses</span><ChevronRight size={14} /><strong>Tuhfatul Atfaal</strong>
+            {privateOnlyWorkspace ? <strong>Private lessons</strong> : <><span>My courses</span><ChevronRight size={14} /><strong>Tuhfatul Atfaal</strong></>}
           </div>
           <div className="si-topbar-right">
             <button type="button" className="si-signout" aria-label="Sign out" title="Sign out" onClick={() => void signOut()} data-testid="button-sign-out-top"><LogOut size={16} /></button>
@@ -230,7 +239,7 @@ export default function TeacherMaterials() {
 
         <div className="si-content">
           {errorMessage && !modal && !invitation && <p className="si-form-error" role="alert">{errorMessage}</p>}
-          {page !== "private-lessons" && <section className="si-welcome">
+          {displayPage !== "private-lessons" && <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
                <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : page === "messages" ? <>Private <em>messages.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
@@ -241,7 +250,7 @@ export default function TeacherMaterials() {
             </div>
           </section>}
 
-          {page === "private-lessons" ? <PrivateLessonManager /> : page === "overview" ? (
+          {displayPage === "private-lessons" ? <PrivateLessonManager /> : displayPage === "overview" ? (
             <div className="si-dashboard-grid">
               <div className="si-primary-column">
                 <section className="si-task-panel" aria-labelledby="si-task-title">
