@@ -27,6 +27,7 @@ import type {
   AdminCourseAccessInput,
   AdminPrivateTeacherAssignment,
   AdminPrivateTeacherAssignmentInput,
+  AdminStudentInput,
   AdminTeacherAssignments,
   AdminTeacherAssignmentsInput,
   AdminUser,
@@ -1222,6 +1223,77 @@ export const useCreateAccountInvitation = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getCreateAccountInvitationMutationOptions(options));
+    }
+
+export const getCreateAdminStudentUrl = () => {
+
+
+
+
+  return `/api/admin/students`
+}
+
+/**
+ * @summary Create a student account directly
+ */
+export const createAdminStudent = async (adminStudentInput: AdminStudentInput, options?: RequestInit): Promise<AuthNotice> => {
+
+  return customFetch<AuthNotice>(getCreateAdminStudentUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(adminStudentInput)
+  }
+);}
+
+
+
+
+
+export const getCreateAdminStudentMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminStudent>>, TError,{data: BodyType<AdminStudentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAdminStudent>>, TError,{data: BodyType<AdminStudentInput>}, TContext> => {
+
+const mutationKey = ['createAdminStudent'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAdminStudent>>, {data: BodyType<AdminStudentInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAdminStudent(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAdminStudentMutationResult = NonNullable<Awaited<ReturnType<typeof createAdminStudent>>>
+    export type CreateAdminStudentMutationBody = BodyType<AdminStudentInput>
+    export type CreateAdminStudentMutationError = ErrorType<void>
+
+    /**
+ * @summary Create a student account directly
+ */
+export const useCreateAdminStudent = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminStudent>>, TError,{data: BodyType<AdminStudentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createAdminStudent>>,
+        TError,
+        {data: BodyType<AdminStudentInput>},
+        TContext
+      > => {
+      return useMutation(getCreateAdminStudentMutationOptions(options));
     }
 
 export const getUpdateAdminUserUrl = (id: string,) => {

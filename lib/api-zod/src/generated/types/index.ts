@@ -16,6 +16,7 @@ export * from './adminCourseAccess';
 export * from './adminCourseAccessInput';
 export * from './adminPrivateTeacherAssignment';
 export * from './adminPrivateTeacherAssignmentInput';
+export * from './adminStudentInput';
 export * from './adminStudentTeacherAssignment';
 export * from './adminStudentTeacherAssignmentInput';
 export * from './adminTeacherAssignments';

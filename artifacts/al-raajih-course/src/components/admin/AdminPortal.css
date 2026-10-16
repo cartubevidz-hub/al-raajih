@@ -69,6 +69,7 @@
 .panel-kicker-line { width: 24px; height: 1px; background: #c8b8d5; }
 .panel-heading h2, .invite-panel h2 { margin: 5px 0 0; color: #382d47; font: 400 27px/1.15 "Lora", Georgia, serif; letter-spacing: -.02em; }
 .panel-subtitle { margin: 5px 0 0; color: #8a8292; font-size: 10px; }
+.panel-heading-tools { display: flex; align-items: center; gap: 14px; }
 .directory-count { color: #544368; font: 500 12px "IBM Plex Mono", monospace; white-space: nowrap; }
 .directory-count strong { font-size: 15px; }
 .directory-count span { color: #9c94a2; font: 400 10px "Plus Jakarta Sans", sans-serif; }
@@ -243,6 +244,18 @@
 .admin-button.secondary:hover:not(:disabled) { background: #eee8f2; }
 .admin-button.danger { color: #fffafa; background: #a45f60; }
 .admin-button.danger:hover:not(:disabled) { background: #8d4f51; }
+.student-create-dialog { width: min(100%, 540px); }
+.student-account-form { margin-top: 17px; }
+.student-account-fields { display: grid; gap: 12px; }
+.student-account-fields label { display: grid; gap: 6px; color: #675d71; font-size: 10px; font-weight: 700; }
+.student-account-fields input { width: 100%; height: 40px; padding: 0 11px; color: #43394e; background: #fcfafc; border: 1px solid #e6e0eb; border-radius: 8px; outline: none; font-size: 11px; }
+.student-account-fields input:focus { border-color: #a58db9; box-shadow: 0 0 0 3px rgba(130, 101, 158, .12); }
+.student-account-fields input::placeholder { color: #aaa2b1; }
+.student-account-fields small { color: #938a9b; font-size: 9px; font-weight: 400; line-height: 1.45; }
+.student-account-form .course-choice { margin-top: 17px; }
+.student-account-note { margin: 12px 0 0; display: flex; align-items: flex-start; gap: 7px; color: #8b8293; font-size: 9px; line-height: 1.5; }
+.student-account-note svg { flex: 0 0 auto; margin-top: 1px; color: #8976a0; }
+.student-account-form .dialog-actions { margin-top: 18px; }
 .admin-portal :focus-visible { outline: 2px solid #9e85b4; outline-offset: 3px; }
 
 @media (min-width: 1500px) {
@@ -321,7 +334,9 @@
   .admin-heading-row h1 { font-size: 29px; }
   .admin-eyebrow { font-size: 8px; }
   .directory-count { font-size: 10px; }
-  .panel-heading { align-items: flex-start; }
+  .panel-heading { align-items: flex-start; flex-wrap: wrap; }
+  .panel-heading-tools { width: 100%; justify-content: space-between; }
+  .panel-heading-tools .admin-button { min-height: 35px; padding: 0 11px; font-size: 9px; }
   .filter-tabs { gap: 0; }
   .filter-tabs button { padding-inline: 5px; font-size: 8px; }
   .filter-tabs > svg { width: 12px; margin-right: 2px; }

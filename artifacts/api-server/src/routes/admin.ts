@@ -2,6 +2,8 @@ import { Router, type IRouter } from "express";
 import {
   CreateAccountInvitationBody,
   CreateAccountInvitationResponse,
+  CreateAdminStudentBody,
+  CreateAdminStudentResponse,
   ListAdminUsersResponse,
   UpdateAdminUserBody,
   UpdateAdminUserParams,
@@ -32,7 +34,7 @@ import {
 } from "@workspace/db";
 import { and, asc, eq, inArray, isNull, notInArray } from "drizzle-orm";
 import { authRateLimit } from "../middlewares/authRateLimit";
-import { getAuthenticatedUser, hashOpaqueToken, isAdminEmail, isEmailVerificationBypassed, makeOpaqueToken, normalizeEmail } from "../lib/auth";
+import { getAuthenticatedUser, hashOpaqueToken, hashPassword, isAdminEmail, isEmailVerificationBypassed, makeOpaqueToken, normalizeEmail } from "../lib/auth";
 import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
 import { COURSE_CATALOG, isCourseId } from "../lib/course-catalog";
 import { hasCourseAccess } from "../lib/course-access";
@@ -108,6 +110,72 @@ router.use("/admin", async (request, response, next): Promise<void> => {
     return;
   }
   next();
+});
+
+router.post("/admin/students", async (request, response): Promise<void> => {
+  const parsedBody = CreateAdminStudentBody.safeParse(request.body);
+  if (!parsedBody.success) {
+    response.status(400).json({ error: "Enter a valid name, email address, password, and course selection." });
+    return;
+  }
+
+  const email = normalizeEmail(parsedBody.data.email);
+  const fullName = parsedBody.data.fullName.trim();
+  const courseIds = parsedBody.data.courseIds.filter(isCourseId);
+  if (
+    fullName.length < 2
+    || courseIds.length !== parsedBody.data.courseIds.length
+    || new Set(courseIds).size !== courseIds.length
+  ) {
+    response.status(400).json({ error: "Enter a name and choose valid, non-duplicate courses." });
+    return;
+  }
+  if (isAdminEmail(email)) {
+    response.status(409).json({ error: "Administrator addresses cannot be created as student accounts." });
+    return;
+  }
+
+  const actor = await getAuthenticatedUser(request);
+  if (!actor || actor.role !== "admin") {
+    response.status(actor ? 403 : 401).json({ error: "Administrator access is required." });
+    return;
+  }
+
+  const passwordHash = await hashPassword(parsedBody.data.password);
+  const now = new Date();
+  const [student] = await db.transaction(async (transaction) => {
+    const [createdStudent] = await transaction
+      .insert(authUsersTable)
+      .values({
+        email,
+        fullName,
+        passwordHash,
+        role: "student",
+        emailVerifiedAt: now,
+        courseAccessConfiguredAt: now,
+      })
+      .onConflictDoNothing({ target: authUsersTable.email })
+      .returning();
+    if (!createdStudent) return [];
+
+    if (courseIds.length) {
+      await transaction.insert(courseEnrollmentsTable).values(courseIds.map((courseId) => ({
+        userId: createdStudent.id,
+        courseId,
+        grantedBy: actor.id,
+      })));
+    }
+    return [createdStudent];
+  });
+
+  if (!student) {
+    response.status(409).json({ error: "An account already uses this email. Update its course access in the account directory." });
+    return;
+  }
+
+  response.status(201).json(CreateAdminStudentResponse.parse({
+    message: `Student account created for ${email}. Use this email as their username and share the initial password directly.`,
+  }));
 });
 
 router.post("/admin/account-invitations", authRateLimit, async (request, response): Promise<void> => {

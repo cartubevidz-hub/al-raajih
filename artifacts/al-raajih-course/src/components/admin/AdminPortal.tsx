@@ -2,10 +2,10 @@ import { useMemo, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, CircleAlert,
-  Clock3, GraduationCap, LogOut, Mail, Search, ShieldCheck, SlidersHorizontal, UsersRound, UserRound, X,
+  Clock3, GraduationCap, LogOut, Mail, Plus, Search, ShieldCheck, SlidersHorizontal, UsersRound, UserRound, X,
 } from "lucide-react";
 import {
-  getListAdminUsersQueryKey, getListCoursesQueryKey, useCreateAccountInvitation,
+  getListAdminUsersQueryKey, getListCoursesQueryKey, useCreateAccountInvitation, useCreateAdminStudent,
   useListAdminUsers, useListCourses, useUpdateAdminUser, useUpdateAdminUserCourseAccess,
   useUpdateAdminUserTeacherAssignments, useUpdateAdminUserPrivateTeacher, type AdminStudentTeacherAssignmentInput,
   type AdminUser, type Course, type CourseId,
@@ -131,6 +131,7 @@ export default function AdminPortal() {
   const updateTeacherAssignments = useUpdateAdminUserTeacherAssignments();
   const updatePrivateTeacher = useUpdateAdminUserPrivateTeacher();
   const createInvitation = useCreateAccountInvitation();
+  const createStudentAccount = useCreateAdminStudent();
   const [activePage, setActivePage] = useState<Page>("accounts");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<AccountFilter>("all");
@@ -139,6 +140,13 @@ export default function AdminPortal() {
   const [inviteCourses, setInviteCourses] = useState<CourseId[]>([]);
   const [inviteError, setInviteError] = useState("");
   const [inviteSuccess, setInviteSuccess] = useState("");
+  const [createStudentOpen, setCreateStudentOpen] = useState(false);
+  const [studentFullName, setStudentFullName] = useState("");
+  const [studentEmail, setStudentEmail] = useState("");
+  const [studentPassword, setStudentPassword] = useState("");
+  const [studentPasswordConfirm, setStudentPasswordConfirm] = useState("");
+  const [studentCourseIds, setStudentCourseIds] = useState<CourseId[]>([]);
+  const [createStudentError, setCreateStudentError] = useState("");
   const [mutationError, setMutationError] = useState("");
   const [mutationSuccess, setMutationSuccess] = useState("");
   const [pendingDeactivate, setPendingDeactivate] = useState<AdminUser | null>(null);
@@ -194,6 +202,74 @@ export default function AdminPortal() {
         void queryClient.invalidateQueries({ queryKey: getListAdminUsersQueryKey() });
       },
       onError: (error) => setInviteError(errorText(error, "The invitation could not be sent. Please try again.")),
+    });
+  }
+
+  function openCreateStudent() {
+    setMutationError("");
+    setMutationSuccess("");
+    setCreateStudentError("");
+    setStudentFullName("");
+    setStudentEmail("");
+    setStudentPassword("");
+    setStudentPasswordConfirm("");
+    setStudentCourseIds([]);
+    setCreateStudentOpen(true);
+  }
+
+  function closeCreateStudent() {
+    if (createStudentAccount.isPending) return;
+    setCreateStudentOpen(false);
+    setCreateStudentError("");
+    setStudentPassword("");
+    setStudentPasswordConfirm("");
+  }
+
+  function submitStudentAccount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const email = studentEmail.trim().toLowerCase();
+    const fullName = studentFullName.trim();
+    if (fullName.length < 2) {
+      setCreateStudentError("Enter the student’s full name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setCreateStudentError("Enter a valid email address to use as the username.");
+      return;
+    }
+    if (studentPassword.length < 10 || studentPassword.length > 128) {
+      setCreateStudentError("Use a password between 10 and 128 characters.");
+      return;
+    }
+    if (studentPassword !== studentPasswordConfirm) {
+      setCreateStudentError("The passwords do not match.");
+      return;
+    }
+
+    setCreateStudentError("");
+    setMutationError("");
+    setMutationSuccess("");
+    createStudentAccount.mutate({
+      data: {
+        email,
+        fullName,
+        password: studentPassword,
+        courseIds: studentCourseIds,
+      },
+    }, {
+      onSuccess: (result) => {
+        void queryClient.invalidateQueries({ queryKey: getListAdminUsersQueryKey() });
+        setCreateStudentOpen(false);
+        setStudentFullName("");
+        setStudentEmail("");
+        setStudentPassword("");
+        setStudentPasswordConfirm("");
+        setStudentCourseIds([]);
+        setSearch(email);
+        setFilter("student");
+        setMutationSuccess(result.message || "Student account created.");
+      },
+      onError: (error) => setCreateStudentError(errorText(error, "The student account could not be created. Please try again.")),
     });
   }
 
@@ -294,7 +370,10 @@ export default function AdminPortal() {
             <section className="directory-panel" aria-labelledby="directory-title">
               <div className="panel-heading">
                 <div><p className="panel-kicker">DIRECTORY <span className="panel-kicker-line" /></p><h2 id="directory-title">Account directory</h2><p className="panel-subtitle">A clear view of each person’s status and course access.</p></div>
-                <span className="directory-count" data-testid="text-filtered-count"><strong>{filteredUsers.length}</strong> <span>shown</span></span>
+                <div className="panel-heading-tools">
+                  <button type="button" className="admin-button primary-action" onClick={openCreateStudent} data-testid="button-open-create-student"><Plus size={15} />Create student</button>
+                  <span className="directory-count" data-testid="text-filtered-count"><strong>{filteredUsers.length}</strong> <span>shown</span></span>
+                </div>
               </div>
               <div className="directory-toolbar">
                 <label className="admin-search"><Search size={17} aria-hidden="true" />
@@ -379,6 +458,58 @@ export default function AdminPortal() {
           <footer className="admin-footer"><span>AL-RAAJIH INSTITUTE</span><span>ADMIN · TUHFATUL ATFAAL</span></footer>
         </section>
       </div>
+
+      {createStudentOpen && <div className="admin-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeCreateStudent(); }}>
+        <section className="admin-confirm-dialog student-create-dialog" role="dialog" aria-modal="true" aria-labelledby="create-student-title" data-testid="dialog-create-student">
+          <button className="dialog-close" type="button" onClick={closeCreateStudent} disabled={createStudentAccount.isPending} aria-label="Close create student form" data-testid="button-close-create-student"><X size={17} /></button>
+          <span className="dialog-symbol access-symbol"><UsersRound size={21} /></span><p className="panel-kicker">DIRECT ACCOUNT</p><h2 id="create-student-title">Create a student</h2>
+          <p>The email address is their username. The student can sign in as soon as the account is created; share the initial password with them directly.</p>
+          <form className="student-account-form" onSubmit={submitStudentAccount} noValidate>
+            <div className="student-account-fields">
+              <label htmlFor="new-student-name">Full name
+                <input id="new-student-name" type="text" autoComplete="name" maxLength={100} value={studentFullName}
+                  onChange={(event) => { setStudentFullName(event.target.value); setCreateStudentError(""); }}
+                  required data-testid="input-new-student-name" />
+              </label>
+              <label htmlFor="new-student-email">Username (email address)
+                <input id="new-student-email" type="email" autoComplete="email" maxLength={254} placeholder="name@example.com" value={studentEmail}
+                  onChange={(event) => { setStudentEmail(event.target.value); setCreateStudentError(""); }}
+                  required data-testid="input-new-student-email" />
+              </label>
+              <label htmlFor="new-student-password">Initial password
+                <input id="new-student-password" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={studentPassword}
+                  onChange={(event) => { setStudentPassword(event.target.value); setCreateStudentError(""); }}
+                  required data-testid="input-new-student-password" />
+                <small>10–128 characters. It will not be emailed or shown after this form closes.</small>
+              </label>
+              <label htmlFor="new-student-password-confirm">Confirm password
+                <input id="new-student-password-confirm" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={studentPasswordConfirm}
+                  onChange={(event) => { setStudentPasswordConfirm(event.target.value); setCreateStudentError(""); }}
+                  required data-testid="input-new-student-password-confirm" />
+              </label>
+            </div>
+            <fieldset className="course-choice dialog-course-choice">
+              <legend>Course access <span>Optional</span></legend>
+              {coursesQuery.isLoading ? <div className="course-loading" role="status">Loading available courses…</div> : coursesQuery.isError ? (
+                <div className="course-inline-error" role="alert">{coursesError} <button type="button" className="admin-text-button" onClick={() => void coursesQuery.refetch()}>Retry</button></div>
+              ) : courses.length === 0 ? <p className="course-inline-error">No courses are available. This account will be private-lessons-only until course access is assigned.</p> : (
+                <div className="course-check-list">{courses.map((course) => <label className="course-check" key={course.id}>
+                  <input type="checkbox" checked={studentCourseIds.includes(course.id)} onChange={() => toggleCourse(course.id, studentCourseIds, setStudentCourseIds)} data-testid={`checkbox-new-student-course-${course.id}`} />
+                  <span className="custom-check"><Check size={12} /></span><span className="course-check-copy"><strong>{course.title}</strong><small>{course.instructorName}</small></span><BookOpen size={15} className="course-check-icon" />
+                </label>)}</div>
+              )}
+            </fieldset>
+            <p className="student-account-note"><ShieldCheck size={14} />Leave courses unselected for a private-lessons-only student. You can assign courses and teachers from the directory.</p>
+            {createStudentError && <p className="invite-feedback invite-error" role="alert" data-testid="status-create-student-error"><CircleAlert size={15} />{createStudentError}</p>}
+            <div className="dialog-actions">
+              <button type="button" className="admin-button secondary" onClick={closeCreateStudent} disabled={createStudentAccount.isPending} data-testid="button-cancel-create-student">Cancel</button>
+              <button type="submit" className="admin-button primary-action" disabled={createStudentAccount.isPending || coursesQuery.isLoading || coursesQuery.isError} data-testid="button-submit-create-student">
+                {createStudentAccount.isPending ? <><span className="button-loader" />Creating account…</> : "Create student account"}
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>}
 
       {courseEditor && <div className="admin-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCourseEditor(null); }}>
         <section className="admin-confirm-dialog course-dialog" role="dialog" aria-modal="true" aria-labelledby="course-dialog-title" data-testid="dialog-course-access">

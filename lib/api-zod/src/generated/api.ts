@@ -313,6 +313,35 @@ export const CreateAccountInvitationResponse = zod.object({
 
 
 /**
+ * @summary Create a student account directly
+ */
+export const createAdminStudentBodyEmailMax = 254;
+
+
+export const createAdminStudentBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const createAdminStudentBodyFullNameMin = 2;
+export const createAdminStudentBodyFullNameMax = 100;
+
+export const createAdminStudentBodyPasswordMin = 10;
+export const createAdminStudentBodyPasswordMax = 128;
+
+export const createAdminStudentBodyCourseIdsMax = 3;
+
+
+
+export const CreateAdminStudentBody = zod.object({
+  "email": zod.string().max(createAdminStudentBodyEmailMax).regex(createAdminStudentBodyEmailRegExp),
+  "fullName": zod.string().min(createAdminStudentBodyFullNameMin).max(createAdminStudentBodyFullNameMax),
+  "password": zod.string().min(createAdminStudentBodyPasswordMin).max(createAdminStudentBodyPasswordMax),
+  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])).max(createAdminStudentBodyCourseIdsMax)
+})
+
+export const CreateAdminStudentResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
  * @summary Change a student or teacher role or account status
  */
 export const updateAdminUserPathIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
