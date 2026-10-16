@@ -498,6 +498,68 @@ export interface CommunityReplyInput {
   body: string;
 }
 
+export type ClassMessageParticipantRole = typeof ClassMessageParticipantRole[keyof typeof ClassMessageParticipantRole];
+
+
+export const ClassMessageParticipantRole = {
+  student: 'student',
+  teacher: 'teacher',
+  admin: 'admin',
+} as const;
+
+export interface ClassMessageParticipant {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  id: string;
+  fullName: string;
+  role: ClassMessageParticipantRole;
+}
+
+export interface ClassConversationInput {
+  courseId: CourseId;
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  participantId: string;
+}
+
+export interface ClassConversationLatestMessage {
+  body: string;
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  senderId: string;
+  createdAt: string;
+}
+
+export interface ClassConversation {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  id: string;
+  courseId: CourseId;
+  participant: ClassMessageParticipant;
+  latestMessage: ClassConversationLatestMessage | null;
+  /** @minimum 0 */
+  unreadCount: number;
+}
+
+export interface ClassMessage {
+  id: number;
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  conversationId: string;
+  body: string;
+  sender: ClassMessageParticipant;
+  createdAt: string;
+}
+
+export interface ClassMessageInput {
+  /**
+     * @minLength 1
+     * @maxLength 4000
+     */
+  body: string;
+}
+
+export interface ClassConversationReadReceipt {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  conversationId: string;
+  readAt: string;
+}
+
 export type CourseResourceUploadRequestKind = typeof CourseResourceUploadRequestKind[keyof typeof CourseResourceUploadRequestKind];
 
 
@@ -664,6 +726,14 @@ courseId: CourseId;
 };
 
 export type ListCommunityPostsParams = {
+courseId: CourseId;
+};
+
+export type ListClassMessageParticipantsParams = {
+courseId: CourseId;
+};
+
+export type ListClassMessageConversationsParams = {
 courseId: CourseId;
 };
 

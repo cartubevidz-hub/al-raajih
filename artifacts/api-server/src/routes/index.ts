@@ -7,6 +7,7 @@ import communityRouter from "./community";
 import resourcesRouter from "./resources";
 import liveSessionsRouter from "./live-sessions";
 import coursesRouter from "./courses";
+import classMessagesRouter from "./class-messages";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(communityRouter);
 router.use(resourcesRouter);
 router.use(liveSessionsRouter);
 router.use(coursesRouter);
+router.use(classMessagesRouter);
 
 export default router;

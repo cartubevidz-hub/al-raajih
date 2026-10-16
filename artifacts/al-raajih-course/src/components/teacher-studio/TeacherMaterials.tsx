@@ -15,6 +15,7 @@ import {
 import "./TeacherDashboard.css";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import LiveSessionManager from "./LiveSessionManager";
+import ClassMessages from "../class-messages/ClassMessages";
 
 const unitNames: LessonInput["unit"][] = ["Begin here", "Nūn sākinah & tanwīn", "Mīm sākinah", "Madd & completion"];
 const lessonTypes: { value: LessonType; label: string }[] = [
@@ -56,7 +57,7 @@ export default function TeacherMaterials() {
   const community = useListCommunityPosts(communityParams, { query: { queryKey: getListCommunityPostsQueryKey(communityParams), refetchInterval: 30_000, refetchOnWindowFocus: true } });
   const createCommunityPost = useCreateCommunityPost();
   const lessons = list.data ?? [];
-  const [page, setPage] = useState<"overview" | "library" | "resources" | "community" | "live">("overview");
+  const [page, setPage] = useState<"overview" | "library" | "resources" | "community" | "live" | "messages">("overview");
   const [openLiveOnEntry, setOpenLiveOnEntry] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"All lessons" | "Published" | "Draft">("All lessons");
@@ -186,6 +187,9 @@ export default function TeacherMaterials() {
           <button type="button" className={page === "community" ? "active" : ""} aria-current={page === "community" ? "page" : undefined} onClick={() => navigateToPage("community")} data-testid="nav-course-announcements">
             <MessageCircle size={17} /><span>Discussions &amp; updates</span>
           </button>
+          <button type="button" className={page === "messages" ? "active" : ""} aria-current={page === "messages" ? "page" : undefined} onClick={() => navigateToPage("messages")} data-testid="nav-class-messages">
+            <MessageCircle size={17} /><span>Messages</span>
+          </button>
         </nav>
         <div className="si-side-label si-links-label">COURSE LINKS</div>
         <nav className="si-nav si-link-nav" aria-label="Course actions">
@@ -213,11 +217,11 @@ export default function TeacherMaterials() {
           <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
-              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
-              <p>{page === "overview" ? "Choose a teaching task to get started." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : "Post a course update or start a discussion with your learners."}</p>
+              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : page === "messages" ? <>Private <em>messages.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
+              <p>{page === "overview" ? "Choose a teaching task to get started." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : page === "messages" ? "Answer course questions in a private one-to-one space with your learners." : "Post a course update or start a discussion with your learners."}</p>
             </div>
             <div className="si-welcome-actions">
-              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "overview" ? <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button> : page === "resources" || page === "live" ? null : <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>}
+              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "overview" ? <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button> : page === "resources" || page === "live" || page === "messages" ? null : <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>}
             </div>
           </section>
 
@@ -301,6 +305,8 @@ export default function TeacherMaterials() {
             </div>
           ) : page === "resources" ? (
             <ResourceLibrary mode="teacher" courseId={courseId} courseTitle="Tuhfatul Atfaal" autoOpenUpload={resourceUploadRequested} onAutoOpenUpload={() => setResourceUploadRequested(false)} />
+          ) : page === "messages" ? (
+            <ClassMessages courseId={courseId} mode="teacher" />
           ) : (
             <section className="si-community" aria-labelledby="si-community-title">
               <div className="si-community-head">
@@ -341,6 +347,7 @@ export default function TeacherMaterials() {
       <button type="button" aria-current={page === "library" ? "page" : undefined} onClick={() => navigateToPage("library")} data-testid="mobile-nav-lessons"><BookOpen size={18} /><span>Lessons</span></button>
       <button type="button" aria-current={page === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="mobile-nav-resources"><FolderOpen size={18} /><span>Resources</span></button>
       <button type="button" aria-current={page === "community" ? "page" : undefined} onClick={() => navigateToPage("community")} data-testid="mobile-nav-updates"><Megaphone size={18} /><span>Updates</span></button>
+      <button type="button" aria-current={page === "messages" ? "page" : undefined} onClick={() => navigateToPage("messages")} data-testid="mobile-nav-messages"><MessageCircle size={18} /><span>Messages</span></button>
       <button type="button" aria-label="Live classes" aria-current={page === "live" ? "page" : undefined} onClick={() => navigateToPage("live")} data-testid="mobile-nav-live"><CalendarDays size={18} /><span>Live</span></button>
     </nav>
 

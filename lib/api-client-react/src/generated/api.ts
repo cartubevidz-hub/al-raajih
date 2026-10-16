@@ -28,6 +28,12 @@ import type {
   AdminUser,
   AdminUserUpdate,
   AuthNotice,
+  ClassConversation,
+  ClassConversationInput,
+  ClassConversationReadReceipt,
+  ClassMessage,
+  ClassMessageInput,
+  ClassMessageParticipant,
   CommunityPost,
   CommunityPostInput,
   CommunityReply,
@@ -48,6 +54,8 @@ import type {
   LessonInput,
   LessonQuizAnswerInput,
   LessonQuizAnswerResult,
+  ListClassMessageConversationsParams,
+  ListClassMessageParticipantsParams,
   ListCommunityPostsParams,
   ListCourseResourcesParams,
   ListLessonsParams,
@@ -2135,6 +2143,465 @@ export const useCreateCommunityReply = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getCreateCommunityReplyMutationOptions(options));
+    }
+
+export const getListClassMessageParticipantsUrl = (params: ListClassMessageParticipantsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/class-messages/participants?${stringifiedParams}` : `/api/class-messages/participants`
+}
+
+/**
+ * @summary List course classmates and teachers eligible for private messages
+ */
+export const listClassMessageParticipants = async (params: ListClassMessageParticipantsParams, options?: RequestInit): Promise<ClassMessageParticipant[]> => {
+
+  return customFetch<ClassMessageParticipant[]>(getListClassMessageParticipantsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListClassMessageParticipantsQueryKey = (params?: ListClassMessageParticipantsParams,) => {
+    return [
+    `/api/class-messages/participants`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListClassMessageParticipantsQueryOptions = <TData = Awaited<ReturnType<typeof listClassMessageParticipants>>, TError = ErrorType<void>>(params: ListClassMessageParticipantsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listClassMessageParticipants>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListClassMessageParticipantsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listClassMessageParticipants>>> = ({ signal }) => listClassMessageParticipants(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listClassMessageParticipants>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListClassMessageParticipantsQueryResult = NonNullable<Awaited<ReturnType<typeof listClassMessageParticipants>>>
+export type ListClassMessageParticipantsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List course classmates and teachers eligible for private messages
+ */
+
+export function useListClassMessageParticipants<TData = Awaited<ReturnType<typeof listClassMessageParticipants>>, TError = ErrorType<void>>(
+ params: ListClassMessageParticipantsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listClassMessageParticipants>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListClassMessageParticipantsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListClassMessageConversationsUrl = (params: ListClassMessageConversationsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/class-messages/conversations?${stringifiedParams}` : `/api/class-messages/conversations`
+}
+
+/**
+ * @summary List the signed-in user's private class conversations
+ */
+export const listClassMessageConversations = async (params: ListClassMessageConversationsParams, options?: RequestInit): Promise<ClassConversation[]> => {
+
+  return customFetch<ClassConversation[]>(getListClassMessageConversationsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListClassMessageConversationsQueryKey = (params?: ListClassMessageConversationsParams,) => {
+    return [
+    `/api/class-messages/conversations`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListClassMessageConversationsQueryOptions = <TData = Awaited<ReturnType<typeof listClassMessageConversations>>, TError = ErrorType<void>>(params: ListClassMessageConversationsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listClassMessageConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListClassMessageConversationsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listClassMessageConversations>>> = ({ signal }) => listClassMessageConversations(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listClassMessageConversations>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListClassMessageConversationsQueryResult = NonNullable<Awaited<ReturnType<typeof listClassMessageConversations>>>
+export type ListClassMessageConversationsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List the signed-in user's private class conversations
+ */
+
+export function useListClassMessageConversations<TData = Awaited<ReturnType<typeof listClassMessageConversations>>, TError = ErrorType<void>>(
+ params: ListClassMessageConversationsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listClassMessageConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListClassMessageConversationsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateClassMessageConversationUrl = () => {
+
+
+
+
+  return `/api/class-messages/conversations`
+}
+
+/**
+ * @summary Start or reopen a private class conversation
+ */
+export const createClassMessageConversation = async (classConversationInput: ClassConversationInput, options?: RequestInit): Promise<ClassConversation> => {
+
+  return customFetch<ClassConversation>(getCreateClassMessageConversationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(classConversationInput)
+  }
+);}
+
+
+
+
+
+export const getCreateClassMessageConversationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createClassMessageConversation>>, TError,{data: BodyType<ClassConversationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createClassMessageConversation>>, TError,{data: BodyType<ClassConversationInput>}, TContext> => {
+
+const mutationKey = ['createClassMessageConversation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createClassMessageConversation>>, {data: BodyType<ClassConversationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createClassMessageConversation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateClassMessageConversationMutationResult = NonNullable<Awaited<ReturnType<typeof createClassMessageConversation>>>
+    export type CreateClassMessageConversationMutationBody = BodyType<ClassConversationInput>
+    export type CreateClassMessageConversationMutationError = ErrorType<void>
+
+    /**
+ * @summary Start or reopen a private class conversation
+ */
+export const useCreateClassMessageConversation = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createClassMessageConversation>>, TError,{data: BodyType<ClassConversationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createClassMessageConversation>>,
+        TError,
+        {data: BodyType<ClassConversationInput>},
+        TContext
+      > => {
+      return useMutation(getCreateClassMessageConversationMutationOptions(options));
+    }
+
+export const getListClassConversationMessagesUrl = (conversationId: string,) => {
+
+
+
+
+  return `/api/class-messages/conversations/${conversationId}/messages`
+}
+
+/**
+ * @summary Read messages in a private class conversation
+ */
+export const listClassConversationMessages = async (conversationId: string, options?: RequestInit): Promise<ClassMessage[]> => {
+
+  return customFetch<ClassMessage[]>(getListClassConversationMessagesUrl(conversationId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListClassConversationMessagesQueryKey = (conversationId: string,) => {
+    return [
+    `/api/class-messages/conversations/${conversationId}/messages`
+    ] as const;
+    }
+
+
+export const getListClassConversationMessagesQueryOptions = <TData = Awaited<ReturnType<typeof listClassConversationMessages>>, TError = ErrorType<void>>(conversationId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listClassConversationMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListClassConversationMessagesQueryKey(conversationId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listClassConversationMessages>>> = ({ signal }) => listClassConversationMessages(conversationId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: conversationId !== null && conversationId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listClassConversationMessages>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListClassConversationMessagesQueryResult = NonNullable<Awaited<ReturnType<typeof listClassConversationMessages>>>
+export type ListClassConversationMessagesQueryError = ErrorType<void>
+
+
+/**
+ * @summary Read messages in a private class conversation
+ */
+
+export function useListClassConversationMessages<TData = Awaited<ReturnType<typeof listClassConversationMessages>>, TError = ErrorType<void>>(
+ conversationId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listClassConversationMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListClassConversationMessagesQueryOptions(conversationId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSendClassMessageUrl = (conversationId: string,) => {
+
+
+
+
+  return `/api/class-messages/conversations/${conversationId}/messages`
+}
+
+/**
+ * @summary Send a private class message
+ */
+export const sendClassMessage = async (conversationId: string,
+    classMessageInput: ClassMessageInput, options?: RequestInit): Promise<ClassMessage> => {
+
+  return customFetch<ClassMessage>(getSendClassMessageUrl(conversationId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(classMessageInput)
+  }
+);}
+
+
+
+
+
+export const getSendClassMessageMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendClassMessage>>, TError,{conversationId: string;data: BodyType<ClassMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendClassMessage>>, TError,{conversationId: string;data: BodyType<ClassMessageInput>}, TContext> => {
+
+const mutationKey = ['sendClassMessage'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendClassMessage>>, {conversationId: string;data: BodyType<ClassMessageInput>}> = (props) => {
+          const {conversationId,data} = props ?? {};
+
+          return  sendClassMessage(conversationId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendClassMessageMutationResult = NonNullable<Awaited<ReturnType<typeof sendClassMessage>>>
+    export type SendClassMessageMutationBody = BodyType<ClassMessageInput>
+    export type SendClassMessageMutationError = ErrorType<void>
+
+    /**
+ * @summary Send a private class message
+ */
+export const useSendClassMessage = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendClassMessage>>, TError,{conversationId: string;data: BodyType<ClassMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendClassMessage>>,
+        TError,
+        {conversationId: string;data: BodyType<ClassMessageInput>},
+        TContext
+      > => {
+      return useMutation(getSendClassMessageMutationOptions(options));
+    }
+
+export const getMarkClassConversationReadUrl = (conversationId: string,) => {
+
+
+
+
+  return `/api/class-messages/conversations/${conversationId}/read`
+}
+
+/**
+ * @summary Mark a private class conversation as read
+ */
+export const markClassConversationRead = async (conversationId: string, options?: RequestInit): Promise<ClassConversationReadReceipt> => {
+
+  return customFetch<ClassConversationReadReceipt>(getMarkClassConversationReadUrl(conversationId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getMarkClassConversationReadMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markClassConversationRead>>, TError,{conversationId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof markClassConversationRead>>, TError,{conversationId: string}, TContext> => {
+
+const mutationKey = ['markClassConversationRead'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markClassConversationRead>>, {conversationId: string}> = (props) => {
+          const {conversationId} = props ?? {};
+
+          return  markClassConversationRead(conversationId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MarkClassConversationReadMutationResult = NonNullable<Awaited<ReturnType<typeof markClassConversationRead>>>
+
+    export type MarkClassConversationReadMutationError = ErrorType<void>
+
+    /**
+ * @summary Mark a private class conversation as read
+ */
+export const useMarkClassConversationRead = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markClassConversationRead>>, TError,{conversationId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof markClassConversationRead>>,
+        TError,
+        {conversationId: string},
+        TContext
+      > => {
+      return useMutation(getMarkClassConversationReadMutationOptions(options));
     }
 
 export const getListUpcomingLiveSessionsUrl = (params: ListUpcomingLiveSessionsParams,) => {

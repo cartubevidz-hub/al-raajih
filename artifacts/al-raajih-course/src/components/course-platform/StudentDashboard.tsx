@@ -1,17 +1,18 @@
 import { useMemo, useState } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, ExternalLink, LibraryBig,
-  FileText, FolderOpen, Home, LogOut, Megaphone, Play, Radio, Search, Video, X,
+  FileText, FolderOpen, Home, LogOut, Megaphone, MessageCircle, Play, Radio, Search, Video, X,
 } from "lucide-react";
 import type { CourseId, CourseLesson, LiveSession } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import CommunityFeed from "./CommunityFeed";
 import ResourceLibrary from "../resources/ResourceLibrary";
+import ClassMessages from "../class-messages/ClassMessages";
 import "./StudentDashboard.css";
 
 type LessonFilter = "all" | "in-progress" | "completed";
 type LessonUnit = [string, CourseLesson[]];
-export type StudentDashboardPage = "study" | "lessons" | "resources" | "progress" | "announcements";
+export type StudentDashboardPage = "study" | "lessons" | "resources" | "progress" | "announcements" | "messages";
 
 type StudentDashboardProps = {
   activePage: StudentDashboardPage;
@@ -71,7 +72,7 @@ export default function StudentDashboard({
   courseMark,
 }: StudentDashboardProps) {
   const [filter, setFilter] = useState<LessonFilter>("all");
-  const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : activePage === "resources" ? "Resources" : activePage === "progress" ? "Progress" : "Announcements";
+  const activePageLabel = activePage === "study" ? "My study" : activePage === "lessons" ? "Course lessons" : activePage === "resources" ? "Resources" : activePage === "progress" ? "Progress" : activePage === "messages" ? "Messages" : "Announcements";
   const navigateToPage = (page: StudentDashboardPage) => {
     onPageChange(page);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -121,6 +122,7 @@ export default function StudentDashboard({
             <button className={activePage === "resources" ? "active" : ""} type="button" aria-current={activePage === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="link-course-resources"><FolderOpen size={17} /><span>Resources</span></button>
             <button className={activePage === "progress" ? "active" : ""} type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="link-course-progress"><CheckCircle2 size={17} /><span>Progress</span></button>
             <button className={activePage === "announcements" ? "active" : ""} type="button" aria-current={activePage === "announcements" ? "page" : undefined} onClick={() => navigateToPage("announcements")} data-testid="link-course-announcements"><Megaphone size={17} /><span>Announcements</span></button>
+            <button className={activePage === "messages" ? "active" : ""} type="button" aria-current={activePage === "messages" ? "page" : undefined} onClick={() => navigateToPage("messages")} data-testid="link-class-messages"><MessageCircle size={17} /><span>Messages</span></button>
           </nav>
 
           <div className="sw-side-label sw-course-label">CURRENT COURSE</div>
@@ -292,6 +294,7 @@ export default function StudentDashboard({
             </>}
 
             {activePage === "announcements" && <CommunityFeed courseId={courseId} courseTitle={courseTitle} />}
+            {activePage === "messages" && <ClassMessages courseId={courseId} mode="student" />}
             {activePage === "resources" && <ResourceLibrary mode="student" courseId={courseId} courseTitle={courseTitle} />}
 
             <footer className="sw-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>{courseTitle.toUpperCase()} · STUDENT SPACE</span></footer>
@@ -304,6 +307,7 @@ export default function StudentDashboard({
           <button type="button" aria-current={activePage === "resources" ? "page" : undefined} onClick={() => navigateToPage("resources")} data-testid="mobile-link-resources"><FolderOpen size={18} /><span>Resources</span></button>
           <button type="button" aria-current={activePage === "progress" ? "page" : undefined} onClick={() => navigateToPage("progress")} data-testid="mobile-link-progress"><CheckCircle2 size={18} /><span>Progress</span></button>
           <button type="button" aria-current={activePage === "announcements" ? "page" : undefined} onClick={() => navigateToPage("announcements")} data-testid="mobile-link-announcements"><Megaphone size={18} /><span>Updates</span></button>
+          <button type="button" aria-current={activePage === "messages" ? "page" : undefined} onClick={() => navigateToPage("messages")} data-testid="mobile-link-messages"><MessageCircle size={18} /><span>Messages</span></button>
         </nav>
       </div>
     </main>

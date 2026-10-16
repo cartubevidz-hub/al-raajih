@@ -601,6 +601,148 @@ paths:
           description: Sign in to access the course
         "404":
           description: Course community post not found
+  /class-messages/participants:
+    get:
+      operationId: listClassMessageParticipants
+      summary: List course classmates and teachers eligible for private messages
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
+      responses:
+        "200":
+          description: Eligible private-message participants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassMessageParticipant"
+        "401":
+          description: Sign in to access private class messages
+        "403":
+          description: Course access is required
+  /class-messages/conversations:
+    get:
+      operationId: listClassMessageConversations
+      summary: List the signed-in user's private class conversations
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/CourseId"
+      responses:
+        "200":
+          description: Private conversations for the course
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassConversation"
+        "401":
+          description: Sign in to access private class messages
+        "403":
+          description: Course access is required
+    post:
+      operationId: createClassMessageConversation
+      summary: Start or reopen a private class conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassConversationInput"
+      responses:
+        "201":
+          description: Private conversation opened
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassConversation"
+        "400":
+          description: Invalid course or participant
+        "401":
+          description: Sign in to access private class messages
+        "403":
+          description: The selected participant is not assigned to this course
+  /class-messages/conversations/{conversationId}/messages:
+    parameters:
+      - name: conversationId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    get:
+      operationId: listClassConversationMessages
+      summary: Read messages in a private class conversation
+      responses:
+        "200":
+          description: Messages in the conversation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassMessage"
+        "401":
+          description: Sign in to access private class messages
+        "403":
+          description: This conversation is not available to the signed-in user
+        "404":
+          description: Conversation not found
+    post:
+      operationId: sendClassMessage
+      summary: Send a private class message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassMessageInput"
+      responses:
+        "201":
+          description: Private message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassMessage"
+        "400":
+          description: Invalid message
+        "401":
+          description: Sign in to access private class messages
+        "403":
+          description: This conversation is not available to the signed-in user
+        "404":
+          description: Conversation not found
+  /class-messages/conversations/{conversationId}/read:
+    parameters:
+      - name: conversationId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    post:
+      operationId: markClassConversationRead
+      summary: Mark a private class conversation as read
+      responses:
+        "200":
+          description: Conversation read status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassConversationReadReceipt"
+        "401":
+          description: Sign in to access private class messages
+        "403":
+          description: This conversation is not available to the signed-in user
+        "404":
+          description: Conversation not found
   /live-sessions:
     get:
       operationId: listUpcomingLiveSessions
@@ -1361,6 +1503,91 @@ components:
           type: string
           minLength: 1
           maxLength: 2000
+    ClassMessageParticipant:
+      type: object
+      required: [id, fullName, role]
+      properties:
+        id:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        fullName:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher, admin]
+    ClassConversationInput:
+      type: object
+      required: [courseId, participantId]
+      properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
+        participantId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    ClassConversationLatestMessage:
+      type: object
+      required: [body, senderId, createdAt]
+      properties:
+        body:
+          type: string
+        senderId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        createdAt:
+          type: string
+          format: date-time
+    ClassConversation:
+      type: object
+      required: [id, courseId, participant, latestMessage, unreadCount]
+      properties:
+        id:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        courseId:
+          $ref: "#/components/schemas/CourseId"
+        participant:
+          $ref: "#/components/schemas/ClassMessageParticipant"
+        latestMessage:
+          anyOf:
+            - $ref: "#/components/schemas/ClassConversationLatestMessage"
+            - type: "null"
+        unreadCount:
+          type: integer
+          minimum: 0
+    ClassMessage:
+      type: object
+      required: [id, conversationId, body, sender, createdAt]
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        body:
+          type: string
+        sender:
+          $ref: "#/components/schemas/ClassMessageParticipant"
+        createdAt:
+          type: string
+          format: date-time
+    ClassMessageInput:
+      type: object
+      required: [body]
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+    ClassConversationReadReceipt:
+      type: object
+      required: [conversationId, readAt]
+      properties:
+        conversationId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        readAt:
+          type: string
+          format: date-time
     CourseResourceUploadRequest:
       type: object
       required: [courseId, kind, fileName, size]

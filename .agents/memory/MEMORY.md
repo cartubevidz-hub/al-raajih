@@ -11,3 +11,4 @@
 - [Local image preview decoding](image-preview-decoding.md) — if Replit full-page previews show empty local image cards, confirm URLs and use synchronous decoding.
 - [Scholar portrait handling](scholar-portrait-handling.md) — preserve named scholars' facial features; use non-generative correction for photo touch-ups.
 - [Arabic and Qur’an teacher profiles](quran-teacher-privacy.md) — Keep the groups distinct: old-site Arabic portraits, text-only Qur’an teachers, scholar endorsements separate.
+- [OpenAPI UUID validation](openapi-uuid-validation.md) — use identifier patterns, not `format: uuid`, with the current generated Zod client.

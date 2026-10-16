@@ -899,6 +899,173 @@ export const CreateCommunityReplyResponse = zod.object({
 
 
 /**
+ * @summary List course classmates and teachers eligible for private messages
+ */
+export const ListClassMessageParticipantsQueryParams = zod.object({
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])
+})
+
+export const listClassMessageParticipantsResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListClassMessageParticipantsResponseItem = zod.object({
+  "id": zod.string().regex(listClassMessageParticipantsResponseIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+})
+export const ListClassMessageParticipantsResponse = zod.array(ListClassMessageParticipantsResponseItem)
+
+
+/**
+ * @summary List the signed-in user's private class conversations
+ */
+export const ListClassMessageConversationsQueryParams = zod.object({
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])
+})
+
+export const listClassMessageConversationsResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listClassMessageConversationsResponseParticipantIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listClassMessageConversationsResponseLatestMessageOneSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listClassMessageConversationsResponseUnreadCountMin = 0;
+
+
+
+export const ListClassMessageConversationsResponseItem = zod.object({
+  "id": zod.string().regex(listClassMessageConversationsResponseIdRegExp),
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
+  "participant": zod.object({
+  "id": zod.string().regex(listClassMessageConversationsResponseParticipantIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "latestMessage": zod.union([zod.object({
+  "body": zod.string(),
+  "senderId": zod.string().regex(listClassMessageConversationsResponseLatestMessageOneSenderIdRegExp),
+  "createdAt": zod.coerce.date()
+}),zod.null()]),
+  "unreadCount": zod.number().min(listClassMessageConversationsResponseUnreadCountMin)
+})
+export const ListClassMessageConversationsResponse = zod.array(ListClassMessageConversationsResponseItem)
+
+
+/**
+ * @summary Start or reopen a private class conversation
+ */
+export const createClassMessageConversationBodyParticipantIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const CreateClassMessageConversationBody = zod.object({
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
+  "participantId": zod.string().regex(createClassMessageConversationBodyParticipantIdRegExp)
+})
+
+export const createClassMessageConversationResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createClassMessageConversationResponseParticipantIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createClassMessageConversationResponseLatestMessageOneSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createClassMessageConversationResponseUnreadCountMin = 0;
+
+
+
+export const CreateClassMessageConversationResponse = zod.object({
+  "id": zod.string().regex(createClassMessageConversationResponseIdRegExp),
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
+  "participant": zod.object({
+  "id": zod.string().regex(createClassMessageConversationResponseParticipantIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "latestMessage": zod.union([zod.object({
+  "body": zod.string(),
+  "senderId": zod.string().regex(createClassMessageConversationResponseLatestMessageOneSenderIdRegExp),
+  "createdAt": zod.coerce.date()
+}),zod.null()]),
+  "unreadCount": zod.number().min(createClassMessageConversationResponseUnreadCountMin)
+})
+
+
+/**
+ * @summary Read messages in a private class conversation
+ */
+export const listClassConversationMessagesPathConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListClassConversationMessagesParams = zod.object({
+  "conversationId": zod.coerce.string().regex(listClassConversationMessagesPathConversationIdRegExp)
+})
+
+export const listClassConversationMessagesResponseConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listClassConversationMessagesResponseSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListClassConversationMessagesResponseItem = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.string().regex(listClassConversationMessagesResponseConversationIdRegExp),
+  "body": zod.string(),
+  "sender": zod.object({
+  "id": zod.string().regex(listClassConversationMessagesResponseSenderIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date()
+})
+export const ListClassConversationMessagesResponse = zod.array(ListClassConversationMessagesResponseItem)
+
+
+/**
+ * @summary Send a private class message
+ */
+export const sendClassMessagePathConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const SendClassMessageParams = zod.object({
+  "conversationId": zod.coerce.string().regex(sendClassMessagePathConversationIdRegExp)
+})
+
+export const sendClassMessageBodyBodyMax = 4000;
+
+
+
+export const SendClassMessageBody = zod.object({
+  "body": zod.string().min(1).max(sendClassMessageBodyBodyMax)
+})
+
+export const sendClassMessageResponseConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const sendClassMessageResponseSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const SendClassMessageResponse = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.string().regex(sendClassMessageResponseConversationIdRegExp),
+  "body": zod.string(),
+  "sender": zod.object({
+  "id": zod.string().regex(sendClassMessageResponseSenderIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Mark a private class conversation as read
+ */
+export const markClassConversationReadPathConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const MarkClassConversationReadParams = zod.object({
+  "conversationId": zod.coerce.string().regex(markClassConversationReadPathConversationIdRegExp)
+})
+
+export const markClassConversationReadResponseConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const MarkClassConversationReadResponse = zod.object({
+  "conversationId": zod.string().regex(markClassConversationReadResponseConversationIdRegExp),
+  "readAt": zod.coerce.date()
+})
+
+
+/**
  * @summary List active and upcoming course live sessions
  */
 export const ListUpcomingLiveSessionsQueryParams = zod.object({
