@@ -3,55 +3,85 @@ import { ArrowRight, ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone } f
 import { Link } from "wouter";
 import { PublicSiteShell, usePublicPageMeta } from "@/components/public-site-shell";
 import "@/styles/institute-refresh.css";
+import "@/styles/about-page.css";
 
 export function AboutPage() {
-  usePublicPageMeta("About the Institute", "Learn about Al-Raajih Institute’s mission and the qualified scholars and advisors guiding our Qur’anic and Arabic studies.");
+  usePublicPageMeta(
+    "About Al-Raajih Institute",
+    "A London institute for Qur’anic and Arabic study. Explore our learning pathways and meet the scholars who inform them.",
+  );
+  const scholars = [
+    {
+      index: "01",
+      field: "QUR’ANIC SCIENCES",
+      name: "Sheikh Mustafa Al-Asaar",
+      arabic: "الشيخ د. مصطفى الأعصر",
+      image: `${import.meta.env.BASE_URL}images/scholar-portraits/mustafa-al-asaar.png`,
+      description: "Professor at Al-Azhar University in Tanta, specialising in Qur’anic and Islamic sciences and Arabic. He holds ijazah in the minor and major ways and supervises postgraduate research.",
+    },
+    {
+      index: "02",
+      field: "QIRAA’AAT",
+      name: "Sheikh Muhammad Yunus Al-Ghalban",
+      arabic: "الشيخ محمد يونس غلبان الدسوقي",
+      image: `${import.meta.env.BASE_URL}images/scholar-portraits/muhammad-yunus-al-ghalban.png`,
+      description: "A student of Sheikh Al-Fadili Abu Layla, known for a short chain of transmission, ijazah in seven qira’at and a high isnad.",
+    },
+    {
+      index: "03",
+      field: "ARABIC & BALAGHAH",
+      name: "Sheikh Abdulrahman Fooda",
+      arabic: "الشيخ د. عبدالرحمن فودة",
+      image: `${import.meta.env.BASE_URL}images/scholar-portraits/abdulrahman-fooda.png`,
+      description: "Professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University, and a scholar of Qur’anic and general balaghah.",
+    },
+  ];
   return (
     <PublicSiteShell tone="light">
       <main id="public-main" className="institution-page about-page">
         <section className="editorial-hero">
           <p className="public-kicker">Al-Raajih Institute <span>/</span> Our purpose</p>
-          <h1>A living relationship<br />with the <em>Qur’an.</em></h1>
-          <p>We nurture a profound relationship with the Qur’an through recitation and memorisation—guided by qualified teachers and the recognised traditions of learning.</p>
-          <span className="editorial-hero-index">EST. IN TRADITION · OPEN TO ALL WHO SEEK</span>
+          <h1>Learning rooted<br />in the <em>tradition.</em></h1>
+          <p>A London institute for Qur’anic and Arabic study, rooted in established traditions of learning.</p>
+          <span className="editorial-hero-index">QUR’AN · ARABIC · GUIDED STUDY</span>
         </section>
         <section className="mission-section">
           <div className="section-number">01 <i /></div>
           <div className="mission-copy">
             <p className="public-kicker">Our mission</p>
-            <h2>Sound knowledge.<br /><em>Lasting connection.</em></h2>
-            <p>Our qualified teachers cover Tajweed, Qiraa’aat and memorisation. Tailored programs support lifelong learning and spiritual growth, helping students approach the Qur’an with understanding, discipline and reverence.</p>
-            <p>Traditional systems of transmission sit alongside accessible, guided online learning—so students can take meaningful steps from wherever they begin.</p>
+            <h2>Clear guidance.<br /><em>Sound learning.</em></h2>
+            <p>Study Qur’anic recitation, Tajweed, Qiraa’aat, memorisation and Arabic through structured courses.</p>
             <Link className="underlined-link" href="/roadmap">Explore the learning pathways <ArrowRight size={15} /></Link>
           </div>
         </section>
         <section className="scholars-section">
           <div className="scholars-heading">
             <p className="public-kicker">Scholars & advisors</p>
-            <h2>Guidance shaped<br />by scholarship.</h2>
-            <p>Our teaching is informed by the work and expertise of scholars whose studies span Qur’anic sciences, recitation and Arabic.</p>
+            <h2>Learn with<br /><em>scholarly guidance.</em></h2>
+            <p>Meet the scholars whose expertise informs our study of Qur’anic sciences, recitation and Arabic.</p>
+            <p className="about-swipe-hint"><span>Swipe to meet the scholars</span><i /></p>
           </div>
-          <div className="scholar-list">
-            <article className="scholar-entry">
-              <span className="scholar-index">01 / QUR’ANIC SCIENCES</span>
-              <h3>Sheikh Mustafa Al-Asaar</h3>
-              <p>Professor at Al-Azhar University in Tanta, specialising in Qur’anic and Islamic sciences and Arabic. He holds ijazah in the minor and major ways, supervises postgraduate research, and is an author.</p>
-            </article>
-            <article className="scholar-entry">
-              <span className="scholar-index">02 / QIRAA’AAT</span>
-              <h3>Sheikh Muhammad Yunus Al-Ghalban</h3>
-              <p>Known for a short chain of transmission, ijazah in seven qira’at and a high isnad. A student of Sheikh Al-Fadili Abu Layla, he has granted ijazah to notable reciters.</p>
-            </article>
-            <article className="scholar-entry">
-              <span className="scholar-index">03 / ARABIC & BALAGHAH</span>
-              <h3>Sheikh Abdulrahman Fooda</h3>
-              <p>A scholar of Qur’anic and general balaghah, and professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University. He authored Bustan El Huda and an index to Fath Al-Bari.</p>
-            </article>
+          <div className="about-scholar-rail" role="region" aria-label="Scholars and advisors" tabIndex={0}>
+            <div className="about-scholar-grid">
+              {scholars.map((scholar) => (
+                <article className={`about-scholar-card about-scholar-card-${scholar.index}`} key={scholar.index}>
+                  <figure className="about-scholar-portrait">
+                    <img src={scholar.image} alt={`Portrait of ${scholar.name}`} loading="eager" decoding="sync" />
+                    <figcaption><span>{scholar.index}</span><i />{scholar.field}</figcaption>
+                  </figure>
+                  <div className="about-scholar-copy">
+                    <h3>{scholar.name}</h3>
+                    <p className="about-scholar-arabic" lang="ar" dir="rtl">{scholar.arabic}</p>
+                    <p>{scholar.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
         <section className="about-next">
           <span className="public-kicker">Study with purpose</span>
-          <h2>Begin with a clear next step.</h2>
+          <h2>Find your next step.</h2>
           <Link className="light-button" href="/courses">Explore current courses <ArrowUpRight size={15} /></Link>
         </section>
       </main>
