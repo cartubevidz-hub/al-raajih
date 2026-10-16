@@ -18,7 +18,7 @@ export interface SignUpInput {
      */
   fullName: string;
   /**
-     * @minLength 1
+     * @minLength 10
      * @maxLength 128
      */
   password: string;

@@ -13,7 +13,7 @@ export interface PasswordResetInput {
      */
   token: string;
   /**
-     * @minLength 1
+     * @minLength 10
      * @maxLength 128
      */
   password: string;
