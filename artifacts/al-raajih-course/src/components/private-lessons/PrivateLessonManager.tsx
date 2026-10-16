@@ -13,7 +13,7 @@ import {
   type PrivateLessonInput,
   type PrivateLessonStudent,
 } from "@workspace/api-client-react";
-import { ArrowUpRight, CalendarDays, Clock3, Edit3, Link2, MessageCircle, Plus, ShieldCheck, Trash2, UserRound } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Clock3, Edit3, Link2, MessageCircle, Plus, Trash2, UserRound } from "lucide-react";
 import ClassMessages from "../class-messages/ClassMessages";
 import "./PrivateLessonManager.css";
 
@@ -200,9 +200,8 @@ export default function PrivateLessonManager() {
         <header className="plm-topbar">
           <a className="plm-brand" href="/teacher" aria-label="Al-Raajih Institute teacher home">
             <span className="plm-brand-mark" aria-hidden="true">ر</span>
-            <span><strong>AL-RAAJIH INSTITUTE</strong><small>PRIVATE TEACHING</small></span>
+            <span><strong>AL-RAAJIH INSTITUTE</strong></span>
           </a>
-          <span className="plm-top-note"><ShieldCheck size={15} aria-hidden="true" /> One-to-one teaching</span>
         </header>
 
         {(studentsQuery.isLoading || lessonsQuery.isLoading) ? (
@@ -222,11 +221,7 @@ export default function PrivateLessonManager() {
         ) : (
           <>
             <section className="plm-welcome">
-              <div>
-                <span className="plm-eyebrow"><i /> INSTRUCTOR VIEW <i /></span>
-                <h1>Private lessons<br /><em>with purpose.</em></h1>
-                <p>Keep individual teaching personal and organized. Schedule sessions, share secure meeting links, and stay in touch with your students.</p>
-              </div>
+              <h1>Private lessons</h1>
               <button className="plm-primary" type="button" onClick={() => openCreate()} disabled={!students.length} data-testid="button-schedule-private-lesson">
                 <Plus size={16} aria-hidden="true" /> Schedule a session
               </button>
@@ -238,7 +233,7 @@ export default function PrivateLessonManager() {
             <div className="plm-overview">
               <section className="plm-roster-panel" aria-labelledby="plm-students-title">
                 <div className="plm-section-heading">
-                  <div><span className="plm-kicker">YOUR ONE-TO-ONE ROSTER</span><h2 id="plm-students-title">Private students</h2></div>
+                  <div><h2 id="plm-students-title">Private students</h2></div>
                   <span className="plm-counter">{String(students.length).padStart(2, "0")}</span>
                 </div>
                 {students.length ? (
@@ -255,18 +250,16 @@ export default function PrivateLessonManager() {
                 ) : (
                   <div className="plm-empty plm-student-empty">
                     <UserRound size={21} aria-hidden="true" /><strong>No private students assigned</strong>
-                    <p>Students assigned to your private teaching roster will appear here. Contact an institute administrator if you expected a student.</p>
+                    <p>Ask an administrator to assign your students.</p>
                   </div>
                 )}
               </section>
 
               <aside className="plm-aside">
                 <section className="plm-summary-card">
-                  <span className="plm-kicker">YOUR TEACHING SPACE</span>
                   <div className="plm-summary-number">{students.length}<span>students</span></div>
                   <div className="plm-summary-divider" />
                   <div className="plm-summary-line"><CalendarDays size={15} aria-hidden="true" /><span>{lessons.filter(item => Date.parse(item.startsAt) >= Date.now()).length} upcoming sessions</span></div>
-                  <div className="plm-summary-line"><ShieldCheck size={15} aria-hidden="true" /><span>Private one-to-one schedule</span></div>
                   <p>Meeting times are entered in your local time zone: <strong>{timeZone}</strong>.</p>
                 </section>
               </aside>
@@ -274,7 +267,7 @@ export default function PrivateLessonManager() {
 
             <section className="plm-schedule" aria-labelledby="plm-schedule-title">
               <div className="plm-section-heading plm-schedule-heading">
-                <div><span className="plm-kicker">SCHEDULE &amp; FOLLOW-THROUGH</span><h2 id="plm-schedule-title">Private session schedule</h2></div>
+                <div><h2 id="plm-schedule-title">Schedule</h2></div>
                 <label className="plm-search"><span className="plm-search-icon" aria-hidden="true">⌕</span><input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a session or student" aria-label="Search private lessons" data-testid="input-search-private-lessons" /></label>
               </div>
               {filteredLessons.length ? (
@@ -285,7 +278,7 @@ export default function PrivateLessonManager() {
                 <div className="plm-empty">
                   <span className="plm-empty-icon"><CalendarDays size={20} aria-hidden="true" /></span>
                   <strong>{search ? "No sessions match that search." : "No private sessions scheduled"}</strong>
-                  <p>{search ? "Try another student name or session title." : students.length ? "Schedule an individual lesson when you are ready. The student will see the details and join link in their private learning space." : "Your session schedule will appear here once a private student is assigned and a lesson is scheduled."}</p>
+                  <p>{search ? "Try another student name or session title." : students.length ? "Students will see session details and the join link in their private learning space." : "Assign a private student before scheduling."}</p>
                   {!search && students.length > 0 && <button type="button" onClick={() => openCreate()} className="plm-text-action"><Plus size={14} /> Schedule the first session</button>}
                 </div>
               )}
@@ -294,13 +287,12 @@ export default function PrivateLessonManager() {
             <section className="plm-messaging" aria-label="Private messages with students">
               <div className="plm-message-intro">
                 <span className="plm-message-mark"><MessageCircle size={18} aria-hidden="true" /></span>
-                <div><span className="plm-kicker">STUDENT RELATIONSHIPS</span><h2>Private messages</h2><p>Continue one-to-one conversations with your assigned students.</p></div>
+                <div><h2>Private messages</h2></div>
               </div>
               {students.length ? <ClassMessages mode="teacher" privateOnly /> : (
-                <div className="plm-message-empty">Private messaging will be available when a student is assigned to your roster.</div>
+                <div className="plm-message-empty">Available when a private student is assigned.</div>
               )}
             </section>
-            <footer className="plm-footer"><span>AL-RAAJIH INSTITUTE</span><i /><span>TEACH WITH CARE · LEARN WITH CLARITY</span></footer>
           </>
         )}
       </div>
