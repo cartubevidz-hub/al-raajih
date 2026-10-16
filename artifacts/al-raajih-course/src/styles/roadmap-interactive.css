@@ -1,8 +1,8 @@
 .roadmap-interactive {
   --interactive-ink: #dedfd9;
   --interactive-heading: #f1efe8;
-  --interactive-accent: #c8b48d;
-  --interactive-accent-ink: #c4b18d;
+  --interactive-accent: #adbfca;
+  --interactive-accent-ink: #c5d0d5;
   --interactive-paper: #151816;
   --interactive-light: #1b1f1c;
   --interactive-line: rgba(225, 229, 221, .14);
@@ -355,8 +355,8 @@
 .timeline-stop.is-selected .timeline-dot {
   border-color: var(--interactive-accent);
   background: var(--interactive-accent);
-  color: #1d201b;
-  box-shadow: 0 0 0 3px rgba(200, 180, 141, .16);
+  color: #1b2226;
+  box-shadow: 0 0 0 3px rgba(173, 191, 202, .16);
   transform: scale(1.1);
 }
 
@@ -413,7 +413,7 @@
 .detail-large-number {
   display: block;
   margin-bottom: 11px;
-  color: rgba(200, 180, 141, .5);
+  color: rgba(173, 191, 202, .5);
   font-family: "Playfair Display", Georgia, serif;
   font-size: 17px;
   letter-spacing: .04em;
