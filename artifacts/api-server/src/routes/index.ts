@@ -8,6 +8,8 @@ import resourcesRouter from "./resources";
 import liveSessionsRouter from "./live-sessions";
 import coursesRouter from "./courses";
 import classMessagesRouter from "./class-messages";
+import privateLessonsRouter from "./private-lessons";
+import privateMessagesRouter from "./private-messages";
 
 const router: IRouter = Router();
 
@@ -20,5 +22,7 @@ router.use(resourcesRouter);
 router.use(liveSessionsRouter);
 router.use(coursesRouter);
 router.use(classMessagesRouter);
+router.use(privateLessonsRouter);
+router.use(privateMessagesRouter);
 
 export default router;

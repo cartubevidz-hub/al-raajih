@@ -12,6 +12,10 @@ import {
   UpdateAdminUserTeacherAssignmentsBody,
   UpdateAdminUserTeacherAssignmentsParams,
   UpdateAdminUserTeacherAssignmentsResponse,
+  UpdateAdminUserPrivateTeacherBody,
+  UpdateAdminUserPrivateTeacherParams,
+  UpdateAdminUserPrivateTeacherResponse,
+  type AdminPrivateTeacherAssignment,
   type AdminStudentTeacherAssignment,
 } from "@workspace/api-zod";
 import {
@@ -23,6 +27,7 @@ import {
   courseTeachersTable,
   db,
   studentTeacherAssignmentsTable,
+  privateStudentAssignmentsTable,
   teacherInvitationsTable,
 } from "@workspace/db";
 import { and, asc, eq, inArray, isNull, notInArray } from "drizzle-orm";
@@ -41,6 +46,7 @@ function adminUserOutput(
   courseIds: string[] = [],
   teachingCourseIds: string[] = [],
   teacherAssignments: AdminStudentTeacherAssignment[] = [],
+  privateTeacher: AdminPrivateTeacherAssignment | null = null,
 ) {
   return {
     id: user.id,
@@ -53,6 +59,7 @@ function adminUserOutput(
     courseIds: courseIds.filter(isCourseId),
     teachingCourseIds: teachingCourseIds.filter(isCourseId),
     teacherAssignments,
+    privateTeacher,
   };
 }
 
@@ -70,6 +77,23 @@ async function getStudentTeacherAssignments(studentId: string): Promise<AdminStu
     const courseId = isCourseId(row.courseId) ? row.courseId : null;
     return courseId ? [{ courseId, teacherId: row.teacherId, teacherName: row.teacherName }] : [];
   });
+}
+
+async function getPrivateTeacherAssignment(studentId: string): Promise<AdminPrivateTeacherAssignment | null> {
+  const [row] = await db
+    .select({
+      teacherId: privateStudentAssignmentsTable.teacherId,
+      teacherName: authUsersTable.fullName,
+    })
+    .from(privateStudentAssignmentsTable)
+    .innerJoin(authUsersTable, eq(authUsersTable.id, privateStudentAssignmentsTable.teacherId))
+    .where(and(
+      eq(privateStudentAssignmentsTable.studentId, studentId),
+      eq(authUsersTable.role, "teacher"),
+      isNull(authUsersTable.deactivatedAt),
+    ))
+    .limit(1);
+  return row ?? null;
 }
 
 router.use("/admin", async (request, response, next): Promise<void> => {
@@ -96,7 +120,7 @@ router.post("/admin/account-invitations", authRateLimit, async (request, respons
   const email = normalizeEmail(parsedBody.data.email);
   const courseIds = parsedBody.data.courseIds.filter(isCourseId);
   if (
-    !courseIds.length
+    (parsedBody.data.role === "teacher" && !courseIds.length)
     || courseIds.length !== parsedBody.data.courseIds.length
     || new Set(courseIds).size !== courseIds.length
   ) {
@@ -236,9 +260,21 @@ router.get("/admin/users", async (_request, response): Promise<void> => {
         .innerJoin(authUsersTable, eq(authUsersTable.id, studentTeacherAssignmentsTable.teacherId))
         .where(inArray(studentTeacherAssignmentsTable.studentId, userIds))
     : [];
+  const privateAssignments = userIds.length
+    ? await db
+      .select({
+        studentId: privateStudentAssignmentsTable.studentId,
+        teacherId: privateStudentAssignmentsTable.teacherId,
+        teacherName: authUsersTable.fullName,
+      })
+      .from(privateStudentAssignmentsTable)
+      .innerJoin(authUsersTable, eq(authUsersTable.id, privateStudentAssignmentsTable.teacherId))
+      .where(inArray(privateStudentAssignmentsTable.studentId, userIds))
+    : [];
   const studentCourseIds = new Map<string, string[]>();
   const teacherCourseIds = new Map<string, string[]>();
   const teachersByStudent = new Map<string, AdminStudentTeacherAssignment[]>();
+  const privateTeachersByStudent = new Map<string, AdminPrivateTeacherAssignment>();
   for (const assignment of enrollments) {
     studentCourseIds.set(assignment.userId, [...(studentCourseIds.get(assignment.userId) ?? []), assignment.courseId]);
   }
@@ -252,11 +288,18 @@ router.get("/admin/users", async (_request, response): Promise<void> => {
       { courseId: assignment.courseId, teacherId: assignment.teacherId, teacherName: assignment.teacherName },
     ]);
   }
+  for (const assignment of privateAssignments) {
+    privateTeachersByStudent.set(assignment.studentId, {
+      teacherId: assignment.teacherId,
+      teacherName: assignment.teacherName,
+    });
+  }
   response.json(ListAdminUsersResponse.parse(users.map((user) => adminUserOutput(
     user,
     studentCourseIds.get(user.id) ?? (user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"]),
     teacherCourseIds.get(user.id) ?? (user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"]),
     teachersByStudent.get(user.id) ?? [],
+    privateTeachersByStudent.get(user.id) ?? null,
   ))));
 });
 
@@ -294,6 +337,8 @@ router.patch("/admin/users/:id", async (request, response): Promise<void> => {
       await transaction.delete(courseTeachersTable).where(eq(courseTeachersTable.userId, current.id));
       await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.studentId, current.id));
       await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.teacherId, current.id));
+      await transaction.delete(privateStudentAssignmentsTable).where(eq(privateStudentAssignmentsTable.studentId, current.id));
+      await transaction.delete(privateStudentAssignmentsTable).where(eq(privateStudentAssignmentsTable.teacherId, current.id));
     }
 
     const [updated] = await transaction
@@ -308,6 +353,7 @@ router.patch("/admin/users/:id", async (request, response): Promise<void> => {
       await transaction.delete(teacherInvitationsTable).where(eq(teacherInvitationsTable.invitedBy, current.id));
       if (current.role === "teacher") {
         await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.teacherId, current.id));
+        await transaction.delete(privateStudentAssignmentsTable).where(eq(privateStudentAssignmentsTable.teacherId, current.id));
       }
     } else if (current.role === "teacher" && parsedBody.data.role === "student") {
       await transaction.delete(teacherInvitationsTable).where(eq(teacherInvitationsTable.invitedBy, current.id));
@@ -328,11 +374,15 @@ router.patch("/admin/users/:id", async (request, response): Promise<void> => {
   const teacherAssignments = result.user.role === "student"
     ? await getStudentTeacherAssignments(result.user.id)
     : [];
+  const privateTeacher = result.user.role === "student"
+    ? await getPrivateTeacherAssignment(result.user.id)
+    : null;
   response.json(UpdateAdminUserResponse.parse(adminUserOutput(
     result.user,
     result.user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"],
     result.user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"],
     teacherAssignments,
+    privateTeacher,
   )));
 });
 
@@ -489,6 +539,69 @@ router.put("/admin/users/:id/teacher-assignments", async (request, response): Pr
     return;
   }
   response.json(UpdateAdminUserTeacherAssignmentsResponse.parse({ assignments: result.assignments }));
+});
+
+router.put("/admin/users/:id/private-teacher", async (request, response): Promise<void> => {
+  const parsedParams = UpdateAdminUserPrivateTeacherParams.safeParse(request.params);
+  const parsedBody = UpdateAdminUserPrivateTeacherBody.safeParse(request.body);
+  if (!parsedParams.success || !parsedBody.success) {
+    response.status(400).json({ error: "Choose a valid private teacher." });
+    return;
+  }
+
+  const administrator = await getAuthenticatedUser(request);
+  if (!administrator) {
+    response.status(401).json({ error: "Sign in as an administrator." });
+    return;
+  }
+  const result = await db.transaction(async (transaction) => {
+    const [student] = await transaction
+      .select({ id: authUsersTable.id, role: authUsersTable.role })
+      .from(authUsersTable)
+      .where(eq(authUsersTable.id, parsedParams.data.id))
+      .for("update")
+      .limit(1);
+    if (!student || student.role !== "student") return { kind: "student_not_found" as const };
+
+    const teacherId = parsedBody.data.teacherId;
+    if (teacherId === null) {
+      await transaction.delete(privateStudentAssignmentsTable)
+        .where(eq(privateStudentAssignmentsTable.studentId, student.id));
+      return { kind: "updated" as const, assignment: null };
+    }
+
+    const [teacher] = await transaction
+      .select({ id: authUsersTable.id, fullName: authUsersTable.fullName })
+      .from(authUsersTable)
+      .where(and(
+        eq(authUsersTable.id, teacherId),
+        eq(authUsersTable.role, "teacher"),
+        isNull(authUsersTable.deactivatedAt),
+      ))
+      .limit(1);
+    if (!teacher) return { kind: "teacher_not_found" as const };
+
+    await transaction.insert(privateStudentAssignmentsTable)
+      .values({ studentId: student.id, teacherId: teacher.id, assignedBy: administrator.id })
+      .onConflictDoUpdate({
+        target: privateStudentAssignmentsTable.studentId,
+        set: { teacherId: teacher.id, assignedBy: administrator.id, assignedAt: new Date() },
+      });
+    return {
+      kind: "updated" as const,
+      assignment: { teacherId: teacher.id, teacherName: teacher.fullName },
+    };
+  });
+
+  if (result.kind === "student_not_found") {
+    response.status(404).json({ error: "Student account not found." });
+    return;
+  }
+  if (result.kind === "teacher_not_found") {
+    response.status(404).json({ error: "Choose an active teacher account." });
+    return;
+  }
+  response.json(UpdateAdminUserPrivateTeacherResponse.parse(result.assignment));
 });
 
 export default router;

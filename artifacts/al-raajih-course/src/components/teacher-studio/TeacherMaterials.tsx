@@ -16,6 +16,7 @@ import "./TeacherDashboard.css";
 import ResourceLibrary from "../resources/ResourceLibrary";
 import LiveSessionManager from "./LiveSessionManager";
 import ClassMessages from "../class-messages/ClassMessages";
+import PrivateLessonManager from "../private-lessons/PrivateLessonManager";
 
 const unitNames: LessonInput["unit"][] = ["Begin here", "Nūn sākinah & tanwīn", "Mīm sākinah", "Madd & completion"];
 const lessonTypes: { value: LessonType; label: string }[] = [
@@ -57,7 +58,7 @@ export default function TeacherMaterials() {
   const community = useListCommunityPosts(communityParams, { query: { queryKey: getListCommunityPostsQueryKey(communityParams), refetchInterval: 30_000, refetchOnWindowFocus: true } });
   const createCommunityPost = useCreateCommunityPost();
   const lessons = list.data ?? [];
-  const [page, setPage] = useState<"overview" | "library" | "resources" | "community" | "live" | "messages">("overview");
+  const [page, setPage] = useState<"overview" | "library" | "resources" | "community" | "live" | "messages" | "private-lessons">("overview");
   const [openLiveOnEntry, setOpenLiveOnEntry] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"All lessons" | "Published" | "Draft">("All lessons");
@@ -156,7 +157,10 @@ export default function TeacherMaterials() {
   };
 
   if (list.isLoading) return <main className="tm-state"><div><span className="tm-kicker">AL-RAAJIH · INSTRUCTOR SPACE</span><h1>Opening your studio</h1><p>Loading your lesson library.</p><i /><i /><i /></div></main>;
-  if (list.error) return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>The library is resting.</h1><p>{list.error.message}</p><button type="button" className="si-primary-button" onClick={() => void list.refetch()} data-testid="button-retry-lessons">Try again</button></div></main>;
+  if (list.error) {
+    if ((list.error as { status?: number }).status === 403) return <PrivateLessonManager />;
+    return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>The library is resting.</h1><p>{list.error.message}</p><button type="button" className="si-primary-button" onClick={() => void list.refetch()} data-testid="button-retry-lessons">Try again</button></div></main>;
+  }
 
   return <main className="si-app">
     <div className="si-shell">
@@ -190,6 +194,9 @@ export default function TeacherMaterials() {
           <button type="button" className={page === "messages" ? "active" : ""} aria-current={page === "messages" ? "page" : undefined} onClick={() => navigateToPage("messages")} data-testid="nav-class-messages">
             <MessageCircle size={17} /><span>Messages</span>
           </button>
+          <button type="button" className={page === "private-lessons" ? "active" : ""} aria-current={page === "private-lessons" ? "page" : undefined} onClick={() => navigateToPage("private-lessons")} data-testid="nav-private-lessons">
+            <UserPlus size={17} /><span>Private lessons</span>
+          </button>
         </nav>
         <div className="si-side-label si-links-label">COURSE LINKS</div>
         <nav className="si-nav si-link-nav" aria-label="Course actions">
@@ -217,15 +224,15 @@ export default function TeacherMaterials() {
           <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
-              <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : page === "messages" ? <>Private <em>messages.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
-              <p>{page === "overview" ? "Choose a teaching task to get started." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : page === "messages" ? "Answer course questions in a private one-to-one space with your learners." : "Post a course update or start a discussion with your learners."}</p>
+               <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : page === "messages" ? <>Private <em>messages.</em></> : page === "private-lessons" ? <>Private <em>lessons.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
+               <p>{page === "overview" ? "Choose a teaching task to get started." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : page === "messages" ? "Answer course questions in a private one-to-one space with your learners." : page === "private-lessons" ? "Schedule one-to-one lessons for your assigned private students." : "Post a course update or start a discussion with your learners."}</p>
             </div>
             <div className="si-welcome-actions">
-              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "overview" ? <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button> : page === "resources" || page === "live" || page === "messages" ? null : <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>}
+              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "overview" ? <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button> : page === "resources" || page === "live" || page === "messages" || page === "private-lessons" ? null : <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>}
             </div>
           </section>
 
-          {page === "overview" ? (
+          {page === "private-lessons" ? <PrivateLessonManager /> : page === "overview" ? (
             <div className="si-dashboard-grid">
               <div className="si-primary-column">
                 <section className="si-task-panel" aria-labelledby="si-task-title">

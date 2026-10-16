@@ -15,9 +15,6 @@ export interface AccountInvitationInput {
      */
   email: string;
   role: AccountInvitationInputRole;
-  /**
-     * @minItems 1
-     * @maxItems 3
-     */
+  /** @maxItems 3 */
   courseIds: CourseId[];
 }

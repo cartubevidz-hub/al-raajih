@@ -636,6 +636,277 @@ paths:
           description: Sign in to access the course
         "404":
           description: Course community post not found
+  /admin/users/{id}/private-teacher:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    put:
+      operationId: updateAdminUserPrivateTeacher
+      summary: Assign or remove a student's private-lesson teacher
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminPrivateTeacherAssignmentInput"
+      responses:
+        "200":
+          description: Private teacher assignment updated
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/AdminPrivateTeacherAssignment"
+                  - type: "null"
+        "401":
+          description: Sign in as an administrator
+        "403":
+          description: Administrator access is required
+        "404":
+          description: Student or teacher not found
+  /private-lessons/home:
+    get:
+      operationId: getPrivateLessonHome
+      summary: Get a private-only student's assigned teacher and upcoming lessons
+      responses:
+        "200":
+          description: Private learner home
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivateLessonHome"
+        "401":
+          description: Sign in to access private lessons
+        "403":
+          description: Student access is required
+  /teacher/private-students:
+    get:
+      operationId: listTeacherPrivateStudents
+      summary: List students privately assigned to the signed-in teacher
+      responses:
+        "200":
+          description: Assigned private students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PrivateLessonStudent"
+        "401":
+          description: Sign in to access private students
+        "403":
+          description: Teacher access is required
+  /teacher/private-lessons:
+    get:
+      operationId: listTeacherPrivateLessons
+      summary: List private lessons scheduled by the signed-in teacher
+      responses:
+        "200":
+          description: Scheduled private lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PrivateLesson"
+        "401":
+          description: Sign in to access private lessons
+        "403":
+          description: Teacher access is required
+    post:
+      operationId: createTeacherPrivateLesson
+      summary: Schedule a one-to-one private lesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrivateLessonInput"
+      responses:
+        "201":
+          description: Private lesson scheduled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivateLesson"
+        "400":
+          description: Invalid lesson details
+        "401":
+          description: Sign in to schedule private lessons
+        "403":
+          description: The student is not assigned to this teacher
+  /teacher/private-lessons/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    patch:
+      operationId: updateTeacherPrivateLesson
+      summary: Update a scheduled private lesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrivateLessonInput"
+      responses:
+        "200":
+          description: Private lesson updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivateLesson"
+        "400":
+          description: Invalid lesson details
+        "401":
+          description: Sign in to update private lessons
+        "404":
+          description: Private lesson not found
+    delete:
+      operationId: deleteTeacherPrivateLesson
+      summary: Remove a scheduled private lesson
+      responses:
+        "204":
+          description: Private lesson removed
+        "401":
+          description: Sign in to remove private lessons
+        "404":
+          description: Private lesson not found
+  /private-lessons/participants:
+    get:
+      operationId: listPrivateLessonMessageParticipants
+      summary: List the teacher or students eligible for private-lesson messages
+      responses:
+        "200":
+          description: Eligible private-lesson message participants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassMessageParticipant"
+        "401":
+          description: Sign in to access private-lesson messages
+        "403":
+          description: Private-lesson assignment is required
+  /private-lessons/conversations:
+    get:
+      operationId: listPrivateLessonConversations
+      summary: List private-lesson conversations for the signed-in user
+      responses:
+        "200":
+          description: Private-lesson conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PrivateConversation"
+        "401":
+          description: Sign in to access private-lesson messages
+        "403":
+          description: Private-lesson assignment is required
+    post:
+      operationId: createPrivateLessonConversation
+      summary: Start or reopen a conversation with the assigned private teacher or student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrivateConversationInput"
+      responses:
+        "201":
+          description: Private-lesson conversation opened
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivateConversation"
+        "401":
+          description: Sign in to access private-lesson messages
+        "403":
+          description: Private-lesson assignment is required
+  /private-lessons/conversations/{conversationId}/messages:
+    parameters:
+      - name: conversationId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    get:
+      operationId: listPrivateLessonConversationMessages
+      summary: Read messages in a private-lesson conversation
+      responses:
+        "200":
+          description: Messages in the conversation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClassMessage"
+        "401":
+          description: Sign in to access private-lesson messages
+        "403":
+          description: Conversation not available
+        "404":
+          description: Conversation not found
+    post:
+      operationId: sendPrivateLessonMessage
+      summary: Send a private-lesson message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassMessageInput"
+      responses:
+        "201":
+          description: Private-lesson message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassMessage"
+        "400":
+          description: Invalid message
+        "401":
+          description: Sign in to access private-lesson messages
+        "403":
+          description: Conversation not available
+        "404":
+          description: Conversation not found
+  /private-lessons/conversations/{conversationId}/read:
+    parameters:
+      - name: conversationId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    post:
+      operationId: markPrivateLessonConversationRead
+      summary: Mark a private-lesson conversation as read
+      responses:
+        "200":
+          description: Conversation read status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassConversationReadReceipt"
+        "401":
+          description: Sign in to access private-lesson messages
+        "403":
+          description: Conversation not available
+        "404":
+          description: Conversation not found
   /class-messages/participants:
     get:
       operationId: listClassMessageParticipants
@@ -1045,7 +1316,7 @@ components:
           enum: [student, teacher, admin]
     AdminUser:
       type: object
-      required: [id, email, fullName, role, emailVerifiedAt, deactivatedAt, createdAt, courseIds, teachingCourseIds, teacherAssignments]
+      required: [id, email, fullName, role, emailVerifiedAt, deactivatedAt, createdAt, courseIds, teachingCourseIds, teacherAssignments, privateTeacher]
       properties:
         id:
           type: string
@@ -1080,6 +1351,27 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AdminStudentTeacherAssignment"
+        privateTeacher:
+          anyOf:
+            - $ref: "#/components/schemas/AdminPrivateTeacherAssignment"
+            - type: "null"
+    AdminPrivateTeacherAssignment:
+      type: object
+      required: [teacherId, teacherName]
+      properties:
+        teacherId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        teacherName:
+          type: string
+    AdminPrivateTeacherAssignmentInput:
+      type: object
+      required: [teacherId]
+      properties:
+        teacherId:
+          type: ["string", "null"]
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+      additionalProperties: false
     AdminStudentTeacherAssignment:
       type: object
       required: [courseId, teacherId, teacherName]
@@ -1264,7 +1556,6 @@ components:
           enum: [student, teacher]
         courseIds:
           type: array
-          minItems: 1
           uniqueItems: true
           maxItems: 3
           items:
@@ -1665,6 +1956,116 @@ components:
         readAt:
           type: string
           format: date-time
+    PrivateConversation:
+      type: object
+      required: [id, participant, latestMessage, unreadCount]
+      properties:
+        id:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        participant:
+          $ref: "#/components/schemas/ClassMessageParticipant"
+        latestMessage:
+          anyOf:
+            - $ref: "#/components/schemas/ClassConversationLatestMessage"
+            - type: "null"
+        unreadCount:
+          type: integer
+          minimum: 0
+    PrivateConversationInput:
+      type: object
+      properties:
+        participantId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+      additionalProperties: false
+    PrivateLessonStudent:
+      type: object
+      required: [id, fullName]
+      properties:
+        id:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        fullName:
+          type: string
+    PrivateLessonInput:
+      type: object
+      required: [studentId, title, details, meetingUrl, startsAt, timeZone, durationMinutes]
+      properties:
+        studentId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        details:
+          type: string
+          maxLength: 2000
+        meetingUrl:
+          type: string
+          minLength: 1
+          maxLength: 2048
+        startsAt:
+          type: string
+          format: date-time
+        timeZone:
+          type: string
+          minLength: 1
+          maxLength: 100
+        durationMinutes:
+          type: integer
+          minimum: 15
+          maximum: 240
+      additionalProperties: false
+    PrivateLesson:
+      type: object
+      required: [id, studentId, studentName, teacherId, teacherName, title, details, meetingUrl, startsAt, timeZone, durationMinutes, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        studentName:
+          type: string
+        teacherId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        teacherName:
+          type: string
+        title:
+          type: string
+        details:
+          type: string
+        meetingUrl:
+          type: string
+          pattern: "^https://"
+        startsAt:
+          type: string
+          format: date-time
+        timeZone:
+          type: string
+        durationMinutes:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    PrivateLessonHome:
+      type: object
+      required: [teacher, sessions]
+      properties:
+        teacher:
+          anyOf:
+            - $ref: "#/components/schemas/ClassMessageParticipant"
+            - type: "null"
+        sessions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PrivateLesson"
     CourseResourceUploadRequest:
       type: object
       required: [courseId, kind, fileName, size]

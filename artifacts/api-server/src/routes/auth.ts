@@ -175,7 +175,7 @@ router.get("/auth/invitation", async (request, response): Promise<void> => {
       ? accountInvitation.role
       : null;
     const courseIds = accountInvitation.courseIds.filter(isCourseId);
-    if (!role || !courseIds.length) {
+    if (!role || (role === "teacher" && !courseIds.length)) {
       response.status(404).json({ error: "This invitation is invalid or has expired." });
       return;
     }
@@ -276,7 +276,10 @@ router.post("/auth/sign-up", authRateLimit, async (request, response): Promise<v
             throw new AuthFlowError("invalid_invitation");
           }
           assignedCourseIds = accountInvitation.courseIds.filter(isCourseId);
-          if (!assignedCourseIds.length || assignedCourseIds.length !== accountInvitation.courseIds.length) {
+          if (
+            (accountInvitation.role === "teacher" && !assignedCourseIds.length)
+            || assignedCourseIds.length !== accountInvitation.courseIds.length
+          ) {
             throw new AuthFlowError("invalid_invitation");
           }
           assignedRole = accountInvitation.role;

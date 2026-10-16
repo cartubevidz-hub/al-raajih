@@ -258,6 +258,7 @@ export const listAdminUsersResponseEmailMax = 254;
 
 export const listAdminUsersResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
 export const listAdminUsersResponseTeacherAssignmentsItemTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listAdminUsersResponsePrivateTeacherOneTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
 
 
 export const ListAdminUsersResponseItem = zod.object({
@@ -274,7 +275,11 @@ export const ListAdminUsersResponseItem = zod.object({
   "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
   "teacherId": zod.string().regex(listAdminUsersResponseTeacherAssignmentsItemTeacherIdRegExp),
   "teacherName": zod.string()
-}))
+})),
+  "privateTeacher": zod.union([zod.object({
+  "teacherId": zod.string().regex(listAdminUsersResponsePrivateTeacherOneTeacherIdRegExp),
+  "teacherName": zod.string()
+}),zod.null()])
 })
 export const ListAdminUsersResponse = zod.array(ListAdminUsersResponseItem)
 
@@ -293,7 +298,7 @@ export const createAccountInvitationBodyCourseIdsMax = 3;
 export const CreateAccountInvitationBody = zod.object({
   "email": zod.string().max(createAccountInvitationBodyEmailMax).regex(createAccountInvitationBodyEmailRegExp),
   "role": zod.enum(['student', 'teacher']),
-  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])).min(1).max(createAccountInvitationBodyCourseIdsMax)
+  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])).max(createAccountInvitationBodyCourseIdsMax)
 })
 
 export const createAccountInvitationResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
@@ -328,6 +333,7 @@ export const updateAdminUserResponseEmailMax = 254;
 
 export const updateAdminUserResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
 export const updateAdminUserResponseTeacherAssignmentsItemTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const updateAdminUserResponsePrivateTeacherOneTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
 
 
 export const UpdateAdminUserResponse = zod.object({
@@ -344,7 +350,11 @@ export const UpdateAdminUserResponse = zod.object({
   "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
   "teacherId": zod.string().regex(updateAdminUserResponseTeacherAssignmentsItemTeacherIdRegExp),
   "teacherName": zod.string()
-}))
+})),
+  "privateTeacher": zod.union([zod.object({
+  "teacherId": zod.string().regex(updateAdminUserResponsePrivateTeacherOneTeacherIdRegExp),
+  "teacherName": zod.string()
+}),zod.null()])
 })
 
 
@@ -940,6 +950,378 @@ export const CreateCommunityReplyResponse = zod.object({
   "role": zod.enum(['student', 'teacher', 'admin'])
 }),
   "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Assign or remove a student's private-lesson teacher
+ */
+export const updateAdminUserPrivateTeacherPathIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const UpdateAdminUserPrivateTeacherParams = zod.object({
+  "id": zod.coerce.string().regex(updateAdminUserPrivateTeacherPathIdRegExp)
+})
+
+export const updateAdminUserPrivateTeacherBodyTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const UpdateAdminUserPrivateTeacherBody = zod.object({
+  "teacherId": zod.string().regex(updateAdminUserPrivateTeacherBodyTeacherIdRegExp).nullable()
+})
+
+export const updateAdminUserPrivateTeacherResponseOneTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const UpdateAdminUserPrivateTeacherResponse = zod.union([zod.object({
+  "teacherId": zod.string().regex(updateAdminUserPrivateTeacherResponseOneTeacherIdRegExp),
+  "teacherName": zod.string()
+}),zod.null()])
+
+
+/**
+ * @summary Get a private-only student's assigned teacher and upcoming lessons
+ */
+export const getPrivateLessonHomeResponseTeacherOneIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const getPrivateLessonHomeResponseSessionsItemStudentIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const getPrivateLessonHomeResponseSessionsItemTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const getPrivateLessonHomeResponseSessionsItemMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const GetPrivateLessonHomeResponse = zod.object({
+  "teacher": zod.union([zod.object({
+  "id": zod.string().regex(getPrivateLessonHomeResponseTeacherOneIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),zod.null()]),
+  "sessions": zod.array(zod.object({
+  "id": zod.number(),
+  "studentId": zod.string().regex(getPrivateLessonHomeResponseSessionsItemStudentIdRegExp),
+  "studentName": zod.string(),
+  "teacherId": zod.string().regex(getPrivateLessonHomeResponseSessionsItemTeacherIdRegExp),
+  "teacherName": zod.string(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(getPrivateLessonHomeResponseSessionsItemMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * @summary List students privately assigned to the signed-in teacher
+ */
+export const listTeacherPrivateStudentsResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListTeacherPrivateStudentsResponseItem = zod.object({
+  "id": zod.string().regex(listTeacherPrivateStudentsResponseIdRegExp),
+  "fullName": zod.string()
+})
+export const ListTeacherPrivateStudentsResponse = zod.array(ListTeacherPrivateStudentsResponseItem)
+
+
+/**
+ * @summary List private lessons scheduled by the signed-in teacher
+ */
+export const listTeacherPrivateLessonsResponseStudentIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listTeacherPrivateLessonsResponseTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listTeacherPrivateLessonsResponseMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const ListTeacherPrivateLessonsResponseItem = zod.object({
+  "id": zod.number(),
+  "studentId": zod.string().regex(listTeacherPrivateLessonsResponseStudentIdRegExp),
+  "studentName": zod.string(),
+  "teacherId": zod.string().regex(listTeacherPrivateLessonsResponseTeacherIdRegExp),
+  "teacherName": zod.string(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(listTeacherPrivateLessonsResponseMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListTeacherPrivateLessonsResponse = zod.array(ListTeacherPrivateLessonsResponseItem)
+
+
+/**
+ * @summary Schedule a one-to-one private lesson
+ */
+export const createTeacherPrivateLessonBodyStudentIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createTeacherPrivateLessonBodyTitleMax = 200;
+
+export const createTeacherPrivateLessonBodyDetailsMax = 2000;
+
+export const createTeacherPrivateLessonBodyMeetingUrlMax = 2048;
+
+export const createTeacherPrivateLessonBodyTimeZoneMax = 100;
+
+export const createTeacherPrivateLessonBodyDurationMinutesMin = 15;
+export const createTeacherPrivateLessonBodyDurationMinutesMax = 240;
+
+
+
+export const CreateTeacherPrivateLessonBody = zod.object({
+  "studentId": zod.string().regex(createTeacherPrivateLessonBodyStudentIdRegExp),
+  "title": zod.string().min(1).max(createTeacherPrivateLessonBodyTitleMax),
+  "details": zod.string().max(createTeacherPrivateLessonBodyDetailsMax),
+  "meetingUrl": zod.string().min(1).max(createTeacherPrivateLessonBodyMeetingUrlMax),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string().min(1).max(createTeacherPrivateLessonBodyTimeZoneMax),
+  "durationMinutes": zod.number().min(createTeacherPrivateLessonBodyDurationMinutesMin).max(createTeacherPrivateLessonBodyDurationMinutesMax)
+})
+
+export const createTeacherPrivateLessonResponseStudentIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createTeacherPrivateLessonResponseTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createTeacherPrivateLessonResponseMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const CreateTeacherPrivateLessonResponse = zod.object({
+  "id": zod.number(),
+  "studentId": zod.string().regex(createTeacherPrivateLessonResponseStudentIdRegExp),
+  "studentName": zod.string(),
+  "teacherId": zod.string().regex(createTeacherPrivateLessonResponseTeacherIdRegExp),
+  "teacherName": zod.string(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(createTeacherPrivateLessonResponseMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Update a scheduled private lesson
+ */
+
+
+
+export const UpdateTeacherPrivateLessonParams = zod.object({
+  "id": zod.coerce.number().min(1)
+})
+
+export const updateTeacherPrivateLessonBodyStudentIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const updateTeacherPrivateLessonBodyTitleMax = 200;
+
+export const updateTeacherPrivateLessonBodyDetailsMax = 2000;
+
+export const updateTeacherPrivateLessonBodyMeetingUrlMax = 2048;
+
+export const updateTeacherPrivateLessonBodyTimeZoneMax = 100;
+
+export const updateTeacherPrivateLessonBodyDurationMinutesMin = 15;
+export const updateTeacherPrivateLessonBodyDurationMinutesMax = 240;
+
+
+
+export const UpdateTeacherPrivateLessonBody = zod.object({
+  "studentId": zod.string().regex(updateTeacherPrivateLessonBodyStudentIdRegExp),
+  "title": zod.string().min(1).max(updateTeacherPrivateLessonBodyTitleMax),
+  "details": zod.string().max(updateTeacherPrivateLessonBodyDetailsMax),
+  "meetingUrl": zod.string().min(1).max(updateTeacherPrivateLessonBodyMeetingUrlMax),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string().min(1).max(updateTeacherPrivateLessonBodyTimeZoneMax),
+  "durationMinutes": zod.number().min(updateTeacherPrivateLessonBodyDurationMinutesMin).max(updateTeacherPrivateLessonBodyDurationMinutesMax)
+})
+
+export const updateTeacherPrivateLessonResponseStudentIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const updateTeacherPrivateLessonResponseTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const updateTeacherPrivateLessonResponseMeetingUrlRegExp = new RegExp('^https:/');
+
+
+export const UpdateTeacherPrivateLessonResponse = zod.object({
+  "id": zod.number(),
+  "studentId": zod.string().regex(updateTeacherPrivateLessonResponseStudentIdRegExp),
+  "studentName": zod.string(),
+  "teacherId": zod.string().regex(updateTeacherPrivateLessonResponseTeacherIdRegExp),
+  "teacherName": zod.string(),
+  "title": zod.string(),
+  "details": zod.string(),
+  "meetingUrl": zod.string().regex(updateTeacherPrivateLessonResponseMeetingUrlRegExp),
+  "startsAt": zod.coerce.date(),
+  "timeZone": zod.string(),
+  "durationMinutes": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Remove a scheduled private lesson
+ */
+
+
+
+export const DeleteTeacherPrivateLessonParams = zod.object({
+  "id": zod.coerce.number().min(1)
+})
+
+export const DeleteTeacherPrivateLessonResponse = zod.void()
+
+
+/**
+ * @summary List the teacher or students eligible for private-lesson messages
+ */
+export const listPrivateLessonMessageParticipantsResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListPrivateLessonMessageParticipantsResponseItem = zod.object({
+  "id": zod.string().regex(listPrivateLessonMessageParticipantsResponseIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+})
+export const ListPrivateLessonMessageParticipantsResponse = zod.array(ListPrivateLessonMessageParticipantsResponseItem)
+
+
+/**
+ * @summary List private-lesson conversations for the signed-in user
+ */
+export const listPrivateLessonConversationsResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listPrivateLessonConversationsResponseParticipantIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listPrivateLessonConversationsResponseLatestMessageOneSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listPrivateLessonConversationsResponseUnreadCountMin = 0;
+
+
+
+export const ListPrivateLessonConversationsResponseItem = zod.object({
+  "id": zod.string().regex(listPrivateLessonConversationsResponseIdRegExp),
+  "participant": zod.object({
+  "id": zod.string().regex(listPrivateLessonConversationsResponseParticipantIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "latestMessage": zod.union([zod.object({
+  "body": zod.string(),
+  "senderId": zod.string().regex(listPrivateLessonConversationsResponseLatestMessageOneSenderIdRegExp),
+  "createdAt": zod.coerce.date()
+}),zod.null()]),
+  "unreadCount": zod.number().min(listPrivateLessonConversationsResponseUnreadCountMin)
+})
+export const ListPrivateLessonConversationsResponse = zod.array(ListPrivateLessonConversationsResponseItem)
+
+
+/**
+ * @summary Start or reopen a conversation with the assigned private teacher or student
+ */
+export const createPrivateLessonConversationBodyParticipantIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const CreatePrivateLessonConversationBody = zod.object({
+  "participantId": zod.string().regex(createPrivateLessonConversationBodyParticipantIdRegExp).optional()
+})
+
+export const createPrivateLessonConversationResponseIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createPrivateLessonConversationResponseParticipantIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createPrivateLessonConversationResponseLatestMessageOneSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const createPrivateLessonConversationResponseUnreadCountMin = 0;
+
+
+
+export const CreatePrivateLessonConversationResponse = zod.object({
+  "id": zod.string().regex(createPrivateLessonConversationResponseIdRegExp),
+  "participant": zod.object({
+  "id": zod.string().regex(createPrivateLessonConversationResponseParticipantIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "latestMessage": zod.union([zod.object({
+  "body": zod.string(),
+  "senderId": zod.string().regex(createPrivateLessonConversationResponseLatestMessageOneSenderIdRegExp),
+  "createdAt": zod.coerce.date()
+}),zod.null()]),
+  "unreadCount": zod.number().min(createPrivateLessonConversationResponseUnreadCountMin)
+})
+
+
+/**
+ * @summary Read messages in a private-lesson conversation
+ */
+export const listPrivateLessonConversationMessagesPathConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListPrivateLessonConversationMessagesParams = zod.object({
+  "conversationId": zod.coerce.string().regex(listPrivateLessonConversationMessagesPathConversationIdRegExp)
+})
+
+export const listPrivateLessonConversationMessagesResponseConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const listPrivateLessonConversationMessagesResponseSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const ListPrivateLessonConversationMessagesResponseItem = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.string().regex(listPrivateLessonConversationMessagesResponseConversationIdRegExp),
+  "body": zod.string(),
+  "sender": zod.object({
+  "id": zod.string().regex(listPrivateLessonConversationMessagesResponseSenderIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date()
+})
+export const ListPrivateLessonConversationMessagesResponse = zod.array(ListPrivateLessonConversationMessagesResponseItem)
+
+
+/**
+ * @summary Send a private-lesson message
+ */
+export const sendPrivateLessonMessagePathConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const SendPrivateLessonMessageParams = zod.object({
+  "conversationId": zod.coerce.string().regex(sendPrivateLessonMessagePathConversationIdRegExp)
+})
+
+export const sendPrivateLessonMessageBodyBodyMax = 4000;
+
+
+
+export const SendPrivateLessonMessageBody = zod.object({
+  "body": zod.string().min(1).max(sendPrivateLessonMessageBodyBodyMax)
+})
+
+export const sendPrivateLessonMessageResponseConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const sendPrivateLessonMessageResponseSenderIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const SendPrivateLessonMessageResponse = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.string().regex(sendPrivateLessonMessageResponseConversationIdRegExp),
+  "body": zod.string(),
+  "sender": zod.object({
+  "id": zod.string().regex(sendPrivateLessonMessageResponseSenderIdRegExp),
+  "fullName": zod.string(),
+  "role": zod.enum(['student', 'teacher', 'admin'])
+}),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Mark a private-lesson conversation as read
+ */
+export const markPrivateLessonConversationReadPathConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const MarkPrivateLessonConversationReadParams = zod.object({
+  "conversationId": zod.coerce.string().regex(markPrivateLessonConversationReadPathConversationIdRegExp)
+})
+
+export const markPrivateLessonConversationReadResponseConversationIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const MarkPrivateLessonConversationReadResponse = zod.object({
+  "conversationId": zod.string().regex(markPrivateLessonConversationReadResponseConversationIdRegExp),
+  "readAt": zod.coerce.date()
 })
 
 

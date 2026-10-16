@@ -25,6 +25,8 @@ import type {
   AccountInvitationReceipt,
   AdminCourseAccess,
   AdminCourseAccessInput,
+  AdminPrivateTeacherAssignment,
+  AdminPrivateTeacherAssignmentInput,
   AdminTeacherAssignments,
   AdminTeacherAssignmentsInput,
   AdminUser,
@@ -69,6 +71,12 @@ import type {
   OneTimeTokenInput,
   PasswordResetInput,
   PortalAccess,
+  PrivateConversation,
+  PrivateConversationInput,
+  PrivateLesson,
+  PrivateLessonHome,
+  PrivateLessonInput,
+  PrivateLessonStudent,
   SignUpInput,
   TeacherInvitationInput,
   TeacherInvitationReceipt,
@@ -2217,6 +2225,968 @@ export const useCreateCommunityReply = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getCreateCommunityReplyMutationOptions(options));
+    }
+
+export const getUpdateAdminUserPrivateTeacherUrl = (id: string,) => {
+
+
+
+
+  return `/api/admin/users/${id}/private-teacher`
+}
+
+/**
+ * @summary Assign or remove a student's private-lesson teacher
+ */
+export const updateAdminUserPrivateTeacher = async (id: string,
+    adminPrivateTeacherAssignmentInput: AdminPrivateTeacherAssignmentInput, options?: RequestInit): Promise<AdminPrivateTeacherAssignment | null> => {
+
+  return customFetch<AdminPrivateTeacherAssignment | null>(getUpdateAdminUserPrivateTeacherUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(adminPrivateTeacherAssignmentInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminUserPrivateTeacherMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserPrivateTeacher>>, TError,{id: string;data: BodyType<AdminPrivateTeacherAssignmentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserPrivateTeacher>>, TError,{id: string;data: BodyType<AdminPrivateTeacherAssignmentInput>}, TContext> => {
+
+const mutationKey = ['updateAdminUserPrivateTeacher'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminUserPrivateTeacher>>, {id: string;data: BodyType<AdminPrivateTeacherAssignmentInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateAdminUserPrivateTeacher(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminUserPrivateTeacherMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminUserPrivateTeacher>>>
+    export type UpdateAdminUserPrivateTeacherMutationBody = BodyType<AdminPrivateTeacherAssignmentInput>
+    export type UpdateAdminUserPrivateTeacherMutationError = ErrorType<void>
+
+    /**
+ * @summary Assign or remove a student's private-lesson teacher
+ */
+export const useUpdateAdminUserPrivateTeacher = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserPrivateTeacher>>, TError,{id: string;data: BodyType<AdminPrivateTeacherAssignmentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminUserPrivateTeacher>>,
+        TError,
+        {id: string;data: BodyType<AdminPrivateTeacherAssignmentInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateAdminUserPrivateTeacherMutationOptions(options));
+    }
+
+export const getGetPrivateLessonHomeUrl = () => {
+
+
+
+
+  return `/api/private-lessons/home`
+}
+
+/**
+ * @summary Get a private-only student's assigned teacher and upcoming lessons
+ */
+export const getPrivateLessonHome = async ( options?: RequestInit): Promise<PrivateLessonHome> => {
+
+  return customFetch<PrivateLessonHome>(getGetPrivateLessonHomeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPrivateLessonHomeQueryKey = () => {
+    return [
+    `/api/private-lessons/home`
+    ] as const;
+    }
+
+
+export const getGetPrivateLessonHomeQueryOptions = <TData = Awaited<ReturnType<typeof getPrivateLessonHome>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPrivateLessonHome>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPrivateLessonHomeQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPrivateLessonHome>>> = ({ signal }) => getPrivateLessonHome({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPrivateLessonHome>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetPrivateLessonHomeQueryResult = NonNullable<Awaited<ReturnType<typeof getPrivateLessonHome>>>
+export type GetPrivateLessonHomeQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a private-only student's assigned teacher and upcoming lessons
+ */
+
+export function useGetPrivateLessonHome<TData = Awaited<ReturnType<typeof getPrivateLessonHome>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPrivateLessonHome>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetPrivateLessonHomeQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListTeacherPrivateStudentsUrl = () => {
+
+
+
+
+  return `/api/teacher/private-students`
+}
+
+/**
+ * @summary List students privately assigned to the signed-in teacher
+ */
+export const listTeacherPrivateStudents = async ( options?: RequestInit): Promise<PrivateLessonStudent[]> => {
+
+  return customFetch<PrivateLessonStudent[]>(getListTeacherPrivateStudentsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTeacherPrivateStudentsQueryKey = () => {
+    return [
+    `/api/teacher/private-students`
+    ] as const;
+    }
+
+
+export const getListTeacherPrivateStudentsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherPrivateStudents>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherPrivateStudents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTeacherPrivateStudentsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherPrivateStudents>>> = ({ signal }) => listTeacherPrivateStudents({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTeacherPrivateStudents>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTeacherPrivateStudentsQueryResult = NonNullable<Awaited<ReturnType<typeof listTeacherPrivateStudents>>>
+export type ListTeacherPrivateStudentsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List students privately assigned to the signed-in teacher
+ */
+
+export function useListTeacherPrivateStudents<TData = Awaited<ReturnType<typeof listTeacherPrivateStudents>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherPrivateStudents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTeacherPrivateStudentsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListTeacherPrivateLessonsUrl = () => {
+
+
+
+
+  return `/api/teacher/private-lessons`
+}
+
+/**
+ * @summary List private lessons scheduled by the signed-in teacher
+ */
+export const listTeacherPrivateLessons = async ( options?: RequestInit): Promise<PrivateLesson[]> => {
+
+  return customFetch<PrivateLesson[]>(getListTeacherPrivateLessonsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTeacherPrivateLessonsQueryKey = () => {
+    return [
+    `/api/teacher/private-lessons`
+    ] as const;
+    }
+
+
+export const getListTeacherPrivateLessonsQueryOptions = <TData = Awaited<ReturnType<typeof listTeacherPrivateLessons>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherPrivateLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTeacherPrivateLessonsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTeacherPrivateLessons>>> = ({ signal }) => listTeacherPrivateLessons({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTeacherPrivateLessons>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTeacherPrivateLessonsQueryResult = NonNullable<Awaited<ReturnType<typeof listTeacherPrivateLessons>>>
+export type ListTeacherPrivateLessonsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List private lessons scheduled by the signed-in teacher
+ */
+
+export function useListTeacherPrivateLessons<TData = Awaited<ReturnType<typeof listTeacherPrivateLessons>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTeacherPrivateLessons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTeacherPrivateLessonsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateTeacherPrivateLessonUrl = () => {
+
+
+
+
+  return `/api/teacher/private-lessons`
+}
+
+/**
+ * @summary Schedule a one-to-one private lesson
+ */
+export const createTeacherPrivateLesson = async (privateLessonInput: PrivateLessonInput, options?: RequestInit): Promise<PrivateLesson> => {
+
+  return customFetch<PrivateLesson>(getCreateTeacherPrivateLessonUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(privateLessonInput)
+  }
+);}
+
+
+
+
+
+export const getCreateTeacherPrivateLessonMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacherPrivateLesson>>, TError,{data: BodyType<PrivateLessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createTeacherPrivateLesson>>, TError,{data: BodyType<PrivateLessonInput>}, TContext> => {
+
+const mutationKey = ['createTeacherPrivateLesson'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTeacherPrivateLesson>>, {data: BodyType<PrivateLessonInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createTeacherPrivateLesson(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateTeacherPrivateLessonMutationResult = NonNullable<Awaited<ReturnType<typeof createTeacherPrivateLesson>>>
+    export type CreateTeacherPrivateLessonMutationBody = BodyType<PrivateLessonInput>
+    export type CreateTeacherPrivateLessonMutationError = ErrorType<void>
+
+    /**
+ * @summary Schedule a one-to-one private lesson
+ */
+export const useCreateTeacherPrivateLesson = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacherPrivateLesson>>, TError,{data: BodyType<PrivateLessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createTeacherPrivateLesson>>,
+        TError,
+        {data: BodyType<PrivateLessonInput>},
+        TContext
+      > => {
+      return useMutation(getCreateTeacherPrivateLessonMutationOptions(options));
+    }
+
+export const getUpdateTeacherPrivateLessonUrl = (id: number,) => {
+
+
+
+
+  return `/api/teacher/private-lessons/${id}`
+}
+
+/**
+ * @summary Update a scheduled private lesson
+ */
+export const updateTeacherPrivateLesson = async (id: number,
+    privateLessonInput: PrivateLessonInput, options?: RequestInit): Promise<PrivateLesson> => {
+
+  return customFetch<PrivateLesson>(getUpdateTeacherPrivateLessonUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(privateLessonInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateTeacherPrivateLessonMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTeacherPrivateLesson>>, TError,{id: number;data: BodyType<PrivateLessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateTeacherPrivateLesson>>, TError,{id: number;data: BodyType<PrivateLessonInput>}, TContext> => {
+
+const mutationKey = ['updateTeacherPrivateLesson'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTeacherPrivateLesson>>, {id: number;data: BodyType<PrivateLessonInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateTeacherPrivateLesson(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateTeacherPrivateLessonMutationResult = NonNullable<Awaited<ReturnType<typeof updateTeacherPrivateLesson>>>
+    export type UpdateTeacherPrivateLessonMutationBody = BodyType<PrivateLessonInput>
+    export type UpdateTeacherPrivateLessonMutationError = ErrorType<void>
+
+    /**
+ * @summary Update a scheduled private lesson
+ */
+export const useUpdateTeacherPrivateLesson = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTeacherPrivateLesson>>, TError,{id: number;data: BodyType<PrivateLessonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateTeacherPrivateLesson>>,
+        TError,
+        {id: number;data: BodyType<PrivateLessonInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateTeacherPrivateLessonMutationOptions(options));
+    }
+
+export const getDeleteTeacherPrivateLessonUrl = (id: number,) => {
+
+
+
+
+  return `/api/teacher/private-lessons/${id}`
+}
+
+/**
+ * @summary Remove a scheduled private lesson
+ */
+export const deleteTeacherPrivateLesson = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteTeacherPrivateLessonUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteTeacherPrivateLessonMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteTeacherPrivateLesson>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteTeacherPrivateLesson>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteTeacherPrivateLesson'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteTeacherPrivateLesson>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteTeacherPrivateLesson(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteTeacherPrivateLessonMutationResult = NonNullable<Awaited<ReturnType<typeof deleteTeacherPrivateLesson>>>
+
+    export type DeleteTeacherPrivateLessonMutationError = ErrorType<void>
+
+    /**
+ * @summary Remove a scheduled private lesson
+ */
+export const useDeleteTeacherPrivateLesson = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteTeacherPrivateLesson>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteTeacherPrivateLesson>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteTeacherPrivateLessonMutationOptions(options));
+    }
+
+export const getListPrivateLessonMessageParticipantsUrl = () => {
+
+
+
+
+  return `/api/private-lessons/participants`
+}
+
+/**
+ * @summary List the teacher or students eligible for private-lesson messages
+ */
+export const listPrivateLessonMessageParticipants = async ( options?: RequestInit): Promise<ClassMessageParticipant[]> => {
+
+  return customFetch<ClassMessageParticipant[]>(getListPrivateLessonMessageParticipantsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPrivateLessonMessageParticipantsQueryKey = () => {
+    return [
+    `/api/private-lessons/participants`
+    ] as const;
+    }
+
+
+export const getListPrivateLessonMessageParticipantsQueryOptions = <TData = Awaited<ReturnType<typeof listPrivateLessonMessageParticipants>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonMessageParticipants>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPrivateLessonMessageParticipantsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPrivateLessonMessageParticipants>>> = ({ signal }) => listPrivateLessonMessageParticipants({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonMessageParticipants>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListPrivateLessonMessageParticipantsQueryResult = NonNullable<Awaited<ReturnType<typeof listPrivateLessonMessageParticipants>>>
+export type ListPrivateLessonMessageParticipantsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List the teacher or students eligible for private-lesson messages
+ */
+
+export function useListPrivateLessonMessageParticipants<TData = Awaited<ReturnType<typeof listPrivateLessonMessageParticipants>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonMessageParticipants>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListPrivateLessonMessageParticipantsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListPrivateLessonConversationsUrl = () => {
+
+
+
+
+  return `/api/private-lessons/conversations`
+}
+
+/**
+ * @summary List private-lesson conversations for the signed-in user
+ */
+export const listPrivateLessonConversations = async ( options?: RequestInit): Promise<PrivateConversation[]> => {
+
+  return customFetch<PrivateConversation[]>(getListPrivateLessonConversationsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPrivateLessonConversationsQueryKey = () => {
+    return [
+    `/api/private-lessons/conversations`
+    ] as const;
+    }
+
+
+export const getListPrivateLessonConversationsQueryOptions = <TData = Awaited<ReturnType<typeof listPrivateLessonConversations>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPrivateLessonConversationsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPrivateLessonConversations>>> = ({ signal }) => listPrivateLessonConversations({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonConversations>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListPrivateLessonConversationsQueryResult = NonNullable<Awaited<ReturnType<typeof listPrivateLessonConversations>>>
+export type ListPrivateLessonConversationsQueryError = ErrorType<void>
+
+
+/**
+ * @summary List private-lesson conversations for the signed-in user
+ */
+
+export function useListPrivateLessonConversations<TData = Awaited<ReturnType<typeof listPrivateLessonConversations>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListPrivateLessonConversationsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreatePrivateLessonConversationUrl = () => {
+
+
+
+
+  return `/api/private-lessons/conversations`
+}
+
+/**
+ * @summary Start or reopen a conversation with the assigned private teacher or student
+ */
+export const createPrivateLessonConversation = async (privateConversationInput: PrivateConversationInput, options?: RequestInit): Promise<PrivateConversation> => {
+
+  return customFetch<PrivateConversation>(getCreatePrivateLessonConversationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(privateConversationInput)
+  }
+);}
+
+
+
+
+
+export const getCreatePrivateLessonConversationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPrivateLessonConversation>>, TError,{data: BodyType<PrivateConversationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPrivateLessonConversation>>, TError,{data: BodyType<PrivateConversationInput>}, TContext> => {
+
+const mutationKey = ['createPrivateLessonConversation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPrivateLessonConversation>>, {data: BodyType<PrivateConversationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createPrivateLessonConversation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePrivateLessonConversationMutationResult = NonNullable<Awaited<ReturnType<typeof createPrivateLessonConversation>>>
+    export type CreatePrivateLessonConversationMutationBody = BodyType<PrivateConversationInput>
+    export type CreatePrivateLessonConversationMutationError = ErrorType<void>
+
+    /**
+ * @summary Start or reopen a conversation with the assigned private teacher or student
+ */
+export const useCreatePrivateLessonConversation = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPrivateLessonConversation>>, TError,{data: BodyType<PrivateConversationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createPrivateLessonConversation>>,
+        TError,
+        {data: BodyType<PrivateConversationInput>},
+        TContext
+      > => {
+      return useMutation(getCreatePrivateLessonConversationMutationOptions(options));
+    }
+
+export const getListPrivateLessonConversationMessagesUrl = (conversationId: string,) => {
+
+
+
+
+  return `/api/private-lessons/conversations/${conversationId}/messages`
+}
+
+/**
+ * @summary Read messages in a private-lesson conversation
+ */
+export const listPrivateLessonConversationMessages = async (conversationId: string, options?: RequestInit): Promise<ClassMessage[]> => {
+
+  return customFetch<ClassMessage[]>(getListPrivateLessonConversationMessagesUrl(conversationId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPrivateLessonConversationMessagesQueryKey = (conversationId: string,) => {
+    return [
+    `/api/private-lessons/conversations/${conversationId}/messages`
+    ] as const;
+    }
+
+
+export const getListPrivateLessonConversationMessagesQueryOptions = <TData = Awaited<ReturnType<typeof listPrivateLessonConversationMessages>>, TError = ErrorType<void>>(conversationId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonConversationMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPrivateLessonConversationMessagesQueryKey(conversationId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPrivateLessonConversationMessages>>> = ({ signal }) => listPrivateLessonConversationMessages(conversationId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: conversationId !== null && conversationId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonConversationMessages>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListPrivateLessonConversationMessagesQueryResult = NonNullable<Awaited<ReturnType<typeof listPrivateLessonConversationMessages>>>
+export type ListPrivateLessonConversationMessagesQueryError = ErrorType<void>
+
+
+/**
+ * @summary Read messages in a private-lesson conversation
+ */
+
+export function useListPrivateLessonConversationMessages<TData = Awaited<ReturnType<typeof listPrivateLessonConversationMessages>>, TError = ErrorType<void>>(
+ conversationId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPrivateLessonConversationMessages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListPrivateLessonConversationMessagesQueryOptions(conversationId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSendPrivateLessonMessageUrl = (conversationId: string,) => {
+
+
+
+
+  return `/api/private-lessons/conversations/${conversationId}/messages`
+}
+
+/**
+ * @summary Send a private-lesson message
+ */
+export const sendPrivateLessonMessage = async (conversationId: string,
+    classMessageInput: ClassMessageInput, options?: RequestInit): Promise<ClassMessage> => {
+
+  return customFetch<ClassMessage>(getSendPrivateLessonMessageUrl(conversationId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(classMessageInput)
+  }
+);}
+
+
+
+
+
+export const getSendPrivateLessonMessageMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendPrivateLessonMessage>>, TError,{conversationId: string;data: BodyType<ClassMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendPrivateLessonMessage>>, TError,{conversationId: string;data: BodyType<ClassMessageInput>}, TContext> => {
+
+const mutationKey = ['sendPrivateLessonMessage'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendPrivateLessonMessage>>, {conversationId: string;data: BodyType<ClassMessageInput>}> = (props) => {
+          const {conversationId,data} = props ?? {};
+
+          return  sendPrivateLessonMessage(conversationId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendPrivateLessonMessageMutationResult = NonNullable<Awaited<ReturnType<typeof sendPrivateLessonMessage>>>
+    export type SendPrivateLessonMessageMutationBody = BodyType<ClassMessageInput>
+    export type SendPrivateLessonMessageMutationError = ErrorType<void>
+
+    /**
+ * @summary Send a private-lesson message
+ */
+export const useSendPrivateLessonMessage = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendPrivateLessonMessage>>, TError,{conversationId: string;data: BodyType<ClassMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendPrivateLessonMessage>>,
+        TError,
+        {conversationId: string;data: BodyType<ClassMessageInput>},
+        TContext
+      > => {
+      return useMutation(getSendPrivateLessonMessageMutationOptions(options));
+    }
+
+export const getMarkPrivateLessonConversationReadUrl = (conversationId: string,) => {
+
+
+
+
+  return `/api/private-lessons/conversations/${conversationId}/read`
+}
+
+/**
+ * @summary Mark a private-lesson conversation as read
+ */
+export const markPrivateLessonConversationRead = async (conversationId: string, options?: RequestInit): Promise<ClassConversationReadReceipt> => {
+
+  return customFetch<ClassConversationReadReceipt>(getMarkPrivateLessonConversationReadUrl(conversationId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getMarkPrivateLessonConversationReadMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markPrivateLessonConversationRead>>, TError,{conversationId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof markPrivateLessonConversationRead>>, TError,{conversationId: string}, TContext> => {
+
+const mutationKey = ['markPrivateLessonConversationRead'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markPrivateLessonConversationRead>>, {conversationId: string}> = (props) => {
+          const {conversationId} = props ?? {};
+
+          return  markPrivateLessonConversationRead(conversationId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MarkPrivateLessonConversationReadMutationResult = NonNullable<Awaited<ReturnType<typeof markPrivateLessonConversationRead>>>
+
+    export type MarkPrivateLessonConversationReadMutationError = ErrorType<void>
+
+    /**
+ * @summary Mark a private-lesson conversation as read
+ */
+export const useMarkPrivateLessonConversationRead = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markPrivateLessonConversationRead>>, TError,{conversationId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof markPrivateLessonConversationRead>>,
+        TError,
+        {conversationId: string},
+        TContext
+      > => {
+      return useMutation(getMarkPrivateLessonConversationReadMutationOptions(options));
     }
 
 export const getListClassMessageParticipantsUrl = (params: ListClassMessageParticipantsParams,) => {

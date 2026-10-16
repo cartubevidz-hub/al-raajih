@@ -51,6 +51,12 @@ export interface AdminStudentTeacherAssignment {
   teacherName: string;
 }
 
+export interface AdminPrivateTeacherAssignment {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  teacherId: string;
+  teacherName: string;
+}
+
 export interface AdminUser {
   /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
   id: string;
@@ -69,6 +75,15 @@ export interface AdminUser {
   courseIds: CourseId[];
   teachingCourseIds: CourseId[];
   teacherAssignments: AdminStudentTeacherAssignment[];
+  privateTeacher: AdminPrivateTeacherAssignment | null;
+}
+
+export interface AdminPrivateTeacherAssignmentInput {
+  /**
+     * @nullable
+     * @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+     */
+  teacherId: string | null;
 }
 
 export interface AdminStudentTeacherAssignmentInput {
@@ -231,10 +246,7 @@ export interface AccountInvitationInput {
      */
   email: string;
   role: AccountInvitationInputRole;
-  /**
-     * @minItems 1
-     * @maxItems 3
-     */
+  /** @maxItems 3 */
   courseIds: CourseId[];
 }
 
@@ -581,6 +593,78 @@ export interface ClassConversationReadReceipt {
   /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
   conversationId: string;
   readAt: string;
+}
+
+export interface PrivateConversation {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  id: string;
+  participant: ClassMessageParticipant;
+  latestMessage: ClassConversationLatestMessage | null;
+  /** @minimum 0 */
+  unreadCount: number;
+}
+
+export interface PrivateConversationInput {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  participantId?: string;
+}
+
+export interface PrivateLessonStudent {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  id: string;
+  fullName: string;
+}
+
+export interface PrivateLessonInput {
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  studentId: string;
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  title: string;
+  /** @maxLength 2000 */
+  details: string;
+  /**
+     * @minLength 1
+     * @maxLength 2048
+     */
+  meetingUrl: string;
+  startsAt: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  timeZone: string;
+  /**
+     * @minimum 15
+     * @maximum 240
+     */
+  durationMinutes: number;
+}
+
+export interface PrivateLesson {
+  id: number;
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  studentId: string;
+  studentName: string;
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  teacherId: string;
+  teacherName: string;
+  title: string;
+  details: string;
+  /** @pattern ^https:// */
+  meetingUrl: string;
+  startsAt: string;
+  timeZone: string;
+  durationMinutes: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PrivateLessonHome {
+  teacher: ClassMessageParticipant | null;
+  sessions: PrivateLesson[];
 }
 
 export type CourseResourceUploadRequestKind = typeof CourseResourceUploadRequestKind[keyof typeof CourseResourceUploadRequestKind];
