@@ -413,7 +413,7 @@
   .auth-header .raajih-brand { min-height: 40px; }
   .auth-header .raajih-logo { width: clamp(126px, 38vw, 154px); }
   .auth-back-link { font-size: 9px; }
-  .auth-layout { width: calc(100% - 32px); gap: 15px; padding: 14px 0 14px; }
+  .auth-layout { width: calc(100% - 32px); gap: 18px; padding: 24px 0 14px; }
   .auth-hadith { min-height: 0; padding: 2px 4px 0; }
   .auth-hadith-entry {
     display: flex;
@@ -444,7 +444,7 @@
 }
 
 @media (max-width: 480px) and (max-height: 780px) {
-  .auth-layout { gap: 10px; padding-block: 8px 10px; }
+  .auth-layout { gap: 14px; padding-block: 18px 10px; }
   .auth-hadith-entry { min-height: 116px; }
   .auth-signin-layout { gap: 11px; }
   .auth-introduction h1 { font-size: 34px; }
