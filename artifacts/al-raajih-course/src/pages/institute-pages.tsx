@@ -8,7 +8,7 @@ import "@/styles/about-page.css";
 export function AboutPage() {
   usePublicPageMeta(
     "About Al-Raajih Institute",
-    "A London institute for Qur’anic and Arabic study. Explore our learning pathways and meet the scholars who inform them.",
+    "A London institute for Qur’an and Arabic study. Meet our teachers and scholars, and explore our learning pathways.",
   );
   const scholars = [
     {
@@ -36,8 +36,14 @@ export function AboutPage() {
       description: "Professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University, and a scholar of Qur’anic and general balaghah.",
     },
   ];
+  const teachers = [
+    { name: "Shaykh Yusuf N", initials: "YN" },
+    { name: "Abdul-Rahman H", initials: "AH" },
+    { name: "Musa Q", initials: "MQ" },
+    { name: "Ibrahim Q", initials: "IQ" },
+  ];
   return (
-    <PublicSiteShell tone="light">
+    <PublicSiteShell tone="dark">
       <main id="public-main" className="institution-page about-page">
         <section className="editorial-hero">
           <p className="public-kicker">Al-Raajih Institute <span>/</span> Our purpose</p>
@@ -54,11 +60,29 @@ export function AboutPage() {
             <Link className="underlined-link" href="/roadmap">Explore the learning pathways <ArrowRight size={15} /></Link>
           </div>
         </section>
+        <section className="about-teachers-section" aria-labelledby="about-teachers-title">
+          <div className="about-teachers-heading">
+            <p className="public-kicker">Our teachers · Qur’an</p>
+            <h2 id="about-teachers-title">Meet our <em>teachers.</em></h2>
+            <p className="about-teacher-swipe-hint"><span>Swipe to meet the teachers</span><i /></p>
+          </div>
+          <div className="about-teacher-rail" role="region" aria-label="Qur’an teachers" tabIndex={0}>
+            <div className="about-teacher-grid">
+              {teachers.map((teacher, index) => (
+                <article className="about-teacher-card" key={teacher.name}>
+                  <span className="about-teacher-monogram" aria-hidden="true">{teacher.initials}</span>
+                  <p>Qur’an teacher <span>0{index + 1}</span></p>
+                  <h3>{teacher.name}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
         <section className="scholars-section">
           <div className="scholars-heading">
-            <p className="public-kicker">Scholars & advisors</p>
-            <h2>Learn with<br /><em>scholarly guidance.</em></h2>
-            <p>Meet the scholars whose expertise informs our study of Qur’anic sciences, recitation and Arabic.</p>
+            <p className="public-kicker">Scholar endorsements</p>
+            <h2>Leading<br /><em>scholars.</em></h2>
+            <p>Experts in Qur’anic sciences, recitation and Arabic.</p>
             <p className="about-swipe-hint"><span>Swipe to meet the scholars</span><i /></p>
           </div>
           <div className="about-scholar-rail" role="region" aria-label="Scholars and advisors" tabIndex={0}>

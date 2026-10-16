@@ -9,3 +9,4 @@
 - [Public site content](public-institute-content.md) — keep the institute video, scholar endorsements, and clear links to both complete roadmaps while simplifying the homepage.
 - [Local image preview decoding](image-preview-decoding.md) — if Replit full-page previews show empty local image cards, confirm URLs and use synchronous decoding.
 - [Scholar portrait handling](scholar-portrait-handling.md) — preserve named scholars' facial features; use non-generative correction for photo touch-ups.
+- [Qur’an teacher profiles](quran-teacher-privacy.md) — show Qur’an teachers with text and initials, not portraits; keep scholar endorsements separate.
