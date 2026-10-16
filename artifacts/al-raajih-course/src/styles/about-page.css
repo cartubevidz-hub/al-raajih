@@ -138,6 +138,10 @@
   margin: 0 auto;
 }
 
+.about-page .about-quran-teachers-section {
+  background: var(--about-panel);
+}
+
 .about-page .about-teacher-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -155,6 +159,20 @@
   border: 1px solid var(--about-line);
   background: linear-gradient(160deg, rgba(207, 220, 226, .035), rgba(30, 37, 41, .5));
   text-align: center;
+}
+
+.about-page .about-arabic-teacher-card {
+  min-height: 290px;
+}
+
+.about-page .about-arabic-teacher-card img {
+  display: block;
+  width: clamp(116px, 10vw, 132px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(207, 220, 226, .26);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(169, 189, 200, .05);
+  object-fit: cover;
 }
 
 .about-page .about-teacher-monogram {
@@ -488,6 +506,10 @@
     padding: 25px 14px 27px;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+  }
+
+  .about-page .about-arabic-teacher-card img {
+    width: 132px;
   }
 
   .about-page .scholars-section {

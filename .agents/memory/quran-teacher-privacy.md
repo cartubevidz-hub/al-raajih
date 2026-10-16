@@ -1,10 +1,10 @@
 ---
-name: Qur’an teacher portrait preference
-description: Public About-page profile rule for Qur’an teachers and endorsed scholars.
+name: Arabic and Qur’an teacher profiles
+description: Distinguish public teacher profiles from the separate scholar endorsements section.
 ---
 
-Do not show photos of Qur’an teachers. Present their public profiles with text and initials, and keep the endorsed scholars’ portraits in a separate section.
+There are two public teacher groups. Use the supplied old-site portraits and names for Arabic teachers. Do not show photos of Qur’an teachers; present those profiles with text and initials. Keep scholar endorsements separate from both teacher groups.
 
-**Why:** the user explicitly stated that the teachers do not want their pictures shown.
+**Why:** the user clarified that Arabic teachers are a separate group with portraits, while the Qur’an teachers do not want their pictures shown.
 
-**How to apply:** use text-only teacher profile cards with non-photographic initials or symbols; do not reuse old-site teacher portraits for these profiles.
+**How to apply:** keep Arabic and Qur’an teachers in separate sections; use portraits only for the Arabic teachers, initials/text profiles for Qur’an teachers, and the scholar bento only for endorsers.

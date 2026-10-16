@@ -36,7 +36,25 @@ export function AboutPage() {
       description: "Professor of Arabic, Literary Criticism and Comparative Literature at Dar El Ulum, Cairo University, and a scholar of Qur’anic and general balaghah.",
     },
   ];
-  const teachers = [
+  const arabicTeachers = [
+    {
+      name: "Ustadh Ahmed Sameer",
+      image: `${import.meta.env.BASE_URL}images/arabic-teachers/ahmed-sameer.webp`,
+    },
+    {
+      name: "Ustadh Mohammad Ridwaan",
+      image: `${import.meta.env.BASE_URL}images/arabic-teachers/mohammad-ridwaan.webp`,
+    },
+    {
+      name: "Ustadh Muhammad Mahmoud",
+      image: `${import.meta.env.BASE_URL}images/arabic-teachers/muhammad-mahmoud.webp`,
+    },
+    {
+      name: "Sheikh Muhammad Lebeeb",
+      image: `${import.meta.env.BASE_URL}images/arabic-teachers/muhammad-lebeeb.webp`,
+    },
+  ];
+  const quranTeachers = [
     { name: "Shaykh Yusuf N", initials: "YN" },
     { name: "Abdul-Rahman H", initials: "AH" },
     { name: "Musa Q", initials: "MQ" },
@@ -60,15 +78,33 @@ export function AboutPage() {
             <Link className="underlined-link" href="/roadmap">Explore the learning pathways <ArrowRight size={15} /></Link>
           </div>
         </section>
-        <section className="about-teachers-section" aria-labelledby="about-teachers-title">
+        <section className="about-teachers-section about-arabic-teachers-section" aria-labelledby="about-arabic-teachers-title">
           <div className="about-teachers-heading">
-            <p className="public-kicker">Our teachers · Qur’an</p>
-            <h2 id="about-teachers-title">Meet our <em>teachers.</em></h2>
-            <p className="about-teacher-swipe-hint"><span>Swipe to meet the teachers</span><i /></p>
+            <p className="public-kicker">Arabic studies</p>
+            <h2 id="about-arabic-teachers-title">Meet our <em>Arabic teachers.</em></h2>
+            <p className="about-teacher-swipe-hint"><span>Swipe to meet Arabic teachers</span><i /></p>
+          </div>
+          <div className="about-teacher-rail" role="region" aria-label="Arabic teachers" tabIndex={0}>
+            <div className="about-teacher-grid">
+              {arabicTeachers.map((teacher, index) => (
+                <article className="about-teacher-card about-arabic-teacher-card" key={teacher.name}>
+                  <img src={teacher.image} alt={`Portrait of ${teacher.name}`} loading="eager" decoding="sync" />
+                  <p>Arabic teacher <span>0{index + 1}</span></p>
+                  <h3>{teacher.name}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="about-teachers-section about-quran-teachers-section" aria-labelledby="about-quran-teachers-title">
+          <div className="about-teachers-heading">
+            <p className="public-kicker">Qur’an studies</p>
+            <h2 id="about-quran-teachers-title">Meet our <em>Qur’an teachers.</em></h2>
+            <p className="about-teacher-swipe-hint"><span>Swipe to meet Qur’an teachers</span><i /></p>
           </div>
           <div className="about-teacher-rail" role="region" aria-label="Qur’an teachers" tabIndex={0}>
             <div className="about-teacher-grid">
-              {teachers.map((teacher, index) => (
+              {quranTeachers.map((teacher, index) => (
                 <article className="about-teacher-card" key={teacher.name}>
                   <span className="about-teacher-monogram" aria-hidden="true">{teacher.initials}</span>
                   <p>Qur’an teacher <span>0{index + 1}</span></p>
