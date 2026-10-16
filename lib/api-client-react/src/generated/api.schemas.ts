@@ -286,10 +286,7 @@ export interface AdminTeacherInput {
      * @maxLength 128
      */
   password: string;
-  /**
-     * @minItems 1
-     * @maxItems 3
-     */
+  /** @maxItems 3 */
   courseIds: CourseId[];
 }
 

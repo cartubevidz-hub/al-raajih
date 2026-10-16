@@ -2,7 +2,7 @@ import { Router, type IRouter } from "express";
 import {
   CheckLessonQuizAnswerBody, CheckLessonQuizAnswerParams, CheckLessonQuizAnswerResponse,
   CreateLessonBody, CreateLessonResponse, CreateTeacherInvitationBody, CreateTeacherInvitationResponse,
-  DeleteLessonParams, ListLessonsResponse, ListTeacherLessonsResponse,
+  DeleteLessonParams, ListLessonsResponse, ListTeacherLessonsQueryParams, ListTeacherLessonsResponse,
   UpdateLessonBody, UpdateLessonParams, UpdateLessonResponse,
 } from "@workspace/api-zod";
 import type { LessonInput, TeacherLessonContent, TeacherQuizQuestion } from "@workspace/api-zod";
@@ -10,6 +10,8 @@ import { authUsersTable, db, lessonsTable, teacherInvitationsTable } from "@work
 import { and, asc, eq, gt } from "drizzle-orm";
 import { youtubeId } from "../lib/youtube";
 import { getAuthenticatedUser, hashOpaqueToken, isEmailVerificationBypassed, makeOpaqueToken, normalizeEmail } from "../lib/auth";
+import { hasCourseAccess } from "../lib/course-access";
+import { isCourseId } from "../lib/course-catalog";
 import { authRateLimit } from "../middlewares/authRateLimit";
 import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
 
@@ -213,7 +215,16 @@ router.get("/lessons", async (_req, res): Promise<void> => {
   res.json(ListLessonsResponse.parse(rows.map(studentOutput)));
 });
 router.get("/teacher/lessons", async (_req, res): Promise<void> => {
-  const rows = await db.select().from(lessonsTable).orderBy(asc(lessonsTable.id));
+  const query = ListTeacherLessonsQueryParams.safeParse(_req.query);
+  if (!query.success) { res.status(400).json({ error: "Choose a valid course." }); return; }
+  const user = await getAuthenticatedUser(_req);
+  if (!user || !(await hasCourseAccess(user, query.data.courseId, "teacher"))) {
+    res.status(user ? 403 : 401).json({ error: user ? "You do not have access to this course." : "Sign in to access the course." });
+    return;
+  }
+  const rows = await db.select().from(lessonsTable)
+    .where(eq(lessonsTable.courseId, query.data.courseId))
+    .orderBy(asc(lessonsTable.id));
   res.json(ListTeacherLessonsResponse.parse(rows.map(teacherOutput)));
 });
 
@@ -288,7 +299,13 @@ router.post("/teacher/lessons", async (req, res): Promise<void> => {
     res.status(400).json({ error: parsed.error });
     return;
   }
+  const user = await getAuthenticatedUser(req);
+  if (!user || !(await hasCourseAccess(user, parsed.data.courseId, "teacher"))) {
+    res.status(user ? 403 : 401).json({ error: user ? "You do not have access to this course." : "Sign in to access the course." });
+    return;
+  }
   const [row] = await db.insert(lessonsTable).values({
+    courseId: parsed.data.courseId,
     title: parsed.data.title.trim(),
     unit: parsed.data.unit,
     duration: parsed.data.duration.trim(),
@@ -308,7 +325,21 @@ router.put("/teacher/lessons/:id", async (req, res): Promise<void> => {
     res.status(400).json({ error: parsed.error });
     return;
   }
+  const [existing] = await db.select({ courseId: lessonsTable.courseId })
+    .from(lessonsTable)
+    .where(eq(lessonsTable.id, id))
+    .limit(1);
+  if (!existing) { res.status(404).json({ error: "Lesson not found." }); return; }
+  const user = await getAuthenticatedUser(req);
+  if (!user
+    || !isCourseId(existing.courseId)
+    || !(await hasCourseAccess(user, existing.courseId, "teacher"))
+    || !(await hasCourseAccess(user, parsed.data.courseId, "teacher"))) {
+    res.status(user ? 403 : 401).json({ error: user ? "You do not have access to this course." : "Sign in to access the course." });
+    return;
+  }
   const [row] = await db.update(lessonsTable).set({
+    courseId: parsed.data.courseId,
     title: parsed.data.title.trim(),
     unit: parsed.data.unit,
     duration: parsed.data.duration.trim(),
@@ -324,6 +355,16 @@ router.put("/teacher/lessons/:id", async (req, res): Promise<void> => {
 router.delete("/teacher/lessons/:id", async (req, res): Promise<void> => {
   const id = parseLessonId(req.params.id);
   if (!id || !DeleteLessonParams.safeParse({ id }).success) { res.status(400).json({ error: "Invalid lesson ID." }); return; }
+  const [existing] = await db.select({ courseId: lessonsTable.courseId })
+    .from(lessonsTable)
+    .where(eq(lessonsTable.id, id))
+    .limit(1);
+  if (!existing) { res.status(404).json({ error: "Lesson not found." }); return; }
+  const user = await getAuthenticatedUser(req);
+  if (!user || !isCourseId(existing.courseId) || !(await hasCourseAccess(user, existing.courseId, "teacher"))) {
+    res.status(user ? 403 : 401).json({ error: user ? "You do not have access to this course." : "Sign in to access the course." });
+    return;
+  }
   const [row] = await db.delete(lessonsTable).where(eq(lessonsTable.id, id)).returning();
   if (!row) { res.status(404).json({ error: "Lesson not found." }); return; }
   res.status(204).end();

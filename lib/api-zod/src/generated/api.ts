@@ -360,7 +360,7 @@ export const CreateAdminTeacherBody = zod.object({
   "email": zod.string().max(createAdminTeacherBodyEmailMax).regex(createAdminTeacherBodyEmailRegExp),
   "fullName": zod.string().min(createAdminTeacherBodyFullNameMin).max(createAdminTeacherBodyFullNameMax),
   "password": zod.string().min(1).max(createAdminTeacherBodyPasswordMax),
-  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])).min(1).max(createAdminTeacherBodyCourseIdsMax)
+  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])).max(createAdminTeacherBodyCourseIdsMax)
 })
 
 export const CreateAdminTeacherResponse = zod.object({

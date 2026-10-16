@@ -330,11 +330,6 @@ export default function AdminPortal() {
       setCreateTeacherError("The passwords do not match.");
       return;
     }
-    if (!teacherCourseIds.length) {
-      setCreateTeacherError("Choose at least one course for the teacher.");
-      return;
-    }
-
     setCreateTeacherError("");
     createTeacherAccount.mutate({
       data: {
@@ -655,21 +650,21 @@ export default function AdminPortal() {
                 </label>
               </div>
               <fieldset className="course-choice dialog-course-choice">
-                <legend>Teaching access <span>Choose one or more</span></legend>
+                <legend>Course access <span>Optional</span></legend>
                 {coursesQuery.isLoading ? <div className="course-loading" role="status">Loading available courses…</div> : coursesQuery.isError ? (
-                  <div className="course-inline-error" role="alert">{coursesError} <button type="button" className="admin-text-button" onClick={() => void coursesQuery.refetch()}>Retry</button></div>
-                ) : courses.length === 0 ? <p className="course-inline-error">No courses are currently available.</p> : (
+                  <div className="course-inline-error" role="alert">{coursesError} You can still create a private-lessons-only teacher with no course access. <button type="button" className="admin-text-button" onClick={() => void coursesQuery.refetch()}>Retry</button></div>
+                ) : courses.length === 0 ? <p className="course-inline-error">No courses are currently available. This teacher can still be created for private lessons only.</p> : (
                   <div className="course-check-list">{courses.map((course) => <label className="course-check" key={course.id}>
                     <input type="checkbox" checked={teacherCourseIds.includes(course.id)} onChange={() => toggleCourse(course.id, teacherCourseIds, setTeacherCourseIds)} data-testid={`checkbox-new-teacher-course-${course.id}`} />
                     <span className="custom-check"><Check size={12} /></span><span className="course-check-copy"><strong>{course.title}</strong><small>{course.instructorName}</small></span><BookOpen size={15} className="course-check-icon" />
                   </label>)}</div>
                 )}
               </fieldset>
-              <p className="student-account-note"><ShieldCheck size={14} />Only the selected courses will be available to this teacher. You can change course access later from the directory.</p>
+              <p className="student-account-note"><ShieldCheck size={14} />Leave courses unselected for a private-lessons-only teacher. You can assign private students from the directory and add course access later.</p>
               {createTeacherError && <p className="invite-feedback invite-error" role="alert" data-testid="status-create-teacher-error"><CircleAlert size={15} />{createTeacherError}</p>}
               <div className="dialog-actions">
                 <button type="button" className="admin-button secondary" onClick={closeCreateTeacher} disabled={createTeacherAccount.isPending} data-testid="button-cancel-create-teacher">Cancel</button>
-                <button type="submit" className="admin-button primary-action" disabled={createTeacherAccount.isPending || coursesQuery.isLoading || coursesQuery.isError || courses.length === 0} data-testid="button-submit-create-teacher">
+                <button type="submit" className="admin-button primary-action" disabled={createTeacherAccount.isPending || coursesQuery.isLoading} data-testid="button-submit-create-teacher">
                   {createTeacherAccount.isPending ? <><span className="button-loader" />Creating account…</> : "Create teacher account"}
                 </button>
               </div>

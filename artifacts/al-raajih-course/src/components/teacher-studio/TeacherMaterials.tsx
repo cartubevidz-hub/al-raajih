@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getListTeacherLessonsQueryKey, getListCommunityPostsQueryKey, useListCommunityPosts, useCreateCommunityPost,
-  useListTeacherLessons, useCreateLesson, useUpdateLesson,
+  getListTeacherCoursesQueryKey, useListTeacherCourses, useListTeacherLessons, useCreateLesson, useUpdateLesson,
   useDeleteLesson, useCreateTeacherInvitation,
   type LessonInput, type TeacherLesson, type TeacherQuizQuestion, type LessonType, type CommunityPostInput, type CourseId,
 } from "@workspace/api-client-react";
@@ -48,14 +48,20 @@ export default function TeacherMaterials() {
   const queryClient = useQueryClient();
   const { user, signOut } = useAppAuth();
   const courseId: CourseId = "tuhfatul-atfaal";
+  const isTeacher = user?.role === "teacher";
+  const teacherCourses = useListTeacherCourses({
+    query: { queryKey: getListTeacherCoursesQueryKey(), enabled: isTeacher, retry: false },
+  });
+  const hasCourseAccess = !isTeacher || Boolean(teacherCourses.data?.some((course) => course.id === courseId));
+  const canLoadCourseWorkspace = hasCourseAccess;
   const courseParams = { courseId };
-  const list = useListTeacherLessons(courseParams, { query: { queryKey: getListTeacherLessonsQueryKey(courseParams) } });
+  const list = useListTeacherLessons(courseParams, { query: { queryKey: getListTeacherLessonsQueryKey(courseParams), enabled: canLoadCourseWorkspace } });
   const create = useCreateLesson();
   const update = useUpdateLesson();
   const remove = useDeleteLesson();
   const invite = useCreateTeacherInvitation();
   const communityParams = { courseId };
-  const community = useListCommunityPosts(communityParams, { query: { queryKey: getListCommunityPostsQueryKey(communityParams), refetchInterval: 30_000, refetchOnWindowFocus: true } });
+  const community = useListCommunityPosts(communityParams, { query: { queryKey: getListCommunityPostsQueryKey(communityParams), enabled: canLoadCourseWorkspace, refetchInterval: 30_000, refetchOnWindowFocus: true } });
   const createCommunityPost = useCreateCommunityPost();
   const lessons = list.data ?? [];
   const [page, setPage] = useState<"overview" | "library" | "resources" | "community" | "live" | "messages" | "private-lessons">("overview");
@@ -156,6 +162,9 @@ export default function TeacherMaterials() {
     }
   };
 
+  if (isTeacher && teacherCourses.isLoading) return <main className="tm-state"><div><span className="tm-kicker">AL-RAAJIH · INSTRUCTOR SPACE</span><h1>Opening your studio</h1><p>Checking your course access.</p><i /><i /><i /></div></main>;
+  if (isTeacher && teacherCourses.isError) return <main className="tm-state"><div role="alert"><span className="tm-kicker">TEACHER STUDIO</span><h1>Your access could not be checked.</h1><p>{teacherCourses.error.message}</p><button type="button" className="si-primary-button" onClick={() => void teacherCourses.refetch()} data-testid="button-retry-teacher-courses">Try again</button></div></main>;
+  if (isTeacher && !hasCourseAccess) return <PrivateLessonManager />;
   if (list.isLoading) return <main className="tm-state"><div><span className="tm-kicker">AL-RAAJIH · INSTRUCTOR SPACE</span><h1>Opening your studio</h1><p>Loading your lesson library.</p><i /><i /><i /></div></main>;
   if (list.error) {
     if ((list.error as { status?: number }).status === 403) return <PrivateLessonManager />;
@@ -221,16 +230,16 @@ export default function TeacherMaterials() {
 
         <div className="si-content">
           {errorMessage && !modal && !invitation && <p className="si-form-error" role="alert">{errorMessage}</p>}
-          <section className="si-welcome">
+          {page !== "private-lessons" && <section className="si-welcome">
             <div>
               <div className="si-eyebrow"><span /> COURSE MANAGEMENT <i /> INSTRUCTOR VIEW</div>
-               <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : page === "messages" ? <>Private <em>messages.</em></> : page === "private-lessons" ? <>Private <em>lessons.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
-               <p>{page === "overview" ? "Choose a teaching task to get started." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : page === "messages" ? "Answer course questions in a private one-to-one space with your learners." : page === "private-lessons" ? "Schedule one-to-one lessons for your assigned private students." : "Post a course update or start a discussion with your learners."}</p>
+               <h1>{page === "overview" ? <>As-salāmu ʿalaykum, <em>Ustadh.</em></> : page === "library" ? <>Your course <em>lessons.</em></> : page === "resources" ? <>Course <em>resources.</em></> : page === "live" ? <>Live <em>classes.</em></> : page === "messages" ? <>Private <em>messages.</em></> : <>Discussions &amp; <em>updates.</em></>}</h1>
+                <p>{page === "overview" ? "Choose a teaching task to get started." : page === "library" ? "Author, refine, and publish the materials in your course." : page === "resources" ? "Share course files with every learner in one place." : page === "live" ? "Schedule and manage the meetings learners join from their study space." : page === "messages" ? "Answer course questions in a private one-to-one space with your learners." : "Post a course update or start a discussion with your learners."}</p>
             </div>
             <div className="si-welcome-actions">
-              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "overview" ? <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button> : page === "resources" || page === "live" || page === "messages" || page === "private-lessons" ? null : <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>}
+              {page === "community" ? <button type="button" className="si-secondary-button" onClick={openStudentPreview} data-testid="button-preview-announcements"><Eye size={15} /> Preview student feed <ArrowUpRight size={14} /></button> : page === "overview" ? <button type="button" className="si-secondary-button" onClick={() => { setErrorMessage(""); setInvitation(true); }} data-testid="button-invite-teacher"><UserPlus size={15} /> Invite a teacher</button> : page === "resources" || page === "live" || page === "messages" ? null : <button type="button" className="si-primary-button" onClick={openCreate} data-testid="button-add-lesson"><Plus size={17} /> Add a lesson</button>}
             </div>
-          </section>
+          </section>}
 
           {page === "private-lessons" ? <PrivateLessonManager /> : page === "overview" ? (
             <div className="si-dashboard-grid">

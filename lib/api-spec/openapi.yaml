@@ -1654,7 +1654,6 @@ components:
           maxLength: 128
         courseIds:
           type: array
-          minItems: 1
           uniqueItems: true
           maxItems: 3
           items:

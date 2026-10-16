@@ -183,7 +183,7 @@ router.post("/admin/students", async (request, response): Promise<void> => {
 router.post("/admin/teachers", async (request, response): Promise<void> => {
   const parsedBody = CreateAdminTeacherBody.safeParse(request.body);
   if (!parsedBody.success) {
-    response.status(400).json({ error: "Enter valid teacher details and choose at least one course." });
+    response.status(400).json({ error: "Enter valid teacher details and course assignments." });
     return;
   }
 
@@ -192,11 +192,10 @@ router.post("/admin/teachers", async (request, response): Promise<void> => {
   const courseIds = parsedBody.data.courseIds.filter(isCourseId);
   if (
     fullName.length < 2
-    || courseIds.length === 0
     || courseIds.length !== parsedBody.data.courseIds.length
     || new Set(courseIds).size !== courseIds.length
   ) {
-    response.status(400).json({ error: "Enter a name and choose one or more valid, non-duplicate courses." });
+    response.status(400).json({ error: "Enter a name and choose valid, non-duplicate courses." });
     return;
   }
   if (isAdminEmail(email)) {
@@ -227,11 +226,13 @@ router.post("/admin/teachers", async (request, response): Promise<void> => {
       .returning();
     if (!createdTeacher) return [];
 
-    await transaction.insert(courseTeachersTable).values(courseIds.map((courseId) => ({
-      userId: createdTeacher.id,
-      courseId,
-      assignedBy: actor.id,
-    })));
+    if (courseIds.length) {
+      await transaction.insert(courseTeachersTable).values(courseIds.map((courseId) => ({
+        userId: createdTeacher.id,
+        courseId,
+        assignedBy: actor.id,
+      })));
+    }
     return [createdTeacher];
   });
 
