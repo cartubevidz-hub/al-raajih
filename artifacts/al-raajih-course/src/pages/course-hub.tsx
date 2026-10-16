@@ -46,7 +46,7 @@ const courses = [
 export default function CourseHubPage() {
   usePublicPageMeta("Qur’an Courses", "Explore current Qur’anic studies courses at Al-Raajih Institute, meet the teachers and review the confirmed course information.");
   return (
-    <PublicSiteShell tone="light">
+    <PublicSiteShell tone="dark">
       <main id="public-main" className="institution-page course-library-page">
         <div id="course-hub-app">
           <section className="editorial-hero course-hub-hero" aria-labelledby="course-library-title">
@@ -79,7 +79,7 @@ export default function CourseHubPage() {
                   aria-label={`${course.title} — ${course.action}`}
                 >
                   <div className="catalog-course-art" aria-hidden="true">
-                    <img src={course.cover} alt="" loading="lazy" decoding="async" />
+                    <img src={course.cover} alt="" loading="eager" decoding="sync" />
                     <span>COURSE {course.number}</span>
                   </div>
                   <div className="catalog-course-copy">
