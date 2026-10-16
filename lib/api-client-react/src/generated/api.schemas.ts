@@ -44,6 +44,13 @@ export const CourseId = {
   'shatibiyya-durrah': 'shatibiyya-durrah',
 } as const;
 
+export interface AdminStudentTeacherAssignment {
+  courseId: CourseId;
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  teacherId: string;
+  teacherName: string;
+}
+
 export interface AdminUser {
   /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
   id: string;
@@ -61,6 +68,22 @@ export interface AdminUser {
   createdAt: string;
   courseIds: CourseId[];
   teachingCourseIds: CourseId[];
+  teacherAssignments: AdminStudentTeacherAssignment[];
+}
+
+export interface AdminStudentTeacherAssignmentInput {
+  courseId: CourseId;
+  /** @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$ */
+  teacherId: string;
+}
+
+export interface AdminTeacherAssignmentsInput {
+  /** @maxItems 3 */
+  assignments: AdminStudentTeacherAssignmentInput[];
+}
+
+export interface AdminTeacherAssignments {
+  assignments: AdminStudentTeacherAssignmentInput[];
 }
 
 export type AdminUserUpdateRole = typeof AdminUserUpdateRole[keyof typeof AdminUserUpdateRole];

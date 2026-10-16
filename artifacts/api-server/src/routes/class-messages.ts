@@ -19,9 +19,8 @@ import {
   authUsersTable,
   classConversationsTable,
   classMessagesTable,
-  courseEnrollmentsTable,
-  courseTeachersTable,
   db,
+  studentTeacherAssignmentsTable,
 } from "@workspace/db";
 import type { CourseId } from "@workspace/api-zod";
 import { getAuthenticatedUser } from "../lib/auth";
@@ -45,10 +44,8 @@ async function getEligibleParticipants(user: AuthenticatedUser, courseId: Course
     return null;
   }
 
-  const targetRole = user.role === "student" ? "teacher" : "student";
-  const assignmentTable = targetRole === "student" ? courseEnrollmentsTable : courseTeachersTable;
-  const [users, assignedToCourse, assignedToAnyCourse] = await Promise.all([
-    db
+  if (user.role === "student") {
+    const [assignment] = await db
       .select({
         id: authUsersTable.id,
         fullName: authUsersTable.fullName,
@@ -56,32 +53,42 @@ async function getEligibleParticipants(user: AuthenticatedUser, courseId: Course
         courseAccessConfiguredAt: authUsersTable.courseAccessConfiguredAt,
         deactivatedAt: authUsersTable.deactivatedAt,
       })
-      .from(authUsersTable)
-      .where(and(eq(authUsersTable.role, targetRole), isNull(authUsersTable.deactivatedAt)))
-      .orderBy(authUsersTable.fullName),
-    db
-      .select({ userId: assignmentTable.userId })
-      .from(assignmentTable)
-      .where(eq(assignmentTable.courseId, courseId)),
-    db.select({ userId: assignmentTable.userId }).from(assignmentTable),
-  ]);
+      .from(studentTeacherAssignmentsTable)
+      .innerJoin(authUsersTable, eq(authUsersTable.id, studentTeacherAssignmentsTable.teacherId))
+      .where(and(
+        eq(studentTeacherAssignmentsTable.studentId, user.id),
+        eq(studentTeacherAssignmentsTable.courseId, courseId),
+        eq(authUsersTable.role, "teacher"),
+        isNull(authUsersTable.deactivatedAt),
+      ))
+      .limit(1);
+    if (!assignment || !(await hasCourseAccess(assignment, courseId, "teacher"))) return [];
+    return [{ id: assignment.id, fullName: assignment.fullName, role: assignment.role }];
+  }
 
-  const assignedIds = new Set(assignedToCourse.map((row) => row.userId));
-  const assignedAnywhere = new Set(assignedToAnyCourse.map((row) => row.userId));
-  const legacyDefaultIds = new Set(
-    users
-      .filter(
-        (candidate) =>
-          courseId === "tuhfatul-atfaal" &&
-          !candidate.courseAccessConfiguredAt &&
-          !assignedAnywhere.has(candidate.id),
-      )
-      .map((candidate) => candidate.id),
-  );
-
-  return users
-    .filter((candidate) => assignedIds.has(candidate.id) || legacyDefaultIds.has(candidate.id))
-    .map(({ id, fullName, role }) => ({ id, fullName, role }));
+  const assignments = await db
+    .select({
+      id: authUsersTable.id,
+      fullName: authUsersTable.fullName,
+      role: authUsersTable.role,
+      courseAccessConfiguredAt: authUsersTable.courseAccessConfiguredAt,
+      deactivatedAt: authUsersTable.deactivatedAt,
+    })
+    .from(studentTeacherAssignmentsTable)
+    .innerJoin(authUsersTable, eq(authUsersTable.id, studentTeacherAssignmentsTable.studentId))
+    .where(and(
+      eq(studentTeacherAssignmentsTable.teacherId, user.id),
+      eq(studentTeacherAssignmentsTable.courseId, courseId),
+      eq(authUsersTable.role, "student"),
+      isNull(authUsersTable.deactivatedAt),
+    ))
+    .orderBy(authUsersTable.fullName);
+  const eligible = await Promise.all(assignments.map(async (student) =>
+    (await hasCourseAccess(student, courseId, "student"))
+      ? { id: student.id, fullName: student.fullName, role: student.role }
+      : null,
+  ));
+  return eligible.filter((participant): participant is NonNullable<typeof participant> => participant !== null);
 }
 
 async function authorizeConversation(user: AuthenticatedUser, conversationId: string) {
@@ -124,6 +131,16 @@ async function authorizeConversation(user: AuthenticatedUser, conversationId: st
   if (!(await hasCourseAccess(peer, conversation.courseId as CourseId, peerAccessKind))) {
     return { status: "forbidden" as const };
   }
+  const [assignment] = await db
+    .select({ studentId: studentTeacherAssignmentsTable.studentId })
+    .from(studentTeacherAssignmentsTable)
+    .where(and(
+      eq(studentTeacherAssignmentsTable.studentId, conversation.studentId),
+      eq(studentTeacherAssignmentsTable.teacherId, conversation.teacherId),
+      eq(studentTeacherAssignmentsTable.courseId, conversation.courseId),
+    ))
+    .limit(1);
+  if (!assignment) return { status: "forbidden" as const };
 
   return { status: "ok" as const, conversation, peer, isStudent };
 }

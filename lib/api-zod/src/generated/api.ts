@@ -257,6 +257,7 @@ export const listAdminUsersResponseEmailMax = 254;
 
 
 export const listAdminUsersResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const listAdminUsersResponseTeacherAssignmentsItemTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
 
 
 export const ListAdminUsersResponseItem = zod.object({
@@ -268,7 +269,12 @@ export const ListAdminUsersResponseItem = zod.object({
   "deactivatedAt": zod.coerce.date().nullable(),
   "createdAt": zod.coerce.date(),
   "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])),
-  "teachingCourseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']))
+  "teachingCourseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])),
+  "teacherAssignments": zod.array(zod.object({
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
+  "teacherId": zod.string().regex(listAdminUsersResponseTeacherAssignmentsItemTeacherIdRegExp),
+  "teacherName": zod.string()
+}))
 })
 export const ListAdminUsersResponse = zod.array(ListAdminUsersResponseItem)
 
@@ -321,6 +327,7 @@ export const updateAdminUserResponseEmailMax = 254;
 
 
 export const updateAdminUserResponseEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const updateAdminUserResponseTeacherAssignmentsItemTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
 
 
 export const UpdateAdminUserResponse = zod.object({
@@ -332,7 +339,12 @@ export const UpdateAdminUserResponse = zod.object({
   "deactivatedAt": zod.coerce.date().nullable(),
   "createdAt": zod.coerce.date(),
   "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])),
-  "teachingCourseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']))
+  "teachingCourseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])),
+  "teacherAssignments": zod.array(zod.object({
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
+  "teacherId": zod.string().regex(updateAdminUserResponseTeacherAssignmentsItemTeacherIdRegExp),
+  "teacherName": zod.string()
+}))
 })
 
 
@@ -356,6 +368,39 @@ export const UpdateAdminUserCourseAccessBody = zod.object({
 
 export const UpdateAdminUserCourseAccessResponse = zod.object({
   "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']))
+})
+
+
+/**
+ * @summary Assign course teachers to a student
+ */
+export const updateAdminUserTeacherAssignmentsPathIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const UpdateAdminUserTeacherAssignmentsParams = zod.object({
+  "id": zod.coerce.string().regex(updateAdminUserTeacherAssignmentsPathIdRegExp)
+})
+
+export const updateAdminUserTeacherAssignmentsBodyAssignmentsItemTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+export const updateAdminUserTeacherAssignmentsBodyAssignmentsMax = 3;
+
+
+
+export const UpdateAdminUserTeacherAssignmentsBody = zod.object({
+  "assignments": zod.array(zod.object({
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
+  "teacherId": zod.string().regex(updateAdminUserTeacherAssignmentsBodyAssignmentsItemTeacherIdRegExp)
+})).max(updateAdminUserTeacherAssignmentsBodyAssignmentsMax)
+})
+
+export const updateAdminUserTeacherAssignmentsResponseAssignmentsItemTeacherIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');
+
+
+export const UpdateAdminUserTeacherAssignmentsResponse = zod.object({
+  "assignments": zod.array(zod.object({
+  "courseId": zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah']),
+  "teacherId": zod.string().regex(updateAdminUserTeacherAssignmentsResponseAssignmentsItemTeacherIdRegExp)
+}))
 })
 
 

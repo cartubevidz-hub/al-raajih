@@ -2,11 +2,12 @@ import { useMemo, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, CircleAlert,
-  Clock3, GraduationCap, LogOut, Mail, Search, ShieldCheck, SlidersHorizontal, UsersRound, X,
+  Clock3, GraduationCap, LogOut, Mail, Search, ShieldCheck, SlidersHorizontal, UsersRound, UserRound, X,
 } from "lucide-react";
 import {
   getListAdminUsersQueryKey, getListCoursesQueryKey, useCreateAccountInvitation,
   useListAdminUsers, useListCourses, useUpdateAdminUser, useUpdateAdminUserCourseAccess,
+  useUpdateAdminUserTeacherAssignments, type AdminStudentTeacherAssignmentInput,
   type AdminUser, type Course, type CourseId,
 } from "@workspace/api-client-react";
 import "./AdminPortal.css";
@@ -38,16 +39,18 @@ function displayDate(value: string) {
 }
 
 function AccountRow({
-  user, courses, updating, accessUpdating, onRoleChange, onDeactivate, onRestore, onManageCourses,
+  user, courses, updating, accessUpdating, teacherUpdating, onRoleChange, onDeactivate, onRestore, onManageCourses, onManageTeachers,
 }: {
   user: AdminUser;
   courses: Course[];
   updating: boolean;
   accessUpdating: boolean;
+  teacherUpdating: boolean;
   onRoleChange: (user: AdminUser, role: "student" | "teacher") => void;
   onDeactivate: (user: AdminUser) => void;
   onRestore: (user: AdminUser) => void;
   onManageCourses: (user: AdminUser) => void;
+  onManageTeachers: (user: AdminUser) => void;
 }) {
   const inactive = Boolean(user.deactivatedAt);
   const isAdmin = user.role === "admin";
@@ -89,7 +92,16 @@ function AccountRow({
           <BookOpen size={14} /><span>{isAdmin ? "Protected" : assignedNames.length ? `${assignedNames.length} ${assignedNames.length === 1 ? "course" : "courses"}` : "Assign courses"}</span>
           {!isAdmin && <ArrowRight size={13} />}
         </button>
-        {assignedNames.length > 0 && <small>{assignedNames.map((course) => course.title).join(", ")}</small>}
+        {user.role === "student" && !isAdmin && <button className="teacher-assignment-button" type="button" onClick={() => onManageTeachers(user)} disabled={inactive || teacherUpdating || !assignedNames.length}
+          aria-label={`Assign teachers for ${user.fullName || user.email}`} data-testid={`button-manage-teachers-${user.id}`}>
+          <GraduationCap size={13} /><span>{teacherUpdating ? "Saving…" : "Assign teacher"}</span>
+        </button>}
+        {assignedNames.length > 0 && <small>{user.role === "student"
+          ? assignedNames.map((course) => {
+            const teacher = user.teacherAssignments.find((assignment) => assignment.courseId === course.id);
+            return `${course.title}: ${teacher?.teacherName ?? "No teacher"}`;
+          }).join(" · ")
+          : assignedNames.map((course) => course.title).join(", ")}</small>}
       </div>
       <div className="admin-date-cell" role="cell" data-testid={`text-created-${user.id}`}>{displayDate(user.createdAt)}</div>
       <div className="admin-actions" role="cell">
@@ -110,6 +122,7 @@ export default function AdminPortal() {
   const coursesQuery = useListCourses();
   const updateUser = useUpdateAdminUser();
   const updateCourseAccess = useUpdateAdminUserCourseAccess();
+  const updateTeacherAssignments = useUpdateAdminUserTeacherAssignments();
   const createInvitation = useCreateAccountInvitation();
   const [activePage, setActivePage] = useState<Page>("accounts");
   const [search, setSearch] = useState("");
@@ -124,6 +137,8 @@ export default function AdminPortal() {
   const [pendingDeactivate, setPendingDeactivate] = useState<AdminUser | null>(null);
   const [courseEditor, setCourseEditor] = useState<AdminUser | null>(null);
   const [editingCourseIds, setEditingCourseIds] = useState<CourseId[]>([]);
+  const [teacherEditor, setTeacherEditor] = useState<AdminUser | null>(null);
+  const [editingTeacherAssignments, setEditingTeacherAssignments] = useState<AdminStudentTeacherAssignmentInput[]>([]);
   const users = usersQuery.data ?? [];
   const courses = coursesQuery.data ?? [];
 
@@ -184,6 +199,26 @@ export default function AdminPortal() {
       },
       onError: (error) => setMutationError(errorText(error, "We could not update course access. Please try again.")),
     });
+  }
+
+  function saveTeacherAssignments() {
+    if (!teacherEditor) return;
+    setMutationError(""); setMutationSuccess("");
+    updateTeacherAssignments.mutate({ id: teacherEditor.id, data: { assignments: editingTeacherAssignments } }, {
+      onSuccess: () => {
+        void queryClient.invalidateQueries({ queryKey: getListAdminUsersQueryKey() });
+        setMutationSuccess(`Teacher assignments updated for ${teacherEditor.fullName || teacherEditor.email}.`);
+        setTeacherEditor(null);
+      },
+      onError: (error) => setMutationError(errorText(error, "We could not update teacher assignments. Please try again.")),
+    });
+  }
+
+  function changeTeacherAssignment(courseId: CourseId, teacherId: string) {
+    setEditingTeacherAssignments((current) => [
+      ...current.filter((assignment) => assignment.courseId !== courseId),
+      ...(teacherId ? [{ courseId, teacherId }] : []),
+    ]);
   }
 
   const queryError = usersQuery.error ? errorText(usersQuery.error, "We could not load the account directory.") : "";
@@ -264,9 +299,11 @@ export default function AdminPortal() {
                   <div className="admin-account-list" role="rowgroup">{filteredUsers.map((user) => <AccountRow key={user.id} user={user} courses={courses}
                     updating={updateUser.isPending && updateUser.variables?.id === user.id}
                     accessUpdating={updateCourseAccess.isPending && updateCourseAccess.variables?.id === user.id}
+                    teacherUpdating={updateTeacherAssignments.isPending && updateTeacherAssignments.variables?.id === user.id}
                     onRoleChange={(account, role) => updateAccount(account, { role })} onDeactivate={setPendingDeactivate}
                     onRestore={(account) => updateAccount(account, { isActive: true })}
-                    onManageCourses={(account) => { setCourseEditor(account); setEditingCourseIds(account.role === "teacher" ? account.teachingCourseIds : account.courseIds); }} />)}</div>
+                    onManageCourses={(account) => { setCourseEditor(account); setEditingCourseIds(account.role === "teacher" ? account.teachingCourseIds : account.courseIds); }}
+                    onManageTeachers={(account) => { setTeacherEditor(account); setEditingTeacherAssignments(account.teacherAssignments.map(({ courseId, teacherId }) => ({ courseId, teacherId }))); }} />)}</div>
                 </div>
               )}
               {coursesQuery.isError && <div className="admin-alert error-alert course-load-alert" role="alert"><CircleAlert size={15} />{coursesError}</div>}
@@ -330,6 +367,37 @@ export default function AdminPortal() {
           <div className="dialog-actions"><button type="button" className="admin-button secondary" onClick={() => setCourseEditor(null)} data-testid="button-cancel-course-access">Cancel</button>
             <button type="button" className="admin-button primary-action" disabled={updateCourseAccess.isPending || coursesQuery.isLoading || coursesQuery.isError}
               onClick={saveCourseAccess} data-testid="button-save-course-access">{updateCourseAccess.isPending ? "Saving access…" : "Save course access"}</button></div>
+        </section>
+      </div>}
+
+      {teacherEditor && <div className="admin-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setTeacherEditor(null); }}>
+        <section className="admin-confirm-dialog teacher-assignment-dialog" role="dialog" aria-modal="true" aria-labelledby="teacher-dialog-title" data-testid="dialog-teacher-assignment">
+          <button className="dialog-close" type="button" onClick={() => setTeacherEditor(null)} aria-label="Close teacher assignment" data-testid="button-close-teacher-dialog"><X size={17} /></button>
+          <span className="dialog-symbol access-symbol"><GraduationCap size={21} /></span><p className="panel-kicker">STUDENT SUPPORT</p><h2 id="teacher-dialog-title">Assign a teacher</h2>
+          <p className="course-dialog-person">{teacherEditor.fullName || teacherEditor.email}<span>Choose one teacher for each course.</span></p>
+          {coursesQuery.isLoading ? <div className="course-loading" role="status">Loading available courses…</div> : coursesQuery.isError ? <p className="course-inline-error" role="alert">{coursesError}</p> : teacherEditor.courseIds.length ? (
+            <div className="teacher-assignment-list">
+              {courses.filter((course) => teacherEditor.courseIds.includes(course.id)).map((course) => {
+                const currentTeacherId = editingTeacherAssignments.find((assignment) => assignment.courseId === course.id)?.teacherId ?? "";
+                const teachers = users.filter((candidate) => candidate.role === "teacher"
+                  && !candidate.deactivatedAt
+                  && candidate.teachingCourseIds.includes(course.id));
+                return <label className="teacher-assignment-row" key={course.id} htmlFor={`teacher-${course.id}`}>
+                  <span><strong>{course.title}</strong><small>{currentTeacherId
+                    ? `Assigned to ${teachers.find((teacher) => teacher.id === currentTeacherId)?.fullName ?? "an unavailable teacher"}`
+                    : teachers.length ? "No teacher assigned" : "No active teacher for this course"}</small></span>
+                  <span className="invite-role-wrap"><select id={`teacher-${course.id}`} value={currentTeacherId} onChange={(event) => changeTeacherAssignment(course.id, event.target.value)}
+                    aria-label={`Teacher for ${course.title}`} data-testid={`select-teacher-${teacherEditor.id}-${course.id}`}>
+                    <option value="">{teachers.length ? "Not assigned" : "No teachers available"}</option>
+                    {teachers.map((teacher) => <option key={teacher.id} value={teacher.id}>{teacher.fullName || teacher.email}</option>)}
+                  </select><ChevronDown size={15} aria-hidden="true" /></span>
+                </label>;
+              })}
+            </div>
+          ) : <p className="course-inline-error">Assign course access before choosing a teacher.</p>}
+          <div className="dialog-actions"><button type="button" className="admin-button secondary" onClick={() => setTeacherEditor(null)} data-testid="button-cancel-teacher-assignment">Cancel</button>
+            <button type="button" className="admin-button primary-action" disabled={updateTeacherAssignments.isPending || coursesQuery.isLoading || coursesQuery.isError || teacherEditor.courseIds.length === 0}
+              onClick={saveTeacherAssignments} data-testid="button-save-teacher-assignment">{updateTeacherAssignments.isPending ? "Saving assignments…" : "Save assignments"}</button></div>
         </section>
       </div>}
 

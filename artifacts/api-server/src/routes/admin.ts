@@ -9,6 +9,10 @@ import {
   UpdateAdminUserCourseAccessBody,
   UpdateAdminUserCourseAccessParams,
   UpdateAdminUserCourseAccessResponse,
+  UpdateAdminUserTeacherAssignmentsBody,
+  UpdateAdminUserTeacherAssignmentsParams,
+  UpdateAdminUserTeacherAssignmentsResponse,
+  type AdminStudentTeacherAssignment,
 } from "@workspace/api-zod";
 import {
   accountInvitationsTable,
@@ -18,13 +22,16 @@ import {
   courseEnrollmentsTable,
   courseTeachersTable,
   db,
+  studentTeacherAssignmentsTable,
   teacherInvitationsTable,
 } from "@workspace/db";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, notInArray } from "drizzle-orm";
 import { authRateLimit } from "../middlewares/authRateLimit";
 import { getAuthenticatedUser, hashOpaqueToken, isAdminEmail, isEmailVerificationBypassed, makeOpaqueToken, normalizeEmail } from "../lib/auth";
 import { escapeHtml, getAppOrigin, sendCourseEmail } from "../lib/course-email";
 import { COURSE_CATALOG, isCourseId } from "../lib/course-catalog";
+import { hasCourseAccess } from "../lib/course-access";
+import type { CourseId } from "@workspace/api-zod";
 
 const router: IRouter = Router();
 const ACCOUNT_INVITATION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
@@ -33,6 +40,7 @@ function adminUserOutput(
   user: typeof authUsersTable.$inferSelect,
   courseIds: string[] = [],
   teachingCourseIds: string[] = [],
+  teacherAssignments: AdminStudentTeacherAssignment[] = [],
 ) {
   return {
     id: user.id,
@@ -44,7 +52,24 @@ function adminUserOutput(
     createdAt: user.createdAt.toISOString(),
     courseIds: courseIds.filter(isCourseId),
     teachingCourseIds: teachingCourseIds.filter(isCourseId),
+    teacherAssignments,
   };
+}
+
+async function getStudentTeacherAssignments(studentId: string): Promise<AdminStudentTeacherAssignment[]> {
+  const rows = await db
+    .select({
+      courseId: studentTeacherAssignmentsTable.courseId,
+      teacherId: studentTeacherAssignmentsTable.teacherId,
+      teacherName: authUsersTable.fullName,
+    })
+    .from(studentTeacherAssignmentsTable)
+    .innerJoin(authUsersTable, eq(authUsersTable.id, studentTeacherAssignmentsTable.teacherId))
+    .where(eq(studentTeacherAssignmentsTable.studentId, studentId));
+  return rows.flatMap((row) => {
+    const courseId = isCourseId(row.courseId) ? row.courseId : null;
+    return courseId ? [{ courseId, teacherId: row.teacherId, teacherName: row.teacherName }] : [];
+  });
 }
 
 router.use("/admin", async (request, response, next): Promise<void> => {
@@ -199,18 +224,39 @@ router.get("/admin/users", async (_request, response): Promise<void> => {
           .where(inArray(courseTeachersTable.userId, userIds)),
       ])
     : [[], []];
+  const teacherAssignments = userIds.length
+    ? await db
+        .select({
+          studentId: studentTeacherAssignmentsTable.studentId,
+          courseId: studentTeacherAssignmentsTable.courseId,
+          teacherId: studentTeacherAssignmentsTable.teacherId,
+          teacherName: authUsersTable.fullName,
+        })
+        .from(studentTeacherAssignmentsTable)
+        .innerJoin(authUsersTable, eq(authUsersTable.id, studentTeacherAssignmentsTable.teacherId))
+        .where(inArray(studentTeacherAssignmentsTable.studentId, userIds))
+    : [];
   const studentCourseIds = new Map<string, string[]>();
   const teacherCourseIds = new Map<string, string[]>();
+  const teachersByStudent = new Map<string, AdminStudentTeacherAssignment[]>();
   for (const assignment of enrollments) {
     studentCourseIds.set(assignment.userId, [...(studentCourseIds.get(assignment.userId) ?? []), assignment.courseId]);
   }
   for (const assignment of teachingAssignments) {
     teacherCourseIds.set(assignment.userId, [...(teacherCourseIds.get(assignment.userId) ?? []), assignment.courseId]);
   }
+  for (const assignment of teacherAssignments) {
+    if (!isCourseId(assignment.courseId)) continue;
+    teachersByStudent.set(assignment.studentId, [
+      ...(teachersByStudent.get(assignment.studentId) ?? []),
+      { courseId: assignment.courseId, teacherId: assignment.teacherId, teacherName: assignment.teacherName },
+    ]);
+  }
   response.json(ListAdminUsersResponse.parse(users.map((user) => adminUserOutput(
     user,
     studentCourseIds.get(user.id) ?? (user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"]),
     teacherCourseIds.get(user.id) ?? (user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"]),
+    teachersByStudent.get(user.id) ?? [],
   ))));
 });
 
@@ -246,6 +292,8 @@ router.patch("/admin/users/:id", async (request, response): Promise<void> => {
       updates.courseAccessConfiguredAt = new Date();
       await transaction.delete(courseEnrollmentsTable).where(eq(courseEnrollmentsTable.userId, current.id));
       await transaction.delete(courseTeachersTable).where(eq(courseTeachersTable.userId, current.id));
+      await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.studentId, current.id));
+      await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.teacherId, current.id));
     }
 
     const [updated] = await transaction
@@ -258,6 +306,9 @@ router.patch("/admin/users/:id", async (request, response): Promise<void> => {
       await transaction.delete(authSessionsTable).where(eq(authSessionsTable.userId, current.id));
       await transaction.delete(authTokensTable).where(eq(authTokensTable.userId, current.id));
       await transaction.delete(teacherInvitationsTable).where(eq(teacherInvitationsTable.invitedBy, current.id));
+      if (current.role === "teacher") {
+        await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.teacherId, current.id));
+      }
     } else if (current.role === "teacher" && parsedBody.data.role === "student") {
       await transaction.delete(teacherInvitationsTable).where(eq(teacherInvitationsTable.invitedBy, current.id));
     }
@@ -274,10 +325,14 @@ router.patch("/admin/users/:id", async (request, response): Promise<void> => {
     return;
   }
 
+  const teacherAssignments = result.user.role === "student"
+    ? await getStudentTeacherAssignments(result.user.id)
+    : [];
   response.json(UpdateAdminUserResponse.parse(adminUserOutput(
     result.user,
     result.user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"],
     result.user.courseAccessConfiguredAt ? [] : ["tuhfatul-atfaal"],
+    teacherAssignments,
   )));
 });
 
@@ -314,6 +369,14 @@ router.put("/admin/users/:id/course-access", async (request, response): Promise<
           courseId,
           grantedBy: actor.id,
         })));
+        await transaction.delete(studentTeacherAssignmentsTable).where(
+          and(
+            eq(studentTeacherAssignmentsTable.studentId, target.id),
+            notInArray(studentTeacherAssignmentsTable.courseId, courseIds),
+          ),
+        );
+      } else {
+        await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.studentId, target.id));
       }
     } else {
       await transaction.delete(courseTeachersTable).where(eq(courseTeachersTable.userId, target.id));
@@ -323,6 +386,14 @@ router.put("/admin/users/:id/course-access", async (request, response): Promise<
           courseId,
           assignedBy: actor.id,
         })));
+        await transaction.delete(studentTeacherAssignmentsTable).where(
+          and(
+            eq(studentTeacherAssignmentsTable.teacherId, target.id),
+            notInArray(studentTeacherAssignmentsTable.courseId, courseIds),
+          ),
+        );
+      } else {
+        await transaction.delete(studentTeacherAssignmentsTable).where(eq(studentTeacherAssignmentsTable.teacherId, target.id));
       }
     }
 
@@ -341,6 +412,83 @@ router.put("/admin/users/:id/course-access", async (request, response): Promise<
     return;
   }
   response.json(UpdateAdminUserCourseAccessResponse.parse({ courseIds: result.courseIds }));
+});
+
+router.put("/admin/users/:id/teacher-assignments", async (request, response): Promise<void> => {
+  const parsedParams = UpdateAdminUserTeacherAssignmentsParams.safeParse(request.params);
+  const parsedBody = UpdateAdminUserTeacherAssignmentsBody.safeParse(request.body);
+  if (!parsedParams.success || !parsedBody.success) {
+    response.status(400).json({ error: "Choose valid course and teacher assignments." });
+    return;
+  }
+
+  const requestedAssignments = parsedBody.data.assignments;
+  if (new Set(requestedAssignments.map((assignment) => assignment.courseId)).size !== requestedAssignments.length) {
+    response.status(400).json({ error: "A student can have only one teacher per course." });
+    return;
+  }
+  const actor = await getAuthenticatedUser(request);
+  if (!actor || actor.role !== "admin") {
+    response.status(actor ? 403 : 401).json({ error: "Administrator access is required." });
+    return;
+  }
+
+  const result = await db.transaction(async (transaction) => {
+    const [student] = await transaction
+      .select()
+      .from(authUsersTable)
+      .where(eq(authUsersTable.id, parsedParams.data.id))
+      .for("update")
+      .limit(1);
+    if (!student) return { kind: "not_found" as const };
+    if (student.role !== "student") return { kind: "wrong_role" as const };
+
+    const validAssignments: { courseId: CourseId; teacherId: string }[] = [];
+    for (const assignment of requestedAssignments) {
+      if (!(await hasCourseAccess(student, assignment.courseId, "student"))) {
+        return { kind: "invalid_assignment" as const };
+      }
+      const [teacher] = await transaction
+        .select()
+        .from(authUsersTable)
+        .where(and(
+          eq(authUsersTable.id, assignment.teacherId),
+          eq(authUsersTable.role, "teacher"),
+          isNull(authUsersTable.deactivatedAt),
+        ))
+        .limit(1);
+      if (!teacher || !(await hasCourseAccess(teacher, assignment.courseId, "teacher"))) {
+        return { kind: "invalid_assignment" as const };
+      }
+      validAssignments.push({ courseId: assignment.courseId, teacherId: teacher.id });
+    }
+
+    await transaction.delete(studentTeacherAssignmentsTable)
+      .where(eq(studentTeacherAssignmentsTable.studentId, student.id));
+    if (validAssignments.length) {
+      await transaction.insert(studentTeacherAssignmentsTable).values(validAssignments.map((assignment) => ({
+        studentId: student.id,
+        courseId: assignment.courseId,
+        teacherId: assignment.teacherId,
+        assignedBy: actor.id,
+      })));
+    }
+    return { kind: "updated" as const, assignments: validAssignments };
+  });
+
+  if (result.kind === "not_found") {
+    response.status(404).json({ error: "Account not found." });
+    return;
+  }
+  if (result.kind === "wrong_role") {
+    response.status(409).json({ error: "Teacher assignments can only be set for a student account." });
+    return;
+  }
+  if (result.kind === "invalid_assignment") {
+    response.status(400).json({ error: "The student and teacher must both have access to each selected course." });
+    return;
+  }
+  response.json(UpdateAdminUserTeacherAssignmentsResponse.parse({ assignments: result.assignments }));
 });
 
 export default router;

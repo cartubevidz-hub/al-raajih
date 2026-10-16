@@ -25,6 +25,10 @@
 .cm-new-form { padding:0 14px 13px;border-bottom:1px solid var(--cm-line); }
 .cm-new-form>label,.cm-compose>label { display:block;margin:0 0 6px;color:#7c8174;font-size:8px;font-weight:700; }
 .cm-new-row { display:flex;gap:6px; }
+.cm-student-teacher { min-width:0;height:36px;display:flex;flex:1;align-items:center;gap:8px;padding:0 9px;border:1px solid #dedbce;border-radius:10px;background:#fcfbf6; }
+.cm-student-teacher .cm-avatar { width:24px;height:24px;font-size:12px; }
+.cm-student-teacher strong { overflow:hidden;color:#515c4f;font-size:9px;text-overflow:ellipsis;white-space:nowrap; }
+.cm-no-teacher { min-width:0;height:36px;display:flex;flex:1;align-items:center;padding:0 9px;border:1px solid #dedbce;border-radius:10px;background:#f5f3eb;color:#8a887d;font-size:9px; }
 .cm-new-row select { width:100%;min-width:0;height:36px;padding:0 9px;border:1px solid #dedbce;border-radius:10px;background:#fcfbf6;color:#515c4f;font-size:9px; }
 .cm-new-row button { width:36px;height:36px;display:grid;flex:0 0 auto;place-items:center;border:1px solid var(--cm-deep);border-radius:10px;background:var(--cm-deep);color:#f9f7ef;cursor:pointer; }
 .cm-new-row button:disabled { opacity:.5;cursor:not-allowed; }

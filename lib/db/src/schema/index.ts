@@ -26,3 +26,4 @@ export * from "./course-resources";
 export * from "./course-access";
 export * from "./live-sessions";
 export * from "./class-messages";
+export * from "./student-teacher-assignments";

@@ -25,6 +25,8 @@ import type {
   AccountInvitationReceipt,
   AdminCourseAccess,
   AdminCourseAccessInput,
+  AdminTeacherAssignments,
+  AdminTeacherAssignmentsInput,
   AdminUser,
   AdminUserUpdate,
   AuthNotice,
@@ -1356,6 +1358,78 @@ export const useUpdateAdminUserCourseAccess = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getUpdateAdminUserCourseAccessMutationOptions(options));
+    }
+
+export const getUpdateAdminUserTeacherAssignmentsUrl = (id: string,) => {
+
+
+
+
+  return `/api/admin/users/${id}/teacher-assignments`
+}
+
+/**
+ * @summary Assign course teachers to a student
+ */
+export const updateAdminUserTeacherAssignments = async (id: string,
+    adminTeacherAssignmentsInput: AdminTeacherAssignmentsInput, options?: RequestInit): Promise<AdminTeacherAssignments> => {
+
+  return customFetch<AdminTeacherAssignments>(getUpdateAdminUserTeacherAssignmentsUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(adminTeacherAssignmentsInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminUserTeacherAssignmentsMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserTeacherAssignments>>, TError,{id: string;data: BodyType<AdminTeacherAssignmentsInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserTeacherAssignments>>, TError,{id: string;data: BodyType<AdminTeacherAssignmentsInput>}, TContext> => {
+
+const mutationKey = ['updateAdminUserTeacherAssignments'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminUserTeacherAssignments>>, {id: string;data: BodyType<AdminTeacherAssignmentsInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateAdminUserTeacherAssignments(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminUserTeacherAssignmentsMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminUserTeacherAssignments>>>
+    export type UpdateAdminUserTeacherAssignmentsMutationBody = BodyType<AdminTeacherAssignmentsInput>
+    export type UpdateAdminUserTeacherAssignmentsMutationError = ErrorType<void>
+
+    /**
+ * @summary Assign course teachers to a student
+ */
+export const useUpdateAdminUserTeacherAssignments = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserTeacherAssignments>>, TError,{id: string;data: BodyType<AdminTeacherAssignmentsInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminUserTeacherAssignments>>,
+        TError,
+        {id: string;data: BodyType<AdminTeacherAssignmentsInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateAdminUserTeacherAssignmentsMutationOptions(options));
     }
 
 export const getListLessonsUrl = (params: ListLessonsParams,) => {

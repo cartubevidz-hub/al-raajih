@@ -56,6 +56,9 @@ export default function ClassMessages({ courseId, mode }: ClassMessagesProps) {
   const eligibleParticipants = participants.data ?? [];
   const conversations = inbox.data ?? [];
   const availableParticipants = eligibleParticipants.filter(person => person.id !== user?.id);
+  const assignedTeacher = mode === "student"
+    ? availableParticipants.find(person => person.role === "teacher")
+    : undefined;
 
   useEffect(() => {
     if (!openId || !messages.data?.length || !activeConversation?.unreadCount || markRead.isPending) return;
@@ -81,10 +84,11 @@ export default function ClassMessages({ courseId, mode }: ClassMessagesProps) {
 
   const startConversation = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!participantId) return;
+    const targetParticipantId = mode === "student" ? assignedTeacher?.id : participantId;
+    if (!targetParticipantId) return;
     setActionError("");
     try {
-      const conversation = await createConversation.mutateAsync({ data: { courseId, participantId } });
+      const conversation = await createConversation.mutateAsync({ data: { courseId, participantId: targetParticipantId } });
       setOpenId(conversation.id);
       setParticipantId("");
       await queryClient.invalidateQueries({ queryKey: getListClassMessageConversationsQueryKey(params) });
@@ -134,16 +138,28 @@ export default function ClassMessages({ courseId, mode }: ClassMessagesProps) {
             </div>
               : <>
                 <form className="cm-new-form" onSubmit={event => void startConversation(event)}>
-                  <label htmlFor="cm-participant">Ask a class contact</label>
-                  <div className="cm-new-row">
-                    <select id="cm-participant" value={participantId} onChange={event => setParticipantId(event.target.value)} data-testid="select-message-participant">
-                      <option value="">Choose an eligible person</option>
-                      {availableParticipants.map(person => <option key={person.id} value={person.id}>{person.fullName} · {person.role === "teacher" ? "Teacher" : "Student"}</option>)}
-                    </select>
-                    <button type="submit" disabled={!participantId || createConversation.isPending} aria-label="Open conversation" data-testid="button-open-message-conversation">
-                      {createConversation.isPending ? <RefreshCw size={15} className="cm-spin" /> : <Send size={15} />}
-                    </button>
-                  </div>
+                  {mode === "student" ? <>
+                    <label>Your teacher</label>
+                    <div className="cm-new-row">
+                      {assignedTeacher ? <>
+                        <span className="cm-student-teacher"><span className="cm-avatar" aria-hidden="true">{assignedTeacher.fullName.trim().charAt(0).toUpperCase()}</span><strong>{assignedTeacher.fullName}</strong></span>
+                        <button type="submit" disabled={createConversation.isPending} aria-label={`Message ${assignedTeacher.fullName}`} title={`Message ${assignedTeacher.fullName}`} data-testid="button-open-message-conversation">
+                          {createConversation.isPending ? <RefreshCw size={15} className="cm-spin" /> : <Send size={15} />}
+                        </button>
+                      </> : <span className="cm-no-teacher">No teacher assigned yet</span>}
+                    </div>
+                  </> : <>
+                    <label htmlFor="cm-participant">Start a conversation</label>
+                    <div className="cm-new-row">
+                      <select id="cm-participant" value={participantId} onChange={event => setParticipantId(event.target.value)} data-testid="select-message-participant">
+                        <option value="">Choose an assigned student</option>
+                        {availableParticipants.map(person => <option key={person.id} value={person.id}>{person.fullName}</option>)}
+                      </select>
+                      <button type="submit" disabled={!participantId || createConversation.isPending} aria-label="Open conversation" data-testid="button-open-message-conversation">
+                        {createConversation.isPending ? <RefreshCw size={15} className="cm-spin" /> : <Send size={15} />}
+                      </button>
+                    </div>
+                  </>}
                 </form>
                 <div className="cm-conversation-list" role="list" aria-label="Previous conversations">
                   {conversations.length ? conversations.map(conversation => (
@@ -155,7 +171,7 @@ export default function ClassMessages({ courseId, mode }: ClassMessagesProps) {
                         {conversation.latestMessage && <time dateTime={conversation.latestMessage.createdAt}>{dateTime(conversation.latestMessage.createdAt)}</time>}
                       </span>
                     </button>
-                  )) : <div className="cm-inbox-empty"><MessageCircle size={19} /><strong>No conversations yet</strong><span>Choose an eligible class contact to begin a private thread.</span></div>}
+                  )) : <div className="cm-inbox-empty"><MessageCircle size={19} /><strong>No conversations yet</strong><span>{mode === "student" ? "Message your assigned teacher." : "Choose an assigned student."}</span></div>}
                 </div>
               </>}
         </aside>
@@ -165,11 +181,11 @@ export default function ClassMessages({ courseId, mode }: ClassMessagesProps) {
             <span className="cm-thread-emblem"><ShieldCheck size={23} /></span>
             <span className="cm-kicker">A PRIVATE SPACE</span>
             <h2>Ask what you need to ask.</h2>
-            <p>Choose someone eligible or return to a previous conversation. Your class messages are visible only to the two people in the thread.</p>
+            <p>{mode === "student" ? "Select a conversation or message your teacher." : "Select a conversation or start one with an assigned student."}</p>
           </div> : <>
             <header className="cm-thread-head">
               <div className="cm-avatar cm-avatar-large" aria-hidden="true">{activeConversation?.participant.fullName.trim().charAt(0).toUpperCase()}</div>
-              <div><span className="cm-kicker">{activeConversation?.participant.role === "teacher" ? "YOUR TEACHER" : "CLASS CONTACT"}</span><h2>{activeConversation?.participant.fullName ?? "Conversation"}</h2></div>
+              <div><span className="cm-kicker">{mode === "student" ? "YOUR TEACHER" : "STUDENT"}</span><h2>{activeConversation?.participant.fullName ?? "Conversation"}</h2></div>
               <span className="cm-private-label"><LockKeyhole size={13} /> Private</span>
             </header>
             <div className="cm-message-list" aria-live="polite" aria-busy={messages.isLoading}>

@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { AdminStudentTeacherAssignment } from './adminStudentTeacherAssignment';
 import type { AdminUserRole } from './adminUserRole';
 import type { CourseId } from './courseId';
 
@@ -25,4 +26,5 @@ export interface AdminUser {
   createdAt: Date;
   courseIds: CourseId[];
   teachingCourseIds: CourseId[];
+  teacherAssignments: AdminStudentTeacherAssignment[];
 }

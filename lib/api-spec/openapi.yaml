@@ -372,6 +372,41 @@ paths:
           description: Account not found
         "409":
           description: Only student and teacher accounts can be assigned courses
+  /admin/users/{id}/teacher-assignments:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    put:
+      operationId: updateAdminUserTeacherAssignments
+      tags: [admin]
+      summary: Assign course teachers to a student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTeacherAssignmentsInput"
+      responses:
+        "200":
+          description: Updated teacher assignments for the student
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTeacherAssignments"
+        "400":
+          description: Invalid student, course, or teacher assignment
+        "401":
+          description: Sign in to access the course
+        "403":
+          description: Administrator access required
+        "404":
+          description: Account not found
+        "409":
+          description: Teacher assignments require a student account
   /lessons:
     get:
       operationId: listLessons
@@ -1010,7 +1045,7 @@ components:
           enum: [student, teacher, admin]
     AdminUser:
       type: object
-      required: [id, email, fullName, role, emailVerifiedAt, deactivatedAt, createdAt, courseIds, teachingCourseIds]
+      required: [id, email, fullName, role, emailVerifiedAt, deactivatedAt, createdAt, courseIds, teachingCourseIds, teacherAssignments]
       properties:
         id:
           type: string
@@ -1041,6 +1076,48 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/CourseId"
+        teacherAssignments:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminStudentTeacherAssignment"
+    AdminStudentTeacherAssignment:
+      type: object
+      required: [courseId, teacherId, teacherName]
+      properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
+        teacherId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+        teacherName:
+          type: string
+    AdminStudentTeacherAssignmentInput:
+      type: object
+      required: [courseId, teacherId]
+      properties:
+        courseId:
+          $ref: "#/components/schemas/CourseId"
+        teacherId:
+          type: string
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
+    AdminTeacherAssignmentsInput:
+      type: object
+      required: [assignments]
+      properties:
+        assignments:
+          type: array
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/AdminStudentTeacherAssignmentInput"
+      additionalProperties: false
+    AdminTeacherAssignments:
+      type: object
+      required: [assignments]
+      properties:
+        assignments:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminStudentTeacherAssignmentInput"
     AdminUserUpdate:
       type: object
       properties:
