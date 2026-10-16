@@ -1,10 +1,10 @@
 ---
-name: Verified role onboarding
-description: Provision course accounts through verified sign-up while preserving existing staff allowlists.
+name: Staff onboarding paths
+description: Direct admin-created teacher accounts coexist with invitation-based staff signup.
 ---
 
-For new admin or teacher access, use the existing sign-up and email-verification flow. Do not set passwords or mark new accounts verified. Add new role addresses through additive allowlists so the existing admin and teacher lists remain unchanged.
+Admins may create teacher accounts directly and set an initial password to share with the teacher. Keep the invitation-based signup option available for teachers who should choose their own password and verify their email. New administrator access still uses the verified signup flow. Add new role addresses through additive allowlists so existing staff access remains unchanged.
 
-**Why:** Replacing the existing allowlists could revoke current staff access, and creating accounts with agent-set passwords would bypass account-owner verification.
+**Why:** The user requested direct teacher account creation with a shareable initial password on 16 October 2026, while existing invitation-based onboarding remains useful for teacher-led signup.
 
-**How to apply:** Add only the requested addresses to the additional role allowlists, publish the code that reads them, and have each account owner sign up and verify their email.
+**How to apply:** Preserve both teacher onboarding paths. Do not use direct password creation for administrator accounts, and never replace existing staff allowlists when adding authorized addresses.

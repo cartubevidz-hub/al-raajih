@@ -4,6 +4,8 @@ import {
   CreateAccountInvitationResponse,
   CreateAdminStudentBody,
   CreateAdminStudentResponse,
+  CreateAdminTeacherBody,
+  CreateAdminTeacherResponse,
   ListAdminUsersResponse,
   UpdateAdminUserBody,
   UpdateAdminUserParams,
@@ -175,6 +177,71 @@ router.post("/admin/students", async (request, response): Promise<void> => {
 
   response.status(201).json(CreateAdminStudentResponse.parse({
     message: `Student account created for ${email}. Use this email as their username and share the initial password directly.`,
+  }));
+});
+
+router.post("/admin/teachers", async (request, response): Promise<void> => {
+  const parsedBody = CreateAdminTeacherBody.safeParse(request.body);
+  if (!parsedBody.success) {
+    response.status(400).json({ error: "Enter valid teacher details and choose at least one course." });
+    return;
+  }
+
+  const email = normalizeEmail(parsedBody.data.email);
+  const fullName = parsedBody.data.fullName.trim();
+  const courseIds = parsedBody.data.courseIds.filter(isCourseId);
+  if (
+    fullName.length < 2
+    || courseIds.length === 0
+    || courseIds.length !== parsedBody.data.courseIds.length
+    || new Set(courseIds).size !== courseIds.length
+  ) {
+    response.status(400).json({ error: "Enter a name and choose one or more valid, non-duplicate courses." });
+    return;
+  }
+  if (isAdminEmail(email)) {
+    response.status(409).json({ error: "Administrator addresses cannot be created as teacher accounts." });
+    return;
+  }
+
+  const actor = await getAuthenticatedUser(request);
+  if (!actor || actor.role !== "admin") {
+    response.status(actor ? 403 : 401).json({ error: "Administrator access is required." });
+    return;
+  }
+
+  const passwordHash = await hashPassword(parsedBody.data.password);
+  const now = new Date();
+  const [teacher] = await db.transaction(async (transaction) => {
+    const [createdTeacher] = await transaction
+      .insert(authUsersTable)
+      .values({
+        email,
+        fullName,
+        passwordHash,
+        role: "teacher",
+        emailVerifiedAt: now,
+        courseAccessConfiguredAt: now,
+      })
+      .onConflictDoNothing({ target: authUsersTable.email })
+      .returning();
+    if (!createdTeacher) return [];
+
+    await transaction.insert(courseTeachersTable).values(courseIds.map((courseId) => ({
+      userId: createdTeacher.id,
+      courseId,
+      assignedBy: actor.id,
+    })));
+    return [createdTeacher];
+  });
+
+  if (!teacher) {
+    response.status(409).json({ error: "An account already uses this email. Update its course access in the account directory." });
+    return;
+  }
+
+  response.status(201).json(CreateAdminTeacherResponse.parse({
+    message: `Teacher account created for ${email}. Share the email and initial password directly.`,
   }));
 });
 

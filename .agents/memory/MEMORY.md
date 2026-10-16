@@ -4,7 +4,7 @@
 - [Student, teacher, and auth style](student-dashboard-style.md) — course screens share the warm study palette; keep separate admin spaces dark and auth minimal.
 - [Manual bank-transfer enrolment](manual-bank-transfer-enrolment.md) — learners request bank details in WhatsApp; confirm enrolment only after staff verifies the transfer.
 - [Course email provider](course-email-provider.md) — send all course email through the connected Gmail mailbox; don't use Resend.
-- [Verified role onboarding](verified-role-onboarding.md) — new staff choose their own passwords; add role addresses without replacing existing allowlists.
+- [Staff onboarding paths](verified-role-onboarding.md) — admins may provision teachers with shareable passwords; invitation-based signup remains available.
 - [Student account access](student-account-access.md) — students receive their details directly; sign-in should show only forgotten-password help.
 - [Student–teacher assignments](student-teacher-assignments.md) — admins assign one teacher per student's course; each teacher may support multiple students.
 - [Demo staff recovery](demo-staff-recovery.md) — keep the fake admin and teacher accounts; neither has an accessible inbox.

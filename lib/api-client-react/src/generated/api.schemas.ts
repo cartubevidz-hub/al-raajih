@@ -270,6 +270,29 @@ export interface AdminStudentInput {
   courseIds: CourseId[];
 }
 
+export interface AdminTeacherInput {
+  /**
+     * @maxLength 254
+     * @pattern ^[^\s@]+@[^\s@]+\.[^\s@]+$
+     */
+  email: string;
+  /**
+     * @minLength 2
+     * @maxLength 100
+     */
+  fullName: string;
+  /**
+     * @minLength 10
+     * @maxLength 128
+     */
+  password: string;
+  /**
+     * @minItems 1
+     * @maxItems 3
+     */
+  courseIds: CourseId[];
+}
+
 export type AccountInvitationReceiptRole = typeof AccountInvitationReceiptRole[keyof typeof AccountInvitationReceiptRole];
 
 

@@ -342,6 +342,35 @@ export const CreateAdminStudentResponse = zod.object({
 
 
 /**
+ * @summary Create a teacher account directly
+ */
+export const createAdminTeacherBodyEmailMax = 254;
+
+
+export const createAdminTeacherBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+export const createAdminTeacherBodyFullNameMin = 2;
+export const createAdminTeacherBodyFullNameMax = 100;
+
+export const createAdminTeacherBodyPasswordMin = 10;
+export const createAdminTeacherBodyPasswordMax = 128;
+
+export const createAdminTeacherBodyCourseIdsMax = 3;
+
+
+
+export const CreateAdminTeacherBody = zod.object({
+  "email": zod.string().max(createAdminTeacherBodyEmailMax).regex(createAdminTeacherBodyEmailRegExp),
+  "fullName": zod.string().min(createAdminTeacherBodyFullNameMin).max(createAdminTeacherBodyFullNameMax),
+  "password": zod.string().min(createAdminTeacherBodyPasswordMin).max(createAdminTeacherBodyPasswordMax),
+  "courseIds": zod.array(zod.enum(['tuhfatul-atfaal', 'jazariyyah', 'shatibiyya-durrah'])).min(1).max(createAdminTeacherBodyCourseIdsMax)
+})
+
+export const CreateAdminTeacherResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
  * @summary Change a student or teacher role or account status
  */
 export const updateAdminUserPathIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$');

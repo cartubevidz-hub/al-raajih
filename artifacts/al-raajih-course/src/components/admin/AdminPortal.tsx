@@ -2,10 +2,10 @@ import { useMemo, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, CircleAlert,
-  Clock3, GraduationCap, LogOut, Mail, Plus, Search, ShieldCheck, SlidersHorizontal, UsersRound, UserRound, X,
+  Clock3, Copy, GraduationCap, LogOut, Mail, Plus, Search, ShieldCheck, SlidersHorizontal, UsersRound, UserRound, X,
 } from "lucide-react";
 import {
-  getListAdminUsersQueryKey, getListCoursesQueryKey, useCreateAccountInvitation, useCreateAdminStudent,
+  getListAdminUsersQueryKey, getListCoursesQueryKey, useCreateAccountInvitation, useCreateAdminStudent, useCreateAdminTeacher,
   useListAdminUsers, useListCourses, useUpdateAdminUser, useUpdateAdminUserCourseAccess,
   useUpdateAdminUserTeacherAssignments, useUpdateAdminUserPrivateTeacher, type AdminStudentTeacherAssignmentInput,
   type AdminUser, type Course, type CourseId,
@@ -132,6 +132,7 @@ export default function AdminPortal() {
   const updatePrivateTeacher = useUpdateAdminUserPrivateTeacher();
   const createInvitation = useCreateAccountInvitation();
   const createStudentAccount = useCreateAdminStudent();
+  const createTeacherAccount = useCreateAdminTeacher();
   const [activePage, setActivePage] = useState<Page>("accounts");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<AccountFilter>("all");
@@ -147,6 +148,15 @@ export default function AdminPortal() {
   const [studentPasswordConfirm, setStudentPasswordConfirm] = useState("");
   const [studentCourseIds, setStudentCourseIds] = useState<CourseId[]>([]);
   const [createStudentError, setCreateStudentError] = useState("");
+  const [createTeacherOpen, setCreateTeacherOpen] = useState(false);
+  const [teacherFullName, setTeacherFullName] = useState("");
+  const [teacherEmail, setTeacherEmail] = useState("");
+  const [teacherPassword, setTeacherPassword] = useState("");
+  const [teacherPasswordConfirm, setTeacherPasswordConfirm] = useState("");
+  const [teacherCourseIds, setTeacherCourseIds] = useState<CourseId[]>([]);
+  const [createTeacherError, setCreateTeacherError] = useState("");
+  const [teacherCredentials, setTeacherCredentials] = useState<{ email: string; password: string; fullName: string } | null>(null);
+  const [teacherCredentialsCopied, setTeacherCredentialsCopied] = useState(false);
   const [mutationError, setMutationError] = useState("");
   const [mutationSuccess, setMutationSuccess] = useState("");
   const [pendingDeactivate, setPendingDeactivate] = useState<AdminUser | null>(null);
@@ -273,6 +283,92 @@ export default function AdminPortal() {
     });
   }
 
+  function openCreateTeacher() {
+    setMutationError("");
+    setMutationSuccess("");
+    setCreateTeacherError("");
+    setTeacherFullName("");
+    setTeacherEmail("");
+    setTeacherPassword("");
+    setTeacherPasswordConfirm("");
+    setTeacherCourseIds([]);
+    setTeacherCredentials(null);
+    setTeacherCredentialsCopied(false);
+    setCreateTeacherOpen(true);
+  }
+
+  function closeCreateTeacher() {
+    if (createTeacherAccount.isPending) return;
+    setCreateTeacherOpen(false);
+    setCreateTeacherError("");
+    setTeacherFullName("");
+    setTeacherEmail("");
+    setTeacherPassword("");
+    setTeacherPasswordConfirm("");
+    setTeacherCourseIds([]);
+    setTeacherCredentials(null);
+    setTeacherCredentialsCopied(false);
+  }
+
+  function submitTeacherAccount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const email = teacherEmail.trim().toLowerCase();
+    const fullName = teacherFullName.trim();
+    if (fullName.length < 2) {
+      setCreateTeacherError("Enter the teacher’s full name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setCreateTeacherError("Enter a valid email address to use as the username.");
+      return;
+    }
+    if (teacherPassword.length < 10 || teacherPassword.length > 128) {
+      setCreateTeacherError("Use a password between 10 and 128 characters.");
+      return;
+    }
+    if (teacherPassword !== teacherPasswordConfirm) {
+      setCreateTeacherError("The passwords do not match.");
+      return;
+    }
+    if (!teacherCourseIds.length) {
+      setCreateTeacherError("Choose at least one course for the teacher.");
+      return;
+    }
+
+    setCreateTeacherError("");
+    createTeacherAccount.mutate({
+      data: {
+        email,
+        fullName,
+        password: teacherPassword,
+        courseIds: teacherCourseIds,
+      },
+    }, {
+      onSuccess: (result) => {
+        void queryClient.invalidateQueries({ queryKey: getListAdminUsersQueryKey() });
+        setSearch(email);
+        setFilter("teacher");
+        setTeacherCredentials({ email, password: teacherPassword, fullName });
+        setTeacherCredentialsCopied(false);
+        setMutationSuccess(result.message || "Teacher account created.");
+      },
+      onError: (error) => setCreateTeacherError(errorText(error, "The teacher account could not be created. Please try again.")),
+    });
+  }
+
+  async function copyTeacherCredentials() {
+    if (!teacherCredentials) return;
+    try {
+      await navigator.clipboard.writeText(
+        `Al-Raajih Institute teacher account\nName: ${teacherCredentials.fullName}\nEmail: ${teacherCredentials.email}\nPassword: ${teacherCredentials.password}`,
+      );
+      setCreateTeacherError("");
+      setTeacherCredentialsCopied(true);
+    } catch {
+      setCreateTeacherError("Clipboard access is unavailable. Select and copy the credentials manually.");
+    }
+  }
+
   function saveCourseAccess() {
     if (!courseEditor) return;
     setMutationError(""); setMutationSuccess("");
@@ -371,6 +467,7 @@ export default function AdminPortal() {
               <div className="panel-heading">
                 <div><p className="panel-kicker">DIRECTORY <span className="panel-kicker-line" /></p><h2 id="directory-title">Account directory</h2><p className="panel-subtitle">A clear view of each person’s status and course access.</p></div>
                 <div className="panel-heading-tools">
+                  <button type="button" className="admin-button secondary" onClick={openCreateTeacher} data-testid="button-open-create-teacher"><Plus size={15} />Create teacher</button>
                   <button type="button" className="admin-button primary-action" onClick={openCreateStudent} data-testid="button-open-create-student"><Plus size={15} />Create student</button>
                   <span className="directory-count" data-testid="text-filtered-count"><strong>{filteredUsers.length}</strong> <span>shown</span></span>
                 </div>
@@ -508,6 +605,76 @@ export default function AdminPortal() {
               </button>
             </div>
           </form>
+        </section>
+      </div>}
+
+      {createTeacherOpen && <div className="admin-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeCreateTeacher(); }}>
+        <section className="admin-confirm-dialog student-create-dialog" role="dialog" aria-modal="true" aria-labelledby="create-teacher-title" data-testid="dialog-create-teacher">
+          <button className="dialog-close" type="button" onClick={closeCreateTeacher} disabled={createTeacherAccount.isPending} aria-label="Close create teacher form" data-testid="button-close-create-teacher"><X size={17} /></button>
+          {teacherCredentials ? <>
+            <span className="dialog-symbol access-symbol"><GraduationCap size={21} /></span>
+            <p className="panel-kicker">ACCOUNT READY</p>
+            <h2 id="create-teacher-title">Teacher account created</h2>
+            <p>Share these sign-in details directly with {teacherCredentials.fullName}. This initial password is shown only here.</p>
+            <div className="teacher-credentials" data-testid="teacher-credentials">
+              <label>Name<input readOnly value={teacherCredentials.fullName} aria-label="Teacher name" /></label>
+              <label>Email / username<input readOnly value={teacherCredentials.email} aria-label="Teacher email and username" /></label>
+              <label>Initial password<input readOnly type="text" value={teacherCredentials.password} aria-label="Teacher initial password" /></label>
+            </div>
+            {teacherCredentialsCopied && <p className="invite-feedback invite-success" role="status" data-testid="status-teacher-credentials-copied"><CheckCircle2 size={15} />Credentials copied. Share them using a secure channel.</p>}
+            {createTeacherError && <p className="invite-feedback invite-error" role="alert" data-testid="status-create-teacher-error"><CircleAlert size={15} />{createTeacherError}</p>}
+            <div className="dialog-actions">
+              <button type="button" className="admin-button secondary" onClick={copyTeacherCredentials} data-testid="button-copy-teacher-credentials"><Copy size={14} />Copy credentials</button>
+              <button type="button" className="admin-button primary-action" onClick={closeCreateTeacher} data-testid="button-done-create-teacher">Done</button>
+            </div>
+          </> : <>
+            <span className="dialog-symbol access-symbol"><GraduationCap size={21} /></span><p className="panel-kicker">DIRECT ACCOUNT</p><h2 id="create-teacher-title">Create a teacher</h2>
+            <p>The teacher can sign in as soon as the account is created. Set an initial password, then share the email and password with them directly.</p>
+            <form className="student-account-form" onSubmit={submitTeacherAccount} noValidate>
+              <div className="student-account-fields">
+                <label htmlFor="new-teacher-name">Full name
+                  <input id="new-teacher-name" type="text" autoComplete="name" maxLength={100} value={teacherFullName}
+                    onChange={(event) => { setTeacherFullName(event.target.value); setCreateTeacherError(""); }}
+                    required data-testid="input-new-teacher-name" />
+                </label>
+                <label htmlFor="new-teacher-email">Username (email address)
+                  <input id="new-teacher-email" type="email" autoComplete="email" maxLength={254} placeholder="name@example.com" value={teacherEmail}
+                    onChange={(event) => { setTeacherEmail(event.target.value); setCreateTeacherError(""); }}
+                    required data-testid="input-new-teacher-email" />
+                </label>
+                <label htmlFor="new-teacher-password">Initial password
+                  <input id="new-teacher-password" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={teacherPassword}
+                    onChange={(event) => { setTeacherPassword(event.target.value); setCreateTeacherError(""); }}
+                    required data-testid="input-new-teacher-password" />
+                  <small>10–128 characters. The password will be shown after the account is created.</small>
+                </label>
+                <label htmlFor="new-teacher-password-confirm">Confirm password
+                  <input id="new-teacher-password-confirm" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={teacherPasswordConfirm}
+                    onChange={(event) => { setTeacherPasswordConfirm(event.target.value); setCreateTeacherError(""); }}
+                    required data-testid="input-new-teacher-password-confirm" />
+                </label>
+              </div>
+              <fieldset className="course-choice dialog-course-choice">
+                <legend>Teaching access <span>Choose one or more</span></legend>
+                {coursesQuery.isLoading ? <div className="course-loading" role="status">Loading available courses…</div> : coursesQuery.isError ? (
+                  <div className="course-inline-error" role="alert">{coursesError} <button type="button" className="admin-text-button" onClick={() => void coursesQuery.refetch()}>Retry</button></div>
+                ) : courses.length === 0 ? <p className="course-inline-error">No courses are currently available.</p> : (
+                  <div className="course-check-list">{courses.map((course) => <label className="course-check" key={course.id}>
+                    <input type="checkbox" checked={teacherCourseIds.includes(course.id)} onChange={() => toggleCourse(course.id, teacherCourseIds, setTeacherCourseIds)} data-testid={`checkbox-new-teacher-course-${course.id}`} />
+                    <span className="custom-check"><Check size={12} /></span><span className="course-check-copy"><strong>{course.title}</strong><small>{course.instructorName}</small></span><BookOpen size={15} className="course-check-icon" />
+                  </label>)}</div>
+                )}
+              </fieldset>
+              <p className="student-account-note"><ShieldCheck size={14} />Only the selected courses will be available to this teacher. You can change course access later from the directory.</p>
+              {createTeacherError && <p className="invite-feedback invite-error" role="alert" data-testid="status-create-teacher-error"><CircleAlert size={15} />{createTeacherError}</p>}
+              <div className="dialog-actions">
+                <button type="button" className="admin-button secondary" onClick={closeCreateTeacher} disabled={createTeacherAccount.isPending} data-testid="button-cancel-create-teacher">Cancel</button>
+                <button type="submit" className="admin-button primary-action" disabled={createTeacherAccount.isPending || coursesQuery.isLoading || coursesQuery.isError || courses.length === 0} data-testid="button-submit-create-teacher">
+                  {createTeacherAccount.isPending ? <><span className="button-loader" />Creating account…</> : "Create teacher account"}
+                </button>
+              </div>
+            </form>
+          </>}
         </section>
       </div>}
 
