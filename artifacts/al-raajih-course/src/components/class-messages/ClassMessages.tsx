@@ -116,11 +116,9 @@ export default function ClassMessages({ courseId, mode }: ClassMessagesProps) {
       <header className="cm-intro">
         <div className="cm-intro-mark"><MessageCircle size={20} aria-hidden="true" /></div>
         <div className="cm-intro-copy">
-          <span className="cm-kicker">PRIVATE CLASS MESSAGES</span>
-          <h1 id="cm-title">A quieter way to ask.</h1>
-          <p>One-to-one course questions, kept separate from public discussions.</p>
+          <h1 id="cm-title">Messages</h1>
         </div>
-        <div className="cm-confidential"><LockKeyhole size={15} /><span>Only you and your class contact</span></div>
+        <div className="cm-confidential"><LockKeyhole size={15} /><span>Private</span></div>
       </header>
 
       <div className="cm-layout">
