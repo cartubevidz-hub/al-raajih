@@ -90,9 +90,6 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [submitError, setSubmitError] = useState("");
-  const verifyEmailHref = email.trim()
-    ? `/verify-email?email=${encodeURIComponent(email.trim())}`
-    : "/verify-email";
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -124,10 +121,8 @@ export function SignInPage({ onAuthenticated }: AuthPageProps) {
           <Field id="signin-email" label="Email address" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} error={fieldErrors.email} />
           <Field id="signin-password" label="Password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} error={fieldErrors.password} />
           <div className="auth-inline-link"><Link href="/forgot-password" data-testid="link-forgot-password">Forgot your password?</Link></div>
-          <p className="auth-small-note">Need to confirm your email? <Link href={verifyEmailHref} data-testid="link-resend-verification">Request a new verification link</Link></p>
           <SubmitButton pending={signIn.isPending} testId="button-signin-submit">Sign in to your study</SubmitButton>
         </form>
-        <p className="auth-switch">New to the course? <Link href="/sign-up" data-testid="link-signup">Create a student account</Link></p>
       </div>
     </AuthFrame>
   );

@@ -5,6 +5,7 @@
 - [Manual bank-transfer enrolment](manual-bank-transfer-enrolment.md) — learners request bank details in WhatsApp; confirm enrolment only after staff verifies the transfer.
 - [Course email provider](course-email-provider.md) — send all course email through the connected Gmail mailbox; don't use Resend.
 - [Verified role onboarding](verified-role-onboarding.md) — new staff choose their own passwords; add role addresses without replacing existing allowlists.
+- [Student account access](student-account-access.md) — students receive their details directly; sign-in should show only forgotten-password help.
 - [Demo staff recovery](demo-staff-recovery.md) — keep the fake admin and teacher accounts; neither has an accessible inbox.
 - [Public site content](public-institute-content.md) — keep the institute video, scholar endorsements, and clear links to both complete roadmaps while simplifying the homepage.
 - [Local image preview decoding](image-preview-decoding.md) — if Replit full-page previews show empty local image cards, confirm URLs and use synchronous decoding.
