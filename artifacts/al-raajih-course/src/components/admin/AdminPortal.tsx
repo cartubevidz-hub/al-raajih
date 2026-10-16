@@ -374,7 +374,7 @@ export default function AdminPortal() {
         <section className="admin-confirm-dialog teacher-assignment-dialog" role="dialog" aria-modal="true" aria-labelledby="teacher-dialog-title" data-testid="dialog-teacher-assignment">
           <button className="dialog-close" type="button" onClick={() => setTeacherEditor(null)} aria-label="Close teacher assignment" data-testid="button-close-teacher-dialog"><X size={17} /></button>
           <span className="dialog-symbol access-symbol"><GraduationCap size={21} /></span><p className="panel-kicker">STUDENT SUPPORT</p><h2 id="teacher-dialog-title">Assign a teacher</h2>
-          <p className="course-dialog-person">{teacherEditor.fullName || teacherEditor.email}<span>Choose one teacher for each course.</span></p>
+          <p className="course-dialog-person">{teacherEditor.fullName || teacherEditor.email}<span>Teachers can support multiple students. Choose one for each course.</span></p>
           {coursesQuery.isLoading ? <div className="course-loading" role="status">Loading available courses…</div> : coursesQuery.isError ? <p className="course-inline-error" role="alert">{coursesError}</p> : teacherEditor.courseIds.length ? (
             <div className="teacher-assignment-list">
               {courses.filter((course) => teacherEditor.courseIds.includes(course.id)).map((course) => {
