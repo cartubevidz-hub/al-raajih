@@ -5,7 +5,7 @@
 - [Manual bank-transfer enrolment](manual-bank-transfer-enrolment.md) — learners request bank details in WhatsApp; confirm enrolment only after staff verifies the transfer.
 - [Course email provider](course-email-provider.md) — send all course email through the connected Gmail mailbox; don't use Resend.
 - [Staff onboarding paths](verified-role-onboarding.md) — admins may provision teachers with shareable passwords; invitation-based signup remains available.
-- [Student account access](student-account-access.md) — students receive their details directly; sign-in should show only forgotten-password help.
+- [Student account access](student-account-access.md) — direct student and teacher account passwords need no 10-character minimum; sign-in shows forgotten-password help only.
 - [Student–teacher assignments](student-teacher-assignments.md) — admins assign one teacher per student's course; each teacher may support multiple students.
 - [Demo staff recovery](demo-staff-recovery.md) — keep the fake admin and teacher accounts; neither has an accessible inbox.
 - [Public site content](public-institute-content.md) — keep the institute video, scholar endorsements, and clear links to both complete roadmaps while simplifying the homepage.

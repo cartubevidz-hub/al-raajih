@@ -61,7 +61,6 @@ export const signUpBodyEmailRegExp = new RegExp('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$'
 export const signUpBodyFullNameMin = 2;
 export const signUpBodyFullNameMax = 100;
 
-export const signUpBodyPasswordMin = 10;
 export const signUpBodyPasswordMax = 128;
 
 export const signUpBodyInvitationTokenMin = 32;
@@ -72,7 +71,7 @@ export const signUpBodyInvitationTokenMax = 256;
 export const SignUpBody = zod.object({
   "email": zod.string().max(signUpBodyEmailMax).regex(signUpBodyEmailRegExp),
   "fullName": zod.string().min(signUpBodyFullNameMin).max(signUpBodyFullNameMax),
-  "password": zod.string().min(signUpBodyPasswordMin).max(signUpBodyPasswordMax),
+  "password": zod.string().min(1).max(signUpBodyPasswordMax),
   "invitationToken": zod.string().min(signUpBodyInvitationTokenMin).max(signUpBodyInvitationTokenMax).optional()
 })
 
@@ -187,14 +186,13 @@ export const RequestPasswordResetResponse = zod.object({
 export const resetPasswordBodyTokenMin = 32;
 export const resetPasswordBodyTokenMax = 256;
 
-export const resetPasswordBodyPasswordMin = 10;
 export const resetPasswordBodyPasswordMax = 128;
 
 
 
 export const ResetPasswordBody = zod.object({
   "token": zod.string().min(resetPasswordBodyTokenMin).max(resetPasswordBodyTokenMax),
-  "password": zod.string().min(resetPasswordBodyPasswordMin).max(resetPasswordBodyPasswordMax)
+  "password": zod.string().min(1).max(resetPasswordBodyPasswordMax)
 })
 
 export const ResetPasswordResponse = zod.object({

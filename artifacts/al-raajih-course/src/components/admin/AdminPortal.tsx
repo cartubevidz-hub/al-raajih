@@ -247,8 +247,8 @@ export default function AdminPortal() {
       setCreateStudentError("Enter a valid email address to use as the username.");
       return;
     }
-    if (studentPassword.length < 10 || studentPassword.length > 128) {
-      setCreateStudentError("Use a password between 10 and 128 characters.");
+    if (studentPassword.length < 1 || studentPassword.length > 128) {
+      setCreateStudentError("Enter a password of 1 to 128 characters.");
       return;
     }
     if (studentPassword !== studentPasswordConfirm) {
@@ -322,8 +322,8 @@ export default function AdminPortal() {
       setCreateTeacherError("Enter a valid email address to use as the username.");
       return;
     }
-    if (teacherPassword.length < 10 || teacherPassword.length > 128) {
-      setCreateTeacherError("Use a password between 10 and 128 characters.");
+    if (teacherPassword.length < 1 || teacherPassword.length > 128) {
+      setCreateTeacherError("Enter a password of 1 to 128 characters.");
       return;
     }
     if (teacherPassword !== teacherPasswordConfirm) {
@@ -574,13 +574,13 @@ export default function AdminPortal() {
                   required data-testid="input-new-student-email" />
               </label>
               <label htmlFor="new-student-password">Initial password
-                <input id="new-student-password" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={studentPassword}
+                <input id="new-student-password" type="password" autoComplete="new-password" maxLength={128} value={studentPassword}
                   onChange={(event) => { setStudentPassword(event.target.value); setCreateStudentError(""); }}
                   required data-testid="input-new-student-password" />
-                <small>10–128 characters. It will not be emailed or shown after this form closes.</small>
+                <small>Up to 128 characters. It will not be emailed or shown after this form closes.</small>
               </label>
               <label htmlFor="new-student-password-confirm">Confirm password
-                <input id="new-student-password-confirm" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={studentPasswordConfirm}
+                <input id="new-student-password-confirm" type="password" autoComplete="new-password" maxLength={128} value={studentPasswordConfirm}
                   onChange={(event) => { setStudentPasswordConfirm(event.target.value); setCreateStudentError(""); }}
                   required data-testid="input-new-student-password-confirm" />
               </label>
@@ -643,13 +643,13 @@ export default function AdminPortal() {
                     required data-testid="input-new-teacher-email" />
                 </label>
                 <label htmlFor="new-teacher-password">Initial password
-                  <input id="new-teacher-password" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={teacherPassword}
+                  <input id="new-teacher-password" type="password" autoComplete="new-password" maxLength={128} value={teacherPassword}
                     onChange={(event) => { setTeacherPassword(event.target.value); setCreateTeacherError(""); }}
                     required data-testid="input-new-teacher-password" />
-                  <small>10–128 characters. The password will be shown after the account is created.</small>
+                  <small>Up to 128 characters. The password will be shown after the account is created.</small>
                 </label>
                 <label htmlFor="new-teacher-password-confirm">Confirm password
-                  <input id="new-teacher-password-confirm" type="password" autoComplete="new-password" minLength={10} maxLength={128} value={teacherPasswordConfirm}
+                  <input id="new-teacher-password-confirm" type="password" autoComplete="new-password" maxLength={128} value={teacherPasswordConfirm}
                     onChange={(event) => { setTeacherPasswordConfirm(event.target.value); setCreateTeacherError(""); }}
                     required data-testid="input-new-teacher-password-confirm" />
                 </label>

@@ -148,7 +148,7 @@ export interface SignUpInput {
      */
   fullName: string;
   /**
-     * @minLength 10
+     * @minLength 1
      * @maxLength 128
      */
   password: string;
@@ -195,7 +195,7 @@ export interface PasswordResetInput {
      */
   token: string;
   /**
-     * @minLength 10
+     * @minLength 1
      * @maxLength 128
      */
   password: string;
