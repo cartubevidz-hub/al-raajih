@@ -154,9 +154,18 @@
 }
 
 .pathway-explorer {
+  --interactive-ink: #d9dee0;
+  --interactive-heading: #f4f6f6;
+  --interactive-accent: #b3c6d1;
+  --interactive-accent-ink: #c5d4dc;
+  --interactive-light: #1b1b1b;
+  --interactive-line: rgba(232, 238, 239, .14);
+  --interactive-white: #f5f5f5;
+  --interactive-muted: #aeb6ba;
   padding: 65px clamp(24px, 12vw, 175px) 64px;
   border-top: 1px solid var(--interactive-line);
-  background: var(--interactive-light);
+  background: #1b1b1b;
+  color: var(--interactive-ink);
 }
 
 .explorer-heading {
@@ -198,8 +207,8 @@
   align-items: center;
   gap: 8px 20px;
   padding: 16px 20px;
-  border: 1px solid rgba(225, 229, 221, .16);
-  background: #222622;
+  border: 1px solid rgba(179, 198, 209, .18);
+  background: #25282a;
   color: var(--interactive-ink);
   cursor: pointer;
   text-align: left;
@@ -213,7 +222,7 @@
 
 .pathway-tab.is-active {
   border-color: var(--interactive-accent);
-  background: #30352f;
+  background: #30383c;
   color: var(--interactive-white);
 }
 
@@ -234,7 +243,7 @@
 }
 
 .tab-number {
-  color: #a2a69f;
+  color: #aeb6ba;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: .15em;
@@ -246,10 +255,10 @@
 
 .pathway-panel {
   padding: 32px 34px 29px;
-  border: 1px solid rgba(225, 229, 221, .14);
+  border: 1px solid rgba(179, 198, 209, .16);
   background:
     linear-gradient(125deg, rgba(255, 255, 255, .035), transparent 46%),
-    #1c201d;
+    #202325;
 }
 
 .pathway-panel-heading {
@@ -280,7 +289,7 @@
 .pathway-panel-heading > p {
   max-width: 320px;
   margin: 0 0 2px;
-  color: #a6aaa3;
+  color: #b2b9bc;
   font-size: 10px;
   line-height: 1.75;
 }
@@ -306,7 +315,7 @@
   bottom: 19px;
   left: 17px;
   width: 1px;
-  background: rgba(225, 229, 221, .2);
+  background: rgba(179, 198, 209, .2);
 }
 
 .timeline-stop {
@@ -319,7 +328,7 @@
   padding: 4px 8px 4px 0;
   border: 0;
   background: transparent;
-  color: #a2a69f;
+  color: #aeb6ba;
   cursor: pointer;
   text-align: left;
   transition: color 160ms ease;
@@ -338,10 +347,10 @@
   width: 35px;
   height: 35px;
   place-items: center;
-  border: 1px solid rgba(225, 229, 221, .2);
+  border: 1px solid rgba(179, 198, 209, .2);
   border-radius: 50%;
-  background: #202420;
-  color: #c0c2bb;
+  background: #25292b;
+  color: #c7ced1;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 13px;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
@@ -355,8 +364,8 @@
 .timeline-stop.is-selected .timeline-dot {
   border-color: var(--interactive-accent);
   background: var(--interactive-accent);
-  color: #1b2226;
-  box-shadow: 0 0 0 3px rgba(173, 191, 202, .16);
+  color: #151719;
+  box-shadow: 0 0 0 3px rgba(179, 198, 209, .16);
   transform: scale(1.1);
 }
 
@@ -377,15 +386,15 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 21px 25px 16px;
-  border: 1px solid rgba(225, 229, 221, .17);
-  background: #242824;
+  border: 1px solid rgba(179, 198, 209, .18);
+  background: #25292b;
 }
 
 .stage-detail-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #adb1a9;
+  color: #b3bbc0;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: .16em;
@@ -395,14 +404,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #a2a69f;
+  color: #aeb6ba;
   font-variant-numeric: tabular-nums;
 }
 
 .detail-count i {
   width: 21px;
   height: 1px;
-  background: rgba(225, 229, 221, .38);
+  background: rgba(179, 198, 209, .38);
 }
 
 .stage-detail-copy {
@@ -413,7 +422,7 @@
 .detail-large-number {
   display: block;
   margin-bottom: 11px;
-  color: rgba(173, 191, 202, .5);
+  color: rgba(179, 198, 209, .58);
   font-family: "Playfair Display", Georgia, serif;
   font-size: 17px;
   letter-spacing: .04em;
@@ -434,7 +443,7 @@
 .stage-detail-copy > p {
   max-width: 390px;
   margin: 11px 0 0;
-  color: #b3b6b0;
+  color: #bfc5c8;
   font-size: 11px;
   line-height: 1.75;
 }
@@ -461,7 +470,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-top: 11px;
-  border-top: 1px solid rgba(225, 229, 221, .14);
+  border-top: 1px solid rgba(179, 198, 209, .16);
 }
 
 .stage-nav-button {
@@ -484,7 +493,7 @@
 }
 
 .stage-nav-button:disabled {
-  color: #727770;
+  color: #788186;
   cursor: not-allowed;
 }
 
@@ -497,7 +506,7 @@
   margin: 24px 0 0;
   padding-left: 14px;
   border-left: 1px solid var(--interactive-accent);
-  color: #a7aba4;
+  color: #b0b8bb;
   font-size: 10px;
   line-height: 1.8;
 }

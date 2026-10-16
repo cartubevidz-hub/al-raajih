@@ -316,7 +316,7 @@
   .lrh-brand-area { padding-left: 9px; font-size: 8px; letter-spacing: .08em; }
   .lrh .ca-top-actions a { display: none; }
   .lrh .ca-top-actions button { min-height: 36px; padding: 9px 10px; font-size: 11px; }
-  .lrh-welcome { display: block; padding: 53px 0 39px; }
+  .lrh-welcome { display: block; padding: 38px 0 30px; }
   .lrh-welcome::after {
     top: 34px;
     right: 3%;
@@ -325,7 +325,12 @@
     box-shadow: 0 0 0 8px rgba(91, 125, 128, .014);
     opacity: .45;
   }
-  .lrh-welcome h1 { font-size: clamp(57px, 16vw, 78px); }
+  .lrh-welcome h1 {
+    margin: 15px 0 12px;
+    font-size: clamp(44px, 11.5vw, 58px);
+    line-height: .98;
+    letter-spacing: -.045em;
+  }
   .lrh-welcome p { max-width: 440px; font-size: 13px; }
   .lrh-count { display: inline-flex; margin: 24px 0 0 2px; }
   .lrh-section-heading h2 { font-size: 23px; }

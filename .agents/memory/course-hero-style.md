@@ -48,4 +48,20 @@ Keep the public institute homepage mostly near-black and cool gray, with a restr
 
 **Why:** On 14 October 2026, the user asked to replace the homepage's gold trims with a palette that complements the ice-grey and black. A low-saturation silver-slate blue keeps the accents cool without returning to bright glacier blue.
 
-**How to apply:** Use pale slate-blue on dark homepage emphasis and contrast-safe deep slate on light-surface labels and interactive details. Do not extend this homepage accent to the roadmap, individual course-detail pages, or student/admin areas.
+**How to apply:** Use pale slate-blue on dark homepage emphasis and contrast-safe deep slate on light-surface labels and interactive details. Keep the homepage palette scoped to the homepage; the roadmap pathway explorer has its own dark charcoal/slate-blue direction, and individual course-detail pages and student/admin areas remain separate.
+
+### Roadmap pathway explorer palette
+
+Use neutral charcoal surfaces and cool slate-blue accents for the Qur’an and Arabic pathway explorer. Avoid green, bronze, or gold casts in this section.
+
+**Why:** On 16 October 2026, the user said the roadmap pathway section looked goldish and asked for a dark treatment that better complements the page.
+
+**How to apply:** Keep this palette scoped to the pathway explorer, preserve its current pathway tabs and stage-navigation behavior, and retain readable contrast for selected, hover, and focus states.
+
+### Contact hero decoration
+
+Keep the public contact hero free of inherited oversized circles and warm gold outlines. Use a faint slate-blue glow and one fine accent line instead.
+
+**Why:** On 16 October 2026, the user asked to remove the background circle and replace it with a more subtle detail suited to the contact page’s dark palette.
+
+**How to apply:** Scope this treatment to the contact hero; do not alter other uses of the shared editorial hero or the institute homepage.
