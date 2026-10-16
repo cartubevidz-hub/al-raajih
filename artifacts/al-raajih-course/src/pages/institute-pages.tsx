@@ -208,49 +208,63 @@ export function ContactPage() {
   }
 
   return (
-    <PublicSiteShell tone="light">
+    <PublicSiteShell tone="dark">
       <main id="public-main" className="institution-page contact-page">
         <section className="editorial-hero editorial-hero--contact">
-          <p className="public-kicker">We’re here to help <span>/</span> Contact</p>
-          <h1>Begin with<br /><em>a conversation.</em></h1>
-          <p>Tell us about your interests, experience or questions. A member of the institute can help you consider a suitable next step.</p>
+          <p className="public-kicker">Al-Raajih Institute <span>/</span> Contact</p>
+          <h1>Let’s begin<br /><em>with a question.</em></h1>
+          <p>Ask us about Qur’an or Arabic study. We’ll help you find the right next step.</p>
         </section>
         <div className="contact-layout">
           <section className="contact-form-panel">
-            <p className="public-kicker">Your enquiry</p>
-            <h2>What would you like to study?</h2>
+            <div className="contact-form-heading">
+              <div>
+                <p className="public-kicker">01 <span>/</span> Your enquiry</p>
+                <h2>What would you like to study?</h2>
+              </div>
+              <p className="contact-required-note"><span aria-hidden="true">*</span> Required fields</p>
+            </div>
             <form className="institute-contact-form" onSubmit={handleSubmit}>
-              <label htmlFor="contact-name">Your name</label>
-              <input id="contact-name" name="name" autoComplete="name" required data-testid="input-contact-name" />
-              <label htmlFor="contact-email">Email address</label>
-              <input id="contact-email" name="email" type="email" autoComplete="email" required data-testid="input-contact-email" />
-              <label htmlFor="contact-course">Course or area of study</label>
-              <select id="contact-course" name="course" defaultValue="" required data-testid="select-contact-course">
-                <option value="" disabled>Select an area</option>
-                <option>Qur’an studies</option>
-                <option>Arabic studies</option>
-                <option>Tuhfatul Atfaal</option>
-                <option>Jazariyyah</option>
-                <option>Shatibiyya + Durrah</option>
-                <option>Study plans and fees</option>
-                <option>Other enquiry</option>
-              </select>
-              <label htmlFor="contact-message">Your message</label>
-              <textarea id="contact-message" name="message" rows={5} required data-testid="textarea-contact-message" />
-              <button className="light-button contact-submit" type="submit" data-testid="button-contact-submit">Prepare WhatsApp enquiry <ArrowUpRight size={16} /></button>
+              <div className="contact-field-grid">
+                <div className="contact-field">
+                  <label htmlFor="contact-name">Your name <span aria-hidden="true">*</span></label>
+                  <input id="contact-name" name="name" autoComplete="name" required data-testid="input-contact-name" />
+                </div>
+                <div className="contact-field">
+                  <label htmlFor="contact-email">Email address <span aria-hidden="true">*</span></label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required data-testid="input-contact-email" />
+                </div>
+              </div>
+              <div className="contact-field">
+                <label htmlFor="contact-course">Course or area of study <span aria-hidden="true">*</span></label>
+                <select id="contact-course" name="course" defaultValue="" required data-testid="select-contact-course">
+                  <option value="" disabled>Select an area</option>
+                  <option>Qur’an studies</option>
+                  <option>Arabic studies</option>
+                  <option>Tuhfatul Atfaal</option>
+                  <option>Jazariyyah</option>
+                  <option>Shatibiyya + Durrah</option>
+                  <option>Study plans and fees</option>
+                  <option>Other enquiry</option>
+                </select>
+              </div>
+              <div className="contact-field">
+                <label htmlFor="contact-message">Your message <span aria-hidden="true">*</span></label>
+                <textarea id="contact-message" name="message" rows={5} required data-testid="textarea-contact-message" />
+              </div>
+              <button className="light-button contact-submit" type="submit" data-testid="button-contact-submit">Prepare WhatsApp message <ArrowUpRight size={16} /></button>
             </form>
             {status && <p className="contact-status" role="status" data-testid="status-contact-submit">{status}</p>}
             {fallbackHref && <a className="contact-fallback" href={fallbackHref} target="_blank" rel="noopener noreferrer" data-testid="link-whatsapp-fallback"><MessageCircle size={16} /> Open your prepared message in WhatsApp <ArrowUpRight size={15} /></a>}
-            <p className="contact-privacy-note">Your browser will open WhatsApp so you can review and send the message yourself. This form does not send or confirm delivery.</p>
+            <p className="contact-privacy-note">WhatsApp opens with your message prepared. Review and send it there; this form does not send it.</p>
           </section>
           <aside className="contact-details">
-            <p className="public-kicker">Visit or write</p>
-            <h2>Al-Raajih<br /><em>Institute</em></h2>
+            <p className="public-kicker">02 <span>/</span> Direct contact</p>
+            <h2>Speak with<br /><em>the institute.</em></h2>
             <a href="https://wa.me/447300031267" target="_blank" rel="noopener noreferrer"><Phone size={17} /> +44 7300 031267 <ArrowUpRight size={14} /></a>
             <a href="mailto:info@al-raajih.com"><Mail size={17} /> info@al-raajih.com <ArrowUpRight size={14} /></a>
             <p className="contact-address"><MapPin size={17} /><span>519–521 Wembley High Road<br />London HA0 2DH</span></p>
-            <span className="contact-detail-rule" />
-            <p>For course-specific questions, include the course name in your enquiry. Further details will be shared when confirmed.</p>
+            <p className="contact-detail-note">For course questions, mention the course name in your message.</p>
           </aside>
         </div>
       </main>
